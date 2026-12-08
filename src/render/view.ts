@@ -258,6 +258,7 @@ export class TankView {
     const wood = c.createLinearGradient(L - pad, 0, R + pad, 0); wood.addColorStop(0, '#2b2218'); wood.addColorStop(0.5, '#3a2d1f'); wood.addColorStop(1, '#2b2218');
     c.fillStyle = wood; c.fillRect(L - pad, y0, pad * 1.1, ch + pad * 0.8); c.fillRect(R - pad * 0.1, y0, pad * 1.1, ch + pad * 0.8);
     c.fillStyle = '#0a0f13'; c.fillRect(L + pad * 1.0, y0 + 2, R - L - pad * 1.9, ch - 2);
+    { const x0 = L + pad * 1.0, w0 = R - L - pad * 1.9, step = Math.max(8, 9 * this.pixel); c.fillStyle = 'rgba(70,52,34,0.35)'; for (let x = x0 + step; x < x0 + w0; x += step) c.fillRect(x, y0 + 2, Math.max(2, this.pixel * 0.8), ch - 2); c.fillStyle = 'rgba(0,0,0,0.35)'; c.fillRect(x0, y0 + 2, w0, Math.max(3, this.pixel * 2)); }
     c.fillStyle = wood; c.fillRect(L - pad, y0 + ch, R - L + 2 * pad, pad * 0.8);
     const floor = y0 + ch - 2;
     const units = t.items.filter((i) => i.kind === 'equip' && eqById(i.def).place === 'cabinet');
@@ -407,7 +408,7 @@ export class TankView {
       if (Math.abs(f.vx) > 0.8) st.flip = f.vx < 0;
       st.ph += dt * (4 + Math.min(14, speed / Math.max(1, f.len) * 1.6));
       const tp = clamp(Math.atan2(f.vy, Math.max(2, Math.abs(f.vx))), -0.6, 0.6); st.pitch += (tp - st.pitch) * 0.1;
-      const pxLen = f.len * s.k;
+      const pxLen = Math.max(f.len * s.k * 1.7, this.pixel * 8); // lisibilité pixel art : poissons agrandis, taille minimale en pixels d'art
       if (pxLen < 2) continue;
       const spr = spriteFor(sp, f.hue, f.sex, pxLen * this.dpr, dead);
       const scale = pxLen / spr.u;
