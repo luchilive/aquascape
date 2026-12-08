@@ -26,3 +26,7 @@ Trouvé et corrigé :
 - Le rattrapage hors ligne d'un bac autonome ne faisait passer l'entretien qu'à la fin : l'évaporation (temps physique ×8) concentrait le sel jusqu'à 93 ‰. Le rattrapage passe maintenant l'entretien toutes les 6 h simulées (`simulateWithCare`).
 - Les tanins n'avaient pas de plafond (21 après 60 jours sans eau) : saturation à 8.
 À savoir : 365 jours réels = 60 ans biologiques (×60) ; les poissons meurent donc naturellement de vieillesse sur un an, sans rempoissonnement. Une absence de 7 jours sans entretien tue tout le bac de démonstration (famine, évaporation) : choix de mortalité du mode jeu, à rediscuter. Reste à faire : 24 h en temps réel dans un navigateur, mesure mémoire.
+
+## Échelle de temps « temps réel » (2026-12-08)
+Réglages > Échelle de temps : `real` (1 jour réel = 1 jour d'aquarium, croissance des nitrifiants ×0,3) ou `fast` (par défaut, 1 min réelle = 1 h biologique). Test `long.test.ts` : fishless cycle à 1:1 avec 2 mg/L d'ammoniaque tous les 2 jours → pic de nitrites ≈ J15, nitrates > 5 mg/L à J20, cycle bouclé vers J30 (réel : 3 à 6 semaines).
+Limites connues : le bac de démonstration (`buildShowTank`) est calibré pour l'échelle accélérée ; en 1:1 son pH monte (CO₂ trop faible) et les espèces d'eau douce s'y stressent. Il reste donc en `fast`. Le réglage d'un bac peuplé en 1:1 (CO₂, plantes, alimentation) n'est pas fait et n'est pas validé.

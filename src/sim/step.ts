@@ -224,8 +224,8 @@ export function stepTank(g: Game, t: Tank, dt: number, env: Env): void {
     if (nb > K) nb = Math.max(K, nb - (nb - K) * (1 - Math.exp(-0.25 * hb)));
     return Math.max(0, nb);
   };
-  b.aob = stepBact(b.aob, w.tan, 0.075, 0.3);
-  b.nob = stepBact(b.nob, w.no2, 0.06, 0.3);
+  b.aob = stepBact(b.aob, w.tan, 0.075 * ACCEL.bact, 0.3);
+  b.nob = stepBact(b.nob, w.no2, 0.06 * ACCEL.bact, 0.3);
   // oxydation
   const capAct = fT * fPH * fO;
   const convA = Math.min(w.tan * V * 0.98, b.aob * capAct * (w.tan / (w.tan + 0.25)) * hb);

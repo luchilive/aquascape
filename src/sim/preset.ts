@@ -1,4 +1,4 @@
-import type { Game, Tank, WaterType } from '../core/types';
+import { ACCEL, type Game, type Tank, type WaterType } from '../core/types';
 import { addEquipment, addHardscape, addPlant, buyFish, fillTank, installSubstrate, newGame, activeTank, simulate, waterChange, siphon, cleanGlass, removeDead, trimPlants, repairEquip, serviceEquip, refillAto, topUp } from './game';
 import { bacteriaCapacity } from './step';
 import { derive } from './tank';
@@ -37,15 +37,15 @@ export function buildShowTank(water: WaterType): Game {
 }
 
 /** Entretien automatique : le bac reste beau et vivant sans intervention. */
-export function autopilot(g: Game, free = true) {
+export function autopilot(g: Game, free = true, nowMs = Date.now()) {
   if (free) g.money = Math.max(g.money, 1e6); // bac de démonstration : budget illimité ; sinon l'entretien coûte de l'argent comme en jeu
   g.inv.conditioner = 999; g.inv.flakes = Math.max(g.inv.flakes ?? 0, 500); g.inv.micro = Math.max(g.inv.micro ?? 0, 300);
   for (const t of g.tanks) {
     if (!t.filled) continue;
-    careTank(g, t);
+    careTank(g, t, nowMs);
   }
 }
-function careTank(g: Game, t: Tank) {
+function careTank(g: Game, t: Tank, nowMs: number) {
   const D = derive(t); const w = t.water;
   if (t.waterType === 'salt') { g.inv.salt = Math.max(g.inv.salt ?? 0, 100); if (g.stock.saltL < 300) { g.stock.saltL = 1500; g.stock.saltSal = 35; } g.stock.saltReady = 0; }
   for (const e of D.eq) {
@@ -58,8 +58,9 @@ function careTank(g: Game, t: Tank) {
   if (w.L < D.cap * 0.95) topUp(g, t);
   if (t.fish.some((f) => f.state === 'dead')) removeDead(g, t);
   const no3 = trueValue(t, 'no3');
-  const since = (Date.now() - t.lastWC) / 3600_000;
-  if (since > 3 || no3 > (t.waterType === 'salt' ? 12 : 35) || w.tan > 0.15 || w.chlorine > 0.05) { waterChange(g, t, { pct: w.tan > 0.3 ? 40 : 25, conditioner: true, temp: w.temp, roPct: 0 }); }
+  // un aquariophile change ~25 % de l'eau par semaine d'aquarium (168 h) : l'intervalle suit l'échelle de temps
+  const sinceBio = (nowMs - t.lastWC) / 3600_000 * ACCEL.bio;
+  if (sinceBio > 168 || no3 > (t.waterType === 'salt' ? 12 : 35) || w.tan > 0.15 || w.chlorine > 0.05) { waterChange(g, t, { pct: w.tan > 0.3 ? 40 : 25, conditioner: true, temp: w.temp, roPct: 0 }); t.lastWC = nowMs; }
   if (t.bio.detS > 6000) siphon(g, t);
   if (t.bio.algaeG > 0.45) cleanGlass(g, t);
   if (t.items.some((i) => i.kind === 'plant' && (i.bio ?? 0) > 0.92)) trimPlants(g, t);
@@ -75,7 +76,7 @@ export function simulateWithCare(g: Game, seconds: number, fromMs: number, free:
     const dt = Math.min(6 * 3600, total - done);
     const r = simulate(g, dt, fromMs + done * 1000, false);
     income += r.income; power += r.power; deaths += r.deaths; events.push(...r.events);
-    done += dt; autopilot(g, free);
+    done += dt; autopilot(g, free, fromMs + done * 1000);
   }
   return { seconds: total, income, power, events, deaths };
 }

@@ -21,6 +21,7 @@ import { openWater } from './ui/water';
 import { eqById } from './data/equipment';
 import { preloadAtlases } from './render/atlas';
 import { Governor, profileOf } from './core/perf';
+import { setTimeScale } from './core/types';
 import { createDebug } from './ui/debug';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -233,7 +234,7 @@ function catchUp() {
 
 // ───────────────────────── Boucle de jeu
 function begin(g: typeof app.g) {
-  app.g = g; view.quality = g.settings.quality; buildHud();
+  app.g = g; setTimeScale(g.settings.timeScale); view.quality = g.settings.quality; buildHud();
   const fit = () => { view.resize(); if (app.g) view.reset(app.tank(), view.overview); };
   addEventListener('resize', fit); addEventListener('orientationchange', () => setTimeout(fit, 250));
   view.topInset = 64; view.bottomInset = 110; view.resize(); view.reset(app.tank());

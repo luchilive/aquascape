@@ -5,7 +5,15 @@ export const ACCEL = {
   phys: 8,    // thermique, évaporation, échanges gazeux
   bio: 60,    // bactéries, plantes, algues, croissance, vieillissement, reproduction
   metab: 2,   // digestion / faim / excrétion (alimentation quasi temps réel)
+  bact: 1,    // facteur de croissance des nitrifiants (0,3 en temps réel : cycle de 4 à 6 semaines)
 };
+/** Échelles de temps : « real » = vrai temps aquariophile (1 jour réel = 1 jour d'aquarium). */
+export const TIME_SCALES = {
+  real: { label: 'Temps réel : 1 jour réel = 1 jour d’aquarium (cycle de l’azote en semaines)', phys: 1, bio: 1, metab: 1, bact: 0.3 },
+  fast: { label: 'Accéléré : 1 minute réelle = 1 heure biologique (par défaut)', phys: 8, bio: 60, metab: 2, bact: 1 },
+} as const;
+export type TimeScaleId = keyof typeof TIME_SCALES;
+export function setTimeScale(id: string | undefined) { const t = TIME_SCALES[id as TimeScaleId] ?? TIME_SCALES.fast; ACCEL.phys = t.phys; ACCEL.bio = t.bio; ACCEL.metab = t.metab; ACCEL.bact = t.bact; }
 
 export interface Water {
   temp: number;      // °C
@@ -119,7 +127,7 @@ export interface Game {
   ach: string[];                 // succès
   seen: string[];                // fiches découvertes
   learned: Record<string, number>;
-  settings: { sound: boolean; volume: number; pedagogic: boolean; quality: 'auto' | 'high' | 'low'; tutorial: boolean; wallAuto?: boolean; wallClock?: boolean; wallFps?: number; wallProfile?: string; wallAdapt?: boolean };
+  settings: { sound: boolean; volume: number; pedagogic: boolean; quality: 'auto' | 'high' | 'low'; tutorial: boolean; wallAuto?: boolean; wallClock?: boolean; wallFps?: number; wallProfile?: string; timeScale?: string; wallAdapt?: boolean };
   stock: { saltL: number; saltReady: number; saltSal: number };  // eau de mer préparée
   log: LogEntry[];
   nid: number;

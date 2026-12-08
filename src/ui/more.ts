@@ -1,4 +1,5 @@
 import { PROFILES, profileOf } from '../core/perf';
+import { TIME_SCALES, setTimeScale } from '../core/types';
 import { eur, fmt } from '../core/util';
 import { audio } from '../audio/ambience';
 import { SPECIES, speciesById } from '../data/species';
@@ -94,7 +95,10 @@ export function openSettings() {
       chk('Afficher l’horloge', !!g.settings.wallClock, (v) => { g.settings.wallClock = v; }),
       h('select', { onChange: (e: Event) => { g.settings.wallProfile = (e.target as HTMLSelectElement).value; app.persist(); } }, ...PROFILES.map((p) => h('option', { value: p.id, selected: profileOf(g.settings.wallProfile, g.settings.wallFps).id === p.id }, p.label))),
       chk('Adapter automatiquement la cadence si l’appareil peine', g.settings.wallAdapt !== false, (v) => { g.settings.wallAdapt = v; }));
-    b.append(modeRow, chk('Son d’ambiance', g.settings.sound, (v) => { g.settings.sound = v; audio.start(); audio.setEnabled(v); }), h('div', { class: 'row' }, h('span', { class: 'grow' }, 'Volume')), vol, q,
+    const timeRow = h('div', { class: 'card' }, h('h3', null, 'Échelle de temps'),
+      h('select', { onChange: (e: Event) => { g.settings.timeScale = (e.target as HTMLSelectElement).value; setTimeScale(g.settings.timeScale); app.persist(); } }, ...(Object.entries(TIME_SCALES) as [string, { label: string }][]).map(([id, t]) => h('option', { value: id, selected: (g.settings.timeScale ?? 'fast') === id }, t.label))),
+      h('p', { class: 'hint' }, 'Temps réel : la simulation la plus fidèle (un cycle de l’azote dure 4 à 8 semaines, un poisson grandit en mois). L’aquarium continue de vivre pendant vos absences, dans la limite de 7 jours.'));
+    b.append(modeRow, timeRow, chk('Son d’ambiance', g.settings.sound, (v) => { g.settings.sound = v; audio.start(); audio.setEnabled(v); }), h('div', { class: 'row' }, h('span', { class: 'grow' }, 'Volume')), vol, q,
       chk('Mode pédagogique : afficher les valeurs exactes de l’eau', g.settings.pedagogic, (v) => { g.settings.pedagogic = v; }),
       h('div', { class: 'card' }, h('h3', null, 'Économie'), h('div', { class: 'kv' }, h('span', null, 'Revenu passif'), h('b', null, `${eur(INCOME_PER_HOUR)} / heure réelle (même absent)`)), h('div', { class: 'kv' }, h('span', null, 'Dépenses totales'), h('b', null, eur(g.ledger.spent))), h('div', { class: 'kv' }, h('span', null, 'Électricité'), h('b', null, eur(g.ledger.power)))),
       h('div', { class: 'card' }, h('h3', null, 'Sauvegarde'), h('p', { class: 'hint' }, 'La partie est enregistrée automatiquement dans ce navigateur. Exportez-la pour la sauvegarder ou la transférer sur un autre appareil.'),

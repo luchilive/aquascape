@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { simulate } from './game';
+import { simulate, newGame, installSubstrate, addEquipment, fillTank, dose } from './game';
+import { setTimeScale } from '../core/types';
 import { buildShowTank, simulateWithCare } from './preset';
 import type { Game, Tank } from '../core/types';
 
@@ -58,5 +59,27 @@ describe('simulation longue durée', () => {
     for (let d = 0; d < 60; d += 7) { simulate(g, 7 * DAY, t0, false); t0 += 7 * DAY * 1000; }
     expect(anomalies(g)).toEqual([]);
     console.log('sans entretien 60j', { no3: g.tanks[0].water.no3.toFixed(0), ph: g.tanks[0].water.ph.toFixed(2), vivants: alive(g.tanks[0]) });
+  }, 60_000);
+});
+
+describe('temps réel (échelle 1:1)', () => {
+  it('cycle de l’azote sans poisson : ammoniaque puis nitrites puis nitrates en semaines', () => {
+    setTimeScale('real');
+    try {
+      const g = newGame('fresh', 'Réel'); g.money = 50000; g.xp = 5000; const t = g.tanks[0];
+      installSubstrate(g, t, 'quartz', 5, 0.3);
+      for (const id of ['canister4000', 'heater500', 'heater500', 'pump6000', 'led_fresh100']) addEquipment(g, t, id);
+      fillTank(g, t, { conditioner: true, temp: 25, roPct: 0 });
+      g.inv.nh4 = 1000; const t0 = Date.now(); let peakNO2 = 0, peakDay = 0, firstNO3 = -1;
+      for (let d = 1; d <= 56; d++) {
+        if (d % 2 === 1) dose(g, t, 'nh4', 2); // source d'ammoniaque tous les 2 jours (cycle sans poisson)
+        simulate(g, DAY, t0 + (d - 1) * DAY * 1000, false);
+        if (t.water.no2 > peakNO2) { peakNO2 = t.water.no2; peakDay = d; }
+        if (firstNO3 < 0 && t.water.no3 > 5) firstNO3 = d;
+        expect(anomalies(g)).toEqual([]);
+      }
+      console.log('cycle 1:1', { pic_nitrites: peakNO2.toFixed(2) + ' à J' + peakDay, jour_no3_sup5: 'J' + firstNO3, tan: t.water.tan.toFixed(2), no2: t.water.no2.toFixed(2), no3: t.water.no3.toFixed(1), aob: t.bio.aob.toFixed(0) });
+      expect(peakNO2).toBeGreaterThan(0.2);
+    } finally { setTimeScale('fast'); }
   }, 60_000);
 });
