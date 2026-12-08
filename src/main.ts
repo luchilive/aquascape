@@ -20,6 +20,8 @@ import { openTanks } from './ui/tanks';
 import { openWater } from './ui/water';
 import { eqById } from './data/equipment';
 import { preloadAtlases } from './render/atlas';
+import { Governor, profileOf } from './core/perf';
+import { createDebug } from './ui/debug';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const canvas = $<HTMLCanvasElement>('view');
@@ -239,13 +241,26 @@ function begin(g: typeof app.g) {
   wallpaperInit(g); if (WALL) enterWall();
   if (!WALL && !g.seen.includes('welcome')) { g.seen.push('welcome'); setTimeout(openGuide, 900); }
   let last = performance.now(), acc = 0, slow = 0, autosave = 0, progress = 0;
-  const capFor = () => (wallOn ? 1000 / (Number(qp.get('fps')) || g.settings.wallFps || 30) : 0);
+  const gov = new Governor(); const cur = { prof: '' };
+  const applyProfile = () => {
+    const prof = profileOf(g.settings.wallProfile, g.settings.wallFps);
+    const key = prof.id + (qp.get('fps') ?? '') + g.settings.wallAdapt + wallOn;
+    if (cur.prof === key) return; cur.prof = key;
+    gov.setMax(Number(qp.get('fps')) || prof.fps); gov.enabled = g.settings.wallAdapt !== false && !qp.get('fps');
+    view.pixelBias = wallOn ? prof.pixelBias : 0; if (wallOn) view.resize();
+  };
+  (window as unknown as { __applyProfile?: () => void }).__applyProfile = () => { cur.prof = ''; applyProfile(); };
+  let fpsEma = 30, simMs = 0, renderMs = 0, frameMs = 0;
+  if (qp.has('debug')) createDebug(() => g, () => ({ fps: fpsEma, frameMs, simMs, renderMs, tier: wallOn ? gov.tier : 60, px: view.pixel, parts: view.partCounts() }));
+  const capFor = () => { if (!wallOn) return 0; applyProfile(); return 1000 / gov.tier; };
   const loop = (now: number) => {
     const capMs = capFor();
     if (capMs && now - last < capMs - 2) { requestAnimationFrame(loop); return; }
+    const w0 = performance.now(); fpsEma = fpsEma * 0.9 + (1000 / Math.max(1, now - last)) * 0.1;
     const dt = Math.min(0.1, (now - last) / 1000); last = now;
     const t = app.tank(); const env = envAt(Date.now(), true);
     acc += dt; if (acc > 3) acc = 3;
+    const s0 = performance.now();
     while (acc >= 1) {
       acc -= 1; simulate(g, 1, Date.now() - 1000, true); tickCleanDays(g, 1);
       app.refresh(); (cardEl as unknown as { redraw?: () => void } | null)?.redraw?.();
@@ -256,11 +271,12 @@ function begin(g: typeof app.g) {
       if (view.feeding) { foodAcc += dt * 9; const n = Math.floor(foodAcc); if (n) { foodAcc -= n; if (!feedParticles(g, t, foodSel, view.feedX, n * Math.max(1, Math.round(2 / Math.sqrt(fd.mass))))) { if ((g.inv[foodSel] ?? 0) <= 0.001) { view.feeding = false; renderCtx(); } } } }
       if (view.feedTap) { view.feedTap = false; feedParticles(g, t, foodSel, view.feedX, 4 * Math.max(1, Math.round(2 / Math.sqrt(fd.mass)))); audio.bubble(520); }
     }
-    stepMovement(g, t, dt, env);
-    view.render(g, t, now, dt, env.hour);
+    stepMovement(g, t, dt, env); simMs = simMs * 0.9 + (performance.now() - s0) * 0.1;
+    const r0 = performance.now(); view.render(g, t, now, dt, env.hour); renderMs = renderMs * 0.9 + (performance.now() - r0) * 0.1;
     if ((progress += dt) > 6) { progress = 0; checkProgress(g); }
     if ((autosave += dt) > 15 || (saveSoon > 0 && (saveSoon -= dt) <= 0)) { autosave = 0; saveSoon = 0; save(g); }
     if (g.settings.sound) { const D = derive(t); audio.tick({ pumps: D.eq.filter((e) => e.st.on && !e.st.broken && ['pump', 'filter'].includes(e.def.kind)).length, agit: D.flow.agitation, night: 1 - ambientLit(t, env.hour), underwater: t.filled }); }
+    frameMs = performance.now() - w0; if (wallOn) gov.update(frameMs, dt);
     requestAnimationFrame(loop);
   };
   let foodAcc = 0;
@@ -308,6 +324,6 @@ function enterWall() {
   document.body.classList.remove('idle'); setTimeout(() => document.body.classList.add('idle'), 3500);
 }
 function exitWall() {
-  wallOn = false; document.body.classList.remove('contemplate', 'wall', 'idle'); view.contemplation = false; view.pixelOverride = 0; view.resize();
+  wallOn = false; document.body.classList.remove('contemplate', 'wall', 'idle'); view.contemplation = false; view.pixelOverride = 0; view.pixelBias = 0; view.resize();
   if (document.fullscreenElement) void document.exitFullscreen(); view.reset(app.tank()); applyClock(); app.refresh(); renderCtx(); updateGuide();
 }

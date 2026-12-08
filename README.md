@@ -25,3 +25,8 @@ Le lot poissons attend sa validation visuelle avant les autres catégories.
 Touches : `F` ou double-clic = plein écran, `C` = horloge. Options : `&fps=60`, `&px=4` (taille du pixel d'art), `&zoom=1.3`, `&clock=1`.
 
 **Bascule Jeu / Fond d'écran** : Réglages › Mode d'affichage, ou le petit logo au bord droit de l'écran de jeu. En fond d'écran, le logo réapparaît au mouvement de souris (ou touche `G`) pour revenir au jeu. Options : pilote automatique (nourrit, change l'eau, répare), horloge, 30/60 images/s.
+
+## Diagnostic et performances
+`?debug=1` affiche FPS, temps d'image/rendu/simulation, nombre de poissons et de particules, taille de sauvegarde, uptime, erreurs et mémoire (si le navigateur l'expose).
+Réglages > Mode d'affichage : profils Éco (15 i/s, pixels plus gros), Standard (30), Fluide (60), Ultra (60, pixels fins). Un gouverneur baisse la cadence d'un palier si le calcul dépasse 70 % du budget pendant 6 s, et la remonte après 90 s sous 30 % (jamais au-dessus du profil choisi). `&fps=` force une cadence sans adaptation.
+Les mesures sur matériel réel (4K, Safari iPhone, 24 h) restent à faire ; voir docs/ROADMAP.md.

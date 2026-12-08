@@ -1,3 +1,4 @@
+import { PROFILES, profileOf } from '../core/perf';
 import { eur, fmt } from '../core/util';
 import { audio } from '../audio/ambience';
 import { SPECIES, speciesById } from '../data/species';
@@ -88,10 +89,11 @@ export function openSettings() {
     const wall = app.isWall();
     const modeRow = h('div', { class: 'card' }, h('h3', null, 'Mode d’affichage'),
       h('div', { class: 'row' }, h('button', { class: 'btn grow' + (wall ? ' sec' : ''), onClick: () => { sh.close(); app.setWall(false); } }, '🎮 Jeu'), h('button', { class: 'btn grow' + (wall ? '' : ' sec'), onClick: () => { sh.close(); app.setWall(true); } }, '🖥️ Fond d’écran')),
-      h('p', { class: 'hint' }, 'Fond d’écran : interface masquée, caméra qui dérive, 30 images/s, écran maintenu allumé. Pour revenir : touchez le logo qui apparaît au bord de l’écran, ou touche G. F ou double-clic = plein écran.'),
+      h('p', { class: 'hint' }, 'Fond d’écran : interface masquée, caméra qui dérive, cadence réglable (profil Éco / Standard / Fluide / Ultra), écran maintenu allumé. Pour revenir : touchez le logo qui apparaît au bord de l’écran, ou touche G. F ou double-clic = plein écran.'),
       chk('Pilote automatique en mode fond d’écran (nourrit, change l’eau, répare)', g.settings.wallAuto !== false, (v) => { g.settings.wallAuto = v; }),
       chk('Afficher l’horloge', !!g.settings.wallClock, (v) => { g.settings.wallClock = v; }),
-      h('select', { onChange: (e: Event) => { g.settings.wallFps = +(e.target as HTMLSelectElement).value; app.persist(); } }, ...[[30, 'Fluidité : 30 images/s (économe)'], [60, 'Fluidité : 60 images/s']].map(([v, l]) => h('option', { value: String(v), selected: (g.settings.wallFps ?? 30) === v }, String(l)))));
+      h('select', { onChange: (e: Event) => { g.settings.wallProfile = (e.target as HTMLSelectElement).value; app.persist(); } }, ...PROFILES.map((p) => h('option', { value: p.id, selected: profileOf(g.settings.wallProfile, g.settings.wallFps).id === p.id }, p.label))),
+      chk('Adapter automatiquement la cadence si l’appareil peine', g.settings.wallAdapt !== false, (v) => { g.settings.wallAdapt = v; }));
     b.append(modeRow, chk('Son d’ambiance', g.settings.sound, (v) => { g.settings.sound = v; audio.start(); audio.setEnabled(v); }), h('div', { class: 'row' }, h('span', { class: 'grow' }, 'Volume')), vol, q,
       chk('Mode pédagogique : afficher les valeurs exactes de l’eau', g.settings.pedagogic, (v) => { g.settings.pedagogic = v; }),
       h('div', { class: 'card' }, h('h3', null, 'Économie'), h('div', { class: 'kv' }, h('span', null, 'Revenu passif'), h('b', null, `${eur(INCOME_PER_HOUR)} / heure réelle (même absent)`)), h('div', { class: 'kv' }, h('span', null, 'Dépenses totales'), h('b', null, eur(g.ledger.spent))), h('div', { class: 'kv' }, h('span', null, 'Électricité'), h('b', null, eur(g.ledger.power)))),

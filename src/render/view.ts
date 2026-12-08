@@ -21,7 +21,7 @@ const mixHex = (a: number[], b: number[], t: number) => `rgb(${Math.round(lerp(a
 
 export class TankView {
   canvas: HTMLCanvasElement; ctx: CanvasRenderingContext2D;
-  W = 0; H = 0; dpr = 1; pixel = 3; pixelOverride = 0;
+  W = 0; H = 0; dpr = 1; pixel = 3; pixelOverride = 0; pixelBias = 0;
   zoom = 4; camX = 80; camY = 40;
   mode: Mode = 'view'; tech = false; contemplation = false; overview = false;
   selected: string | null = null;
@@ -34,6 +34,7 @@ export class TankView {
   moveItem: (uid: string, x: number, y: number, z: number) => void = () => {};
   rects: Rect[] = []; fishRects: { f: Fish; x: number; y: number; r: number }[] = [];
   private bg: HTMLCanvasElement | null = null;
+  partCounts() { return { bubbles: this.bubbles.length, motes: this.motes.length, ripples: this.ripples.length }; }
   private bubbles: Bubble[] = []; private motes: Mote[] = []; private ripples: Ripple[] = [];
   private phase = new WeakMap<Fish, { ph: number; flip: boolean; pitch: number }>();
   private pointers = new Map<number, { x: number; y: number }>();
@@ -52,7 +53,7 @@ export class TankView {
   }
   resize() {
     // Pixel art : le bac est rendu en basse résolution (1 pixel d'art = `px` pixels CSS) puis agrandi sans lissage.
-    const cw = this.canvas.clientWidth; const px = this.pixelOverride || (this.quality === 'low' ? 4 : cw >= 2400 ? 6 : cw >= 1300 ? 4 : 3);
+    const cw = this.canvas.clientWidth; const px = this.pixelOverride || Math.max(2, Math.min(8, (this.quality === 'low' ? 4 : cw >= 2400 ? 6 : cw >= 1300 ? 4 : 3) + this.pixelBias));
     const dpr = 1 / px; this.pixel = px;
     this.dpr = dpr; this.W = this.canvas.clientWidth; this.H = this.canvas.clientHeight;
     this.canvas.width = Math.round(this.W * dpr); this.canvas.height = Math.round(this.H * dpr);
