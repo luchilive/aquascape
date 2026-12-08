@@ -1,0 +1,244 @@
+import type { Fish, Game, Tank } from '../core/types';
+import { clamp, gauss, outside, rr, pick } from '../core/util';
+import { speciesById, type SpeciesDef } from '../data/species';
+import { derive, floorAt, waterHeight } from './tank';
+import { q10, nh3ppm } from './chem';
+
+export const GUT_PER_G = 10;       // mg d'aliment sec par g de poisson
+export const MAINT = 0.0005;       // fraction de la masse en aliment sec / heure
+export const FAST = 0.4;           // métabolisme à jeun
+export const RESERVE_CAP = 0.08;
+
+export const fishMass = (f: Fish, s: SpeciesDef = speciesById(f.sp)) => s.ma * f.len ** 3;
+export const gutCap = (f: Fish, s: SpeciesDef = speciesById(f.sp)) => fishMass(f, s) * GUT_PER_G;
+export const fullness = (f: Fish, s?: SpeciesDef) => f.gut / Math.max(0.01, gutCap(f, s));
+
+export interface ChemSnap {
+  T: number; ph: number; gh: number; sal: number; o2: number; co2: number; nh3: number; no2N: number; no3ppm: number; chlorine: number;
+  dT: number; dpH: number; dSal: number; V: number; loadG: number; med: number; medKind: string; cover: number; lit: number;
+}
+
+export function makeFish(g: Game, t: Tank, spId: string, o: { len?: number; ageH?: number; at?: { x: number; y: number; z: number }; carrier?: boolean } = {}): Fish {
+  const s = speciesById(spId);
+  const D = derive(t);
+  const sex: 'm' | 'f' = Math.random() < 0.5 ? 'm' : 'f';
+  const sexF = s.id === 'guppy' ? (sex === 'm' ? 0.72 : 1.12) : 1 + (sex === 'f' ? 0.03 : -0.02);
+  const lenMax = s.adult * sexF * (1 + 0.05 * gauss());
+  const len = o.len ?? s.juv * (0.9 + Math.random() * 0.2);
+  const wh = waterHeight(t);
+  const at = o.at ?? {
+    x: rr(D.innerL * 0.2, D.innerL * 0.8),
+    y: clamp(wh * (1 - (s.zone[0] + rr(-0.1, 0.1))), floorAt(t, 0.5) + 4, Math.max(8, wh - 5)),
+    z: Math.random(),
+  };
+  const bold = 1 + 0.18 * gauss();
+  const f: Fish = {
+    id: g.nid++, sp: spId, sex, ageH: o.ageH ?? ageFromLen(s, len), len, gut: 0, reserve: 0.75, health: 100, stress: 8,
+    disease: null,
+    traits: { bold, soc: 1 + 0.18 * gauss(), act: 1 + 0.15 * gauss(), app: 1 + 0.15 * gauss(), aggr: 1 + 0.2 * gauss() },
+    hue: Math.random(), x: at.x, y: at.y, z: at.z, vx: rr(-3, 3), vy: 0, vz: rr(-1, 1), state: 'cruise', stateT: rr(1, 5), target: 0,
+    home: { x: at.x, y: at.y, z: at.z }, lenMax, harass: 0, carrier: !!o.carrier, cd: 0,
+  };
+  f.gut = gutCap(f, s) * 0.5;
+  return f;
+}
+function ageFromLen(s: SpeciesDef, len: number): number {
+  const frac = clamp((len - 0.5) / s.adult, 0, 1);
+  return s.growDays * 24 * frac * 0.9 + 200;
+}
+export const isAdult = (f: Fish, s: SpeciesDef) => f.len >= f.lenMax * 0.78;
+
+export function rangeStress(v: number, lo: number, hi: number): number {
+  const mid = (lo + hi) / 2, half = Math.max((hi - lo) / 2, 0.01);
+  const o = outside(v, lo, hi);
+  if (o > 0) return 8 + 42 * Math.min(o, 2.5);
+  return 7 * ((v - mid) / half) ** 2;
+}
+
+export interface LifeResult { tanN: number; po4: number; detW: number; o2: number; co2: number; deaths: Fish[]; births: Fish[]; hunts: { pred: Fish; prey: Fish; win: boolean }[]; harass: { by: Fish; to: Fish }[] }
+
+/** Vie des poissons sur un pas : métabolisme, croissance, stress, santé, maladies, prédation, reproduction. */
+export function stepFishLife(g: Game, t: Tank, dtReal: number, hm: number, hb: number, hp: number, C: ChemSnap, online: boolean): LifeResult {
+  const D = derive(t);
+  const R: LifeResult = { tanN: 0, po4: 0, detW: 0, o2: 0, co2: 0, deaths: [], births: [], hunts: [], harass: [] };
+  const alive = t.fish.filter((f) => f.state !== 'dead');
+  const counts: Record<string, number> = {};
+  for (const f of alive) counts[f.sp] = (counts[f.sp] ?? 0) + 1;
+  const maxPredMouth = alive.reduce((m, f) => { const s = speciesById(f.sp); return s.predator ? Math.max(m, f.len * s.mouth) : m; }, 0);
+  const nAlive = alive.length;
+
+  for (const f of t.fish) {
+    const s = speciesById(f.sp);
+    if (f.state === 'dead') {
+      // décomposition de la dépouille
+      f.deadH = (f.deadH ?? 0) + hb;
+      const mg = fishMass(f, s) * 1000 * 0.25;
+      const frac = Math.min(1, hb / 40);
+      R.detW += 0; t.bio.detS += mg * frac * 0.6; R.tanN += mg * frac * 0.07 * 0.4; R.po4 += mg * frac * 0.012 * 3.07;
+      R.o2 += mg * frac * 0.9 * 0.5; R.co2 += mg * frac * 0.8;
+      f.len = Math.max(0.2, f.len);
+      (f as Fish & { rot?: number }).rot = ((f as Fish & { rot?: number }).rot ?? 0) + 0;
+      if (f.deadH > 40) f.health = -999; // marqué pour suppression
+      continue;
+    }
+    const mass = fishMass(f, s);
+    const cap = gutCap(f, s);
+    const qT = q10(C.T, s.temp[1], 2);
+    // — digestion et énergie
+    const dig = f.gut * (1 - Math.exp(-0.18 * qT * hm));
+    f.gut -= dig;
+    const maint = MAINT * mass * 1000 * hm * (f.gut > 0.05 * cap ? 1 : FAST) * qT;
+    f.reserve += (dig * 0.85 - maint) / Math.max(1, mass * 1000 * RESERVE_CAP);
+    const surplus = Math.max(0, f.reserve - 1.0);
+    f.reserve = clamp(f.reserve, -0.2, 1.0);
+    R.tanN += dig * 0.05 + mass * 0.000012 * hm * qT;
+    R.detW += dig * 0.22;
+    R.po4 += dig * 0.012 * 3.07 / 1;
+    const resp = 0.2 * Math.pow(mass, 0.8) * qT * hp * (1 + 0.3 * (dig > 0 ? 1 : 0));
+    R.o2 += resp; R.co2 += resp * 1.24;
+    // — croissance (von Bertalanffy modulée par la nutrition)
+    const k = 3 / (s.growDays * 24);
+    const feed = clamp(f.reserve + surplus, 0, 1.3);
+    const tOk = clamp(1 - outside(C.T, s.temp[0], s.temp[2]) * 0.6, 0.1, 1);
+    f.len += Math.max(0, (f.lenMax - f.len) * k * hb * feed * tOk * (f.health / 100) * (feed > 0.35 ? 1 : 0.1));
+    f.ageH += hb;
+    // — stress cible
+    let sT = 0, dmg = 0, cause = '';
+    const tr = 1 - 0.12 * (f.traits.bold - 1);
+    const addS = (v: number) => { sT += v; };
+    addS(rangeStress(C.T, s.temp[0], s.temp[2]));
+    addS(rangeStress(C.ph, s.ph[0], s.ph[1]));
+    if (s.water === 'fresh') { addS(rangeStress(C.gh, s.gh![0], s.gh![1]) * 0.8); if (C.sal > 3) addS(Math.min(60, C.sal * 3)); }
+    else addS(rangeStress(C.sal, s.sal![0], s.sal![1]) * 1.2);
+    if (C.o2 < s.o2min) { addS(30 * (1 - C.o2 / s.o2min)); if (C.o2 < s.o2min * 0.5) { const d = (1 - C.o2 / (s.o2min * 0.5)) * 6; dmg += d; cause = 'asphyxie'; } }
+    const rN = C.nh3 / s.nh3; if (rN > 0.3) { addS(20 * Math.min(3, rN)); if (rN > 1) { const d = Math.min(8, (rN - 1) * 2.5); dmg += d; cause = 'intoxication à l’ammoniac'; } }
+    const rI = C.no2N / s.no2; if (rI > 0.3) { addS(18 * Math.min(3, rI)); if (rI > 1) { const d = Math.min(6, (rI - 1) * 1.8); dmg += d; cause = cause || 'intoxication aux nitrites'; } }
+    const rV = C.no3ppm / s.no3; if (rV > 0.5) addS(18 * Math.min(2.5, rV - 0.5));
+    if (s.water === 'fresh' && C.co2 > 30) { addS((C.co2 - 30) * 1.3); if (C.co2 > 75) { dmg += (C.co2 - 75) * 0.25; cause = 'excès de CO₂'; } }
+    if (C.chlorine > 0.02) { dmg += C.chlorine * 30; cause = cause || 'chlore'; addS(30 * C.chlorine); }
+    if (C.med > 0.3 && s.hardy < 0.45) { addS(8 * C.med); }
+    const load = C.loadG / Math.max(1, C.V);
+    if (load > 1.0) addS(Math.min(35, (load - 1.0) * 28));
+    if (C.V < s.minL) addS(Math.min(25, 22 * (1 - C.V / s.minL)));
+    const nCon = counts[f.sp] ?? 1;
+    if (s.school > 1 && nCon < s.school) addS(15 * (1 - nCon / s.school) * tr);
+    if (D.cover < s.hide * 0.5) addS((s.hide * 0.5 - D.cover) * 26);
+    if (maxPredMouth >= f.len && !(s.predator && s.mouth * f.len > 0 && f.len >= maxPredMouth / Math.max(0.01, s.mouth))) addS(16 * (1 - 0.6 * clamp(D.cover, 0, 1)) * tr);
+    if (f.reserve < 0.3) addS(22 * (0.3 - f.reserve) / 0.3);
+    addS(18 * Math.max(0, Math.abs(C.dT) - 0.7) + 30 * Math.max(0, Math.abs(C.dpH) - 0.14) + 5 * Math.max(0, Math.abs(C.dSal) - 0.5));
+    addS(f.harass ?? 0);
+    if (s.noct > 0.7 && C.lit > 0.8 && D.cover < 0.25) addS(8);
+    if (f.disease) addS(14 * f.disease.sev);
+    sT = Math.min(100, sT * (0.9 + 0.2 * tr));
+    f.stress += (sT - f.stress) * (1 - Math.exp(-hm * 0.35));
+    f.harass = (f.harass ?? 0) * Math.exp(-hm * 0.6);
+    // — santé
+    if (f.reserve < 0.12) { dmg += (0.12 - f.reserve) * 8; cause = cause || 'famine'; }
+    if (f.stress > 65) { dmg += (f.stress - 65) * 0.045; cause = cause || 'stress chronique'; }
+    // — maladies
+    const path = t.bio.pathogens;
+    if (!f.disease) {
+      const kindSalt = s.water === 'salt';
+      const p = 1 - Math.exp(-hm * s.suscept * path * (0.03 + 0.55 * f.stress / 100) * (f.carrier ? 4 : 1));
+      if (Math.random() < p) f.disease = { id: kindSalt ? 'cryptocaryon' : 'ich', sev: 0.08 };
+      else if (f.stress > 55 && (C.no3ppm > 55 || t.bio.detS / Math.max(1, C.V) > 4) && Math.random() < 0.015 * hm * s.suscept) f.disease = { id: 'finrot', sev: 0.1 };
+    } else {
+      const d = f.disease; const bact = d.id === 'finrot';
+      const matched = C.med > 0.08 && ((bact && C.medKind === 'med_bact') || (!bact && C.medKind === 'med_ich'));
+      d.sev += (0.05 + 0.05 * f.stress / 100) * hm * (bact ? 0.8 : 1);
+      if (matched) d.sev -= 0.35 * C.med * hm;
+      if (f.stress < 22 && d.sev < 0.35) d.sev -= 0.012 * hm;
+      d.sev = clamp(d.sev, 0, 1);
+      if (d.sev <= 0) { f.disease = null; f.carrier = false; }
+      else {
+        if (d.sev > 0.4) { dmg += (d.sev - 0.3) * 2.6; cause = cause || (bact ? 'infection bactérienne' : 'points blancs'); }
+        if (!bact) t.bio.pathogens = clamp(t.bio.pathogens + 0.02 * d.sev * hm, 0, 1);
+      }
+    }
+    if (f.carrier && !f.disease) t.bio.pathogens = clamp(t.bio.pathogens + 0.004 * hm, 0, 1);
+    // — soin / sénescence
+    const lifeH = s.life * 8760;
+    const old = f.ageH / lifeH;
+    if (Math.random() < 1 - Math.exp(-hb * Math.exp(12 * (old - 1)) / (0.06 * lifeH))) { dmg += 200; cause = 'vieillesse'; }
+    f.health -= dmg * hm;
+    if (dmg < 0.02 && f.stress < 38 && f.reserve > 0.35 && !f.disease) f.health = Math.min(100, f.health + 0.4 * hm * (1 + (1 - f.health / 100)));
+    if (f.health <= 0) { f.state = 'dead'; f.cause = cause || 'cause inconnue'; f.deadH = 0; R.deaths.push(f); continue; }
+    // — reproduction (vivipares)
+    const rp = s.repro;
+    if (rp.type === 'livebearer' && rp.implemented) {
+      if (f.cd) f.cd = Math.max(0, f.cd - hb);
+      const mature = f.ageH > rp.matDays * 24 && isAdult(f, s);
+      if (mature && f.sex === 'f') {
+        if (f.preg) {
+          f.preg.t -= hb * (f.health > 50 ? 1 : 0.5);
+          if (f.preg.t <= 0 && nAlive < 400) {
+            for (let i = 0; i < f.preg.n; i++) {
+              const fry = makeFish(g, t, f.sp, { len: rp.fryLen ?? 0.7, ageH: 0, at: { x: f.x + rr(-3, 3), y: f.y + rr(-2, 2), z: clamp(f.z + rr(-0.1, 0.1), 0, 1) } });
+              fry.reserve = 0.8; fry.gut = gutCap(fry, s) * 0.3; R.births.push(fry);
+            }
+            f.preg = undefined; f.cd = (rp.cooldownDays ?? 8) * 24;
+          }
+        } else if (!f.cd && f.reserve > 0.5 && f.health > 55 && f.stress < 60) {
+          const hasMale = alive.some((m) => m.sp === f.sp && m.sex === 'm' && m.ageH > rp.matDays * 24 * 0.8 && m.health > 40);
+          if (hasMale && Math.random() < 1 - Math.exp(-hb * 0.012)) {
+            const [a, b] = rp.brood!; f.preg = { t: rp.gestDays! * 24, n: Math.round(rr(a, b) * clamp(f.len / f.lenMax, 0.5, 1.1)) };
+          }
+        }
+      }
+    }
+  }
+
+  // — prédation (hasard fondé sur la faim, la taille de la bouche, les abris et la dilution du banc)
+  const dayLit = C.lit;
+  for (const p of alive) {
+    if (p.health <= 0 || p.state === 'dead') continue;
+    const sp = speciesById(p.sp);
+    if (sp.mouth <= 0) continue;
+    const hunger = clamp(1 - fullness(p, sp) * 1.25, 0, 1);
+    if (hunger < 0.12) continue;
+    const reach = p.len * sp.mouth;
+    const prey = alive.filter((q) => q !== p && q.state !== 'dead' && q.health > 0 && q.len <= reach && q.len < p.len * 0.85 && !(q.sp === p.sp && sp.herb > 0.5));
+    if (!prey.length) continue;
+    const base = sp.predator ? 0.011 : 0.0009;
+    const nocturnalBoost = 1 + (sp.noct - 0.2) * 0.6 * (1 - dayLit);
+    const rate = base * hunger * nocturnalBoost * p.traits.aggr / (1 + 0.8 * D.cover);
+    let events = 0, budget = dtReal * rate;
+    const maxEv = online ? 1 : 8;
+    while (budget > 0 && events < maxEv && prey.length) {
+      const pr = Math.min(1, budget); budget -= 1;
+      if (Math.random() > pr) break;
+      const q = pick(prey);
+      const nSame = counts[q.sp] ?? 1;
+      const sq = speciesById(q.sp);
+      const win = Math.random() < clamp(0.62 - 0.3 * D.cover - 0.025 * Math.min(nSame - 1, 14) - 0.1 * (sq.speed / 3) + (dayLit < 0.15 && sq.noct < 0.5 ? 0.15 : 0), 0.04, 0.9);
+      if (online) {
+        if (p.state !== 'hunt') { p.state = 'hunt'; p.target = q.id; p.stateT = 2.6; p.win = win; R.hunts.push({ pred: p, prey: q, win }); }
+      } else if (win) {
+        q.health = 0; q.state = 'dead'; q.cause = `dévoré (${sp.fr})`; q.deadH = 999; R.deaths.push(q);
+        p.gut = Math.min(gutCap(p, sp) * 1.5, p.gut + fishMass(q) * 1000 * 0.22);
+        const i = prey.indexOf(q); if (i >= 0) prey.splice(i, 1);
+        if (!prey.length) break;
+      }
+      events++;
+    }
+  }
+  // — territorialité / agressivité
+  for (const a of alive) {
+    const sa = speciesById(a.sp);
+    if (sa.aggr < 0.1 || a.state === 'dead') continue;
+    const others = alive.filter((q) => q !== a && q.len < a.len * 1.6 && (sa.terr > 0 ? q.sp === a.sp || sa.aggr > 0.35 : sa.aggr > 0.3));
+    if (!others.length) continue;
+    const dens = Math.min(2.5, (sa.terr > 0 ? (sa.terr * sa.terr * 3.14) / (D.innerL * D.innerD) : 0.4) * 12 / Math.max(1, 3 + D.cover * 4));
+    const rate = sa.aggr * 0.0016 * dens * a.traits.aggr;
+    if (Math.random() < 1 - Math.exp(-rate * dtReal)) {
+      const q = pick(others);
+      const sq = speciesById(q.sp);
+      q.harass = (q.harass ?? 0) + 10 * sa.aggr * (1 - 0.5 * D.cover) * (sq.hardy < 0.5 ? 1.3 : 1);
+      q.health -= 0.4 * sa.aggr * hm * 3;
+      if (online && a.state !== 'hunt' && a.state !== 'flee') { a.state = 'defend'; a.target = q.id; a.stateT = 2.0; }
+      R.harass.push({ by: a, to: q });
+    }
+  }
+  void nh3ppm;
+  return R;
+}

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<title>AquaScape — simulateur d’aquariophilie</title>
+<meta name="description" content="AquaScape : préparez, cyclez et faites vivre votre aquarium dans un simulateur réaliste et relaxant." />
+<meta name="theme-color" content="#02101c" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="AquaScape" />
+<meta name="format-detection" content="telephone=no" />
+<link rel="manifest" href="/manifest.webmanifest" />
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png" />
+<link rel="icon" type="image/png" sizes="64x64" href="/icons/favicon-64.png" />
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+<link rel="preload" as="image" href="/icons/logo-main.webp" />
+</head>
+<body>
+<div id="app">
+  <canvas id="view"></canvas>
+  <div id="hud"></div>
+  <div id="sheet-root"></div>
+  <div id="toasts"></div>
+</div>
+<div id="splash">
+  <canvas id="splash-fx"></canvas>
+  <div class="splash-stage">
+    <svg width="0" height="0" style="position:absolute"><filter id="water" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence id="turb" type="fractalNoise" baseFrequency="0.012 0.02" numOctaves="2" seed="3" result="n"><animate attributeName="baseFrequency" dur="6s" values="0.012 0.02;0.018 0.03;0.012 0.02" repeatCount="indefinite"/></feTurbulence><feDisplacementMap id="disp" in="SourceGraphic" in2="n" scale="26" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+    <img id="splash-logo" src="/icons/logo-main.webp" alt="AquaScape" decoding="async" />
+  </div>
+  <div class="splash-ui"><button id="splash-go" class="go" disabled>Plonger</button><div id="splash-hint">Chargement des eaux…</div></div>
+</div>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

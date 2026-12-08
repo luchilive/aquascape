@@ -1,0 +1,128 @@
+export type WaterType = 'fresh' | 'salt';
+
+/** Constantes d'accélération du temps (hybride). 1 minute réelle = 1 heure de développement biologique. */
+export const ACCEL = {
+  phys: 8,    // thermique, évaporation, échanges gazeux
+  bio: 60,    // bactéries, plantes, algues, croissance, vieillissement, reproduction
+  metab: 2,   // digestion / faim / excrétion (alimentation quasi temps réel)
+};
+
+export interface Water {
+  temp: number;      // °C
+  alk: number;       // dKH (alcalinité carbonatée)
+  ca: number;        // mg/L
+  mg: number;        // mg/L
+  sal: number;       // ‰ (g/kg)
+  o2: number;        // mg/L
+  co2: number;       // mg/L
+  tan: number;       // azote ammoniacal total, mg/L (en N)
+  no2: number;       // mg/L (en N)
+  no3: number;       // mg/L (en N)
+  po4: number;       // mg/L (en PO4)
+  tannin: number;    // 0..1+ (acides humiques, teinte)
+  chlorine: number;  // mg/L
+  ph: number;        // calculé
+  L: number;         // volume d'eau réel dans le bac (litres)
+}
+
+export interface TankBio {
+  aob: number; nob: number;     // capacité bactérienne (mg N/h) oxydeurs d'ammoniac / de nitrites
+  algaeG: number;               // algues sur vitres 0..1
+  algaeW: number;               // eau verte 0..1
+  detW: number; detS: number;   // détritus en suspension / au fond (mg)
+  pathogens: number;            // charge pathogène (0..1+)
+  pathKind: string;
+  med: number; medKind: string; // concentration de traitement
+}
+
+export interface EquipState {
+  on: boolean;
+  wear: number;                 // 0..1
+  hours: number;
+  broken: null | 'dead' | 'stuck';
+  clog: number;                 // 0..1 (filtres)
+  setpoint?: number;            // chauffage/refroidisseur
+  power?: number;               // 0..1 réglage
+  on_h?: number; off_h?: number;// photopériode (heure réelle)
+  stock?: number;               // consommable embarqué (CO2 g, eau L, nourriture g)
+  food?: string; times?: number[]; dose?: number; lastDrop?: number;
+  duty?: number;                // rapport cyclique instantané 0..1
+  media?: number;               // âge des médias (0..1)
+}
+
+export interface PlacedItem {
+  uid: string;
+  kind: 'rock' | 'wood' | 'plant' | 'equip';
+  def: string;
+  size: number;                 // index de taille
+  x: number; y: number; z: number; // cm depuis la paroi gauche, hauteur (cm) ; z 0 (fond) .. 1 (devant)
+  rot: number; flip: boolean; seed: number;
+  bio?: number;                 // plante : biomasse relative
+  hue?: number;
+  eq?: EquipState;
+}
+
+export type FishState = 'cruise' | 'school' | 'forage' | 'rest' | 'flee' | 'hunt' | 'defend' | 'spawn' | 'dead';
+export interface Fish {
+  id: number; sp: string; sex: 'm' | 'f';
+  ageH: number; len: number;
+  gut: number; reserve: number; health: number; stress: number;
+  disease: null | { id: string; sev: number };
+  traits: { bold: number; soc: number; act: number; app: number; aggr: number };
+  hue: number;
+  x: number; y: number; z: number; vx: number; vy: number; vz: number;
+  state: FishState; stateT: number; target: number;
+  home: { x: number; y: number; z: number };
+  preg?: { t: number; n: number };
+  cause?: string;
+  quarantineH?: number;
+  name?: string;
+  win?: boolean; harass?: number; carrier?: boolean; cd?: number; deadH?: number; mate?: number; lenMax: number; fed?: number; bred?: boolean;
+}
+
+export interface Food { id: number; kind: string; x: number; y: number; z: number; vy: number; mass: number; age: number; landed: boolean; }
+
+export interface TankDims { l: number; h: number; d: number; glass: number; }
+export interface SubstrateState { def: string; depth: number; slope: number; liters: number; age: number; }
+
+export interface Tank {
+  id: string; name: string; waterType: WaterType; dims: TankDims;
+  model: string;               // 'start1000' | 'std60' | 'custom' …
+  filled: boolean;
+  water: Water;
+  substrate: SubstrateState | null;
+  items: PlacedItem[];
+  fish: Fish[];
+  food: Food[];
+  bio: TankBio;
+  cabinet: boolean;
+  quarantine: boolean;
+  createdAt: number;
+  log: { t: number; h: number }[];
+  history: HistPoint[];
+  tests: Record<string, { v: number; t: number; label?: string }>;
+  stats: { cleanDays: number; stableDays: number; maxPop: number; births: number; deaths: number; cycled: boolean };
+  gameH: number;               // heures de jeu écoulées pour ce bac
+  lastWC: number;
+  settings: { tech: boolean };
+}
+export interface HistPoint { t: number; temp: number; ph: number; tan: number; no2: number; no3: number; o2: number; po4: number; kh: number; sal: number }
+
+export interface LogEntry { t: number; lvl: 'info' | 'warn' | 'bad' | 'good'; msg: string; tank?: string }
+
+export interface Game {
+  v: number;
+  created: number; lastSeen: number;
+  money: number; xp: number;
+  tanks: Tank[]; active: string;
+  inv: Record<string, number>;   // consommables
+  ach: string[];                 // succès
+  seen: string[];                // fiches découvertes
+  learned: Record<string, number>;
+  settings: { sound: boolean; volume: number; pedagogic: boolean; quality: 'auto' | 'high' | 'low'; tutorial: boolean };
+  stock: { saltL: number; saltReady: number; saltSal: number };  // eau de mer préparée
+  log: LogEntry[];
+  nid: number;
+  ledger: { spent: number; earned: number; power: number };
+  tutorialDone: boolean;
+}

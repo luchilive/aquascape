@@ -1,0 +1,563 @@
+import { ACCEL, type Fish, type Game, type PlacedItem, type Tank, type WaterType } from '../core/types';
+import { clamp, eur, fmt, gauss, rr, uid } from '../core/util';
+import { CONSUMABLES, consById, eqById, FOODS, foodById, TANK_MODELS } from '../data/equipment';
+import { hardById, PLANTS, plantById, substrateById, SUBSTRATES } from '../data/materials';
+import { SPECIES, speciesById } from '../data/species';
+import { freshWater, mixInto, TAP, SEA, calcPH, gh as ghOf, nh3ppm, no3ppm, no2ppm, nh4ppm, o2sat } from './chem';
+import { bacteriaCapacity, feedAbstract, logTo, stepTank, type Env } from './step';
+import { derive, floorAt, itemSize, markDirty, newEquipState, newTank, substrateLiters, waterHeight, innerDims, systemVolume } from './tank';
+import { makeFish, fishMass } from './fish';
+
+export const SAVE_KEY = 'aquascape.save.v1';
+export const INCOME_PER_HOUR = 14;     // € de jeu par heure réelle (même hors connexion)
+export const MAX_OFFLINE_S = 7 * 86400;
+export const LEVELS = [0, 80, 250, 550, 1000, 1700, 2600, 3800];
+export const levelOf = (xp: number) => { let l = 1; for (let i = 0; i < LEVELS.length; i++) if (xp >= LEVELS[i]) l = i + 1; return l; };
+export const level = (g: Game) => levelOf(g.xp);
+
+export const START_DIMS = { l: 160, h: 85, d: 75, glass: 12 };
+
+export function newGame(waterType: WaterType, tankName: string): Game {
+  const t = newTank(tankName || 'Mon aquarium', waterType, { ...START_DIMS }, 'start1000');
+  const g: Game = {
+    v: 1, created: Date.now(), lastSeen: Date.now(), money: 3500, xp: 0, tanks: [t], active: t.id,
+    inv: { flakes: 100, micro: 50, conditioner: 20, rg_ph: 15, rg_nh: 15, rg_no2: 15, rg_no3: 15, rg_gh: 15, rg_kh: 15, ...(waterType === 'salt' ? { rg_sal: 1, rg_ca: 8, rg_mg: 8, salt: 0 } : {}) },
+    ach: [], seen: [], learned: {}, settings: { sound: false, volume: 0.5, pedagogic: false, quality: 'auto', tutorial: true },
+    stock: { saltL: 0, saltReady: 0, saltSal: 35 }, log: [], nid: 1, ledger: { spent: 0, earned: 0, power: 0 }, tutorialDone: false,
+  };
+  logTo(g, 'info', `Bienvenue ! Votre aquarium vide de 1 000 L vous attend. Commencez par choisir un substrat.`, t);
+  return g;
+}
+
+export const activeTank = (g: Game): Tank => g.tanks.find((t) => t.id === g.active) ?? g.tanks[0];
+export function canAfford(g: Game, p: number) { return g.money >= p; }
+export function spend(g: Game, p: number) { g.money -= p; g.ledger.spent += p; }
+export function earn(g: Game, p: number) { g.money += p; g.ledger.earned += p; }
+export function awardXP(g: Game, n: number, why?: string) {
+  const before = level(g); g.xp += n;
+  if (why) logTo(g, 'good', `+${n} XP — ${why}`);
+  const after = level(g);
+  if (after > before) logTo(g, 'good', `Niveau ${after} atteint ! De nouveaux éléments sont disponibles dans la boutique.`);
+}
+export const hasUnlocked = (g: Game, lvl: number) => level(g) >= lvl;
+
+export type Res = { ok: boolean; msg: string };
+const ok = (msg = ''): Res => ({ ok: true, msg });
+const no = (msg: string): Res => ({ ok: false, msg });
+
+// ───────── Environnement temporel
+export function envAt(ms: number, online: boolean): Env {
+  const d = new Date(ms);
+  const hour = d.getHours() + d.getMinutes() / 60 + d.getSeconds() / 3600;
+  const doy = (d.getMonth() * 30.4 + d.getDate());
+  const season = 2.2 * Math.sin(2 * Math.PI * (doy - 110) / 365);
+  const room = 20.5 + season + 1.6 * Math.sin(2 * Math.PI * (hour - 15) / 24);
+  return { now: ms, hour, room, online };
+}
+
+export interface Report { seconds: number; income: number; power: number; events: { lvl: string; msg: string }[]; deaths: number }
+/** Fait avancer la simulation de `seconds` réelles à partir de `fromMs`. */
+export function simulate(g: Game, seconds: number, fromMs: number, online: boolean): Report {
+  const el = Math.min(seconds, MAX_OFFLINE_S);
+  const logStart = g.log.length; const p0 = g.ledger.power; const d0 = g.tanks.reduce((s, t) => s + t.stats.deaths, 0);
+  if (el <= 0) return { seconds: 0, income: 0, power: 0, events: [], deaths: 0 };
+  const step = online ? 1 : el > 86400 ? 240 : el > 7200 ? 120 : 60;
+  let done = 0;
+  while (done < el) {
+    const dt = Math.min(step, el - done);
+    const env = envAt(fromMs + (done + dt) * 1000, online);
+    for (const t of g.tanks) stepTank(g, t, dt, env);
+    done += dt;
+  }
+  const inc = el / 3600 * INCOME_PER_HOUR; earn(g, inc);
+  const evs = g.log.slice(Math.max(0, logStart - 0)).map((e) => ({ lvl: e.lvl, msg: e.msg }));
+  return { seconds: el, income: inc, power: g.ledger.power - p0, events: evs, deaths: g.tanks.reduce((s, t) => s + t.stats.deaths, 0) - d0 };
+}
+
+// ───────── Sauvegarde
+export function save(g: Game): boolean {
+  try { g.lastSeen = Date.now(); localStorage.setItem(SAVE_KEY, JSON.stringify(g)); return true; } catch { return false; }
+}
+export function load(): Game | null {
+  try {
+    const raw = localStorage.getItem(SAVE_KEY); if (!raw) return null;
+    const g = JSON.parse(raw) as Game;
+    return migrate(g);
+  } catch { return null; }
+}
+export function migrate(g: Game): Game {
+  g.settings = Object.assign({ sound: false, volume: 0.5, pedagogic: false, quality: 'auto', tutorial: true }, g.settings ?? {}) as Game['settings'];
+  g.stock = g.stock ?? { saltL: 0, saltReady: 0, saltSal: 35 };
+  g.ledger = g.ledger ?? { spent: 0, earned: 0, power: 0 };
+  g.learned = g.learned ?? {}; g.seen = g.seen ?? []; g.ach = g.ach ?? []; g.log = g.log ?? [];
+  for (const t of g.tanks) { t.food = t.food ?? []; t.history = t.history ?? []; t.tests = t.tests ?? {}; t.settings = t.settings ?? { tech: false }; markDirty(t); }
+  g.v = 1; return g;
+}
+export function exportSave(g: Game): string { return JSON.stringify(g); }
+export function importSave(raw: string): Game | null {
+  try { const g = JSON.parse(raw) as Game; if (!g.tanks || !g.tanks.length) return null; return migrate(g); } catch { return null; }
+}
+
+// ───────── Aquariums
+export function tankVolumes(t: Tank) { const D = derive(t); return { gross: t.dims.l * t.dims.h * t.dims.d / 1000, inner: D.innerLiters, net: D.cap, sump: D.sump }; }
+
+export function customTankStats(l: number, h: number, d: number) {
+  // épaisseur de verre : règle empirique selon la pression hydrostatique (simulation, pas une certification)
+  const glass = Math.max(4, Math.ceil(Math.max(0.06 * h * Math.sqrt(Math.max(l, 40) / 100) * 10 / 1, 4 + h / 14 + l / 70) / 1));
+  const gross = l * h * d / 1000;
+  const inn = innerDims({ l, h, d, glass });
+  const net = inn.l * (inn.h - 3.5) * inn.d / 1000;
+  const glassVol = ((l * h * d) - (inn.l * inn.h * inn.d)) / 1000; // L de verre
+  const glassKg = glassVol * 2.5;
+  const weight = net + glassKg + 12 + 0;
+  const price = 60 + gross * 2.2 + (glass * glass) * 0.02 * (l + d) + glassKg * 1.5 + 50;
+  const stand = Math.round(price * 0.35);
+  return { glass, gross, net, weight: weight + net * 0 + 0, glassKg, price: Math.round(price), stand, support: weight > 600 ? 'meuble renforcé / dalle' : weight > 250 ? 'meuble renforcé' : 'meuble standard' };
+}
+
+export function buyTank(g: Game, o: { model?: string; custom?: { l: number; h: number; d: number }; name: string; waterType: WaterType; quarantine?: boolean }): Res {
+  let dims, price, model, cabinet = true;
+  if (o.custom) {
+    const s = customTankStats(o.custom.l, o.custom.h, o.custom.d);
+    dims = { l: o.custom.l, h: o.custom.h, d: o.custom.d, glass: s.glass }; price = s.price + s.stand; model = 'custom';
+  } else {
+    const m = TANK_MODELS.find((x) => x.id === o.model)!; if (!hasUnlocked(g, m.lvl)) return no(`Débloqué au niveau ${m.lvl}.`);
+    dims = { l: m.l, h: m.h, d: m.d, glass: m.glass }; price = m.price; model = m.id; cabinet = m.cabinet;
+  }
+  if (g.tanks.length >= 6) return no('Maximum de 6 aquariums dans cette version.');
+  if (!canAfford(g, price)) return no(`Il manque ${eur(price - g.money)}.`);
+  spend(g, price);
+  const t = newTank(o.name || 'Nouvel aquarium', o.waterType, dims, model!, cabinet);
+  t.quarantine = !!o.quarantine;
+  g.tanks.push(t); g.active = t.id;
+  logTo(g, 'info', `Nouvel aquarium « ${t.name} » livré (${fmt(tankVolumes(t).gross, 0)} L bruts).`, t);
+  return ok(`« ${t.name} » livré pour ${eur(price)}.`);
+}
+
+// ───────── Installation du sol et des éléments
+export function installSubstrate(g: Game, t: Tank, defId: string, depth: number, slope: number): Res {
+  if (t.filled) return no('Videz l’aquarium avant de changer le substrat.');
+  const sd = substrateById(defId); if (!hasUnlocked(g, sd.lvl)) return no(`Débloqué au niveau ${sd.lvl}.`);
+  if (sd.water !== 'both' && sd.water !== t.waterType) return no(`Ce substrat convient à l’eau ${sd.water === 'salt' ? 'de mer' : 'douce'}.`);
+  const liters = substrateLiters(t.dims, depth, slope);
+  const cost = liters * sd.price;
+  const refund = t.substrate ? t.substrate.liters * substrateById(t.substrate.def).price * 0.4 : 0;
+  if (g.money + refund < cost) return no(`Il manque ${eur(cost - g.money - refund)}.`);
+  if (refund) earn(g, refund);
+  spend(g, cost);
+  t.substrate = { def: defId, depth, slope, liters, age: 0 };
+  // replacer les éléments posés au sol
+  for (const it of t.items) if (it.kind === 'rock' || it.kind === 'wood' || it.kind === 'plant') it.y = floorAt(t, it.z);
+  markDirty(t);
+  seen(g, 'sub:' + defId);
+  return ok(`${fmt(liters, 0)} L de ${sd.fr.toLowerCase()} installés (${eur(cost)}).`);
+}
+export function seen(g: Game, key: string) { if (!g.seen.includes(key)) g.seen.push(key); }
+
+export function addHardscape(g: Game, t: Tank, defId: string, size: number): Res {
+  const h = hardById(defId); if (!hasUnlocked(g, h.lvl)) return no(`Débloqué au niveau ${h.lvl}.`);
+  if (h.water !== 'both' && h.water !== t.waterType) return no(`Cet élément convient à l’eau ${h.water === 'salt' ? 'de mer' : 'douce'}.`);
+  const s = h.sizes[size]; if (!canAfford(g, s.price)) return no(`Il manque ${eur(s.price - g.money)}.`);
+  const D = derive(t);
+  const z = rr(0.25, 0.8);
+  const x = clamp(rr(D.innerL * 0.2, D.innerL * 0.8), s.w / 2, D.innerL - s.w / 2);
+  const it: PlacedItem = { uid: uid('i'), kind: h.kind, def: defId, size, x, y: floorAt(t, z), z, rot: 0, flip: Math.random() < 0.5, seed: Math.floor(Math.random() * 1e6), bio: h.kind === 'wood' ? 1 : undefined };
+  spend(g, s.price); t.items.push(it); markDirty(t); seen(g, 'hard:' + defId);
+  if (t.filled && h.kind === 'wood' && t.waterType === 'fresh') logTo(g, 'info', 'Une racine fraîchement immergée va libérer des tanins : l’eau va jaunir et le pH baisser légèrement.', t);
+  return ok(`${h.fr} (${s.label.toLowerCase()}) ajouté — placez-le en mode Aménager.`);
+}
+export function addPlant(g: Game, t: Tank, defId: string): Res {
+  const p = plantById(defId); if (!hasUnlocked(g, p.lvl)) return no(`Débloquée au niveau ${p.lvl}.`);
+  if (p.water !== t.waterType) return no(`Cette plante vit en eau ${p.water === 'salt' ? 'de mer' : 'douce'}.`);
+  if (!t.substrate && p.type !== 'epiphyte' && p.type !== 'alga-ball') return no('Il faut d’abord installer un substrat pour y planter.');
+  if (!canAfford(g, p.price)) return no(`Il manque ${eur(p.price - g.money)}.`);
+  const D = derive(t);
+  const z = rr(0.1, 0.9);
+  const x = rr(D.innerL * 0.08, D.innerL * 0.92);
+  spend(g, p.price);
+  t.items.push({ uid: uid('p'), kind: 'plant', def: defId, size: 0, x, y: floorAt(t, z), z, rot: 0, flip: Math.random() < 0.5, seed: Math.floor(Math.random() * 1e6), bio: p.startH / p.maxH, hue: Math.random() });
+  markDirty(t); seen(g, 'plant:' + defId);
+  return ok(`${p.fr} plantée.`);
+}
+export function addEquipment(g: Game, t: Tank, id: string): Res {
+  const d = eqById(id); if (!hasUnlocked(g, d.lvl)) return no(`Débloqué au niveau ${d.lvl}.`);
+  if (d.water !== 'both' && d.water !== t.waterType) return no(`Cet équipement est prévu pour l’eau ${d.water === 'salt' ? 'de mer' : 'douce'}.`);
+  if (!canAfford(g, d.price)) return no(`Il manque ${eur(d.price - g.money)}.`);
+  if (['probe_ph', 'probe_o2', 'probe_sal', 'ro', 'skimmer', 'ato', 'co2', 'feeder'].includes(d.id) && t.items.some((i) => i.kind === 'equip' && i.def === d.id)) return no('Vous en avez déjà un dans cet aquarium.');
+  const D = derive(t);
+  const count = t.items.filter((i) => i.kind === 'equip' && eqById(i.def).kind === d.kind).length;
+  let x = D.innerL * (0.18 + 0.64 * ((count * 0.37 + 0.1) % 1)), y = D.innerH * 0.5, rot = 0;
+  if (d.place === 'top') { x = D.innerL * (0.25 + 0.5 * (count % 2)); y = D.innerH + 4; }
+  else if (d.place === 'cabinet') { x = D.innerL * (0.12 + 0.18 * count); y = D.innerH - 8; rot = 180; }
+  else if (d.place === 'wall') { y = d.kind === 'heater' ? floorAt(t, 0) + 28 : D.innerH * 0.55; x = d.kind === 'heater' ? D.innerL * 0.06 + count * 12 : D.innerL * (0.1 + 0.8 * (count % 2)); rot = d.kind === 'pump' ? (count % 2 ? 180 : 0) : 90; }
+  else if (d.place === 'rim') { x = D.innerL * (0.85 - 0.12 * count); y = D.innerH; }
+  else if (d.place === 'floor') { x = D.innerL * 0.9; y = floorAt(t, 0.9); }
+  const it: PlacedItem = { uid: uid('e'), kind: 'equip', def: id, size: 0, x, y, z: d.place === 'floor' ? 0.9 : 0.05, rot, flip: false, seed: Math.floor(Math.random() * 1e6), eq: newEquipState(d) };
+  if (d.kind === 'filter') it.rot = 0;
+  if (d.kind === 'feeder') { it.z = 0.5; }
+  spend(g, d.price); t.items.push(it); markDirty(t); seen(g, 'eq:' + id);
+  if (d.kind === 'heater' && !t.filled) logTo(g, 'info', 'Un chauffage ne doit être branché que dans l’eau : il restera inactif tant que le bac est à sec.', t);
+  return ok(`${d.fr} installé.`);
+}
+export function moveItem(t: Tank, uidv: string, x: number, y: number, z: number) {
+  const it = t.items.find((i) => i.uid === uidv); if (!it) return;
+  const D = derive(t);
+  const sz = itemSize(it);
+  it.x = clamp(x, it.kind === 'equip' ? 0 : sz.w / 2, D.innerL - (it.kind === 'equip' ? 0 : sz.w / 2));
+  it.z = clamp(z, 0, 1);
+  if (it.kind === 'rock' || it.kind === 'wood' || it.kind === 'plant') it.y = floorAt(t, it.z);
+  else if (it.kind === 'equip') {
+    const d = eqById(it.def);
+    if (d.place === 'wall') it.y = clamp(y, floorAt(t, 0) + 4, D.innerH - 4);
+    else if (d.place === 'floor') it.y = floorAt(t, it.z);
+    else if (d.place === 'top') { it.y = D.innerH + 4; }
+    else if (d.place === 'rim') it.y = D.innerH;
+    else if (d.place === 'cabinet') it.y = D.innerH - 8;
+  }
+  markDirty(t);
+}
+export function rotateItem(t: Tank, uidv: string, delta: number) {
+  const it = t.items.find((i) => i.uid === uidv); if (!it) return;
+  if (it.kind === 'equip') it.rot = (it.rot + delta + 360) % 360; else it.flip = !it.flip;
+  markDirty(t);
+}
+export function removeItem(g: Game, t: Tank, uidv: string): Res {
+  const i = t.items.findIndex((x) => x.uid === uidv); if (i < 0) return no('Introuvable.');
+  const it = t.items[i];
+  const before = bacteriaCapacity(t);
+  let refund = 0;
+  if (it.kind === 'rock' || it.kind === 'wood') refund = hardById(it.def).sizes[it.size].price * 0.5;
+  else if (it.kind === 'equip') { const d = eqById(it.def); refund = d.price * 0.4 * (1 - (it.eq?.wear ?? 0)); }
+  else if (it.kind === 'plant') { const p = plantById(it.def); refund = p.price * 0.2 * (it.bio ?? 0.3) / (p.startH / p.maxH); }
+  if (it.kind === 'equip' && it.eq && (eqById(it.def).kind === 'feeder') && (it.eq.stock ?? 0) > 0) g.inv[it.eq.food ?? 'flakes'] = (g.inv[it.eq.food ?? 'flakes'] ?? 0) + (it.eq.stock ?? 0);
+  t.items.splice(i, 1); markDirty(t);
+  const after = bacteriaCapacity(t);
+  if (before > 0 && after < before) { t.bio.aob *= after / before; t.bio.nob *= after / before; }
+  earn(g, refund);
+  if (it.kind === 'plant') { t.bio.detS += (it.bio ?? 0.3) * plantById(it.def).maxH * 150 * 0.5; }
+  return ok(refund > 0.5 ? `Retiré — repris pour ${eur(refund)}.` : 'Retiré.');
+}
+export function toggleEquip(t: Tank, uidv: string) { const it = t.items.find((i) => i.uid === uidv); if (it?.eq) { it.eq.on = !it.eq.on; markDirty(t); } }
+export function repairEquip(g: Game, t: Tank, uidv: string): Res {
+  const it = t.items.find((i) => i.uid === uidv); if (!it?.eq) return no('Introuvable.');
+  const d = eqById(it.def); const cost = d.price * 0.35;
+  if (!it.eq.broken) return no('Rien à réparer.');
+  if (!canAfford(g, cost)) return no(`Il manque ${eur(cost - g.money)}.`);
+  spend(g, cost); it.eq.broken = null; it.eq.hours = 0; it.eq.wear = Math.min(it.eq.wear, 0.4); markDirty(t);
+  return ok(`${d.fr} remplacé / réparé (${eur(cost)}).`);
+}
+export function serviceEquip(g: Game, t: Tank, uidv: string): Res {
+  const it = t.items.find((i) => i.uid === uidv); if (!it?.eq) return no('Introuvable.');
+  const d = eqById(it.def); const cost = d.price * 0.04;
+  if (!canAfford(g, cost)) return no(`Il manque ${eur(cost - g.money)}.`);
+  spend(g, cost); it.eq.wear = Math.max(0, it.eq.wear - 0.6); it.eq.hours *= 0.7;
+  if (d.kind === 'filter' || d.kind === 'skimmer') { const k = it.eq.clog; it.eq.clog = Math.min(it.eq.clog, 0.04); if (d.kind === 'filter' && k > 0.1) { t.bio.aob *= 0.92; t.bio.nob *= 0.92; } }
+  markDirty(t); awardXP(g, 2);
+  return ok(`${d.fr} entretenu (${eur(cost)}).`);
+}
+
+// ───────── Mise en eau
+export function prepareSaltwater(g: Game, liters: number, sal: number): Res {
+  const kg = liters * sal * 0.00095;
+  if ((g.inv.salt ?? 0) < kg) return no(`Il faut ${fmt(kg, 1)} kg de sel marin (vous en avez ${fmt(g.inv.salt ?? 0, 1)}).`);
+  const cost = liters / 1000 * 4;
+  if (!canAfford(g, cost)) return no(`Il manque ${eur(cost)} d’eau.`);
+  g.inv.salt -= kg; spend(g, cost);
+  const cur = g.stock.saltL;
+  g.stock.saltSal = cur > 0 ? (g.stock.saltSal * cur + sal * liters) / (cur + liters) : sal;
+  g.stock.saltL = cur + liters;
+  g.stock.saltReady = Date.now() + 25_000 + liters * 70;
+  return ok(`${liters} L en cours de mélange (aération et brassage) — prêts dans ${Math.ceil((g.stock.saltReady - Date.now()) / 1000)} s.`);
+}
+export const saltReady = (g: Game) => g.stock.saltL > 0 && Date.now() >= g.stock.saltReady;
+
+export function fillTank(g: Game, t: Tank, o: { conditioner: boolean; temp: number; roPct: number }): Res {
+  if (t.filled) return no('Déjà rempli.');
+  const D = derive(t);
+  const L = D.cap * 0.97;
+  if (t.waterType === 'salt') {
+    if (g.stock.saltL < L) return no(`Il faut ${fmt(L, 0)} L d’eau de mer préparée (vous en avez ${fmt(g.stock.saltL, 0)} L). Préparez-en dans Entretien.`);
+    if (!saltReady(g)) return no('L’eau de mer est encore en cours de mélange.');
+    g.stock.saltL -= L;
+    t.water = freshWater(L, Math.min(o.temp, 30), 'salt'); t.water.sal = g.stock.saltSal; t.water.temp = o.temp;
+  } else {
+    const hasRO = D.eq.some((e) => e.def.kind === 'ro');
+    const ro = hasRO ? o.roPct / 100 : 0;
+    const cost = L / 1000 * 4; if (!canAfford(g, cost)) return no(`Il manque ${eur(cost)} d’eau.`);
+    const doses = Math.ceil(L / 100);
+    if (o.conditioner && (g.inv.conditioner ?? 0) < doses) return no(`Il faut ${doses} doses de conditionneur (vous en avez ${g.inv.conditioner ?? 0}).`);
+    spend(g, cost); if (o.conditioner) g.inv.conditioner -= doses;
+    const w = freshWater(L, o.temp, 'fresh');
+    w.alk = TAP.alk * (1 - ro) + 0.2 * ro; w.ca = TAP.ca * (1 - ro); w.mg = TAP.mg * (1 - ro); w.no3 = TAP.no3 * (1 - ro); w.po4 = TAP.po4 * (1 - ro);
+    w.chlorine = o.conditioner ? 0 : TAP.chlorine; w.sal = 0.3 * (1 - ro);
+    w.co2 = 4; w.ph = calcPH(w); t.water = w;
+  }
+  t.filled = true; t.bio.aob = bacteriaCapacity(t) * 0.0015; t.bio.nob = bacteriaCapacity(t) * 0.0015;
+  if (t.substrate && substrateById(t.substrate.def).id === 'aquasoil') logTo(g, 'info', 'Le sol nutritif libère de l’ammonium les premiers jours : surveillez NH₃/NH₄⁺ et attendez avant d’introduire des poissons.', t);
+  markDirty(t);
+  if (!g.ach.includes('first_fill')) { g.ach.push('first_fill'); awardXP(g, 25, 'Premier remplissage'); }
+  return ok(`Aquarium rempli de ${fmt(L, 0)} L.`);
+}
+export function drainTank(g: Game, t: Tank): Res {
+  const n = t.fish.filter((f) => f.state !== 'dead').length;
+  t.filled = false; t.water.L = 0; t.food = [];
+  for (const f of t.fish) { if (f.state !== 'dead') { f.state = 'dead'; f.cause = 'hors de l’eau'; f.health = -999; } }
+  t.fish = []; t.bio.detW = 0; t.bio.aob *= 0.2; t.bio.nob *= 0.2; t.bio.algaeW = 0; markDirty(t);
+  return ok(n ? `Aquarium vidé — ${n} poisson(s) n’ont pas survécu.` : 'Aquarium vidé.');
+}
+
+// ───────── Entretien
+export interface WCOpts { pct: number; conditioner: boolean; temp: number; roPct: number }
+export function waterChange(g: Game, t: Tank, o: WCOpts): Res {
+  if (!t.filled) return no('L’aquarium est vide.');
+  const D = derive(t); const w = t.water;
+  const out = w.L * o.pct / 100;
+  let doseNeed = Math.ceil(out / 100);
+  if (t.waterType === 'salt') {
+    if (g.stock.saltL < out) return no(`Eau de mer préparée insuffisante : ${fmt(g.stock.saltL, 0)} L disponibles pour ${fmt(out, 0)} L. Préparez-en dans Entretien.`);
+    if (!saltReady(g)) return no('L’eau de mer est encore en cours de mélange.');
+  } else {
+    const cost = out / 1000 * 4; if (!canAfford(g, cost)) return no(`Il manque ${eur(cost)} d’eau.`);
+    if (o.conditioner && (g.inv.conditioner ?? 0) < doseNeed) return no(`Il faut ${doseNeed} doses de conditionneur (stock : ${g.inv.conditioner ?? 0}).`);
+  }
+  const hasRO = D.eq.some((e) => e.def.kind === 'ro');
+  // retrait
+  const keep = 1 - o.pct / 100; w.L -= out;
+  t.bio.detW *= keep; t.bio.detS *= 1 - Math.min(0.5, o.pct / 100 * 0.5); w.tannin *= 1; t.bio.med *= keep;
+  // apport
+  if (t.waterType === 'salt') {
+    g.stock.saltL -= out;
+    mixInto(w, { L: out, temp: o.temp, alk: SEA.alk, ca: SEA.ca, mg: SEA.mg, sal: g.stock.saltSal, o2: o2sat(o.temp, 35), co2: 0.7, tan: 0, no2: 0, no3: 0.1, po4: 0.01, tannin: 0, chlorine: 0 });
+  } else {
+    const ro = hasRO ? o.roPct / 100 : 0;
+    spend(g, out / 1000 * 4); if (o.conditioner) { g.inv.conditioner -= doseNeed; }
+    mixInto(w, { L: out, temp: o.temp, alk: TAP.alk * (1 - ro) + 0.2 * ro, ca: TAP.ca * (1 - ro), mg: TAP.mg * (1 - ro), sal: 0.3 * (1 - ro), o2: o2sat(o.temp, 0), co2: 3.5, tan: 0, no2: 0, no3: TAP.no3 * (1 - ro), po4: TAP.po4 * (1 - ro), tannin: 0, chlorine: o.conditioner ? 0 : TAP.chlorine });
+  }
+  w.ph = calcPH(w); t.lastWC = Date.now();
+  g.learned.wc = (g.learned.wc ?? 0) + 1; awardXP(g, 2);
+  if (!o.conditioner && t.waterType === 'fresh') logTo(g, 'warn', 'Eau du robinet non conditionnée : le chlore menace bactéries et poissons.', t);
+  void gauss; void markDirty;
+  return ok(`${fmt(out, 0)} L renouvelés (${o.pct} %).`);
+}
+export function topUp(g: Game, t: Tank): Res {
+  if (!t.filled) return no('L’aquarium est vide.');
+  const D = derive(t); const w = t.water;
+  const add = D.cap * 0.985 - w.L; if (add < 0.5) return no('Le niveau est déjà au maximum.');
+  const hasRO = D.eq.some((e) => e.def.kind === 'ro');
+  const cost = add / 1000 * 4; if (!canAfford(g, cost)) return no('Fonds insuffisants.');
+  spend(g, cost);
+  const f = (w.L + D.sump) / (w.L + D.sump + add);
+  w.L += add; for (const k of ['sal', 'alk', 'ca', 'mg', 'no3', 'po4', 'tannin', 'no2', 'tan'] as const) w[k] *= f;
+  if (!hasRO && t.waterType === 'fresh') { w.alk += TAP.alk * (1 - f); w.ca += TAP.ca * (1 - f); w.mg += TAP.mg * (1 - f); }
+  w.ph = calcPH(w); markDirty(t);
+  return ok(`${fmt(add, 1)} L d’eau ${hasRO || t.waterType === 'salt' ? 'osmosée' : 'du robinet'} ajoutés.`);
+}
+export function refillAto(g: Game, t: Tank): Res {
+  const e = t.items.find((i) => i.kind === 'equip' && eqById(i.def).kind === 'ato'); if (!e?.eq) return no('Pas d’osmolateur.');
+  const need = 20 - (e.eq.stock ?? 0); if (need < 1) return no('Réserve déjà pleine.');
+  const cost = need / 1000 * 8; spend(g, cost); e.eq.stock = 20; return ok(`Réserve remplie (${fmt(need, 0)} L d’eau osmosée).`);
+}
+export function siphon(g: Game, t: Tank): Res {
+  if (!t.filled) return no('L’aquarium est vide.');
+  const b = t.bio; const rem = b.detS * 0.88; b.detS -= rem;
+  const r = waterChange(g, t, { pct: 5, conditioner: (g.inv.conditioner ?? 0) >= 10, temp: t.water.temp, roPct: 0 });
+  g.learned.siphon = (g.learned.siphon ?? 0) + 1; awardXP(g, 3);
+  return ok(`Fond siphonné : ${fmt(rem / 1000, 1)} g de détritus retirés.${r.ok ? ' ' + r.msg : ''}`);
+}
+export function cleanGlass(g: Game, t: Tank): Res {
+  const a = t.bio.algaeG; t.bio.algaeG = Math.min(a, 0.03); t.bio.detW += a * 800; awardXP(g, 1);
+  return ok(a > 0.05 ? 'Vitres nettoyées — les algues détachées retombent en suspension.' : 'Vitres déjà propres.');
+}
+export function removeDead(g: Game, t: Tank): Res {
+  const dead = t.fish.filter((f) => f.state === 'dead');
+  if (!dead.length) return no('Aucune dépouille.');
+  t.fish = t.fish.filter((f) => f.state !== 'dead'); return ok(`${dead.length} dépouille(s) retirée(s).`);
+}
+export function trimPlants(g: Game, t: Tank): Res {
+  let earned = 0, n = 0;
+  for (const it of t.items) if (it.kind === 'plant' && (it.bio ?? 0) > 0.7) {
+    const p = plantById(it.def); const cut = (it.bio ?? 0) - 0.5; it.bio = 0.5; n++;
+    const v = p.price * 0.6 * cut / 0.4; earned += v; t.bio.detS += cut * p.maxH * 150 * 0.3;
+  }
+  if (!n) return no('Aucune plante assez développée (taille > 70 % requise).');
+  earn(g, earned); markDirty(t); awardXP(g, 3);
+  return ok(`${n} plante(s) taillée(s) — boutures revendues ${eur(earned)}.`);
+}
+export function dose(g: Game, t: Tank, id: string, n: number): Res {
+  if (!t.filled) return no('L’aquarium est vide.');
+  const c = consById(id); if ((g.inv[id] ?? 0) < n) return no(`Stock insuffisant (${g.inv[id] ?? 0}).`);
+  const D = derive(t); const w = t.water; const V = systemVolume(t); const per100 = V / 100;
+  g.inv[id] -= n;
+  switch (id) {
+    case 'conditioner': w.chlorine = Math.max(0, w.chlorine - n * 0.5 / per100 * 5); break;
+    case 'khup': w.alk += n * 1.0 / per100; break;
+    case 'ghup': w.ca += n * 7 / per100; w.mg += n * 1.6 / per100; break;
+    case 'phdown': w.alk = Math.max(0, w.alk - n * 0.5 / per100); break;
+    case 'caup': w.ca += n * 20 / per100; break;
+    case 'fert': w.no3 += n * 0.15 / per100; w.po4 += n * 0.05 / per100; break;
+    case 'nh4': w.tan += n * 250 / V; break;
+    case 'bact': { const K = bacteriaCapacity(t); t.bio.aob = Math.min(K, t.bio.aob + K * 0.28 * n * (250 / V + 0.4)); t.bio.nob = Math.min(K, t.bio.nob + K * 0.22 * n * (250 / V + 0.4)); break; }
+    case 'med_ich': case 'med_bact': t.bio.med = Math.min(1.6, t.bio.med + n * 0.5 * 250 / V); t.bio.medKind = id; break;
+    default: return no('Produit non applicable.');
+  }
+  w.ph = calcPH(w); void D; void c;
+  return ok(`${n} dose${n > 1 ? 's' : ''} de ${c.fr.toLowerCase()} ajoutée${n > 1 ? 's' : ''}.`);
+}
+
+// ───────── Tests
+export const PARAMS: Record<string, { fr: string; unit: string; reagent: string; dec: number; water?: WaterType }> = {
+  ph: { fr: 'pH', unit: '', reagent: 'rg_ph', dec: 1 },
+  nh: { fr: 'Ammoniac / ammonium (total)', unit: 'mg/L', reagent: 'rg_nh', dec: 2 },
+  no2: { fr: 'Nitrites NO₂⁻', unit: 'mg/L', reagent: 'rg_no2', dec: 2 },
+  no3: { fr: 'Nitrates NO₃⁻', unit: 'mg/L', reagent: 'rg_no3', dec: 0 },
+  gh: { fr: 'GH (dureté totale)', unit: '°dGH', reagent: 'rg_gh', dec: 0, water: 'fresh' },
+  kh: { fr: 'KH (alcalinité)', unit: '°dKH', reagent: 'rg_kh', dec: 1 },
+  po4: { fr: 'Phosphates PO₄³⁻', unit: 'mg/L', reagent: 'rg_po4', dec: 2 },
+  ca: { fr: 'Calcium', unit: 'mg/L', reagent: 'rg_ca', dec: 0, water: 'salt' },
+  mg: { fr: 'Magnésium', unit: 'mg/L', reagent: 'rg_mg', dec: 0, water: 'salt' },
+  sal: { fr: 'Salinité', unit: '‰', reagent: 'rg_sal', dec: 1, water: 'salt' },
+  o2: { fr: 'Oxygène dissous', unit: 'mg/L', reagent: 'rg_o2', dec: 1 },
+};
+const quant = (v: number, steps: number[]) => steps.reduce((b, s) => (Math.abs(s - v) < Math.abs(b - v) ? s : b), steps[0]);
+export function trueValue(t: Tank, p: string): number {
+  const w = t.water;
+  switch (p) {
+    case 'ph': return w.ph; case 'nh': return nh4ppm(w.tan, w.temp, w.ph) + nh3ppm(w.tan, w.temp, w.ph);
+    case 'no2': return no2ppm(w.no2); case 'no3': return no3ppm(w.no3);
+    case 'gh': return ghOf(w); case 'kh': return w.alk; case 'po4': return w.po4; case 'ca': return w.ca; case 'mg': return w.mg; case 'sal': return w.sal; case 'o2': return w.o2;
+  }
+  return 0;
+}
+export function readKit(p: string, v: number): number {
+  const n = (s: number) => 1 + gauss() * s;
+  switch (p) {
+    case 'ph': return clamp(Math.round((v + gauss() * 0.04) * 10) / 10, 4, 9);
+    case 'nh': return quant(Math.max(0, v * n(0.06)), [0, 0.05, 0.1, 0.25, 0.5, 1, 2, 4, 8]);
+    case 'no2': return quant(Math.max(0, v * n(0.06)), [0, 0.05, 0.1, 0.25, 0.5, 1, 2, 5, 10]);
+    case 'no3': return quant(Math.max(0, v * n(0.06)), [0, 2, 5, 10, 20, 40, 60, 80, 120, 160, 250]);
+    case 'gh': return Math.max(0, Math.round(v * n(0.03)));
+    case 'kh': return Math.max(0, Math.round(v * n(0.03) * 2) / 2);
+    case 'po4': return quant(Math.max(0, v * n(0.08)), [0, 0.02, 0.05, 0.1, 0.25, 0.5, 1, 2, 5]);
+    case 'ca': return Math.round(v * n(0.03) / 10) * 10;
+    case 'mg': return Math.round(v * n(0.04) / 25) * 25;
+    case 'sal': return Math.round((v + gauss() * 0.25) * 10) / 10;
+    case 'o2': return Math.max(0, Math.round(v * n(0.04) * 2) / 2);
+  }
+  return v;
+}
+export function testWater(g: Game, t: Tank, p: string): Res & { v?: number } {
+  if (!t.filled) return no('L’aquarium est vide.');
+  const info = PARAMS[p]; const need = info.reagent;
+  const unlimited = need === 'rg_sal' || (g.inv.rg_sal ?? 0) > 0 && p === 'sal';
+  if (p === 'sal') { if ((g.inv.rg_sal ?? 0) < 1) return no('Il faut un réfractomètre (boutique › Consommables).'); }
+  else if ((g.inv[need] ?? 0) < 1) return no(`Plus de réactif : ${consById(need).fr}.`);
+  if (!unlimited && p !== 'sal') g.inv[need] -= 1;
+  const v = readKit(p, trueValue(t, p));
+  t.tests[p] = { v, t: Date.now() };
+  g.learned['test_' + p] = (g.learned['test_' + p] ?? 0) + 1; g.learned.tests = (g.learned.tests ?? 0) + 1;
+  if (g.learned.tests <= 12 || g.learned.tests % 5 === 0) awardXP(g, 1);
+  return { ok: true, msg: '', v };
+}
+
+// ───────── Poissons
+export function acclimTemp(): number { return 24; }
+export function buyFish(g: Game, t: Tank, spId: string, n: number, acclimate: boolean): Res {
+  const s = speciesById(spId);
+  if (!hasUnlocked(g, s.lvl)) return no(`Débloqué au niveau ${s.lvl}.`);
+  if (s.water !== t.waterType) return no(`${s.fr} vit en eau ${s.water === 'salt' ? 'de mer' : 'douce'} — ${t.name} est en eau ${t.waterType === 'salt' ? 'de mer' : 'douce'}. (Le jeu ne l’interdit pas… mais les poissons ne survivraient pas : mettez un autre bac en eau adaptée.)`);
+  if (!t.filled) return no('L’aquarium n’est pas encore rempli d’eau.');
+  const price = s.price * n; if (!canAfford(g, price)) return no(`Il manque ${eur(price - g.money)}.`);
+  spend(g, price);
+  const w = t.water;
+  const shock = Math.abs(w.temp - 24) * 4 + Math.abs(w.ph - 7.4) * 18 + Math.abs(w.sal - (s.water === 'salt' ? 35 : 0.3)) * 1.5;
+  const carrierP = (s.suscept > 0.7 ? 0.22 : 0.09) * (t.quarantine ? 1 : 1);
+  for (let i = 0; i < n; i++) {
+    const f = makeFish(g, t, spId, { carrier: Math.random() < carrierP });
+    f.stress = 28 + shock * (acclimate ? 0.22 : 1);
+    f.y = waterHeight(t) - 4; f.state = 'cruise';
+    t.fish.push(f);
+  }
+  seen(g, 'sp:' + spId);
+  if (!g.ach.includes('first_fish')) { g.ach.push('first_fish'); awardXP(g, 30, 'Premiers poissons'); }
+  const risk = !t.stats.cycled ? ' Le cycle de l’azote n’est pas établi : surveillez l’ammoniac.' : '';
+  return ok(`${n} × ${s.fr} introduit${n > 1 ? 's' : ''} (${eur(price)}).${acclimate ? '' : ' Sans acclimatation, le choc est plus fort.'}${risk}`);
+}
+export function sellFish(g: Game, t: Tank, id: number): Res {
+  const f = t.fish.find((x) => x.id === id); if (!f) return no('Introuvable.');
+  if (!f.bred) return no('Seuls les poissons nés dans votre bac peuvent être revendus.');
+  const s = speciesById(f.sp); const v = Math.max(1, s.price * 0.5 * Math.pow(f.len / s.adult, 1.2));
+  t.fish = t.fish.filter((x) => x.id !== id); earn(g, v); return ok(`${s.fr} revendu ${eur(v)}.`);
+}
+export function moveFish(g: Game, from: Tank, to: Tank, ids: number[]): Res {
+  if (!to.filled) return no('Le bac de destination est vide.');
+  const fs = from.fish.filter((f) => ids.includes(f.id) && f.state !== 'dead');
+  const wrong = fs.filter((f) => speciesById(f.sp).water !== to.waterType);
+  if (wrong.length) return no('Certains poissons ne vivent pas dans ce type d’eau.');
+  for (const f of fs) {
+    from.fish = from.fish.filter((x) => x.id !== f.id);
+    const sh = Math.abs(from.water.temp - to.water.temp) * 3 + Math.abs(from.water.ph - to.water.ph) * 14 + Math.abs(from.water.sal - to.water.sal) * 2;
+    f.stress = Math.max(f.stress, 25 + sh);
+    if (f.disease || f.carrier) to.bio.pathogens = Math.min(1, to.bio.pathogens + 0.25);
+    f.x = rr(10, derive(to).innerL - 10); f.y = waterHeight(to) - 4; f.z = Math.random();
+    to.fish.push(f);
+  }
+  return ok(`${fs.length} poisson(s) transféré(s) vers ${to.name}.`);
+}
+
+// ───────── Nourrir
+export function feedParticles(g: Game, t: Tank, foodId: string, x: number, n: number): number {
+  const fd = foodById(foodId);
+  const have = g.inv[foodId] ?? 0; if (have <= 0 || !t.filled) return 0;
+  const wh = waterHeight(t);
+  const cap = Math.min(n, Math.floor(have * 1000 / fd.mass));
+  for (let i = 0; i < cap; i++) {
+    if (t.food.length > 260) break;
+    t.food.push({ id: Math.floor(Math.random() * 1e9), kind: foodId, x: x + rr(-4, 4), y: wh - 0.4, z: Math.random(), vy: -rr(fd.sink * 0.8, fd.sink * 1.2) , mass: fd.mass, age: 0, landed: false });
+    g.inv[foodId] -= fd.mass / 1000;
+  }
+  return cap;
+}
+export { feedAbstract };
+
+// ───────── Succès
+const ACH: { id: string; fr: string; xp: number; cash: number; test: (g: Game) => boolean }[] = [
+  { id: 'cycled', fr: 'Premier cycle de l’azote établi', xp: 120, cash: 120, test: (g) => g.tanks.some((t) => t.stats.cycled) },
+  { id: 'test10', fr: 'Dix tests d’eau réalisés', xp: 30, cash: 20, test: (g) => (g.learned.tests ?? 0) >= 10 },
+  { id: 'wc3', fr: 'Trois changements d’eau', xp: 25, cash: 20, test: (g) => (g.learned.wc ?? 0) >= 3 },
+  { id: 'birth', fr: 'Première reproduction réussie', xp: 70, cash: 40, test: (g) => g.tanks.some((t) => t.stats.births > 0) },
+  { id: 'plants6', fr: 'Six plantes en pleine croissance', xp: 40, cash: 30, test: (g) => g.tanks.some((t) => t.items.filter((i) => i.kind === 'plant' && (i.bio ?? 0) > 0.5).length >= 6) },
+  { id: 'adult', fr: 'Un poisson atteint sa taille adulte', xp: 60, cash: 40, test: (g) => g.tanks.some((t) => t.fish.some((f) => f.state !== 'dead' && f.len >= f.lenMax * 0.95 && f.ageH > 400)) },
+  { id: 'fish15', fr: '15 poissons en bonne santé', xp: 60, cash: 50, test: (g) => g.tanks.some((t) => t.fish.filter((f) => f.state !== 'dead' && f.health > 85).length >= 15) },
+  { id: 'big', fr: 'Un poisson de plus de 20 cm', xp: 90, cash: 80, test: (g) => g.tanks.some((t) => t.fish.some((f) => f.state !== 'dead' && f.len >= 20)) },
+  { id: 'weeklife', fr: 'Une semaine de jeu sans perte (bac peuplé)', xp: 80, cash: 60, test: (g) => g.tanks.some((t) => t.fish.length > 3 && t.stats.cleanDays >= 7) },
+  { id: 'twotanks', fr: 'Deux aquariums en fonctionnement', xp: 50, cash: 0, test: (g) => g.tanks.filter((t) => t.filled).length >= 2 },
+];
+export const ACHIEVEMENTS = ACH;
+let lastDeaths = new WeakMap<Tank, number>();
+export function checkProgress(g: Game) {
+  for (const a of ACH) if (!g.ach.includes(a.id) && a.test(g)) {
+    g.ach.push(a.id); awardXP(g, a.xp); if (a.cash) earn(g, a.cash);
+    logTo(g, 'good', `Succès : ${a.fr}${a.cash ? ` (+${eur(a.cash)})` : ''}`);
+  }
+  for (const t of g.tanks) {
+    const prev = lastDeaths.get(t) ?? t.stats.deaths;
+    if (t.stats.deaths > prev) t.stats.cleanDays = 0; else t.stats.cleanDays += 0;
+    lastDeaths.set(t, t.stats.deaths);
+  }
+  void SPECIES; void PLANTS; void CONSUMABLES; void SUBSTRATES; void ACCEL; void fishMass; void (null as unknown as Fish);
+}
+export function tickCleanDays(g: Game, seconds: number) {
+  for (const t of g.tanks) if (t.fish.length > 3) t.stats.cleanDays += seconds * ACCEL.bio / 3600 / 24; // en jours de jeu
+}
+export function resetCleanDays(t: Tank) { t.stats.cleanDays = 0; }
+
+// ───────── Achats de consommables et de nourriture
+export function buyStock(g: Game, id: string): Res {
+  const f = FOODS.find((x) => x.id === id); const c = CONSUMABLES.find((x) => x.id === id);
+  const price = f ? f.price : c ? c.price : 0; const qty = f ? f.pkg : c ? c.qty : 0;
+  if (!price) return no('Produit inconnu.');
+  if (c && !hasUnlocked(g, c.lvl)) return no(`Débloqué au niveau ${c.lvl}.`);
+  if (!canAfford(g, price)) return no(`Il manque ${eur(price - g.money)}.`);
+  spend(g, price); g.inv[id] = (g.inv[id] ?? 0) + qty;
+  return ok(`${f ? f.fr : c!.fr} acheté (${eur(price)}).`);
+}
