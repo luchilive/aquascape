@@ -42,6 +42,7 @@ export function openMore() {
     b.append(it('🧭', 'Mise en route', 'Checklist de préparation', openGuide), it('🐟', 'Mes aquariums', `${app.g.tanks.length} bac(s) · changer, acheter, transférer`, openTanks),
       it('📖', 'Encyclopédie', 'Espèces, succès et journal', () => openEncyclo()), it('🔬', 'Vue technique', 'Courants, zones calmes, brassage', () => { app.view.tech = !app.view.tech; toast(app.view.tech ? 'Vue technique activée' : 'Vue technique désactivée'); app.refresh(); }),
       it('🌌', 'Mode contemplation', 'Interface masquée, ambiance seule', () => { document.body.classList.add('contemplate'); app.view.contemplation = true; app.view.reset(app.tank(), true); }),
+      it('🖥️', 'Mode fond d’écran', 'Aquarium autonome en plein écran (nouvel onglet) — touche F : plein écran, C : horloge', () => { window.open('?wallpaper=1', '_blank'); }),
       it('⚙️', 'Réglages', 'Son, qualité, sauvegarde', openSettings));
   });
 }

@@ -5,7 +5,7 @@ import { hardById, plantById, type PlantDef } from '../data/materials';
 const cache = new Map<string, { cv: HTMLCanvasElement; w: number; h: number }>();
 const PXB = [2, 3, 4, 6, 8, 12];
 const bucket = (ppc: number) => PXB.find((b) => b >= ppc) ?? 12;
-const hex = (h: string) => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
+const hex = (h: string) => { if (h[0] === 'r') { const m = h.match(/\d+/g)!; return [+m[0], +m[1], +m[2]]; } return [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)]; };
 const mix = (a: string, b: string, t: number) => { const A = hex(a), B = hex(b); return `rgb(${Math.round(lerp(A[0], B[0], t))},${Math.round(lerp(A[1], B[1], t))},${Math.round(lerp(A[2], B[2], t))})`; };
 const shade = (h: string, k: number) => { const A = hex(h); return `rgb(${clamp(Math.round(A[0] * k), 0, 255)},${clamp(Math.round(A[1] * k), 0, 255)},${clamp(Math.round(A[2] * k), 0, 255)})`; };
 

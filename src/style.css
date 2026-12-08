@@ -146,3 +146,8 @@ h3{font-size:13.5px!important}
 .toast{border-color:#38d6d0!important}
 #splash-logo,.splash-stage img{image-rendering:pixelated}
 .go{border:3px solid #7ff!important;border-radius:3px!important}
+
+/* ───── Mode fond d'écran ───── */
+.wall .exit,.wall .guide,.wall .fishcard{display:none!important}
+.wall.idle,.wall.idle *{cursor:none!important}
+.wallclock{position:fixed;left:3vmin;bottom:2.5vmin;z-index:5;font-size:5.5vmin;letter-spacing:.08em;color:rgba(220,250,255,.78);text-shadow:0 3px 0 rgba(0,20,35,.8);pointer-events:none}

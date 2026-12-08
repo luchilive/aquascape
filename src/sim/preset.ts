@@ -1,0 +1,67 @@
+import type { Game, Tank, WaterType } from '../core/types';
+import { addEquipment, addHardscape, addPlant, buyFish, fillTank, installSubstrate, newGame, activeTank, simulate, waterChange, siphon, cleanGlass, removeDead, trimPlants, repairEquip, serviceEquip, refillAto } from './game';
+import { bacteriaCapacity } from './step';
+import { derive } from './tank';
+import { trueValue } from './game';
+
+const FRESH_FISH: [string, number][] = [['neon', 16], ['cardinal', 10], ['cory', 8], ['rasbora', 8], ['angel', 3], ['guppy', 6], ['ancistrus', 2]];
+const SALT_FISH: [string, number][] = [['clown', 2], ['chromis', 8], ['gramma', 2], ['pseudo', 1], ['yellowtang', 1], ['bluetang', 1]];
+
+/** Aquarium de démonstration mûr, prêt à vivre tout seul (mode fond d'écran). */
+export function buildShowTank(water: WaterType): Game {
+  const g = newGame(water, water === 'salt' ? 'Récif de l’atelier' : 'Jardin de l’atelier');
+  g.xp = 99999; g.money = 1e7; g.tutorialDone = true; g.seen.push('welcome'); g.settings.sound = false;
+  const t = activeTank(g); const n = (k: number, f: () => unknown) => { for (let i = 0; i < k; i++) f(); };
+  if (water === 'fresh') {
+    installSubstrate(g, t, 'aquasoil', 8, 0.6);
+    addHardscape(g, t, 'dragon', 2); addHardscape(g, t, 'dragon', 1); addHardscape(g, t, 'mopani', 1);
+    for (const e of ['canister4000', 'heater500', 'led_plant100', 'pump6000', 'feeder', 'co2']) addEquipment(g, t, e);
+    for (const [p, k] of [['sword', 2], ['vallisneria', 4], ['ludwigia', 3], ['rotala', 3], ['cabomba', 2], ['anubias', 2], ['javafern', 2], ['crypto', 2], ['eleocharis', 2]] as [string, number][]) n(k, () => addPlant(g, t, p));
+  } else {
+    installSubstrate(g, t, 'aragonite', 5, 0.5);
+    for (const [h, sz] of [['liverock', 2], ['liverock', 1], ['liverock', 1], ['dryrock', 0]] as [string, number][]) addHardscape(g, t, h, sz);
+    for (const e of ['canister4000', 'heater500', 'led_marine100', 'wave12000', 'skimmer', 'ato', 'feeder']) addEquipment(g, t, e);
+    n(2, () => addPlant(g, t, 'chaeto'));
+    g.inv.salt = 200; g.stock.saltL = 0;
+  }
+  if (water === 'salt') { const L = derive(t).cap; g.inv.salt = 200; g.stock.saltL = L * 3; g.stock.saltSal = 35; g.stock.saltReady = 0; }
+  fillTank(g, t, { conditioner: true, temp: 25, roPct: 0 });
+  const K = bacteriaCapacity(t); t.bio.aob = K * 0.9; t.bio.nob = K * 0.9; t.stats.cycled = true; t.lastWC = Date.now();
+  for (const it of t.items) if (it.kind === 'plant') it.bio = 0.75;
+  for (const [sp, k] of water === 'salt' ? SALT_FISH : FRESH_FISH) buyFish(g, t, sp, k, true);
+  for (const f of t.fish) { f.len = f.lenMax * (0.75 + Math.random() * 0.2); f.ageH = 3000 + Math.random() * 3000; f.stress = 4; }
+  for (const it of t.items) if (it.kind === 'equip' && it.eq && (it.def === 'feeder')) { it.eq.stock = 20; it.eq.food = 'flakes'; it.eq.times = [8, 12, 17, 21]; }
+  simulate(g, 3600, Date.now() - 3600_000, false);
+  g.money = 1e7;
+  return g;
+}
+
+/** Entretien automatique : le bac reste beau et vivant sans intervention. */
+export function autopilot(g: Game) {
+  g.money = Math.max(g.money, 1e6);
+  g.inv.conditioner = 999; g.inv.flakes = Math.max(g.inv.flakes ?? 0, 500); g.inv.micro = Math.max(g.inv.micro ?? 0, 300);
+  for (const t of g.tanks) {
+    if (!t.filled) continue;
+    careTank(g, t);
+  }
+}
+function careTank(g: Game, t: Tank) {
+  const D = derive(t); const w = t.water;
+  if (t.waterType === 'salt') { g.inv.salt = Math.max(g.inv.salt ?? 0, 100); if (g.stock.saltL < 300) { g.stock.saltL = 1500; g.stock.saltSal = 35; } g.stock.saltReady = 0; }
+  for (const e of D.eq) {
+    if (e.def.kind === 'feeder' && (e.st.stock ?? 0) < 8) { e.st.stock = 20; }
+    if (e.def.kind === 'co2' && (e.st.stock ?? 0) < 20) e.st.stock = e.def.cap;
+    if (e.def.kind === 'ato') refillAto(g, t);
+    if (e.st.broken) repairEquip(g, t, e.item.uid);
+    else if (e.st.wear > 0.6 || e.st.clog > 0.6) serviceEquip(g, t, e.item.uid);
+  }
+  if (t.fish.some((f) => f.state === 'dead')) removeDead(g, t);
+  const no3 = trueValue(t, 'no3');
+  const since = (Date.now() - t.lastWC) / 3600_000;
+  if (since > 3 || no3 > (t.waterType === 'salt' ? 12 : 35) || w.tan > 0.15 || w.chlorine > 0.05) { waterChange(g, t, { pct: w.tan > 0.3 ? 40 : 25, conditioner: true, temp: w.temp, roPct: 0 }); }
+  if (t.bio.detS > 6000) siphon(g, t);
+  if (t.bio.algaeG > 0.45) cleanGlass(g, t);
+  if (t.items.some((i) => i.kind === 'plant' && (i.bio ?? 0) > 0.92)) trimPlants(g, t);
+  const alive = t.fish.filter((f) => f.state !== 'dead').length;
+  if (alive < 5) for (const [sp, k] of t.waterType === 'salt' ? SALT_FISH.slice(0, 2) : FRESH_FISH.slice(0, 2)) buyFish(g, t, sp, k, true);
+}

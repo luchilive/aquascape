@@ -9,6 +9,8 @@ import { derive, floorAt, itemSize, markDirty, newEquipState, newTank, substrate
 import { makeFish, fishMass } from './fish';
 
 export const SAVE_KEY = 'aquascape.save.v1';
+let saveKey = SAVE_KEY;
+export const useSaveKey = (k: string) => { saveKey = k; };
 export const INCOME_PER_HOUR = 14;     // € de jeu par heure réelle (même hors connexion)
 export const MAX_OFFLINE_S = 7 * 86400;
 export const LEVELS = [0, 80, 250, 550, 1000, 1700, 2600, 3800];
@@ -76,11 +78,11 @@ export function simulate(g: Game, seconds: number, fromMs: number, online: boole
 
 // ───────── Sauvegarde
 export function save(g: Game): boolean {
-  try { g.lastSeen = Date.now(); localStorage.setItem(SAVE_KEY, JSON.stringify(g)); return true; } catch { return false; }
+  try { g.lastSeen = Date.now(); localStorage.setItem(saveKey, JSON.stringify(g)); return true; } catch { return false; }
 }
 export function load(): Game | null {
   try {
-    const raw = localStorage.getItem(SAVE_KEY); if (!raw) return null;
+    const raw = localStorage.getItem(saveKey); if (!raw) return null;
     const g = JSON.parse(raw) as Game;
     return migrate(g);
   } catch { return null; }

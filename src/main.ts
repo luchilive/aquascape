@@ -7,7 +7,8 @@ import { speciesById } from './data/species';
 import { TankView, type Mode } from './render/view';
 import { fishMass, fullness } from './sim/fish';
 import { stepMovement } from './sim/behave';
-import { activeTank, buyStock, checkProgress, envAt, feedParticles, level, LEVELS, load, newGame, removeDead, rotateItem, removeItem, save, sellFish, simulate, tickCleanDays, moveItem, type Report } from './sim/game';
+import { activeTank, buyStock, checkProgress, envAt, feedParticles, level, LEVELS, load, newGame, removeDead, rotateItem, removeItem, save, sellFish, simulate, tickCleanDays, moveItem, useSaveKey, type Report } from './sim/game';
+import { autopilot, buildShowTank } from './sim/preset';
 import { derive } from './sim/tank';
 import { ambientLit } from './sim/step';
 import { openCare, openEquip } from './ui/care';
@@ -50,12 +51,16 @@ function splashFx() {
 const stopSplash = splashFx();
 
 // ───────────────────────── Démarrage
+const qp = new URLSearchParams(location.search);
+const WALL = qp.has('wallpaper');
+if (WALL) useSaveKey('aquascape.wall.v1');
 let saved = load();
 const go = $<HTMLButtonElement>('splash-go'); const hint = $('splash-hint');
 setTimeout(() => { go.disabled = false; hint.textContent = saved ? 'Votre aquarium vous attend' : 'Touchez pour commencer'; }, 2200);
+if (WALL) setTimeout(() => go.click(), 3800);
 go.addEventListener('click', () => {
   if (saved?.settings.sound) audio.start(); $('splash').classList.add('out'); setTimeout(() => { stopSplash(); $('splash').remove(); }, 1200);
-  if (saved) begin(saved); else wizard();
+  if (saved) begin(saved); else if (WALL) begin(buildShowTank(qp.get('wallpaper') === 'salt' ? 'salt' : 'fresh')); else wizard();
 });
 
 function wizard() {
@@ -217,10 +222,13 @@ function begin(g: typeof app.g) {
   addEventListener('resize', fit); addEventListener('orientationchange', () => setTimeout(fit, 250));
   view.topInset = 64; view.bottomInset = 110; view.resize(); view.reset(app.tank());
   audio.enabled = g.settings.sound; if (g.settings.sound) audio.start(); audio.setVolume(g.settings.volume);
-  catchUp(); app.refresh(); renderCtx(); updateGuide();
-  if (!g.seen.includes('welcome')) { g.seen.push('welcome'); setTimeout(openGuide, 900); }
+  catchUp(); if (WALL) autopilot(g); app.refresh(); renderCtx(); updateGuide();
+  if (WALL) wallpaperSetup(g);
+  if (!WALL && !g.seen.includes('welcome')) { g.seen.push('welcome'); setTimeout(openGuide, 900); }
   let last = performance.now(), acc = 0, slow = 0, autosave = 0, progress = 0;
+  const capMs = WALL ? 1000 / (Number(qp.get('fps')) || 30) : 0;
   const loop = (now: number) => {
+    if (capMs && now - last < capMs - 2) { requestAnimationFrame(loop); return; }
     const dt = Math.min(0.1, (now - last) / 1000); last = now;
     const t = app.tank(); const env = envAt(Date.now(), true);
     acc += dt; if (acc > 3) acc = 3;
@@ -249,4 +257,24 @@ function begin(g: typeof app.g) {
   canvas.addEventListener('pointerdown', () => { audio.resume(); if (sheetOpen()) closeSheet(); }, { passive: true });
   if ('serviceWorker' in navigator && import.meta.env.PROD) navigator.serviceWorker.register('/sw.js').catch(() => {});
   void toast;
+}
+
+// ───────────────────────── Mode fond d'écran
+function wallpaperSetup(g: typeof app.g) {
+  document.body.classList.add('contemplate', 'wall'); view.contemplation = true;
+  const px = Number(qp.get('px')); if (px >= 2 && px <= 8) { view.pixelOverride = px; view.resize(); }
+  const zoomIn = () => { const t = app.tank(); view.reset(t); view.zoom = Math.min(view.limits(t).max, view.zoom * Number(qp.get('zoom') || 1.3)); view.clampCam(t); };
+  zoomIn(); addEventListener('resize', () => setTimeout(zoomIn, 60));
+  setInterval(() => autopilot(g), 10_000);
+  // curseur masqué après inactivité, plein écran (F ou double-clic), horloge (C)
+  let idle = 0; const wake = () => { document.body.classList.remove('idle'); clearTimeout(idle); idle = window.setTimeout(() => document.body.classList.add('idle'), 3000); };
+  addEventListener('mousemove', wake); wake();
+  const fs = () => { if (document.fullscreenElement) void document.exitFullscreen(); else void document.documentElement.requestFullscreen?.().catch(() => {}); };
+  addEventListener('dblclick', fs);
+  const clock = h('div', { class: 'wallclock' }); document.body.append(clock);
+  const tick = () => { clock.textContent = new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }); };
+  tick(); setInterval(tick, 10_000); clock.style.display = qp.get('clock') === '1' ? 'block' : 'none';
+  addEventListener('keydown', (e) => { if (e.key === 'f' || e.key === 'F') fs(); if (e.key === 'c' || e.key === 'C') clock.style.display = clock.style.display === 'none' ? 'block' : 'none'; });
+  const lock = async () => { try { await (navigator as unknown as { wakeLock?: { request: (t: string) => Promise<unknown> } }).wakeLock?.request('screen'); } catch { /* indisponible */ } };
+  void lock(); document.addEventListener('visibilitychange', () => { if (!document.hidden) void lock(); });
 }
