@@ -8,7 +8,7 @@ import { TankView, type Mode } from './render/view';
 import { fishMass, fullness } from './sim/fish';
 import { stepMovement } from './sim/behave';
 import { activeTank, buyStock, checkProgress, envAt, feedParticles, level, LEVELS, load, newGame, removeDead, rotateItem, removeItem, save, sellFish, simulate, tickCleanDays, moveItem, useSaveKey, type Report } from './sim/game';
-import { autopilot, buildShowTank } from './sim/preset';
+import { autopilot, buildShowTank, simulateWithCare } from './sim/preset';
 import { derive } from './sim/tank';
 import { ambientLit } from './sim/step';
 import { openCare, openEquip } from './ui/care';
@@ -226,7 +226,8 @@ function showReport(r: Report, away: number) {
 }
 function catchUp() {
   const g = app.g; const away = (Date.now() - g.lastSeen) / 1000; if (away < 20) return;
-  const r = simulate(g, away, g.lastSeen, false); checkProgress(g); g.lastSeen = Date.now(); save(g); app.refresh(); renderCtx();
+  const auto = wallOn && (WALL || g.settings.wallAuto !== false);
+  const r = auto ? simulateWithCare(g, away, g.lastSeen, WALL) : simulate(g, away, g.lastSeen, false); checkProgress(g); g.lastSeen = Date.now(); save(g); app.refresh(); renderCtx();
   if (away > 300) showReport(r, away);
 }
 

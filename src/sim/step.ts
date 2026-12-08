@@ -191,6 +191,7 @@ export function stepTank(g: Game, t: Tank, dt: number, env: Env): void {
     for (const it of t.items) if (it.kind === 'wood') it.bio = Math.max(0, (it.bio ?? 1) - 0.00025 * hb);
   }
   w.tannin *= Math.exp(-0.004 * hb);
+  w.tannin = Math.min(w.tannin, 8); // saturation : eau noire, pas de valeur infinie
 
   // ───────── Détritus, filtres mécaniques, écumeur
   const stag = D.flow.stagnant;

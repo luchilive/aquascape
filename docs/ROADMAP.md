@@ -18,3 +18,11 @@
 3. Récif complet : coraux, invertébrés, dosage, écumeur détaillé.
 4. Tutoriel interactif, objectifs, mode défi.
 5. Notifications push (PWA) pour alertes hors ligne.
+
+## Tests longue durée (2026-12-08, `src/sim/long.test.ts`)
+Scénarios automatisés, sans navigateur : 52 semaines de rattrapage hors ligne (eau douce et récif) avec entretien automatique, absence de 30 jours plafonnée à 7 jours, bac sans entretien pendant 60 jours, déterminisme à graine fixe. Contrôle à chaque semaine : toutes les valeurs de l'eau, des bactéries et des poissons sont finies et dans des bornes physiques.
+Trouvé et corrigé :
+- Le bac d'eau douce de démonstration n'était jamais complété : le niveau tombait sous 40 % en 2 semaines, le chauffage sortait de l'eau et la température chutait à 17 °C. L'entretien automatique complète désormais le niveau.
+- Le rattrapage hors ligne d'un bac autonome ne faisait passer l'entretien qu'à la fin : l'évaporation (temps physique ×8) concentrait le sel jusqu'à 93 ‰. Le rattrapage passe maintenant l'entretien toutes les 6 h simulées (`simulateWithCare`).
+- Les tanins n'avaient pas de plafond (21 après 60 jours sans eau) : saturation à 8.
+À savoir : 365 jours réels = 60 ans biologiques (×60) ; les poissons meurent donc naturellement de vieillesse sur un an, sans rempoissonnement. Une absence de 7 jours sans entretien tue tout le bac de démonstration (famine, évaporation) : choix de mortalité du mode jeu, à rediscuter. Reste à faire : 24 h en temps réel dans un navigateur, mesure mémoire.

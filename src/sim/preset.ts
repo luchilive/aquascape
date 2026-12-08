@@ -1,5 +1,5 @@
 import type { Game, Tank, WaterType } from '../core/types';
-import { addEquipment, addHardscape, addPlant, buyFish, fillTank, installSubstrate, newGame, activeTank, simulate, waterChange, siphon, cleanGlass, removeDead, trimPlants, repairEquip, serviceEquip, refillAto } from './game';
+import { addEquipment, addHardscape, addPlant, buyFish, fillTank, installSubstrate, newGame, activeTank, simulate, waterChange, siphon, cleanGlass, removeDead, trimPlants, repairEquip, serviceEquip, refillAto, topUp } from './game';
 import { bacteriaCapacity } from './step';
 import { derive } from './tank';
 import { trueValue } from './game';
@@ -55,6 +55,7 @@ function careTank(g: Game, t: Tank) {
     if (e.st.broken) repairEquip(g, t, e.item.uid);
     else if (e.st.wear > 0.6 || e.st.clog > 0.6) serviceEquip(g, t, e.item.uid);
   }
+  if (w.L < D.cap * 0.95) topUp(g, t);
   if (t.fish.some((f) => f.state === 'dead')) removeDead(g, t);
   const no3 = trueValue(t, 'no3');
   const since = (Date.now() - t.lastWC) / 3600_000;
@@ -64,4 +65,17 @@ function careTank(g: Game, t: Tank) {
   if (t.items.some((i) => i.kind === 'plant' && (i.bio ?? 0) > 0.92)) trimPlants(g, t);
   const alive = t.fish.filter((f) => f.state !== 'dead').length;
   if (alive < 5) for (const [sp, k] of t.waterType === 'salt' ? SALT_FISH.slice(0, 2) : FRESH_FISH.slice(0, 2)) buyFish(g, t, sp, k, true);
+}
+
+/** Rattrapage hors ligne d'un bac autonome : l'entretien automatique passe toutes les 6 h simulées,
+ *  comme s'il avait tourné pendant l'absence (sinon l'évaporation concentre les sels sans fin). */
+export function simulateWithCare(g: Game, seconds: number, fromMs: number, free: boolean): ReturnType<typeof simulate> {
+  const total = Math.min(seconds, 7 * 86400); let done = 0; let income = 0, power = 0, deaths = 0; const events: { lvl: string; msg: string }[] = [];
+  while (done < total) {
+    const dt = Math.min(6 * 3600, total - done);
+    const r = simulate(g, dt, fromMs + done * 1000, false);
+    income += r.income; power += r.power; deaths += r.deaths; events.push(...r.events);
+    done += dt; autopilot(g, free);
+  }
+  return { seconds: total, income, power, events, deaths };
 }
