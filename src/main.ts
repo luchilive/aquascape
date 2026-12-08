@@ -19,6 +19,7 @@ import { openShop } from './ui/shop';
 import { openTanks } from './ui/tanks';
 import { openWater } from './ui/water';
 import { eqById } from './data/equipment';
+import { preloadAtlases } from './render/atlas';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const canvas = $<HTMLCanvasElement>('view');
@@ -52,13 +53,23 @@ const stopSplash = splashFx();
 
 // ───────────────────────── Démarrage
 const qp = new URLSearchParams(location.search);
+const assetQA = import.meta.env.DEV && qp.has('assets');
 const WALL = qp.has('wallpaper');
-if (WALL) useSaveKey('aquascape.wall.v1');
+if (WALL && !assetQA) useSaveKey('aquascape.wall.v1');
 let wallOn = WALL;
-let saved = load();
+let saved = assetQA ? null : load();
 const go = $<HTMLButtonElement>('splash-go'); const hint = $('splash-hint');
-setTimeout(() => { go.disabled = false; hint.textContent = saved ? 'Votre aquarium vous attend' : 'Touchez pour commencer'; }, 2200);
-if (WALL) setTimeout(() => go.click(), 3800);
+const assetsReady = preloadAtlases();
+Promise.all([assetsReady, new Promise(resolve => setTimeout(resolve, 2200))]).then(async () => {
+  if (assetQA) {
+    stopSplash();
+    const { showAssetGallery } = await import('./render/asset-gallery');
+    showAssetGallery();
+    return;
+  }
+  go.disabled = false; hint.textContent = saved ? 'Votre aquarium vous attend' : 'Touchez pour commencer';
+  if (WALL) go.click();
+});
 go.addEventListener('click', () => {
   if (saved?.settings.sound) audio.start(); $('splash').classList.add('out'); setTimeout(() => { stopSplash(); $('splash').remove(); }, 1200);
   if (saved) begin(saved); else if (WALL) begin(buildShowTank(qp.get('wallpaper') === 'salt' ? 'salt' : 'fresh')); else wizard();

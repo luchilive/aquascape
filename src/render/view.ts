@@ -415,8 +415,8 @@ export class TankView {
       const amp = dead ? 0 : clamp(0.35 + speed / Math.max(1, f.len * 3.5), 0.3, 1.4) * (f.state === 'rest' ? 0.35 : 1);
       const alpha = (0.84 + 0.16 * f.z) * (dead ? 0.85 : 1) * (f.health < 40 ? 0.85 : 1);
       // ombre sur le sol pour poissons proches du fond
-      drawFishSprite(c, spr, s.x, s.y, scale, st.flip, st.pitch, st.ph, amp, alpha, dead);
-      if (f.disease && !dead) this.drawSpots(c, f, s, pxLen, st.flip);
+      drawFishSprite(c, spr, s.x, s.y, scale, st.flip, st.pitch, st.ph, amp, alpha, dead, f.disease?.id === 'ich' ? f.disease.sev : 0);
+      if (f.disease && !dead && (!spr.atlas || f.disease.id !== 'ich')) this.drawSpots(c, f, s, pxLen, st.flip);
       this.fishRects.push({ f, x: s.x, y: s.y, r: Math.max(12, pxLen * 0.55) });
       if (f.state === 'rest' && lit < 0.2 && sp.noct < 0.5) { c.fillStyle = 'rgba(160,200,255,0.5)'; c.font = `${Math.max(9, pxLen * 0.25)}px sans-serif`; c.fillText('z', s.x + pxLen * 0.2, s.y - pxLen * 0.3 + Math.sin(now / 500 + f.id) * 2); }
     }

@@ -15,6 +15,11 @@ npm run build   # typecheck + build + sw.js
 
 Documentation : [docs/DESIGN.md](docs/DESIGN.md) (décisions, mécaniques, systèmes), [docs/ROADMAP.md](docs/ROADMAP.md) (limites, bugs connus, suite).
 
+Sprites poissons : `npm run assets` reconstruit les modèles Blender et l’atlas
+PNG-8 ; voir [tools/assets/README.md](tools/assets/README.md) pour les prérequis
+et les aperçus. La galerie de contrôle est disponible en développement à `/?assets`.
+Le lot poissons attend sa validation visuelle avant les autres catégories.
+
 ## Mode fond d'écran
 `/?wallpaper=1` (eau douce) ou `/?wallpaper=salt` (récif) : aquarium mature déjà peuplé, entretenu automatiquement (pilote auto : nourrissage, changements d'eau, réparations, rempoissonnement), interface masquée, caméra qui dérive, 30 fps, écran maintenu allumé. Sauvegarde séparée (`aquascape.wall.v1`).
 Touches : `F` ou double-clic = plein écran, `C` = horloge. Options : `&fps=60`, `&px=4` (taille du pixel d'art), `&zoom=1.3`, `&clock=1`.

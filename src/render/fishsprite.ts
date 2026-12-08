@@ -1,11 +1,24 @@
 import { mulberry32 } from '../core/util';
 import type { SpeciesDef } from '../data/species';
+import { getFrame, type AtlasFrame } from './atlas';
 
-export interface Sprite { cv: HTMLCanvasElement; w: number; h: number; u: number; x0: number; cy: number }
+export interface Sprite { cv: HTMLCanvasElement; w: number; h: number; u: number; x0: number; cy: number; atlas?: { id: string; variant: string; hue: number } }
 const cache = new Map<string, Sprite>();
 const BUCKETS = [40, 72, 120, 200, 320];
 
 export function spriteFor(sp: SpeciesDef, hue: number, sex: 'm' | 'f', targetPx: number, dead = false): Sprite {
+  const variant = sp.id === 'guppy' ? sex : 'default';
+  const frame = getFrame('fish', sp.id, variant + (dead ? '-dead' : ''));
+  if (frame) {
+    const key = `atlas|${sp.id}|${variant}|${Math.round(hue * 12)}|${dead}`;
+    let sprite = cache.get(key);
+    if (!sprite) {
+      sprite = { cv: tinted(frame, hue, sp.id), w: frame.w, h: frame.h, u: frame.bodyWidth ?? frame.w, x0: 0, cy: frame.cy, atlas: { id: sp.id, variant, hue } };
+      cache.set(key, sprite);
+      if (cache.size > 120) cache.delete(cache.keys().next().value!);
+    }
+    return sprite;
+  }
   let px = BUCKETS[BUCKETS.length - 1];
   for (const b of BUCKETS) if (b >= targetPx) { px = b; break; }
   const hb = sp.id === 'guppy' ? Math.floor(hue * 6) : 0;
@@ -178,7 +191,53 @@ function drawPattern(c: CanvasRenderingContext2D, p: NonNullable<SpeciesDef['loo
     }
   }
 }
-export function drawFishSprite(ctx: CanvasRenderingContext2D, s: Sprite, x: number, y: number, scale: number, flip: boolean, pitch: number, phase: number, amp: number, alpha = 1, dead = false) {
+const tintCache = new Map<string, HTMLCanvasElement>();
+function tinted(frame: AtlasFrame, hue: number, id: string): HTMLCanvasElement {
+  const hb = Math.round(hue * 12);
+  const key = `${id}|${frame.x}|${frame.y}|${hb}`;
+  const hit = tintCache.get(key); if (hit) return hit;
+  const cv = document.createElement('canvas'); cv.width = frame.w; cv.height = frame.h;
+  const c = cv.getContext('2d')!;
+  c.drawImage(frame.image, frame.x, frame.y, frame.w, frame.h, 0, 0, frame.w, frame.h);
+  const image = c.getImageData(0, 0, frame.w, frame.h), pixels = image.data;
+  // Palette indices remain stable on disk. Shift saturated colour roles only;
+  // preserve white bands, eyes, outlines and metallic neutral highlights.
+  const a = (hb / 12 - .5) * (id === 'guppy' ? .6 : .14), cs = Math.cos(a), sn = Math.sin(a);
+  for (let i = 0; i < pixels.length; i += 4) {
+    if (!pixels[i + 3]) continue;
+    const r = pixels[i], g = pixels[i + 1], b = pixels[i + 2];
+    if (Math.max(r, g, b) - Math.min(r, g, b) < 36 || Math.max(r, g, b) < 65) continue;
+    const yy = .299 * r + .587 * g + .114 * b;
+    const ii = .596 * r - .274 * g - .322 * b, qq = .211 * r - .523 * g + .312 * b;
+    const u = ii * cs - qq * sn, v = ii * sn + qq * cs;
+    pixels[i] = yy + .956 * u + .621 * v; pixels[i + 1] = yy - .272 * u - .647 * v; pixels[i + 2] = yy - 1.106 * u + 1.703 * v;
+  }
+  c.putImageData(image, 0, 0); tintCache.set(key, cv);
+  if (tintCache.size > 240) tintCache.delete(tintCache.keys().next().value!);
+  return cv;
+}
+
+export function drawFishSprite(ctx: CanvasRenderingContext2D, s: Sprite, x: number, y: number, scale: number, flip: boolean, pitch: number, phase: number, amp: number, alpha = 1, dead = false, ich = 0) {
+  if (s.atlas) {
+    const { id, variant, hue } = s.atlas;
+    const n = dead ? 0 : Math.floor(phase / (Math.PI * 2) * 6);
+    const frame = getFrame('fish', id, variant + (dead ? '-dead' : ''), n);
+    if (frame) {
+      const transform = ctx.getTransform();
+      const k = Math.max(1, Math.round(scale * Math.hypot(transform.a, transform.b)));
+      ctx.save();
+      // Draw in art-pixel coordinates, snapping both placement and scale. The
+      // atlas already contains the belly-up pose; never flip it a second time.
+      ctx.setTransform(1, 0, 0, 1, Math.round(transform.a * x + transform.c * y + transform.e), Math.round(transform.b * x + transform.d * y + transform.f));
+      ctx.scale(flip ? -k : k, k); ctx.globalAlpha *= alpha; ctx.imageSmoothingEnabled = false;
+      ctx.drawImage(tinted(frame, hue, id), -frame.cx, -frame.cy);
+      if (ich > 0 && !dead) {
+        const spots = getFrame('fish', id, variant + '-sick', n);
+        if (spots) { ctx.globalAlpha *= Math.max(.25, Math.min(1, ich)); ctx.drawImage(spots.image, spots.x, spots.y, spots.w, spots.h, -spots.cx, -spots.cy, spots.w, spots.h); }
+      }
+      ctx.restore(); return;
+    }
+  }
   const N = 9;
   ctx.save();
   ctx.translate(x, y); if (flip) ctx.scale(-1, 1);

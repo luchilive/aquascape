@@ -1,5 +1,7 @@
 import { defineConfig, type Plugin } from 'vite';
 import { createHash } from 'node:crypto';
+import { readdirSync, readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 
 // Génère sw.js avec la liste des fichiers du build (précache) et une version dérivée du contenu.
 function swPlugin(): Plugin {
@@ -14,9 +16,14 @@ function swPlugin(): Plugin {
         h.update(f);
         h.update(b.type === 'chunk' ? b.code : (b.source as string | Uint8Array));
       }
+      // Public files are copied by Vite, so they are absent from `bundle`.
+      // Hash sprite bytes as well: art-only changes must invalidate the cache.
+      const spritesDir = resolve('public/assets/sprites');
+      const sprites = readdirSync(spritesDir).filter(f => /\.(png|json)$/.test(f)).sort();
+      for (const f of sprites) { h.update(f); h.update(readFileSync(resolve(spritesDir, f))); }
       const version = h.digest('hex').slice(0, 10);
       const precache = ['/', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png',
-        '/icons/logo-main.webp', '/icons/logo-icon.webp', ...files.map((f) => '/' + f)];
+        '/icons/logo-main.webp', '/icons/logo-icon.webp', ...sprites.map(f => '/assets/sprites/' + f), ...files.map((f) => '/' + f)];
       const src = `const VERSION='${version}';const CORE=${JSON.stringify(precache)};\n` + SW_BODY;
       this.emitFile({ type: 'asset', fileName: 'sw.js', source: src });
     },
