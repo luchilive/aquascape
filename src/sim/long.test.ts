@@ -86,4 +86,18 @@ describe('temps réel (échelle 1:1)', () => {
       expect(peakNO2).toBeGreaterThan(0.2);
     } finally { setTimeScale('fast'); }
   }, 60_000);
+
+  it('bac peuplé entretenu : 28 jours réels, chimie stable et au moins 85 % des poissons vivants', () => {
+    setTimeScale('real');
+    try {
+      const g = buildShowTank('fresh'); const t = g.tanks[0]; const start = alive(t);
+      simulateWithCare(g, 28 * DAY, Date.now(), true);
+      const w = t.water;
+      console.log('peuplé 1:1 28 j', { vivants: alive(t) + '/' + start, ph: w.ph.toFixed(2), kh: w.alk.toFixed(1), temp: w.temp.toFixed(1), no3: w.no3.toFixed(1), o2: w.o2.toFixed(1) });
+      expect(anomalies(g)).toEqual([]);
+      expect(w.ph).toBeGreaterThan(6.2); expect(w.ph).toBeLessThan(7.8);
+      expect(Math.abs(w.temp - 25)).toBeLessThan(1.5);
+      expect(alive(t)).toBeGreaterThanOrEqual(Math.floor(start * 0.85));
+    } finally { setTimeScale('fast'); }
+  }, 60_000);
 });
