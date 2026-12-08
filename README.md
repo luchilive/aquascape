@@ -15,10 +15,12 @@ npm run build   # typecheck + build + sw.js
 
 Documentation : [docs/DESIGN.md](docs/DESIGN.md) (décisions, mécaniques, systèmes), [docs/ROADMAP.md](docs/ROADMAP.md) (limites, bugs connus, suite).
 
-Sprites poissons : `npm run assets` reconstruit les modèles Blender et l’atlas
+Sprites poissons et lot A (roches / bois) : `npm run assets` reconstruit les modèles Blender et les atlas
 PNG-8 ; voir [tools/assets/README.md](tools/assets/README.md) pour les prérequis
 et les aperçus. La galerie de contrôle est disponible en développement à `/?assets`.
-Le lot poissons attend sa validation visuelle avant les autres catégories.
+Le lot A livre 111 sprites et attend sa validation visuelle avant les plantes.
+Son intégration au bac est documentée pour Claude Code ; le rendu procédural
+reste actif dans le moteur jusqu’à ce branchement.
 
 ## Mode fond d'écran
 `/?wallpaper=1` (eau douce) ou `/?wallpaper=salt` (récif) : aquarium mature déjà peuplé, entretenu automatiquement (pilote auto : nourrissage, changements d'eau, réparations, rempoissonnement), interface masquée, caméra qui dérive, 30 fps, écran maintenu allumé. Sauvegarde séparée (`aquascape.wall.v1`).

@@ -9,9 +9,8 @@ export interface AtlasData {
   assets: Record<string, Record<string, FrameRect[]>>;
 }
 export interface AtlasFrame extends FrameRect { image: HTMLImageElement; palette: string[] }
-// Add categories as their art passes are delivered. The fish checkpoint must not
-// request files that have not been generated yet.
-export const SHIPPED_ATLASES: AtlasCategory[] = ['fish'];
+// Add categories only after reviewing their final indexed contact sheets.
+export const SHIPPED_ATLASES: AtlasCategory[] = ['fish', 'props'];
 const loaded = new Map<AtlasCategory, { data: AtlasData; image: HTMLImageElement }>();
 let pending: Promise<void> | undefined;
 export const atlasFailures = new Map<AtlasCategory, string>();

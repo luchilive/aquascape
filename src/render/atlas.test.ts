@@ -2,6 +2,8 @@ import { describe, it, expect, vi, afterEach } from 'vitest';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
 import sharp from 'sharp';
+import { createHash } from 'node:crypto';
+import { hardscapeVariant } from './atlas-props';
 import { SPECIES } from '../data/species';
 import { HARDSCAPE, PLANTS } from '../data/materials';
 import { EQUIPMENT } from '../data/equipment';
@@ -11,6 +13,62 @@ const dir = resolve('public/assets/sprites');
 const definitions = { fish: SPECIES, props: HARDSCAPE, plants: PLANTS, equipment: EQUIPMENT, 'ui-decor': [] };
 const read = (category: string): AtlasData => JSON.parse(readFileSync(resolve(dir, category + '.json'), 'utf8'));
 const widths: Record<string, number> = { neon:22, cardinal:24, guppy:22, cory:28, rasbora:22, ancistrus:40, angel:48, discus:56, piranha:44, oscar:64, clown:32, chromis:26, gramma:30, pseudo:30, yellowtang:46, bluetang:52 };
+
+describe('Lot A — dimensions, formes et compatibilité', () => {
+  it('conserve les 48 couleurs historiques à leurs indices exacts', () => {
+    const palette = JSON.parse(readFileSync('tools/assets/palette.json', 'utf8')).colors;
+    const hash = createHash('sha256').update(JSON.stringify(palette.slice(0, 48))).digest('hex');
+    expect(hash).toBe('b4ee616341fd0d6593867afcfe2fed0e09bd91425d45ffb4ca6a647faf06acdc');
+  });
+  it('livre exactement les dix ids, quatre formes de roche et trois de bois, en trois tailles', () => {
+    const data = read('props');
+    expect(validAtlas(data, 'props')).toBe(true);
+    expect(Object.keys(data.assets).sort()).toEqual(HARDSCAPE.map(d => d.id).sort());
+    let total = 0;
+    for (const def of HARDSCAPE) {
+      const count = def.kind === 'rock' ? 4 : 3;
+      expect(Object.keys(data.assets[def.id])).toHaveLength(count * 3);
+      const sizes = def.sizes.length === 3 ? def.sizes : [{ w:Math.round(def.sizes[0].w * .6), h:Math.round(def.sizes[0].h * .6) }, ...def.sizes];
+      for (let shape = 0; shape < count; shape++) for (let size = 0; size < 3; size++) {
+        const key = `${['small', 'medium', 'large'][size]}-${shape}`;
+        const frames = data.assets[def.id][key];
+        expect(frames, `${def.id}/${key}`).toHaveLength(1);
+        const f = frames[0]; total++;
+        expect([f.w, f.h]).toEqual([sizes[size].w + 6, sizes[size].h + 6]);
+        expect(f.cx).toBe(Math.floor(f.w / 2));
+        expect(f.cy).toBeGreaterThan(f.h / 2);
+        expect(f.cy).toBeLessThan(f.h - 1);
+      }
+    }
+    expect(total).toBe(111);
+  });
+  it('mappe les index existants sans inventer de taille de gameplay', () => {
+    expect(hardscapeVariant('dragon', 0, 0)).toBe('small-0');
+    expect(hardscapeVariant('dragon', 2, 7)).toBe('large-3');
+    expect(hardscapeVariant('slate', 0, 0)).toBe('medium-0');
+    expect(hardscapeVariant('dryrock', 1, 0)).toBe('large-0');
+    expect(hardscapeVariant('mangrove', 0, 4)).toBe('medium-1');
+    expect(hardscapeVariant('driftwood', 1, -1)).toBe('large-2');
+    expect(hardscapeVariant('unknown', 0, 0)).toBeUndefined();
+  });
+  it('les grandes formes ont des silhouettes distinctes et un contact au sol opaque', async () => {
+    const atlas = read('props');
+    const { data: pixels, info } = await sharp(resolve(dir, 'props.png')).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+    for (const def of HARDSCAPE) {
+      const count = def.kind === 'rock' ? 4 : 3;
+      const masks = [];
+      for (let shape = 0; shape < count; shape++) {
+        const f = atlas.assets[def.id][`large-${shape}`][0];
+        const mask = Buffer.alloc(f.w * f.h);
+        for (let y = 0; y < f.h; y++) for (let x = 0; x < f.w; x++) mask[y * f.w + x] = pixels[((f.y + y) * info.width + f.x + x) * 4 + 3];
+        expect(mask.subarray(f.cy * f.w, (f.cy + 1) * f.w).some(a => a === 255)).toBe(true);
+        expect(mask.subarray((f.cy + 1) * f.w).every(a => a === 0)).toBe(true);
+        masks.push(mask.toString('base64'));
+      }
+      expect(new Set(masks).size, def.id).toBe(count);
+    }
+  });
+});
 
 describe('Atlas livrés — couverture des définitions et format', () => {
   for (const category of SHIPPED_ATLASES) {
@@ -36,27 +94,30 @@ describe('Atlas livrés — couverture des définitions et format', () => {
     }
   });
   it('PNG-8, couleurs exactes de la palette commune, alpha binaire, <=24 couleurs et padding intact', async () => {
-    const data = read('fish');
-    const png = readFileSync(resolve(dir, 'fish.png'));
-    expect(png[24]).toBe(8); expect(png[25]).toBe(3);
-    const { data: pixels, info } = await sharp(png).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
-    expect([info.width, info.height]).toEqual([data.width, data.height]);
-    const palette = JSON.parse(readFileSync('tools/assets/palette.json', 'utf8')).colors as string[];
-    expect(data.palette).toEqual(palette); expect(palette.length).toBe(48);
-    const master = new Set(palette.map(c => c.toLowerCase()));
-    const allRects = Object.values(data.assets).flatMap(v => Object.values(v).flat());
-    for (const f of allRects) {
-      const colors = new Set<string>(); let opaque = 0;
-      for (let y = f.y - 1; y <= f.y + f.h; y++) for (let x = f.x - 1; x <= f.x + f.w; x++) {
-        const i = (y * info.width + x) * 4;
-        expect([0, 255]).toContain(pixels[i + 3]);
-        if (x < f.x || y < f.y || x === f.x + f.w || y === f.y + f.h) { expect(pixels[i + 3]).toBe(0); continue; }
-        if (pixels[i + 3]) {
-          const color = '#' + [...pixels.subarray(i, i + 3)].map(c => c.toString(16).padStart(2, '0')).join('');
-          colors.add(color); expect(master.has(color), color).toBe(true); opaque++;
+    for (const category of SHIPPED_ATLASES) {
+      const data = read(category);
+      const png = readFileSync(resolve(dir, category + '.png'));
+      expect(png[24]).toBe(8); expect(png[25]).toBe(3);
+      const { data: pixels, info } = await sharp(png).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+      expect([info.width, info.height]).toEqual([data.width, data.height]);
+      const palette = JSON.parse(readFileSync('tools/assets/palette.json', 'utf8')).colors as string[];
+      // Older atlas palettes may be a prefix after an append-only extension.
+      expect(data.palette).toEqual(palette.slice(0, data.palette.length)); expect(palette.length).toBe(64);
+      const master = new Set(palette.map(c => c.toLowerCase()));
+      const allRects = Object.values(data.assets).flatMap(v => Object.values(v).flat());
+      for (const f of allRects) {
+        const colors = new Set<string>(); let opaque = 0;
+        for (let y = f.y - 1; y <= f.y + f.h; y++) for (let x = f.x - 1; x <= f.x + f.w; x++) {
+          const i = (y * info.width + x) * 4;
+          expect([0, 255]).toContain(pixels[i + 3]);
+          if (x < f.x || y < f.y || x === f.x + f.w || y === f.y + f.h) { expect(pixels[i + 3]).toBe(0); continue; }
+          if (pixels[i + 3]) {
+            const color = '#' + [...pixels.subarray(i, i + 3)].map(c => c.toString(16).padStart(2, '0')).join('');
+            colors.add(color); expect(master.has(color), color).toBe(true); opaque++;
+          }
         }
+        expect(colors.size).toBeLessThanOrEqual(24); expect(opaque).toBeGreaterThan(0);
       }
-      expect(colors.size).toBeLessThanOrEqual(24); expect(opaque).toBeGreaterThan(0);
     }
   });
   it('les poses animent réellement la silhouette et le calque ich reste sur le poisson', async () => {
@@ -76,9 +137,9 @@ describe('Atlas livrés — couverture des définitions et format', () => {
       });
     }
   });
-  it('la totalité des sprites livrés reste sous 1,5 Mo', () => {
+  it('la totalité des sprites livrés reste sous 2 Mo', () => {
     const bytes = readdirSync(dir).filter(f => /\.(png|json)$/.test(f)).reduce((sum, f) => sum + statSync(resolve(dir, f)).size, 0);
-    expect(bytes).toBeLessThanOrEqual(1.5 * 1024 * 1024);
+    expect(bytes).toBeLessThan(2_000_000);
   });
 });
 
@@ -100,19 +161,41 @@ describe('Chargement et secours procédural', () => {
   });
   it('attend l’image, charge une seule fois et boucle les poses positives ou négatives', async () => {
     const data = read('fish');
-    const fetch = vi.fn().mockResolvedValue({ ok:true, json:async () => data });
+    const fetch = vi.fn().mockImplementation(async (url: string) => {
+      const category = url.split('/').pop()!.replace('.json', '');
+      return { ok:true, json:async () => read(category) };
+    });
     vi.stubGlobal('fetch', fetch);
     vi.stubGlobal('Image', class {
-      naturalWidth = data.width; naturalHeight = data.height;
+      naturalWidth = 0; naturalHeight = 0;
       onload?: () => void;
-      set src(_url: string) { queueMicrotask(() => this.onload?.()); }
+      set src(url: string) {
+        const category = url.split('/').pop()!.replace('.png', '');
+        const d = read(category); this.naturalWidth = d.width; this.naturalHeight = d.height;
+        queueMicrotask(() => this.onload?.());
+      }
     });
     const atlas = await import('./atlas');
     await Promise.all([atlas.preloadAtlases(), atlas.preloadAtlases()]);
-    expect(fetch).toHaveBeenCalledTimes(1);
+    expect(fetch).toHaveBeenCalledTimes(SHIPPED_ATLASES.length);
     expect(atlas.getFrame('fish', 'neon', 'default', 7)?.x).toBe(data.assets.neon.default[1].x);
     expect(atlas.getFrame('fish', 'neon', 'default', -1)?.x).toBe(data.assets.neon.default[5].x);
     expect(atlas.getFrame('fish', 'missing')).toBeUndefined();
     expect(atlas.getFrame('fish', 'guppy', 'default')).toBeUndefined();
+    const { getHardscapeFrame, drawHardscapeAtlas } = await import('./atlas-props');
+    expect(getHardscapeFrame('slate', 0, 0)?.w).toBe(read('props').assets.slate['medium-0'][0].w);
+    const ctx = {
+      getTransform: () => ({ a:.25, b:0, c:0, d:.25, e:5, f:7 }),
+      save:vi.fn(), restore:vi.fn(), setTransform:vi.fn(), scale:vi.fn(), drawImage:vi.fn(),
+      imageSmoothingEnabled:true,
+    };
+    expect(drawHardscapeAtlas(ctx as unknown as CanvasRenderingContext2D, 'dragon', 1, 0, 100, 40, 6, true)).toBe(true);
+    expect(ctx.setTransform).toHaveBeenCalledWith(1, 0, 0, 1, 30, 17);
+    expect(ctx.scale).toHaveBeenCalledWith(-2, 2);
+    expect(ctx.restore).toHaveBeenCalledTimes(1);
+    expect(ctx.imageSmoothingEnabled).toBe(false);
+    ctx.save.mockClear();
+    expect(drawHardscapeAtlas(ctx as unknown as CanvasRenderingContext2D, 'missing', 0, 0, 0, 0, 1)).toBe(false);
+    expect(ctx.save).not.toHaveBeenCalled();
   });
 });

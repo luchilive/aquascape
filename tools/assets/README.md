@@ -1,8 +1,15 @@
-# Assets Aquascape — checkpoint poissons
+# Assets Aquascape — poissons et lot A (roches / bois)
 
-Ce premier lot s’arrête aux poissons pour permettre la validation de la planche
-avant de produire les roches, plantes, équipements et décors. Aucun sprite de ces
-catégories suivantes n’est remplacé à ce stade.
+Le pipeline livre les poissons intégrés et le lot A : 7 roches, 3 bois, 111
+sprites. Le lot A s’arrête à sa planche de validation, avant les plantes. Les
+modèles sont 100 % originaux : maillages, cavités, veines, strates et branches
+sont construits par les scripts ; aucune image, texture ou ressource tierce
+n’est utilisée. Les SVG des scripts ne servent qu’aux légendes des planches.
+
+Le lot A a été développé depuis main 17389a6 et livré rebasé sur main a169f9d.
+Le moteur du jeu et la simulation ne sont
+pas modifiés : les assets sont visibles dans la galerie ; leur branchement dans
+le bac est délégué à Claude Code selon les instructions en fin de ce document.
 
 ## Régénérer
 
@@ -29,8 +36,9 @@ npm run dev -- --port 5173
 # Ouvrir http://localhost:5173/?assets
 ```
 
-Le script lance `blender -b -t 4 -P tools/assets/render_fish.py -- ...`, puis
-réduit les rendus RGBA ×4 avec Sharp en nearest-neighbour. Le moteur Eevee exige
+Le script pilote `build-fish.mjs` puis `build-props.mjs`, qui lancent Blender
+avec `blender -b -t 4 -P tools/assets/render_fish.py` ou `render_props.py`, puis
+réduisent les rendus RGBA ×4 avec Sharp en nearest-neighbour. Le moteur Eevee exige
 un contexte graphique utilisable même en mode headless ; sur un serveur Linux,
 prévoir un pilote EGL/logiciel ou Xvfb. Les résultats peuvent varier d’un pixel
 entre versions de Blender/pilotes : utiliser la même version pour les comparaisons.
@@ -38,14 +46,22 @@ entre versions de Blender/pilotes : utiliser la même version pour les comparais
 ```sh
 # Aperçu limité : n’écrase jamais l’atlas livré complet.
 npm run assets -- --only=neon,angel,clown,bluetang
+# Lot A seul / aperçu limité de roches (ne remplace pas l’atlas livré) :
+npm run assets -- --category=props
+npm run assets -- --category=props --only=dragon,seiryu,mangrove
+# Poissons seuls : npm run assets -- --category=fish
 # Réassembler les rendus existants sans relancer Blender :
 npm run assets -- --pack-only
 ```
 
-Fichiers livrés : `public/assets/sprites/fish.png` et `fish.json`.
+Fichiers livrés : `public/assets/sprites/{fish,props}.{png,json}`. Un atlas par
+catégorie. La commande par défaut reconstruit les deux catégories ; le budget
+global inclut tous les PNG et JSON et reste strictement inférieur à 2 000 000 octets.
 Fichiers intermédiaires ignorés par Git : `.asset-build/fish/` (rendus, manifest,
 modèles `.blend` éditables avec animation des nageoires), `.asset-build/qa/`
-(`fish-contact.png`, `fish-poses.png`). Les modèles se reconstruisent entièrement
+(`fish-contact.png`, `fish-poses.png`, `props-all.png`, `props-water.png`,
+`props-light.png`). `.asset-build/props/` contient les 37 modèles `.blend` et
+les 111 rendus du lot A. Les modèles se reconstruisent entièrement
 à partir du script ; les fichiers `.blend` ne sont pas requis à l’exécution.
 
 ## Modélisation et pixels
@@ -58,8 +74,10 @@ modèles `.blend` éditables avec animation des nageoires), `.asset-build/qa/`
 - Six poses de nage avec queue et pectorales mobiles ; cadrage identique entre
   poses. La pose morte retourne verticalement le rendu 3D autour de son ancrage.
   Le calque ich ajoute des points blancs déterministes, limités à la silhouette.
-- `palette.json` contient 48 couleurs opaques. L’index PNG 0 est transparent ;
-  les indices 1–48 correspondent aux couleurs du fichier dans l’ordre. Le noir
+- `palette.json` contient 64 couleurs opaques, dont les 48 couleurs initiales
+  conservées dans le même ordre. Les 16 ajouts sont des gris, ocres, bruns et
+  roses corallines désaturés. L’index PNG 0 est transparent ;
+  les indices 1–64 correspondent aux couleurs du fichier dans l’ordre. Le noir
   de contour possède donc sa propre entrée opaque, distincte de la transparence.
 - Chaque poisson est quantifié vers un sous-ensemble déclaré de 24 couleurs au
   maximum, sans dithering, avec alpha 0 ou 255. Le contour externe est une
@@ -68,7 +86,7 @@ modèles `.blend` éditables avec animation des nageoires), `.asset-build/qa/`
   palette que les encodeurs à palette automatique réordonnent parfois.
 - Packing déterministe en étagères, marges transparentes de 1 pixel sur chaque
   côté, dimensions puissance de deux ≤2048. La largeur des cadres est celle du
-  brief, contour inclus. L’atlas final et tous ses JSON sont contrôlés sous 1,5 Mo.
+  brief, contour inclus. Tous les atlas et JSON sont contrôlés ensemble sous 2 Mo.
 
 ## Contrat de l’atlas
 
@@ -108,3 +126,84 @@ le nombre de poses, les deux sexes, les palettes, les PNG-8, les pixels d’alph
 les marges, le mouvement réel, les calques ich et les pannes de chargement.
 Les définitions HARDSCAPE, PLANTS et EQUIPMENT sont déjà reliées à ce contrôle :
 ajouter leur catégorie à `SHIPPED_ATLASES` lors de la livraison correspondante.
+La catégorie `props` y figure après revue des trois planches indexées. La galerie
+existante parcourt cette liste et affiche automatiquement toutes les variantes
+du lot A ; aucun changement de son fichier hors périmètre n’est nécessaire.
+
+
+## Lot A — contrat des tailles et variantes
+
+Les 10 identifiants sont exactement ceux de `HARDSCAPE`. Les roches ont quatre
+formes (0–3), les bois trois (0–2). Chaque forme est fournie en `small`, `medium`,
+`large` ; les clés sont `small-0`, `medium-0`, `large-0`, etc. Chaque liste contient
+une image statique. Les dimensions du cadre sont `w_cm + 6`, `h_cm + 6` : une
+marge de 3 pixels permet le contour sans rogner la silhouette. L’échelle de
+référence du modèle est d’environ un pixel par centimètre.
+
+| Identifiants | Tailles de gameplay conservées | Petite taille graphique ajoutée |
+| --- | --- | --- |
+| dragon, limestone, seiryu, lava, liverock, mopani | small, medium, large dans l’ordre du code | aucune |
+| slate, dryrock, mangrove, driftwood | index 0 → medium, index 1 → large | 60 % des dimensions de l’index 0, arrondies au cm |
+
+Le calcul est dérivé de `src/data/materials.ts` à chaque génération, sans modifier
+ce fichier ni créer un choix de taille dans le jeu. Le pied `(cx,cy)` est le
+centre horizontal du cadre, sur la dernière ligne opaque de la silhouette
+indexée. Le miroir reste une opération de rendu ; aucune copie miroir n’est
+stockée. Le helper `hardscapeVariant` conserve les dimensions des index existants
+et sélectionne `seed modulo 4` (roche) ou `seed modulo 3` (bois).
+
+La vue est orthographique avec légère plongée pour révéler les surfaces. Source
+chaude en haut à gauche, remplissage froid doux ; shader cel à quatre niveaux.
+Les creux sont creusés par booléens 3D, les veines seiryu sont projetées par
+raycast sur le maillage, les ardoises sont des plaques épaisses superposées,
+les incrustations roses sont des volumes continus et les bois des tubes effilés.
+Le cadre reste constant pour une taille, quelle que soit sa forme.
+
+Les PNG passent tous par le même `pixels.mjs` que les poissons : réduction ×4
+par nearest-neighbour, seuil alpha, palette indexée stable, contour de 1 pixel,
+padding de 1 pixel par côté. Le quantificateur reste limité à 24 couleurs par
+cadre, même après extension de la palette. Les poissons gardent leurs couleurs :
+seuls les slots inutilisés de la palette et leur déclaration s’allongent.
+
+### Vérification et limites artistiques
+
+Les planches damier, eau profonde (#0a3a52) et eau claire (#1a6f8a) ont été revues.
+Les silhouettes trop proches du premier essai ont été corrigées. Les plus petites
+pierres dragon et laves perdent une partie des cavités, conséquence de l’échelle
+16–20 pixels ; les formes moyennes et grandes les montrent mieux. L’ardoise et
+la lave restent sombres, avec leur contour plus discret sur le fond profond.
+Les variantes de bois flotté sont volontairement proches : trois branches
+horizontales polies, aux courbes différentes. La validation utilisateur précède
+le démarrage du lot B.
+
+### Intégration moteur à effectuer par Claude Code
+
+Ce patch ne modifie aucun fichier de gameplay, `props.ts`, `fishsprite.ts` ou
+`view.ts`. Le chargement, la galerie et le précache générique fonctionnent avec
+`props.png/json`, mais le bac conserve pour l’instant son rendu procédural.
+
+`src/render/atlas-props.ts` fournit :
+
+- `hardscapeVariant(id, sizeIndex, seed)` : clé stable et dimensions existantes ;
+- `getHardscapeFrame(id, sizeIndex, seed)` : cadre ou `undefined` pour repli ;
+- `drawHardscapeAtlas(ctx, id, sizeIndex, seed, x, y, pixelsPerCm, flip)` : dessin
+  au pied, pixels entiers, miroir et conservation de l’alpha du contexte. Retourne
+  `false` sans changer le contexte quand aucun atlas n’est disponible.
+
+Dans `TankView.drawItems` (`src/render/view.ts`, bloc roches / bois), conserver
+l’ombre, l’overlay d’algues, les hitboxes et la sélection. Importer
+`drawHardscapeAtlas`, puis appeler à la place du bloc `drawImage` actuel :
+
+```ts
+const drawn = drawHardscapeAtlas(c, it.def, it.size, it.seed, sx, sy, ppc, it.flip);
+if (!drawn) {
+  // Bloc procédural actuel : hardSprite(...) puis son drawImage inchangé.
+}
+```
+
+Déplacer le calcul `hardSprite(...)` dans ce repli, pour ne pas générer une
+texture procédurale quand le cadre existe. Ne pas étirer un cadre d’atlas via
+le rectangle destination actuel : ce redimensionnement fractionnaire annulerait
+les pixels carrés et l’ancrage. Le helper applique directement la transformation
+du canvas basse résolution et arrondit l’échelle à un entier. Aucun changement
+n’est nécessaire dans `fishsprite.ts` ou les données de placement.
