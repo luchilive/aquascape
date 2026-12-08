@@ -1,10 +1,14 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import { simulate, newGame, installSubstrate, addEquipment, fillTank, dose } from './game';
 import { setTimeScale } from '../core/types';
 import { buildShowTank, simulateWithCare } from './preset';
 import type { Game, Tank } from '../core/types';
 
 const DAY = 86400;
+// Graine fixe : les pannes d'équipement et les maladies sont aléatoires ; sans graine un test pourrait échouer une fois sur N.
+const realRandom = Math.random;
+beforeEach(() => { let x = 20261208; Math.random = () => (x = (x * 1664525 + 1013904223) >>> 0) / 4294967296; });
+afterEach(() => { Math.random = realRandom; });
 /** Valeurs finies et physiquement possibles, sinon renvoie la liste des anomalies. */
 function anomalies(g: Game): string[] {
   const bad: string[] = [];
