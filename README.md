@@ -18,3 +18,5 @@ Documentation : [docs/DESIGN.md](docs/DESIGN.md) (décisions, mécaniques, syst�
 ## Mode fond d'écran
 `/?wallpaper=1` (eau douce) ou `/?wallpaper=salt` (récif) : aquarium mature déjà peuplé, entretenu automatiquement (pilote auto : nourrissage, changements d'eau, réparations, rempoissonnement), interface masquée, caméra qui dérive, 30 fps, écran maintenu allumé. Sauvegarde séparée (`aquascape.wall.v1`).
 Touches : `F` ou double-clic = plein écran, `C` = horloge. Options : `&fps=60`, `&px=4` (taille du pixel d'art), `&zoom=1.3`, `&clock=1`.
+
+**Bascule Jeu / Fond d'écran** : Réglages › Mode d'affichage, ou le petit logo au bord droit de l'écran de jeu. En fond d'écran, le logo réapparaît au mouvement de souris (ou touche `G`) pour revenir au jeu. Options : pilote automatique (nourrit, change l'eau, répare), horloge, 30/60 images/s.

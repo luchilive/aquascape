@@ -151,3 +151,10 @@ h3{font-size:13.5px!important}
 .wall .exit,.wall .guide,.wall .fishcard{display:none!important}
 .wall.idle,.wall.idle *{cursor:none!important}
 .wallclock{position:fixed;left:3vmin;bottom:2.5vmin;z-index:5;font-size:5.5vmin;letter-spacing:.08em;color:rgba(220,250,255,.78);text-shadow:0 3px 0 rgba(0,20,35,.8);pointer-events:none}
+
+.modebtn{position:absolute;right:0;top:46%;width:46px;height:46px;padding:4px;border-radius:3px 0 0 3px!important;background:#06223a!important;border:2px solid #0d5a78!important;border-right:0!important;box-shadow:0 3px 0 #010a12;transition:opacity .5s,transform .2s;opacity:.88}
+.modebtn img{width:100%;height:100%;object-fit:contain;image-rendering:pixelated;display:block}
+.modebtn:active{transform:translateX(3px)}
+.contemplate:not(.wall) .modebtn{display:none}
+.wall .modebtn{opacity:0;pointer-events:none}
+.wall:not(.idle) .modebtn{opacity:.9;pointer-events:auto}

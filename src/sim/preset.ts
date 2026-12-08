@@ -37,8 +37,8 @@ export function buildShowTank(water: WaterType): Game {
 }
 
 /** Entretien automatique : le bac reste beau et vivant sans intervention. */
-export function autopilot(g: Game) {
-  g.money = Math.max(g.money, 1e6);
+export function autopilot(g: Game, free = true) {
+  if (free) g.money = Math.max(g.money, 1e6); // bac de démonstration : budget illimité ; sinon l'entretien coûte de l'argent comme en jeu
   g.inv.conditioner = 999; g.inv.flakes = Math.max(g.inv.flakes ?? 0, 500); g.inv.micro = Math.max(g.inv.micro ?? 0, 300);
   for (const t of g.tanks) {
     if (!t.filled) continue;

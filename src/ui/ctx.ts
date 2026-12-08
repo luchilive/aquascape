@@ -12,6 +12,8 @@ export interface App {
   openFish(id: number): void;
   persist(): void;
   newGame(): void;
+  setWall(on: boolean): void;   // bascule Jeu <-> Fond d'écran
+  isWall(): boolean;
 }
 export const app = {} as App;
 export function say(r: Res): boolean { toast(r.msg, r.ok ? 'good' : 'bad'); app.refresh(); app.persist(); return r.ok; }

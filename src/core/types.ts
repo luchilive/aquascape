@@ -119,7 +119,7 @@ export interface Game {
   ach: string[];                 // succès
   seen: string[];                // fiches découvertes
   learned: Record<string, number>;
-  settings: { sound: boolean; volume: number; pedagogic: boolean; quality: 'auto' | 'high' | 'low'; tutorial: boolean };
+  settings: { sound: boolean; volume: number; pedagogic: boolean; quality: 'auto' | 'high' | 'low'; tutorial: boolean; wallAuto?: boolean; wallClock?: boolean; wallFps?: number };
   stock: { saltL: number; saltReady: number; saltSal: number };  // eau de mer préparée
   log: LogEntry[];
   nid: number;

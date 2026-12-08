@@ -54,6 +54,7 @@ const stopSplash = splashFx();
 const qp = new URLSearchParams(location.search);
 const WALL = qp.has('wallpaper');
 if (WALL) useSaveKey('aquascape.wall.v1');
+let wallOn = WALL;
 let saved = load();
 const go = $<HTMLButtonElement>('splash-go'); const hint = $('splash-hint');
 setTimeout(() => { go.disabled = false; hint.textContent = saved ? 'Votre aquarium vous attend' : 'Touchez pour commencer'; }, 2200);
@@ -105,6 +106,7 @@ function buildHud() {
   hud.append(h('div', { class: 'dock' }, mk('feed', 'Nourrir', 'feed', () => app.setMode(view.mode === 'feed' ? 'view' : 'feed')), mk('edit', 'Aménager', 'build', () => app.setMode(view.mode === 'edit' ? 'view' : 'edit')),
     mk('care', 'Entretien', 'care', openCare), mk('water', 'Eau', 'water', openWater), mk('shop', 'Boutique', 'shop', () => openShop()), mk('more', 'Plus', 'more', openMore)));
   hud.append(h('button', { class: 'exit btn sec sm', onClick: exitContemplation }, 'Quitter'));
+  hud.append(h('button', { class: 'modebtn', title: wallOn ? 'Revenir au jeu (G)' : 'Passer en mode fond d’écran', 'aria-label': 'Changer de mode', onClick: () => (wallOn ? exitWall() : enterWall()) }, h('img', { src: '/icons/logo-icon.webp', alt: '' })));
 }
 function exitContemplation() { document.body.classList.remove('contemplate'); view.contemplation = false; view.reset(app.tank()); }
 
@@ -222,12 +224,13 @@ function begin(g: typeof app.g) {
   addEventListener('resize', fit); addEventListener('orientationchange', () => setTimeout(fit, 250));
   view.topInset = 64; view.bottomInset = 110; view.resize(); view.reset(app.tank());
   audio.enabled = g.settings.sound; if (g.settings.sound) audio.start(); audio.setVolume(g.settings.volume);
-  catchUp(); if (WALL) autopilot(g); app.refresh(); renderCtx(); updateGuide();
-  if (WALL) wallpaperSetup(g);
+  catchUp(); if (wallOn) autopilot(g, WALL); app.refresh(); renderCtx(); updateGuide();
+  wallpaperInit(g); if (WALL) enterWall();
   if (!WALL && !g.seen.includes('welcome')) { g.seen.push('welcome'); setTimeout(openGuide, 900); }
   let last = performance.now(), acc = 0, slow = 0, autosave = 0, progress = 0;
-  const capMs = WALL ? 1000 / (Number(qp.get('fps')) || 30) : 0;
+  const capFor = () => (wallOn ? 1000 / (Number(qp.get('fps')) || g.settings.wallFps || 30) : 0);
   const loop = (now: number) => {
+    const capMs = capFor();
     if (capMs && now - last < capMs - 2) { requestAnimationFrame(loop); return; }
     const dt = Math.min(0.1, (now - last) / 1000); last = now;
     const t = app.tank(); const env = envAt(Date.now(), true);
@@ -259,22 +262,41 @@ function begin(g: typeof app.g) {
   void toast;
 }
 
-// ───────────────────────── Mode fond d'écran
-function wallpaperSetup(g: typeof app.g) {
-  document.body.classList.add('contemplate', 'wall'); view.contemplation = true;
-  const px = Number(qp.get('px')); if (px >= 2 && px <= 8) { view.pixelOverride = px; view.resize(); }
-  const zoomIn = () => { const t = app.tank(); view.reset(t); view.zoom = Math.min(view.limits(t).max, view.zoom * Number(qp.get('zoom') || 1.3)); view.clampCam(t); };
-  zoomIn(); addEventListener('resize', () => setTimeout(zoomIn, 60));
-  setInterval(() => autopilot(g), 10_000);
-  // curseur masqué après inactivité, plein écran (F ou double-clic), horloge (C)
-  let idle = 0; const wake = () => { document.body.classList.remove('idle'); clearTimeout(idle); idle = window.setTimeout(() => document.body.classList.add('idle'), 3000); };
-  addEventListener('mousemove', wake); wake();
+// ───────────────────────── Mode fond d'écran (bascule Jeu <-> Fond d'écran)
+let wallClockEl: HTMLElement | null = null; let zoomIn = () => {};
+function wallpaperInit(g: typeof app.g) {
+  zoomIn = () => { const t = app.tank(); view.reset(t); view.zoom = Math.min(view.limits(t).max, view.zoom * Number(qp.get('zoom') || 1.3)); view.clampCam(t); };
+  addEventListener('resize', () => { if (wallOn) setTimeout(zoomIn, 60); });
+  setInterval(() => { if (wallOn && (WALL || g.settings.wallAuto !== false)) autopilot(g, WALL); }, 10_000);
+  // curseur et bouton de retour masqués après inactivité
+  let idle = 0; const wake = () => { document.body.classList.remove('idle'); clearTimeout(idle); if (wallOn) idle = window.setTimeout(() => document.body.classList.add('idle'), 3000); };
+  addEventListener('mousemove', wake); addEventListener('pointerdown', wake);
   const fs = () => { if (document.fullscreenElement) void document.exitFullscreen(); else void document.documentElement.requestFullscreen?.().catch(() => {}); };
-  addEventListener('dblclick', fs);
-  const clock = h('div', { class: 'wallclock' }); document.body.append(clock);
-  const tick = () => { clock.textContent = new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }); };
-  tick(); setInterval(tick, 10_000); clock.style.display = qp.get('clock') === '1' ? 'block' : 'none';
-  addEventListener('keydown', (e) => { if (e.key === 'f' || e.key === 'F') fs(); if (e.key === 'c' || e.key === 'C') clock.style.display = clock.style.display === 'none' ? 'block' : 'none'; });
+  addEventListener('dblclick', () => { if (wallOn) fs(); });
+  wallClockEl = h('div', { class: 'wallclock', style: { display: 'none' } }); document.body.append(wallClockEl);
+  const tick = () => { wallClockEl!.textContent = new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }); };
+  tick(); setInterval(tick, 10_000);
+  addEventListener('keydown', (e) => {
+    if (!wallOn) return;
+    if (e.key === 'f' || e.key === 'F') fs();
+    if (e.key === 'c' || e.key === 'C') { g.settings.wallClock = !(g.settings.wallClock ?? qp.get('clock') === '1'); applyClock(); }
+    if (e.key === 'g' || e.key === 'G') exitWall();
+  });
   const lock = async () => { try { await (navigator as unknown as { wakeLock?: { request: (t: string) => Promise<unknown> } }).wakeLock?.request('screen'); } catch { /* indisponible */ } };
-  void lock(); document.addEventListener('visibilitychange', () => { if (!document.hidden) void lock(); });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && wallOn) void lock(); });
+  (window as unknown as { __lockWake: () => void }).__lockWake = () => { void lock(); };
+  app.setWall = (on) => (on ? enterWall() : exitWall()); app.isWall = () => wallOn;
+}
+function applyClock() { if (wallClockEl) wallClockEl.style.display = wallOn && (app.g.settings.wallClock ?? qp.get('clock') === '1') ? 'block' : 'none'; }
+function enterWall() {
+  wallOn = true; closeSheet(); app.setMode('view'); cardEl?.remove(); cardEl = null; guideEl?.remove(); guideEl = null;
+  document.body.classList.add('contemplate', 'wall'); view.contemplation = true;
+  const px = Number(qp.get('px')); if (px >= 2 && px <= 8) view.pixelOverride = px; view.resize();
+  zoomIn(); applyClock(); if (WALL || app.g.settings.wallAuto !== false) autopilot(app.g, WALL); app.refresh();
+  (window as unknown as { __lockWake?: () => void }).__lockWake?.();
+  document.body.classList.remove('idle'); setTimeout(() => document.body.classList.add('idle'), 3500);
+}
+function exitWall() {
+  wallOn = false; document.body.classList.remove('contemplate', 'wall', 'idle'); view.contemplation = false; view.pixelOverride = 0; view.resize();
+  if (document.fullscreenElement) void document.exitFullscreen(); view.reset(app.tank()); applyClock(); app.refresh(); renderCtx(); updateGuide();
 }
