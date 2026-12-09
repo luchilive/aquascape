@@ -13,7 +13,7 @@ export interface Jet { x: number; y: number; ang: number; q: number; v0: number 
 function jetsOf(t: Tank, D: Derived, water: number): Jet[] {
   const out: Jet[] = [];
   for (const { item, def, st } of D.eq) {
-    if (!st.on || st.broken === 'dead') continue;
+    if (!st.on || st.broken === 'dead' || (t.outage ?? 0) > 0) continue;
     const k = (1 - 0.65 * st.clog) * (1 - 0.15 * st.wear);
     if (def.kind === 'filter') {
       const q = (def.flow ?? 0) * k * (def.id === 'sump' ? 1 : 1);
@@ -72,7 +72,7 @@ export function computeFlow(t: Tank, D: Derived): FlowField {
   // agitation de surface (échanges gazeux)
   let agit = 0;
   for (const J of jets) { if (J.y > Math.max(8, D.innerH - 16)) agit += J.q / Math.max(60, t.water.L) * 0.06; else agit += J.q / Math.max(60, t.water.L) * 0.012; }
-  for (const e of D.eq) if (e.st.on && e.st.broken !== 'dead' && e.def.kind === 'skimmer') agit += 0.25;
+  for (const e of D.eq) if (e.st.on && e.st.broken !== 'dead' && (t.outage ?? 0) <= 0 && e.def.kind === 'skimmer') agit += 0.25;
   return { vx, vy, sp, turnover: flowL / Math.max(1, t.water.L + D.sump), avg: tot / Math.max(1, n), stagnant: stag / Math.max(1, n), agitation: clamp(agit, 0, 1.6), jets, flowL };
 }
 export function flowAt(F: FlowField, innerL: number, innerH: number, x: number, y: number): { vx: number; vy: number; sp: number } {

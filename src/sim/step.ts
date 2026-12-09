@@ -36,7 +36,7 @@ export function lampLevel(on: number, off: number, hour: number): number {
 export function lamps(t: Tank, hour: number): Lamp[] {
   const out: Lamp[] = [];
   for (const { item, def, st } of derive(t).eq) {
-    if (def.kind !== 'light' || !st.on || st.broken === 'dead') continue;
+    if (def.kind !== 'light' || !st.on || st.broken === 'dead' || (t.outage ?? 0) > 0) continue;
     const lvl = lampLevel(st.on_h ?? 8, st.off_h ?? 20, hour) * (st.power ?? 1) * (1 - 0.25 * st.wear);
     out.push({ cx: item.x, half: (def.len ?? 100) / 2, par: def.par ?? 50, level: lvl });
   }
@@ -73,13 +73,22 @@ export function stepTank(g: Game, t: Tank, dt: number, env: Env): void {
   const Lamps = lamps(t, env.hour);
   const agit = D.flow.agitation;
 
+  // ───────── Coupure de courant : rare, dure de 1 à ~10 h ; sans onduleur, tout le matériel s'arrête
+  const wasOut = (t.outage ?? 0) > 0;
+  if (wasOut) t.outage = Math.max(0, (t.outage ?? 0) - hp);
+  else if (Math.random() < 1 - Math.exp(-hp / (24 * 50))) {
+    t.outage = Math.min(14, 1 + Math.pow(Math.random(), 2.2) * 12);
+    logTo(g, 'warn', `Coupure de courant dans ${t.name} : filtration, chauffage et éclairage à l'arrêt (≈ ${Math.round(t.outage)} h).`, t, env.now);
+  }
+  const blackout = (t.outage ?? 0) > 0;
+  if (blackout !== wasOut) { markDirty(t); if (wasOut) logTo(g, 'good', `Le courant est revenu dans ${t.name}.`, t, env.now); }
   // ───────── Équipements
   let heatW = 0, powerW = 0, filterFlow = 0, skim = 0, uvFlow = 0, co2mg = 0, atoWanted = false;
   const filters: { flow: number; st: typeof D.eq[0]['st']; def: typeof D.eq[0]['def'] }[] = [];
   const hasRO = D.eq.some((e) => e.def.kind === 'ro');
   for (const e of D.eq) {
     const { def, st } = e;
-    const running = st.on && st.broken !== 'dead';
+    const running = st.on && st.broken !== 'dead' && !blackout;
     if (running) {
       st.hours += hp; st.wear = Math.min(1, st.wear + hp / (def.mtbf * 0.5));
       if (!st.broken && def.mtbf < 1e8 && Math.random() < 1 - Math.exp(-2 * st.hours / (def.mtbf * def.mtbf) * hp)) {
@@ -145,7 +154,7 @@ export function stepTank(g: Game, t: Tank, dt: number, env: Env): void {
     w.sal *= f; w.alk *= f; w.ca *= f; w.mg *= f; w.no3 *= f; w.po4 *= f; w.tannin *= f; w.tan *= f; w.no2 *= f; // solutés non volatils conservés
   }
   if (atoWanted) {
-    for (const e of D.eq) if (e.def.kind === 'ato' && e.st.on && e.st.broken !== 'dead' && (e.st.stock ?? 0) > 0) {
+    for (const e of D.eq) if (e.def.kind === 'ato' && e.st.on && e.st.broken !== 'dead' && !blackout && (e.st.stock ?? 0) > 0) {
       const deficit = D.cap * 0.985 - w.L;
       if (deficit > 0.3) {
         const add = Math.min(deficit, e.st.stock!, 12);
@@ -408,7 +417,7 @@ export function feedAbstract(t: Tank, foodId: string, mg: number) {
 /** Capacité bactérienne théorique (mg N/h) d'un bac, avec ses filtres actuels. */
 export function bacteriaCapacity(t: Tank): number {
   const D = derive(t);
-  const running = D.eq.some((e) => e.def.kind === 'filter' && e.st.on && e.st.broken !== 'dead');
+  const running = (t.outage ?? 0) <= 0 && D.eq.some((e) => e.def.kind === 'filter' && e.st.on && e.st.broken !== 'dead');
   const SA = D.staticSA + (running ? D.filterSA : D.filterSA * 0.15);
   return SA * 20 + D.liveRock * 20 * 0.9;
 }

@@ -23,7 +23,7 @@ Méthode : lecture du code (`src/sim`, `src/data`, 2 873 lignes) et recherches c
 3. **Catalogue** : 16 espèces jouables (10 eau douce, 6 mer) et 11 plantes. Un catalogue de travail de 50 espèces existe mais n'est pas branché.
 4. **Données non vérifiées** : toutes les fiches sont « provisional » ; aucune n'est « verified ».
 5. **Maladies** : 3 seulement. Pas de oodinium d'eau douce, mycose, vessie natatoire, vers, brûlure à l'ammoniaque nommée, ni de contagion modélisée comme suit de proximité (elle passe par un pool de pathogènes).
-6. **Événements imprévus** : je n'ai trouvé ni coupure de courant, ni panne soudaine, ni événement aléatoire. L'usure existe mais pas de panne brutale.
+6. **Événements imprévus** : *correction* — des pannes aléatoires d'équipement existaient déjà (mort du matériel, chauffage bloqué en chauffe). Il manquait la coupure de courant générale : ajoutée le 9 déc. (voir §6).
 7. **Plantes** : pas de forme de croissance individuelle (étalement, stolons, reproduction végétative).
 8. **Génétique** : seulement une teinte héritée et des traits ; pas de lignées ni de variétés.
 9. **Pédagogie** : le tableau de bord signale les écarts, mais il n'explique pas les causes (« pourquoi mes nitrites montent »).
@@ -43,3 +43,7 @@ J'avais cité comme manquants les plantes selon la lumière et le CO₂, les mal
 Les 13 espèces à œufs pondent désormais : couple mature en bonne santé, eau dans la plage de l'espèce, nitrites et ammoniac bas, support/abri présent (selon l'espèce). Les œufs sont des pontes du bac (`Tank.clutches`) qui subissent la prédation des autres poissons (réduite par les abris), la moisissure si l'eau est dégradée, et la garde parentale pour les cichlidés, poissons-clowns et autres gardiens ; ils éclosent après une durée propre à l'espèce.
 Limites : valeurs (nombre d'œufs, durée d'éclosion, fréquence) indicatives et non sourcées ; 60 alevins affichés au maximum par ponte (limite de simulation) ; fréquence de ponte volontairement basse ; pas de soins aux alevins ni de nourriture spécifique ; pas d'incubation buccale distincte (Pseudochromis traité comme gardien) ; pas encore d'œufs visibles dans la 3D ; les 2 chirurgiens (`none`) ne se reproduisent pas, ce qui est réaliste en bac.
 Tests : 3 nouveaux (`src/sim/repro.test.ts`). Le test de déterminisme existant échoue environ 1 fois sur 4 (écart de 1e-9) : il dépend de l'heure réelle dans `buildShowTank`, indépendamment de ce changement.
+
+## 6. Suivi — coupures de courant et explication des causes (9 déc. 2026)
+- **Coupure de courant** : rare (environ une tous les 50 jours en moyenne), 1 à 14 h, tout le matériel s'arrête (filtration, chauffage, éclairage, pompes, ATO, distributeur), le courant et la température évoluent en conséquence, journal au début et à la fin. Pas d'onduleur dans le jeu. 2 tests (`src/sim/outage.test.ts`).
+- **Tableau de bord** : chaque alerte affiche maintenant une cause probable et un geste, déduits de l'état du bac (cycle non établi, filtre arrêté, matériel en panne, charge en poissons, nombre de plantes, chaleur, coupure en cours).

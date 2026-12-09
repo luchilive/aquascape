@@ -2,6 +2,7 @@
 // Lit uniquement l'état simulé (tank.water, tank.history, tank.fish) ; n'écrit rien.
 import type { Tank, HistPoint } from '../core/types';
 import { speciesById } from '../data/species';
+import { derive } from '../sim/tank';
 
 type Lvl = 'ok' | 'warn' | 'bad';
 interface Param {
@@ -34,6 +35,28 @@ function judge(p: Param, v: number, t: Tank): Lvl {
   return 'bad';
 }
 const COLOR: Record<Lvl, string> = { ok: '#9fbf7a', warn: '#e6b95e', bad: '#e58f6e' };
+/** Cause probable et geste à faire, déduits de l'état réel du bac (pas de texte générique). */
+function cause(id: Param['id'], v: number, t: Tank): string | null {
+  const D = derive(t), w = t.water, alive = t.fish.filter((x) => x.state !== 'dead');
+  const on = (k: string) => D.eq.some((e) => e.def.kind === k && e.st.on && e.st.broken !== 'dead');
+  const broken = D.eq.filter((e) => e.st.broken).map((e) => e.def.fr);
+  const out = (t.outage ?? 0) > 0, plants = D.plantItems.length, vol = Math.max(10, w.L);
+  const load = alive.reduce((s, x) => s + speciesById(x.sp).ma * x.len ** 3, 0) / vol;  // g de poisson par litre
+  const filt = on('filter') || on('sump');
+  if (out) return 'Cause : la coupure de courant en cours. À faire : attendre le retour du courant, ne pas nourrir.';
+  if (broken.length && (id === 'temp' || id === 'o2' || id === 'nh' || id === 'no2')) return `Cause probable : matériel en panne (${broken.join(', ')}). À faire : réparer ou remplacer.`;
+  switch (id) {
+    case 'temp': return v > 27.5 ? (on('chiller') ? 'Cause : chaleur ambiante plus forte que le refroidissement. À faire : baisser la consigne ou ventiler.' : 'Cause probable : éclairage et pièce chaude, aucun refroidisseur. À faire : réduire la durée d’éclairage ou ajouter un refroidisseur.') : (on('heater') ? 'Cause : chauffage trop faible pour ce volume ou consigne basse. À faire : relever la consigne ou ajouter un chauffage.' : 'Cause : aucun chauffage actif. À faire : installer ou allumer un chauffage.');
+    case 'nh': return !t.stats.cycled && !filt ? 'Cause : bac sans filtration ni bactéries installées. À faire : installer un filtre et laisser le cycle s’établir.' : !t.stats.cycled ? 'Cause : cycle de l’azote pas encore établi. À faire : patienter, ne pas surcharger, nourrir peu, tester souvent.' : load > 0.35 ? 'Cause probable : trop de poissons pour le volume. À faire : réduire la population et changer l’eau.' : 'Cause probable : nourriture non mangée ou poisson mort. À faire : retirer les restes, siphonner, nourrir moins.';
+    case 'no2': return !t.stats.cycled ? 'Cause : cycle de l’azote en cours (bactéries pas encore assez nombreuses). À faire : patienter, changements d’eau partiels, nourrir peu.' : !filt ? 'Cause : filtre arrêté, les bactéries manquent d’oxygène. À faire : relancer le filtre.' : 'Cause probable : colonie bactérienne perturbée (filtre rincé à l’eau du robinet, traitement, surcharge). À faire : changer l’eau, ne pas nettoyer le filtre pendant quelques semaines.';
+    case 'no3': return plants < 6 ? 'Cause : peu de plantes pour consommer les nitrates et eau pas assez renouvelée. À faire : changer 25 à 30 % de l’eau et planter davantage.' : 'Cause : accumulation naturelle des déchets. À faire : changement d’eau partiel régulier, nourrir un peu moins.';
+    case 'o2': return v < 6 && w.temp > 27 ? 'Cause : eau chaude, qui retient moins d’oxygène. À faire : refroidir, augmenter la surface agitée.' : !filt ? 'Cause : pas de brassage de surface (filtre arrêté). À faire : relancer le filtre ou ajouter une pompe.' : 'Cause probable : charge en poissons ou algues qui consomment la nuit. À faire : plus de brassage en surface, réduire la population.';
+    case 'ph': return v < 6.3 ? 'Cause : KH faible ou CO₂ élevé. À faire : vérifier le KH et le CO₂ ; remonter le KH progressivement.' : 'Cause probable : KH élevé ou manque de CO₂. À faire : mélanger de l’eau osmosée, éviter les variations brusques.';
+    case 'kh': return v < 2 ? 'Cause : les carbonates s’épuisent avec le temps. À faire : ajouter du bicarbonate (KH+) à petites doses.' : 'Cause : eau du robinet ou roches calcaires dissoutes. À faire : couper avec de l’eau osmosée.';
+    case 'po4': return 'Cause : nourriture, eau du robinet et déchets. À faire : nourrir moins, changer l’eau, plantes à croissance rapide ; surveiller les algues.';
+    default: return null;
+  }
+}
 const WORD: Record<Lvl, string> = { ok: 'bon', warn: 'à surveiller', bad: 'critique' };
 
 const f = (v: number, d: number) => v.toFixed(d).replace('.', ',');
@@ -91,7 +114,7 @@ export function makeDashboard(tank: () => Tank, host: HTMLElement): Dashboard {
 #dash .mono{font-family:ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums;text-align:right;color:#fff}
 #dash .kv{display:flex;justify-content:space-between;font-size:13px;padding:6px 0;border-bottom:1px solid rgba(230,214,170,.14)}
 #dash .kv span{font-style:italic;color:#cdbf9b}#dash .kv b{font-family:ui-monospace,Menlo,monospace;font-weight:400;color:#fff}
-#dash .al{font-size:13px;margin:6px 0;display:flex;gap:9px;align-items:flex-start;line-height:1.4}#dash .al i{flex:none;width:9px;height:9px;border-radius:50%;margin-top:5px}
+#dash .al{font-size:13px;margin:6px 0;display:flex;gap:9px;align-items:flex-start;line-height:1.4}#dash .al small{display:block;margin-top:2px;font-style:italic;color:#b9ad8a;font-size:12px;line-height:1.35}#dash .al i{flex:none;width:9px;height:9px;border-radius:50%;margin-top:5px}
 #dash .foot{margin-top:12px;font-size:12px;font-style:italic;color:#9a8f72;display:flex;justify-content:space-between}
 @media(max-width:900px){#dash .tiles{grid-template-columns:repeat(2,1fr)}#dash .cols{grid-template-columns:1fr}}`;
   document.head.append(style);
@@ -126,7 +149,8 @@ export function makeDashboard(tank: () => Tank, host: HTMLElement): Dashboard {
         <div class="sp">${spark(s, COLOR[l], p)}</div><div class="nt"><span>${p.note}</span><b>${arrow}</b></div></div>`;
     }).join('');
     const alerts: [Lvl, string][] = [];
-    for (const { p, v, l } of lv) if (l !== 'ok') alerts.push([l, `${p.label} : ${f(v, p.dec)} ${p.unit} — ${WORD[l]}.`]);
+    for (const { p, v, l } of lv) if (l !== 'ok') { const c = cause(p.id, v, t); alerts.push([l, `${p.label} : ${f(v, p.dec)} ${p.unit} — ${WORD[l]}.${c ? `<small>${c}</small>` : ''}`]); }
+    if ((t.outage ?? 0) > 0) alerts.unshift(['bad', `Coupure de courant : encore ≈ ${Math.ceil(t.outage ?? 0)} h. Filtration, chauffage et éclairage à l’arrêt.`]);
     if (sick) alerts.push(['bad', `${sick} poisson${sick > 1 ? 's' : ''} malade${sick > 1 ? 's' : ''} : isoler en quarantaine.`]);
     if (hungry) alerts.push(['warn', `${hungry} poisson${hungry > 1 ? 's' : ''} avec de faibles réserves : nourrir.`]);
     if (stressed) alerts.push(['warn', `${stressed} poisson${stressed > 1 ? 's' : ''} stressé${stressed > 1 ? 's' : ''} (compagnons, eau ou cachettes).`]);
