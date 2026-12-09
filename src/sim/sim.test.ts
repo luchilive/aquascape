@@ -1,4 +1,6 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, beforeAll } from 'vitest';
+import { FEATURES } from './step';
+beforeAll(() => { FEATURES.outages = false; });
 import { newGame, simulate, fillTank, installSubstrate, addEquipment, dose, buyFish, addPlant, waterChange } from './game';
 import { derive } from './tank';
 import type { Game } from '../core/types';

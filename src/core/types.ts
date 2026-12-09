@@ -119,7 +119,7 @@ export interface Tank {
   lastWC: number;
   settings: { tech: boolean };
   clutches?: Clutch[];
-  /** Coupure de courant en cours : heures physiques restantes (tout le matériel s'arrête). */
+  /** Coupure de courant en cours : heures RÉELLES restantes (tout le matériel s'arrête). */
   outage?: number;
 }
 export interface HistPoint { t: number; temp: number; ph: number; tan: number; no2: number; no3: number; o2: number; po4: number; kh: number; sal: number }

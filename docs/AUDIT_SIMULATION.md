@@ -45,5 +45,5 @@ Limites : valeurs (nombre d'œufs, durée d'éclosion, fréquence) indicatives e
 Tests : 3 nouveaux (`src/sim/repro.test.ts`). Le test de déterminisme existant échoue environ 1 fois sur 4 (écart de 1e-9) : il dépend de l'heure réelle dans `buildShowTank`, indépendamment de ce changement.
 
 ## 6. Suivi — coupures de courant et explication des causes (9 déc. 2026)
-- **Coupure de courant** : rare (environ une tous les 50 jours en moyenne), 1 à 14 h, tout le matériel s'arrête (filtration, chauffage, éclairage, pompes, ATO, distributeur), le courant et la température évoluent en conséquence, journal au début et à la fin. Pas d'onduleur dans le jeu. 2 tests (`src/sim/outage.test.ts`).
+- **Coupure de courant** : rare (environ une par mois réel), 15 min à ~3 h réelles, tout le matériel s'arrête (filtration, chauffage, éclairage, pompes, ATO, distributeur), le courant et la température évoluent en conséquence, journal au début et à la fin. Pas d'onduleur dans le jeu. 2 tests (`src/sim/outage.test.ts`).
 - **Tableau de bord** : chaque alerte affiche maintenant une cause probable et un geste, déduits de l'état du bac (cycle non établi, filtre arrêté, matériel en panne, charge en poissons, nombre de plantes, chaleur, coupure en cours).

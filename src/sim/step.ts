@@ -8,6 +8,8 @@ import { derive, waterHeight, markDirty } from './tank';
 import { stepFishLife, fishMass, gutCap, type ChemSnap } from './fish';
 
 export interface Env { now: number; hour: number; room: number; online: boolean }
+/** Les tests de bilan (matière conservée) désactivent les coupures aléatoires. */
+export const FEATURES = { outages: true };
 export const ELEC_PRICE = 0.25 * 4;   // €/kWh de jeu (le temps réel est facturé avec un facteur de jeu)
 
 export function logTo(g: Game, lvl: 'info' | 'warn' | 'bad' | 'good', msg: string, t?: Tank, ts = Date.now()) {
@@ -73,12 +75,13 @@ export function stepTank(g: Game, t: Tank, dt: number, env: Env): void {
   const Lamps = lamps(t, env.hour);
   const agit = D.flow.agitation;
 
-  // ───────── Coupure de courant : rare, dure de 1 à ~10 h ; sans onduleur, tout le matériel s'arrête
+  // ───────── Coupure de courant : rare (≈ 1 par mois réel), 15 min à ~3 h réelles ; sans onduleur, tout le matériel s'arrête
+  // Durées en heures RÉELLES (le jeu accélère le temps : 1 h réelle = plusieurs heures de bac)
   const wasOut = (t.outage ?? 0) > 0;
-  if (wasOut) t.outage = Math.max(0, (t.outage ?? 0) - hp);
-  else if (Math.random() < 1 - Math.exp(-hp / (24 * 50))) {
-    t.outage = Math.min(14, 1 + Math.pow(Math.random(), 2.2) * 12);
-    logTo(g, 'warn', `Coupure de courant dans ${t.name} : filtration, chauffage et éclairage à l'arrêt (≈ ${Math.round(t.outage)} h).`, t, env.now);
+  if (wasOut) t.outage = Math.max(0, (t.outage ?? 0) - dt / 3600);
+  else if (FEATURES.outages && Math.random() < 1 - Math.exp(-dt / 3600 / (24 * 30))) {
+    t.outage = 0.25 + Math.pow(Math.random(), 2.2) * 3;
+    logTo(g, 'warn', `Coupure de courant dans ${t.name} : filtration, chauffage et éclairage à l'arrêt (≈ ${Math.max(1, Math.round((t.outage ?? 0) * 60))} min).`, t, env.now);
   }
   const blackout = (t.outage ?? 0) > 0;
   if (blackout !== wasOut) { markDirty(t); if (wasOut) logTo(g, 'good', `Le courant est revenu dans ${t.name}.`, t, env.now); }

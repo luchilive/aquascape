@@ -5,9 +5,10 @@ import { newGame, simulate, fillTank, installSubstrate, addEquipment, waterChang
 import { derive } from './tank';
 import { no3ppm, no2ppm, nh3ppm, nh3frac, o2sat, mixInto, freshWater, calcPH, TAP } from './chem';
 import type { Game } from '../core/types';
+import { FEATURES } from './step';
 
 let seed = 7;
-beforeEach(() => { seed = 7; Math.random = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296); });
+beforeEach(() => { FEATURES.outages = false; seed = 7; Math.random = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296); });
 
 function fresh(light = true): Game {
   const g = newGame('fresh', 'Réf'); g.money = 50000; g.xp = 5000;

@@ -150,7 +150,7 @@ export function makeDashboard(tank: () => Tank, host: HTMLElement): Dashboard {
     }).join('');
     const alerts: [Lvl, string][] = [];
     for (const { p, v, l } of lv) if (l !== 'ok') { const c = cause(p.id, v, t); alerts.push([l, `${p.label} : ${f(v, p.dec)} ${p.unit} — ${WORD[l]}.${c ? `<small>${c}</small>` : ''}`]); }
-    if ((t.outage ?? 0) > 0) alerts.unshift(['bad', `Coupure de courant : encore ≈ ${Math.ceil(t.outage ?? 0)} h. Filtration, chauffage et éclairage à l’arrêt.`]);
+    if ((t.outage ?? 0) > 0) alerts.unshift(['bad', `Coupure de courant : encore ≈ ${Math.max(1, Math.round((t.outage ?? 0) * 60))} min. Filtration, chauffage et éclairage à l’arrêt.`]);
     if (sick) alerts.push(['bad', `${sick} poisson${sick > 1 ? 's' : ''} malade${sick > 1 ? 's' : ''} : isoler en quarantaine.`]);
     if (hungry) alerts.push(['warn', `${hungry} poisson${hungry > 1 ? 's' : ''} avec de faibles réserves : nourrir.`]);
     if (stressed) alerts.push(['warn', `${stressed} poisson${stressed > 1 ? 's' : ''} stressé${stressed > 1 ? 's' : ''} (compagnons, eau ou cachettes).`]);
