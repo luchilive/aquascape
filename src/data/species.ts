@@ -50,7 +50,7 @@ export const SPECIES: SpeciesDef[] = [
   {
     id: 'neon', fr: 'Néon bleu', latin: 'Paracheirodon innesi', water: 'fresh', family: 'Characidés', origin: 'Haut Amazone (Pérou, Colombie)',
     lvl: 1, price: 3, adult: 3.5, juv: 2.2, life: 4, growDays: 150, ma: 0.0058,
-    temp: [20, 23, 27], ph: [5.5, 7.5], gh: [1, 10], o2min: 4, nh3: 0.03, no2: 0.4, no3: 60,
+    temp: [20, 23, 26], ph: [5.5, 7.5], gh: [1, 10], o2min: 4, nh3: 0.03, no2: 0.4, no3: 60,
     herb: 0.2, eats: ['flakes', 'micro'], mouth: 0, predator: false, zone: [0.35, 0.2], school: 8, aggr: 0.02, terr: 0,
     noct: 0, speed: 3.2, hide: 0.3, flow: 0.25, suscept: 0.7, hardy: 0.4, graze: 0, minL: 60,
     repro: { type: 'egg-scatter', matDays: 240, eggs: [60, 130], hatchH: 24, needCover: 0.15, fryLen: 0.25, implemented: true },
@@ -63,7 +63,7 @@ export const SPECIES: SpeciesDef[] = [
   {
     id: 'cardinal', fr: 'Tétra cardinal', latin: 'Paracheirodon axelrodi', water: 'fresh', family: 'Characidés', origin: 'Rio Negro (Brésil)',
     lvl: 3, price: 6, adult: 4.5, juv: 2.5, life: 4, growDays: 170, ma: 0.0062,
-    temp: [24, 27, 30], ph: [4.5, 6.8], gh: [1, 6], o2min: 4, nh3: 0.02, no2: 0.25, no3: 40,
+    temp: [23, 26, 29], ph: [4.5, 6.8], gh: [1, 6], o2min: 4, nh3: 0.02, no2: 0.25, no3: 40,
     herb: 0.2, eats: ['flakes', 'micro'], mouth: 0, predator: false, zone: [0.4, 0.2], school: 8, aggr: 0.02, terr: 0,
     noct: 0, speed: 3.0, hide: 0.35, flow: 0.2, suscept: 0.75, hardy: 0.3, graze: 0, minL: 100,
     repro: { type: 'egg-scatter', matDays: 300, eggs: [60, 130], hatchH: 24, needCover: 0.15, fryLen: 0.25, implemented: true },
@@ -115,7 +115,7 @@ export const SPECIES: SpeciesDef[] = [
   {
     id: 'ancistrus', fr: 'Ancistrus', latin: 'Ancistrus cirrhosus', water: 'fresh', family: 'Loricariidés', origin: 'Amazonie, Orénoque',
     lvl: 2, price: 10, adult: 12, juv: 5, life: 8, growDays: 420, ma: 0.012,
-    temp: [22, 25, 28], ph: [6.0, 7.8], gh: [2, 15], o2min: 3.5, nh3: 0.04, no2: 0.5, no3: 80,
+    temp: [21, 24, 26], ph: [6.0, 7.8], gh: [2, 15], o2min: 3.5, nh3: 0.04, no2: 0.5, no3: 80,
     herb: 0.8, eats: ['wafer', 'pellets', 'flakes'], mouth: 0, predator: false, zone: [0.95, 0.05], school: 1, aggr: 0.15, terr: 25,
     noct: 0.85, speed: 1.0, hide: 0.8, flow: 0.35, suscept: 0.35, hardy: 0.75, graze: 1.0, minL: 150,
     repro: { type: 'egg-pair', matDays: 500, eggs: [30, 90], hatchH: 144, guard: true, needCover: 0.15, fryLen: 0.9, implemented: true },
@@ -141,7 +141,7 @@ export const SPECIES: SpeciesDef[] = [
   {
     id: 'discus', fr: 'Discus', latin: 'Symphysodon aequifasciatus', water: 'fresh', family: 'Cichlidés', origin: 'Amazonie centrale',
     lvl: 5, price: 70, adult: 17, juv: 7, life: 12, growDays: 500, ma: 0.045,
-    temp: [28, 30, 32], ph: [5.5, 7.0], gh: [1, 8], o2min: 5, nh3: 0.012, no2: 0.15, no3: 25,
+    temp: [26, 29, 30], ph: [5.5, 7.0], gh: [1, 8], o2min: 5, nh3: 0.012, no2: 0.15, no3: 25,
     herb: 0.1, eats: ['pellets', 'frozen', 'flakes'], mouth: 0.1, predator: false, zone: [0.5, 0.25], school: 5, aggr: 0.12, terr: 30,
     noct: 0, speed: 1.0, hide: 0.5, flow: 0.15, suscept: 0.85, hardy: 0.2, graze: 0, minL: 300,
     repro: { type: 'egg-pair', matDays: 700, eggs: [100, 250], hatchH: 56, guard: true, needCover: 0.1, fryLen: 0.5, implemented: true },
@@ -154,7 +154,7 @@ export const SPECIES: SpeciesDef[] = [
   {
     id: 'piranha', fr: 'Piranha rouge', latin: 'Pygocentrus nattereri', water: 'fresh', family: 'Serrasalmidés', origin: 'Amazonie, Paraguay',
     lvl: 4, price: 22, adult: 25, juv: 9, life: 12, growDays: 700, ma: 0.04,
-    temp: [24, 26, 28], ph: [5.5, 7.5], gh: [2, 15], o2min: 4, nh3: 0.03, no2: 0.35, no3: 60,
+    temp: [24, 26, 28], ph: [5.5, 7.5], gh: [2, 12], o2min: 4, nh3: 0.03, no2: 0.35, no3: 60,
     herb: 0, eats: ['pellets', 'frozen'], mouth: 0.38, predator: true, zone: [0.5, 0.3], school: 4, aggr: 0.55, terr: 0,
     noct: 0.2, speed: 1.8, hide: 0.5, flow: 0.4, suscept: 0.4, hardy: 0.6, graze: 0, minL: 500,
     repro: { type: 'egg-pair', matDays: 900, eggs: [500, 2000], hatchH: 72, guard: true, needCover: 0.1, fryLen: 0.5, implemented: true },
@@ -206,7 +206,7 @@ export const SPECIES: SpeciesDef[] = [
   {
     id: 'gramma', fr: 'Gramma royal', latin: 'Gramma loreto', water: 'salt', family: 'Grammatidés', origin: 'Caraïbes',
     lvl: 2, price: 22, adult: 8, juv: 4, life: 6, growDays: 360, ma: 0.012,
-    temp: [24, 26, 28], ph: [8.0, 8.4], sal: [31, 36], o2min: 5, nh3: 0.02, no2: 0.1, no3: 20,
+    temp: [22, 25, 27], ph: [8.0, 8.4], sal: [31, 36], o2min: 5, nh3: 0.02, no2: 0.1, no3: 20,
     herb: 0.1, eats: ['frozen', 'micro', 'flakes'], mouth: 0.12, predator: false, zone: [0.6, 0.3], school: 1, aggr: 0.25, terr: 25,
     noct: 0.3, speed: 1.3, hide: 0.85, flow: 0.4, suscept: 0.4, hardy: 0.65, graze: 0, minL: 150,
     repro: { type: 'egg-pair', matDays: 600, eggs: [100, 300], hatchH: 120, guard: true, needCover: 0.15, fryLen: 0.4, implemented: true },
