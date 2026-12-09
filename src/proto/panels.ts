@@ -4,12 +4,14 @@
 import type { Game, Tank } from '../core/types';
 import { SPECIES, type SpeciesDef } from '../data/species';
 import { HARDSCAPE, PLANTS } from '../data/materials';
-import { addHardscape, addPlant, buyFish, hasUnlocked, level, levelOf, LEVELS } from '../sim/game';
+import { addHardscape, addPlant, buyFish, hasUnlocked, level, levelOf, LEVELS, toggleEquip } from '../sim/game';
+import { CATALOGUE, SPECIES_META } from '../data/knowledge';
+import { CONSUMABLES, FOODS, eqById } from '../data/equipment';
 
 const eur = (v: number) => v.toLocaleString('fr-FR', { maximumFractionDigits: v < 10 ? 2 : 0 }) + ' €';
 const f1 = (v: number) => v.toFixed(1).replace('.', ',');
 
-export interface Panels { shop(show?: boolean): void; missions(show?: boolean): void; closeAll(): void; readonly open: 'shop' | 'missions' | null; tick(): void }
+export interface Panels { shop(show?: boolean): void; missions(show?: boolean): void; encyclo(show?: boolean): void; inventory(show?: boolean): void; closeAll(): void; readonly open: 'shop' | 'missions' | 'encyclo' | 'inventory' | null; tick(): void }
 
 export function makePanels(getG: () => Game, getTank: () => Tank, host: HTMLElement, onOpen: () => void): Panels {
   const st = document.createElement('style');
@@ -46,16 +48,38 @@ export function makePanels(getG: () => Game, getTank: () => Tank, host: HTMLElem
 .pe .xp{margin-bottom:14px;padding:14px 18px;border-radius:16px;background:rgba(20,18,12,.45);border:1px solid rgba(230,214,170,.22);display:flex;gap:18px;align-items:center}
 .pe .xp .lv{font-family:ui-monospace,Menlo,monospace;font-size:30px;color:#fff6df}.pe .xp .pb{flex:1}.pe .xp small{font-family:ui-monospace,Menlo,monospace;color:#cdbf9b;font-size:12px}
 .pe .foot{margin-top:12px;font-size:12px;font-style:italic;color:#9a8f72}
+
+.pe .enc{display:grid;grid-template-columns:300px 1fr;gap:18px;min-height:520px}
+.pe .el{display:flex;flex-direction:column;gap:6px;max-height:62vh;overflow:auto;padding-right:6px}
+.pe .srch{font:inherit;font-style:italic;color:#fff6df;background:rgba(20,18,12,.55);border:1px solid rgba(230,214,170,.3);border-radius:999px;padding:8px 16px;width:100%;margin-bottom:10px;outline:none}
+.pe .ei{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;cursor:pointer;border:1px solid transparent}.pe .ei:hover{background:rgba(255,248,225,.06)}
+.pe .ei.on{background:rgba(217,197,138,.18);border-color:rgba(217,197,138,.5)}.pe .ei .sq{width:34px;height:22px;border-radius:6px;flex:none}
+.pe .ei span{font-style:italic;font-size:14px;color:#f3ecdd;flex:1}.pe .ei small{font-family:ui-monospace,Menlo,monospace;font-size:10.5px;color:#9a8f72}
+.pe .dt{padding:18px 22px;border-radius:18px;background:rgba(20,18,12,.45);border:1px solid rgba(230,214,170,.22);max-height:62vh;overflow:auto}
+.pe .dt h3{margin:0;font-weight:400;font-style:italic;font-size:28px;color:#fff6df}.pe .dt .lat{font-style:italic;color:#b9ad8a;font-size:13px;margin:2px 0 10px}
+.pe .dt h4{margin:16px 0 6px;font-weight:400;font-style:italic;font-size:13.5px;color:#9fbf7a}
+.pe .rg{position:relative;height:8px;border-radius:8px;background:rgba(255,255,255,.1);margin:8px 0 4px}.pe .rg .z{position:absolute;top:0;bottom:0;background:rgba(159,191,122,.5);border-radius:8px}.pe .rg .i{position:absolute;top:-2px;width:2px;height:12px;background:#d9c58a}.pe .rg .m{position:absolute;top:-4px;width:3px;height:16px;background:#fff6df;border-radius:2px}
+.pe .rgl{display:flex;justify-content:space-between;font-family:ui-monospace,Menlo,monospace;font-size:11px;color:#cdbf9b;margin-bottom:8px}
+.pe .kv{display:flex;justify-content:space-between;font-size:13px;padding:6px 0;border-bottom:1px solid rgba(230,214,170,.14)}.pe .kv span{font-style:italic;color:#cdbf9b}.pe .kv b{font-family:ui-monospace,Menlo,monospace;font-weight:400;color:#fff;text-align:right}
+.pe .ev{font-size:12px;font-style:italic;color:#b9ad8a;margin:4px 0}.pe .tip{font-size:13px;color:#e8dcc0;margin:4px 0;line-height:1.45}
+.pe .inv2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.pe .card{padding:16px 18px;border-radius:16px;background:rgba(20,18,12,.45);border:1px solid rgba(230,214,170,.22)}
+.pe .card h3{margin:0 0 10px;font-weight:400;font-style:italic;font-size:15px;color:#9fbf7a}
+.pe .row2{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid rgba(230,214,170,.14);font-size:13px}.pe .row2 span{font-style:italic;color:#e8dcc0}.pe .row2 b{font-family:ui-monospace,Menlo,monospace;font-weight:400;color:#fff}
+.pe .eqr{padding:8px 0;border-bottom:1px solid rgba(230,214,170,.14)}.pe .eqr .t{display:flex;justify-content:space-between;align-items:center;font-size:13.5px;font-style:italic;color:#fff6df}
+.pe .sw2{font:inherit;font-size:11px;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:3px 12px;cursor:pointer;background:transparent}
+.pe .sw2.on{color:#cfe6b4;border:1px solid #9fbf7a}.pe .sw2.off{color:#f0ae96;border:1px solid #e58f6e}
+.pe .mini{height:4px;border-radius:4px;background:rgba(255,255,255,.1);margin-top:4px;overflow:hidden}.pe .mini i{display:block;height:100%}
+.pe .stat{display:flex;gap:18px;flex-wrap:wrap}.pe .stat div{font-style:italic;font-size:12px;color:#cdbf9b}.pe .stat b{display:block;font-family:ui-monospace,Menlo,monospace;font-style:normal;font-weight:400;font-size:22px;color:#fff6df}
 #toast{position:absolute;left:50%;top:28px;transform:translateX(-50%);padding:11px 24px;border-radius:999px;font-family:Georgia,serif;font-style:italic;font-size:14px;color:#fff6df;background:rgba(36,30,20,.88);border:1px solid rgba(230,214,170,.4);backdrop-filter:blur(10px);opacity:0;transition:opacity .35s;pointer-events:none}
 #toast.on{opacity:1}#toast.bad{border-color:#e58f6e}
-@media(max-width:900px){.pe .grid{grid-template-columns:repeat(2,1fr)}.pe .mi{grid-template-columns:1fr}}`;
+@media(max-width:900px){.pe .enc,.pe .inv2{grid-template-columns:1fr}.pe .grid{grid-template-columns:repeat(2,1fr)}.pe .mi{grid-template-columns:1fr}}`;
   document.head.append(st);
   const mk = (id: string) => { const d = document.createElement('div'); d.className = 'pe'; d.id = id; host.append(d); return d; };
-  const shopEl = mk('shopp'), misEl = mk('misp');
+  const shopEl = mk('shopp'), misEl = mk('misp'), encEl = mk('encp'), invEl = mk('invp');
   const toastEl = document.createElement('div'); toastEl.id = 'toast'; host.append(toastEl);
   let tt: ReturnType<typeof setTimeout> | undefined;
   const toast = (m: string, bad = false) => { toastEl.textContent = m; toastEl.className = 'on' + (bad ? ' bad' : ''); clearTimeout(tt); tt = setTimeout(() => { toastEl.className = ''; }, 3200); };
-  let tab: 'fish' | 'plant' | 'hard' = 'fish'; let open: 'shop' | 'missions' | null = null;
+  let tab: 'fish' | 'plant' | 'hard' = 'fish'; let open: 'shop' | 'missions' | 'encyclo' | 'inventory' | null = null;
   const qty = new Map<string, number>();
 
   const swatch = (cols: string[]) => `<div class="sw" style="background:linear-gradient(135deg,${cols.join(',')})"><i style="top:30%"></i><i style="top:62%"></i></div>`;
@@ -132,12 +156,97 @@ export function makePanels(getG: () => Game, getTank: () => Tank, host: HTMLElem
     void levelOf;
   }
 
+
+  // ── Encyclopédie ──
+  let eSel = 'neon', eFilter: 'all' | 'fish' | 'plant' | 'other' = 'all', eQ = '';
+  const STAT: Record<string, [string, string]> = { verified: ['vérifiée', 'ok'], provisional: ['à vérifier', 'warn'], unknown: ['inconnue', 'bad'] };
+  const rangeBar = (lo: number, id: number, hi: number, min: number, max: number, cur: number, unit: string, dec = 1) => {
+    const P = (v: number) => Math.max(0, Math.min(100, (v - min) / (max - min) * 100));
+    return `<div class="rg"><span class="z" style="left:${P(lo)}%;width:${P(hi) - P(lo)}%"></span><span class="i" style="left:${P(id)}%"></span><span class="m" style="left:calc(${P(cur)}% - 1px)"></span></div><div class="rgl"><span>${lo.toFixed(dec)}${unit}</span><span>idéal ${id.toFixed(dec)}${unit} · bac ${cur.toFixed(dec)}${unit}</span><span>${hi.toFixed(dec)}${unit}</span></div>`;
+  };
+  function encEntries() {
+    const t = getTank();
+    const fish = SPECIES.map((x) => ({ id: x.id, fr: x.fr, kind: 'fish', cols: [x.look.cols.top, x.look.cols.mid, x.look.cols.low], tag: x.water === 'salt' ? 'mer' : 'douce', play: true }));
+    const plants = PLANTS.map((x) => ({ id: 'p:' + x.id, fr: x.fr, kind: 'plant', cols: x.c, tag: x.water === 'salt' ? 'mer' : 'douce', play: true }));
+    const other = CATALOGUE.filter((c) => !SPECIES.some((x) => x.id === c.id) && !PLANTS.some((x) => x.id === c.id)).map((c) => ({ id: 'c:' + c.id, fr: c.fr, kind: 'other', cols: ['#3a4a52', '#5b7480'], tag: 'catalogue', play: false }));
+    void t;
+    return [...fish, ...plants, ...other].filter((e) => (eFilter === 'all' || e.kind === eFilter) && e.fr.toLowerCase().includes(eQ.toLowerCase()));
+  }
+  function detail(): string {
+    const t = getTank(); const w = t.water; const alive = t.fish.filter((f) => f.state !== 'dead');
+    if (eSel.startsWith('p:')) {
+      const p = PLANTS.find((x) => x.id === eSel.slice(2)); if (!p) return '';
+      const n = t.items.filter((i) => i.kind === 'plant' && i.def === p.id).length;
+      return `<h3>${p.fr}</h3><div class="lat">${p.latin}</div><div class="tags"><span class="tag">${p.type}</span><span class="tag">${p.water === 'salt' ? 'eau de mer' : 'eau douce'}</span><span class="tag ${n ? 'ok' : ''}">${n} dans ce bac</span></div>
+        <h4>Description</h4><div class="tip">${p.desc}</div><h4>Besoins</h4>
+        <div class="kv"><span>Hauteur maximale</span><b>${p.maxH} cm</b></div><div class="kv"><span>Besoin en lumière</span><b>${(p.light * 100).toFixed(0)} %</b></div><div class="kv"><span>Dépendance au CO₂</span><b>${(p.co2 * 100).toFixed(0)} %</b></div><div class="kv"><span>Gourmandise en nutriments</span><b>${(p.feed * 100).toFixed(0)} %</b></div><div class="kv"><span>Prix</span><b>${eur(p.price)}</b></div>`;
+    }
+    if (eSel.startsWith('c:')) {
+      const c = CATALOGUE.find((x) => x.id === eSel.slice(2)); if (!c) return '';
+      return `<h3>${c.fr}</h3><div class="lat">${c.taxon}</div><div class="tags"><span class="tag warn">pas encore jouable</span><span class="tag">${c.kind}</span><span class="tag">${c.medium === 'salt' ? 'eau de mer' : c.medium === 'fresh' ? 'eau douce' : 'saumâtre'}</span></div>
+        <h4>Note</h4><div class="tip">${c.note}</div>${c.adultCm ? `<div class="kv"><span>Taille adulte</span><b>${c.adultCm[0]}–${c.adultCm[1]} cm</b></div>` : ''}${c.tempC ? `<div class="kv"><span>Température</span><b>${c.tempC[0]}–${c.tempC[1]} °C</b></div>` : ''}
+        <div class="ev">Fiche du catalogue de travail du référentiel : elle ne sera activée dans le jeu qu’une fois ses données validées.</div>`;
+    }
+    const s = SPECIES.find((x) => x.id === eSel) ?? SPECIES[0]; const meta = SPECIES_META.find((m) => m.id === s.id); const st = STAT[meta?.status ?? 'unknown'];
+    const n = alive.filter((f) => f.sp === s.id).length; const c = s.look.cols;
+    const EAT: Record<string, string> = { flakes: 'flocons', micro: 'micro-granulés', pellets: 'granulés', frozen: 'surgelé', live: 'proies vivantes', algae: 'algues', wafer: 'pastilles', veg: 'légumes' };
+    return `<div class="sw" style="background:linear-gradient(135deg,${c.top},${c.mid},${c.low});height:60px;margin-bottom:12px"><i style="top:35%"></i><i style="top:68%"></i></div>
+      <h3>${s.fr}</h3><div class="lat">${s.latin} · ${s.family} · ${s.origin}</div>
+      <div class="tags"><span class="tag ${st[1]}">fiche ${st[0]}</span><span class="tag">${s.water === 'salt' ? 'eau de mer' : 'eau douce'}</span><span class="tag ${n ? 'ok' : ''}">${n} dans ce bac</span>${s.predator ? '<span class="tag bad">prédateur</span>' : ''}<span class="tag">niveau ${s.lvl}</span></div>
+      <h4>Description</h4><div class="tip">${s.desc}</div>
+      <h4>Température</h4>${rangeBar(s.temp[0], s.temp[1], s.temp[2], 14, 34, w.temp, ' °C')}
+      ${s.sal ? `<h4>Salinité</h4>${rangeBar(s.sal[0], (s.sal[0] + s.sal[1]) / 2, s.sal[1], 0, 40, w.sal, ' ‰')}` : `<h4>pH</h4>${rangeBar(s.ph[0], (s.ph[0] + s.ph[1]) / 2, s.ph[1], 5, 9, w.ph, '', 2)}`}
+      <h4>Mode de vie</h4>
+      <div class="kv"><span>Taille adulte</span><b>${f1(s.adult)} cm</b></div><div class="kv"><span>Durée de vie</span><b>${s.life} ans</b></div><div class="kv"><span>Comportement</span><b>${s.school >= 4 ? `banc ≥ ${s.school}` : 'solitaire ou couple'} · agressivité ${(s.aggr * 100).toFixed(0)} %</b></div>
+      <div class="kv"><span>Alimentation</span><b>${s.eats.map((e) => EAT[e] ?? e).join(', ')}</b></div><div class="kv"><span>Reproduction</span><b>${s.repro.type === 'none' ? 'non simulée' : s.repro.type}${s.repro.implemented ? '' : ' (non implémentée)'}</b></div><div class="kv"><span>Prix</span><b>${eur(s.price)}</b></div>
+      ${s.tips.length ? `<h4>Conseils</h4>${s.tips.map((x) => `<div class="tip">· ${x}</div>`).join('')}` : ''}
+      <h4>Sources</h4>${(meta?.evidence ?? []).map((e) => `<div class="ev">${e.source} — ${e.field} (confiance ${e.confidence === 'high' ? 'haute' : e.confidence === 'medium' ? 'moyenne' : 'faible'})</div>`).join('') || '<div class="ev">Aucune source enregistrée.</div>'}`;
+  }
+  function renderEnc(keepList = false) {
+    const list = encEntries();
+    const items = list.map((e) => `<div class="ei${e.id === eSel ? ' on' : ''}" data-a="sel" data-id="${e.id}"><div class="sq" style="background:linear-gradient(135deg,${e.cols.join(',')})"></div><span>${e.fr}</span><small>${e.tag}</small></div>`).join('');
+    if (keepList) { encEl.querySelector('.el')!.innerHTML = items; encEl.querySelector('.dt')!.innerHTML = detail(); return; }
+    const FILT: [string, string][] = [['all', 'Tout'], ['fish', 'Poissons'], ['plant', 'Plantes'], ['other', 'Catalogue']];
+    encEl.innerHTML = `<div class="head"><div><h2>Encyclopédie</h2><div class="sub">${SPECIES.length} poissons et ${PLANTS.length} plantes jouables · ${CATALOGUE.filter((c) => !SPECIES.some((x) => x.id === c.id) && !PLANTS.some((x) => x.id === c.id)).length} fiches au catalogue · plages comparées à l’eau de votre bac</div></div><button class="x" data-a="close">Fermer · E</button></div>
+      <div class="tabs">${FILT.map(([k, l]) => `<button class="tab${eFilter === k ? ' on' : ''}" data-a="filt" data-id="${k}">${l}</button>`).join('')}</div>
+      <div class="enc"><div><input class="srch" placeholder="Rechercher…" value="${eQ}" data-a="q"/><div class="el">${items}</div></div><div class="dt">${detail()}</div></div>
+      <div class="foot">Toutes les fiches sont « à vérifier » : aucune donnée n’est encore confirmée par une source originale.</div>`;
+  }
+  encEl.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest('[data-a]') as HTMLElement | null; if (!b) return; const a = b.dataset.a;
+    if (a === 'close') api.encyclo(false); else if (a === 'sel') { eSel = b.dataset.id!; renderEnc(true); } else if (a === 'filt') { eFilter = b.dataset.id as typeof eFilter; renderEnc(); }
+  });
+  encEl.addEventListener('input', (e) => { const el = e.target as HTMLInputElement; if (el.dataset.a === 'q') { eQ = el.value; renderEnc(true); } });
+
+  // ── Inventaire ──
+  function renderInv() {
+    const g = getG(), t = getTank();
+    const names = new Map<string, { fr: string; unit: string }>(); for (const c of CONSUMABLES) names.set(c.id, { fr: c.fr, unit: c.unit }); for (const f of FOODS) names.set(f.id, { fr: f.fr, unit: 'g' });
+    const stock = Object.entries(g.inv).filter(([, v]) => v > 0).map(([k, v]) => ({ k, fr: names.get(k)?.fr ?? k, unit: names.get(k)?.unit ?? '', v })).sort((a, b) => a.fr.localeCompare(b.fr));
+    const eq = t.items.filter((i) => i.kind === 'equip' && i.eq);
+    const decor = new Map<string, number>(); for (const i of t.items) if (i.kind !== 'equip') { const nm = i.kind === 'plant' ? PLANTS.find((p) => p.id === i.def)?.fr : HARDSCAPE.find((h2) => h2.id === i.def)?.fr; const k = nm ?? i.def; decor.set(k, (decor.get(k) ?? 0) + 1); }
+    const wc = (v: number) => (v < 0.5 ? '#9fbf7a' : v < 0.8 ? '#e6b95e' : '#e58f6e');
+    const alive = t.fish.filter((f) => f.state !== 'dead').length;
+    invEl.innerHTML = `<div class="head"><div><h2>Inventaire</h2><div class="sub">${t.name} · stock, matériel installé et décor</div></div><button class="x" data-a="close">Fermer · I</button></div>
+      <div class="card" style="margin-bottom:14px"><div class="stat"><div><b>${eur(g.money)}</b>Budget</div><div><b>${eur(g.ledger.spent)}</b>Dépensé</div><div><b>${eur(g.ledger.earned)}</b>Gagné</div><div><b>${eur(g.ledger.power)}</b>Électricité</div><div><b>${alive}</b>Poissons</div><div><b>${eq.length}</b>Équipements</div><div><b>${t.items.length - eq.length}</b>Éléments de décor</div></div></div>
+      <div class="inv2"><div class="card"><h3>Stock · consommables et nourriture</h3>${stock.length ? stock.map((x) => `<div class="row2"><span>${x.fr}</span><b>${x.v >= 100 ? Math.round(x.v) : f1(x.v)} ${x.unit}</b></div>`).join('') : '<div class="ev">Rien en stock.</div>'}</div>
+      <div><div class="card" style="margin-bottom:14px"><h3>Équipement installé</h3>${eq.length ? eq.map((i) => { const e = i.eq!, d = eqById(i.def); const bad = e.broken; return `<div class="eqr"><div class="t"><span>${d.fr}</span><button class="sw2 ${e.on ? 'on' : 'off'}" data-a="eq" data-id="${i.uid}">${bad ? 'en panne' : e.on ? 'en marche' : 'arrêté'}</button></div><div class="ev">${Math.round(e.hours)} h · usure ${(e.wear * 100).toFixed(0)} %${e.clog > 0.02 ? ` · colmatage ${(e.clog * 100).toFixed(0)} %` : ''}${e.setpoint ? ` · consigne ${f1(e.setpoint)} °C` : ''}</div><div class="mini"><i style="width:${Math.min(100, e.wear * 100)}%;background:${wc(e.wear)}"></i></div></div>`; }).join('') : '<div class="ev">Aucun équipement.</div>'}</div>
+      <div class="card"><h3>Décor et plantes</h3>${[...decor.entries()].sort((a, b) => b[1] - a[1]).map(([k, v]) => `<div class="row2"><span>${k}</span><b>× ${v}</b></div>`).join('') || '<div class="ev">Aucun décor.</div>'}</div></div></div>
+      <div class="foot">Le matériel s’use et se colmate : un filtre à plus de 80 % de colmatage doit être nettoyé.</div>`;
+  }
+  invEl.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest('[data-a]') as HTMLElement | null; if (!b) return; const a = b.dataset.a;
+    if (a === 'close') api.inventory(false); else if (a === 'eq') { const sc = invEl.scrollTop; toggleEquip(getTank(), b.dataset.id!); renderInv(); invEl.scrollTop = sc; }
+  });
+
   const api: Panels = {
     get open() { return open; },
     shop(show) { const on = show ?? open !== 'shop'; this.closeAll(); if (on) { onOpen(); open = 'shop'; shopEl.classList.add('on'); renderShop(); } },
     missions(show) { const on = show ?? open !== 'missions'; this.closeAll(); if (on) { onOpen(); open = 'missions'; misEl.classList.add('on'); renderMis(); } },
-    closeAll() { open = null; shopEl.classList.remove('on'); misEl.classList.remove('on'); },
-    tick() { if (open === 'missions') renderMis(); },
+    encyclo(show) { const on = show ?? open !== 'encyclo'; this.closeAll(); if (on) { onOpen(); open = 'encyclo'; encEl.classList.add('on'); renderEnc(); } },
+    inventory(show) { const on = show ?? open !== 'inventory'; this.closeAll(); if (on) { onOpen(); open = 'inventory'; invEl.classList.add('on'); renderInv(); } },
+    closeAll() { open = null; for (const el of [shopEl, misEl, encEl, invEl]) el.classList.remove('on'); },
+    tick() { if (open === 'missions') renderMis(); else if (open === 'inventory') { const sc = invEl.scrollTop; renderInv(); invEl.scrollTop = sc; } },
   };
   return api;
 }
