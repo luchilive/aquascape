@@ -1,0 +1,723 @@
+{
+ "projet": "AquaScape",
+ "document": "Matrice des 43 décisions et propositions du Master Prompt V3.0",
+ "date": "2026-12-09",
+ "avertissement": "Statuts établis par lecture du code et des documents du dépôt (branche proto-3d). Aucun statut « Développé et vérifié » n'est attribué à une décision entière : la vérification automatique ne couvre que des sous-fonctions (voir section 4).",
+ "echelle_complexite": {
+  "S": "moins d'une journée",
+  "M": "1 à 3 jours",
+  "L": "1 à 2 semaines",
+  "XL": "plus de 2 semaines"
+ },
+ "echelle_complexite_note": "Ordres de grandeur de travail de développement, non mesurés ; à réviser après le premier jalon.",
+ "decisions": [
+  {
+   "n": 1,
+   "titre": "Commencement de partie",
+   "origine": "Lucas (validé)",
+   "statut": "Absent",
+   "existant": "Argent, boutique à niveaux, bac de démonstration (prototype 3D). Le jeu principal démarre encore avec un bac et un choix eau douce / mer.",
+   "manque": "Capital par difficulté, aquarium vide, construction assistée ou libre, équilibrage des budgets sur les prix V2/V3.",
+   "dependances": [
+    6,
+    7,
+    31,
+    50
+   ],
+   "complexite": "L",
+   "priorite": "P1",
+   "phase": 3,
+   "validation_requise": "Les sept budgets (1 200 € à 10 000 €) restent à équilibrer sur les prix observés : à valider après calcul."
+  },
+  {
+   "n": 2,
+   "titre": "Progression pédagogique",
+   "origine": "Lucas (validé)",
+   "statut": "Partiellement développé",
+   "existant": "Mode pédagogique, kits de test avec biais par appareil, conseils par espèce, panneau de missions branché sur la simulation (prototype), encyclopédie (prototype).",
+   "manque": "Tutoriels progressifs, conseiller, carnet de compétences, distinctions. Contradiction : la boutique verrouille des articles par niveau (voir C1).",
+   "dependances": [
+    1,
+    17,
+    18,
+    31
+   ],
+   "complexite": "L",
+   "priorite": "P1",
+   "phase": 3,
+   "validation_requise": "Supprimer tout verrou par niveau et le remplacer par un indicateur de difficulté ?"
+  },
+  {
+   "n": 3,
+   "titre": "Temps hybride et absences",
+   "origine": "Lucas (validé)",
+   "statut": "Partiellement développé",
+   "existant": "Trois échelles (réel, rapide ×60 par défaut, hybride ×6 expérimental), rattrapage hors ligne déterministe, tests longue durée (52 semaines hors ligne, 28 jours à 1:1).",
+   "manque": "Clarification des horloges (section 5), plafond d'absence de 7 jours à lever, validation d'un bac peuplé à ×6, interface de préparation d'absence.",
+   "dependances": [
+    7,
+    20,
+    50
+   ],
+   "complexite": "M",
+   "priorite": "P0",
+   "phase": 1,
+   "validation_requise": "Quelle échelle principale : ×6 hybride ou ×60 rapide ? Le plafond de 7 jours reste-t-il ?"
+  },
+  {
+   "n": 4,
+   "titre": "Alimentation réaliste",
+   "origine": "Lucas (validé)",
+   "statut": "Partiellement développé",
+   "existant": "6 aliments, distributeur programmable, dose, compétition (partage entre affamés), réserves, digestion, restes en détritus, ration automatique proportionnelle à la biomasse (autopilote).",
+   "manque": "Granulométrie, flottabilité, péremption, emplacement de distribution, préférences, nourriture visible en 3D, accessibilité (l'ancistrus meurt encore de faim dans 2 essais sur 3).",
+   "dependances": [
+    8,
+    9,
+    50
+   ],
+   "complexite": "L",
+   "priorite": "P0",
+   "phase": 1,
+   "validation_requise": "Aucune : correction technique à planifier (section 6, priorité 2)."
+  },
+  {
+   "n": 5,
+   "titre": "Préparation et cyclage",
+   "origine": "Lucas (validé)",
+   "statut": "Partiellement développé",
+   "existant": "Cinétique des bactéries (oxydation de l'ammoniac et des nitrites), cycle sans poisson testé, flacons de bactéries, source d'ammoniac, bilan d'azote testé à 3 %.",
+   "manque": "Médias déjà colonisés, pierres vivantes comme source biologique, acclimatation par méthode, introduction progressive ; vérifier que le flacon de bactéries n'agit pas comme une potion.",
+   "dependances": [
+    4,
+    12,
+    50
+   ],
+   "complexite": "M",
+   "priorite": "P1",
+   "phase": 1,
+   "validation_requise": "Aucune."
+  },
+  {
+   "n": 6,
+   "titre": "Animalerie et économie",
+   "origine": "Lucas (validé)",
+   "statut": "Partiellement développé",
+   "existant": "Boutique à prix fixes et stock illimité, verrous par niveau, revenu passif de 14 € par heure réelle, revente des poissons nés au bac, coûts d'eau et d'électricité.",
+   "manque": "Fournisseurs, stocks, arrivages, promotions, occasion, négociation, commandes, livraisons, factures, pièces détachées.",
+   "dependances": [
+    31,
+    32,
+    33,
+    50
+   ],
+   "complexite": "XL",
+   "priorite": "P2",
+   "phase": 4,
+   "validation_requise": "Le revenu passif de 14 €/h doit-il survivre (voir C5) ?"
+  },
+  {
+   "n": 7,
+   "titre": "Maintenance et automatisation",
+   "origine": "Lucas (validé)",
+   "statut": "Partiellement développé",
+   "existant": "Changement d'eau, colmatage, usure (MTBF), pannes, distributeur, osmolateur, programmation d'éclairage, sondes pH/O₂/salinité, décantation, autopilote de démonstration.",
+   "manque": "Carnet de maintenance, pompes doseuses, détecteurs de fuite, batteries, alarmes, plomberie, réacteurs, changement d'eau automatique.",
+   "dependances": [
+    3,
+    15,
+    40
+   ],
+   "complexite": "L",
+   "priorite": "P2",
+   "phase": 5,
+   "validation_requise": "Aucune."
+  },
+  {
+   "n": 8,
+   "titre": "Comportements individuels",
+   "origine": "ChatGPT (arbitrage délégué)",
+   "statut": "Partiellement développé",
+   "existant": "Tempérament par individu, états (nage, repos, fuite, quête de nourriture), prédation, rythme jour/nuit, réaction à la nourriture.",
+   "manque": "Hiérarchie, relations, mémoire simplifiée, historique, réaction aux courants, au décor et aux interventions.",
+   "dependances": [
+    14,
+    30
+   ],
+   "complexite": "L",
+   "priorite": "P2",
+   "phase": 6,
+   "validation_requise": "Aucune."
+  },
+  {
+   "n": 9,
+   "titre": "Reproduction et génétique",
+   "origine": "ChatGPT (arbitrage délégué)",
+   "statut": "Partiellement développé",
+   "existant": "Quatre types déclarés (vivipare, ponte dispersée, ponte par couple, incubation buccale), pontes, éclosion, prédation des œufs, plafonds anti-explosion, trois tests.",
+   "manque": "Hérédité, couleurs, lignées, consanguinité, hybridation, nids, pontes sur support ; vérifier lesquels des types sont réellement implémentés (drapeau `implemented`).",
+   "dependances": [
+    8,
+    30,
+    50
+   ],
+   "complexite": "XL",
+   "priorite": "P3",
+   "phase": 6,
+   "validation_requise": "Aucune."
+  },
+  {
+   "n": 10,
+   "titre": "Croissance végétale",
+   "origine": "ChatGPT (arbitrage délégué)",
+   "statut": "Partiellement développé",
+   "existant": "Simulation : photosynthèse, absorption d'azote et de phosphore, compétition avec les algues. Visuel : plantes procédurales sans stades de croissance.",
+   "manque": "Stades 3D, stolons, bouturage, taille, carences visibles, racines, adaptation à l'immersion.",
+   "dependances": [
+    14,
+    50,
+    51
+   ],
+   "complexite": "L",
+   "priorite": "P2",
+   "phase": 6,
+   "validation_requise": "Aucune."
+  },
+  {
+   "n": 11,
+   "titre": "Maladies et traitements",
+   "origine": "ChatGPT (arbitrage délégué)",
+   "statut": "Partiellement développé",
+   "existant": "Points blancs, cryptocaryonose (mer), pourriture des nageoires ; 2 médicaments ; bac de quarantaine. Un test confirme que tout médicament tue les invertébrés (trop général).",
+   "manque": "Bibliothèque de maladies, diagnostic, substances et doses, sensibilités par espèce, interaction avec la filtration, sources (recherche V5).",
+   "dependances": [
+    12,
+    50
+   ],
+   "complexite": "L",
+   "priorite": "P1",
+   "phase": 6,
+   "validation_requise": "Attendre la recherche V5 pour la bibliothèque ; la correction de la toxicité peut se faire avant."
+  },
+  {
+   "n": 12,
+   "titre": "Aquariophilie marine et récifale",
+   "origine": "ChatGPT (arbitrage délégué)",
+   "statut": "Partiellement développé",
+   "existant": "Salinité, alcalinité, calcium, magnésium, écumeur, osmolateur, 6 poissons marins, 1 crevette, roches vivantes et sèches, macroalgues.",
+   "manque": "Aucun corail, aucune anémone, microfaune, cyanobactéries, dosage, calcification (la fonction d'échange du CaCO₃ est prête), réactions au brassage.",
+   "dependances": [
+    5,
+    14,
+    50
+   ],
+   "complexite": "XL",
+   "priorite": "P2",
+   "phase": 6,
+   "validation_requise": "Recherche V6 d'abord ; quels coraux en premier ?"
+  },
+  {
+   "n": 13,
+   "titre": "Aquascaping libre",
+   "origine": "ChatGPT (arbitrage délégué)",
+   "statut": "Partiellement développé",
+   "existant": "2D : placement, rotation, retournement. Prototype 3D : décor procédural alimenté par les achats.",
+   "manque": "Éditeur 3D, empilement, gravité, stabilité, sculpture du sol, annulation, sélection multiple, compositions sauvegardables.",
+   "dependances": [
+    10,
+    51
+   ],
+   "complexite": "XL",
+   "priorite": "P2",
+   "phase": 5,
+   "validation_requise": "Aucune."
+  },
+  {
+   "n": 14,
+   "titre": "Courants et circulation",
+   "origine": "ChatGPT (arbitrage délégué)",
+   "statut": "Partiellement développé",
+   "existant": "Champ de vitesse 28×14 par bac, jets, zones stagnantes, renouvellement horaire (`flow.ts`, 2D).",
+   "manque": "Couplage 3D, transport de particules et de nourriture, mouvement des plantes, vues techniques, oxygénation par zone.",
+   "dependances": [
+    10,
+    8,
+    4
+   ],
+   "complexite": "M",
+   "priorite": "P2",
+   "phase": 6,
+   "validation_requise": "Aucune."
+  },
+  {
+   "n": 15,
+   "titre": "Événements et imprévus",
+   "origine": "ChatGPT (arbitrage délégué)",
+   "statut": "Partiellement développé",
+   "existant": "Coupures de courant (environ une par mois réel, paramètre de conception non sourcé), pannes selon MTBF, interrupteur `FEATURES.outages`.",
+   "manque": "Fuites, canicules, refroidissements, obstructions, maladies introduites, réglage dans l'interface, mode créatif.",
+   "dependances": [
+    7,
+    11
+   ],
+   "complexite": "M",
+   "priorite": "P2",
+   "phase": 5,
+   "validation_requise": "Aucune : les fréquences doivent rester présentées comme paramètres de conception."
+  },
+  {
+   "n": 16,
+   "titre": "Plusieurs aquariums",
+   "origine": "ChatGPT (arbitrage délégué)",
+   "statut": "Partiellement développé",
+   "existant": "Plusieurs bacs simulés (limite technique 64), transferts de poissons, quarantaine.",
+   "manque": "Types de bacs, transfert de matériel et de plantes, tableau de bord général, alertes par bac, inventaire commun partagé.",
+   "dependances": [
+    3,
+    50
+   ],
+   "complexite": "M",
+   "priorite": "P2",
+   "phase": 5,
+   "validation_requise": "Aucune."
+  },
+  {
+   "n": 17,
+   "titre": "Journal du bac",
+   "origine": "ChatGPT (arbitrage délégué)",
+   "statut": "Partiellement développé",
+   "existant": "Journal général des événements de la partie (`g.log`), graphiques de paramètres dans le prototype.",
+   "manque": "Journal par aquarium, notes du joueur, annotations sur les graphiques, photos.",
+   "dependances": [
+    21
+   ],
+   "complexite": "M",
+   "priorite": "P2",
+   "phase": 5,
+   "validation_requise": "Aucune."
+  },
+  {
+   "n": 18,
+   "titre": "Assistant aquariophile",
+   "origine": "ChatGPT (arbitrage délégué)",
+   "statut": "Partiellement développé",
+   "existant": "Alertes du tableau de bord avec cause probable et geste, déduites de l'état du bac.",
+   "manque": "Vérifier que l'assistant ne connaît que ce que le joueur a mesuré ou observé (non audité), tests utiles, priorités, historique, niveaux d'assistance.",
+   "dependances": [
+    17,
+    50
+   ],
+   "complexite": "M",
+   "priorite": "P2",
+   "phase": 5,
+   "validation_requise": "Aucune."
+  },
+  {
+   "n": 19,
+   "titre": "Ambiance sonore",
+   "origine": "ChatGPT (arbitrage délégué)",
+   "statut": "Partiellement développé",
+   "existant": "Ambiance, bulles, volume global, activation.",
+   "manque": "Catégories réglables indépendamment (filtre, brassage, ruissellement, interventions, nourriture) ; silence total pour le fond d'écran.",
+   "dependances": [],
+   "complexite": "S",
+   "priorite": "P3",
+   "phase": 5,
+   "validation_requise": "Aucune."
+  },
+  {
+   "n": 20,
+   "titre": "Mode vacances",
+   "origine": "ChatGPT (arbitrage délégué)",
+   "statut": "Absent",
+   "existant": "Le moteur hors ligne et les équipements automatiques existent.",
+   "manque": "Interface de préparation : réserves, autonomie du distributeur, eau osmosée, risques prévisibles.",
+   "dependances": [
+    3,
+    7
+   ],
+   "complexite": "M",
+   "priorite": "P2",
+   "phase": 5,
+   "validation_requise": "Aucune."
+  },
+  {
+   "n": 21,
+   "titre": "Photographie, vidéo, timelapse",
+   "origine": "ChatGPT (arbitrage délégué)",
+   "statut": "Absent",
+   "existant": "Seulement des outils de capture pour le développement (`shots/`).",
+   "manque": "Mode photo, macro, profondeur de champ, exposition, captures sans interface, timelapse, album, comparaison avant/après.",
+   "dependances": [],
+   "complexite": "M",
+   "priorite": "P3",
+   "phase": 7,
+   "validation_requise": "Aucune."
+  },
+  {
+   "n": 22,
+   "titre": "Marché de l'occasion",
+   "origine": "ChatGPT (arbitrage délégué)",
+   "statut": "Absent",
+   "existant": "Rien.",
+   "manque": "Objets d'occasion (âge, usure, accessoires, défauts cachés), réparation, revente ; passe par LeBonFish.",
+   "dependances": [
+    6,
+    31,
+    40
+   ],
+   "complexite": "L",
+   "priorite": "P3",
+   "phase": 4,
+   "validation_requise": "Aucune."
+  },
+  {
+   "n": 23,
+   "titre": "Bourse aquariophile",
+   "origine": "ChatGPT (arbitrage délégué)",
+   "statut": "Partiellement développé",
+   "existant": "Revente de poissons nés au bac (retrait de la population).",
+   "manque": "Plantes, boutures, crevettes, coraux, matériel ; valeur selon variété, âge, état sanitaire, offre et demande.",
+   "dependances": [
+    6,
+    9,
+    31
+   ],
+   "complexite": "M",
+   "priorite": "P3",
+   "phase": 5,
+   "validation_requise": "Le revenu passif sans contrepartie contredit-il la règle de la bourse (voir C5) ?"
+  },
+  {
+   "n": 24,
+   "titre": "Concours et biotopes",
+   "origine": "ChatGPT (arbitrage délégué)",
+   "statut": "Absent",
+   "existant": "Rien.",
+   "manque": "Défis facultatifs, biotopes documentés, évaluation.",
+   "dependances": [
+    13,
+    31,
+    50
+   ],
+   "complexite": "M",
+   "priorite": "P3",
+   "phase": 7,
+   "validation_requise": "Aucune."
+  },
+  {
+   "n": 25,
+   "titre": "Laboratoire expérimental",
+   "origine": "ChatGPT (arbitrage délégué)",
+   "statut": "Absent",
+   "existant": "Outils de développement : tests longue durée, mode studio.",
+   "manque": "Espace isolé de la partie, sans transfert d'argent, de matériel ni d'organismes.",
+   "dependances": [
+    3,
+    50
+   ],
+   "complexite": "L",
+   "priorite": "P3",
+   "phase": 5,
+   "validation_requise": "Aucune."
+  },
+  {
+   "n": 26,
+   "titre": "Conception prévisionnelle et devis",
+   "origine": "ChatGPT (arbitrage délégué)",
+   "statut": "Absent",
+   "existant": "Rien.",
+   "manque": "Configurateur : prix, volume brut et utile, masse, consommation, coûts, compatibilités, risques.",
+   "dependances": [
+    27,
+    6,
+    50
+   ],
+   "complexite": "L",
+   "priorite": "P3",
+   "phase": 5,
+   "validation_requise": "Aucune."
+  },
+  {
+   "n": 27,
+   "titre": "Personnalisation des aquariums",
+   "origine": "ChatGPT (arbitrage délégué)",
+   "statut": "Partiellement développé",
+   "existant": "Cinq modèles standard de 40 à 1 000 L, dimensions dans les données.",
+   "manque": "Sur mesure, épaisseur de verre, verre extra-clair, meubles, bacs ouverts et fermés, décantations, effets sur poids, prix, circulation.",
+   "dependances": [
+    6,
+    50,
+    51
+   ],
+   "complexite": "L",
+   "priorite": "P2",
+   "phase": 5,
+   "validation_requise": "Aucune."
+  },
+  {
+   "n": 28,
+   "titre": "Application compagnon iPhone",
+   "origine": "ChatGPT (arbitrage délégué)",
+   "statut": "Bloqué",
+   "existant": "Manifeste PWA, code de transfert manuel, révisions de sauvegarde locales, étude `SYNC_STUDY.md`.",
+   "manque": "Synchronisation, autorité de simulation, notifications : bloqué par la décision d'infrastructure et de budget (Lucas).",
+   "dependances": [
+    3,
+    16
+   ],
+   "complexite": "XL",
+   "priorite": "P3",
+   "phase": 8,
+   "validation_requise": "Accepter un service externe et un budget maximum, ou rester sur le transfert manuel ?"
+  },
+  {
+   "n": 29,
+   "titre": "Mode fond d'écran",
+   "origine": "Lucas (confirmé)",
+   "statut": "Partiellement développé",
+   "existant": "Prototype : interface masquée, 5 caméras (fixe, libre, suivi, immersion, ciné), horloge, jour/nuit à l'heure réelle, profils 30/60 i/s, 4K. Test de longue durée : non réalisé.",
+   "manque": "Caméra macro, trois modes distincts (réel, autonome, créatif), programmation horaire, protection OLED, double écran à autorité unique, intégration native au bureau (impossible avec le web seul), test de 24 h sur PC réel.",
+   "dependances": [
+    3,
+    56
+   ],
+   "complexite": "XL",
+   "priorite": "P0",
+   "phase": 2,
+   "validation_requise": "Lucas : lancer `/proto3d.html?q=eco&wall` sur le PC réel ; choisir la piste d'intégration native."
+  },
+  {
+   "n": 30,
+   "titre": "Généalogie et carnet de vie",
+   "origine": "ChatGPT (arbitrage délégué)",
+   "statut": "Absent",
+   "existant": "Identifiant, âge, taille et tempérament par poisson.",
+   "manque": "Parents, descendants, historique d'aquariums, maladies, arbre généalogique.",
+   "dependances": [
+    9,
+    17,
+    50
+   ],
+   "complexite": "L",
+   "priorite": "P3",
+   "phase": 6,
+   "validation_requise": "Aucune."
+  },
+  {
+   "n": 31,
+   "titre": "Internet fictif intégré",
+   "origine": "Lucas (proposé)",
+   "statut": "À valider",
+   "existant": "Rien dans le code. Architecture proposée dans ce rapport (sections 7 à 9).",
+   "manque": "Navigateur interne, services centraux, dix sites, moteur de recherche local, messagerie.",
+   "dependances": [
+    50,
+    6,
+    1
+   ],
+   "complexite": "XL",
+   "priorite": "P1",
+   "phase": 4,
+   "validation_requise": "Valider l'architecture (adresses `fish://`, services partagés, ordre : WikiFish, FishLand, LeBonFish)."
+  },
+  {
+   "n": 32,
+   "titre": "Marques fictives",
+   "origine": "Proposition ChatGPT",
+   "statut": "À valider",
+   "existant": "Rien ; les 84 équipements de la recherche V3 fournissent des caractéristiques réelles.",
+   "manque": "Entité fabricant, gammes, qualité, garantie, compatibilités.",
+   "dependances": [
+    50,
+    6
+   ],
+   "complexite": "M",
+   "priorite": "P2",
+   "phase": 4,
+   "validation_requise": "Noms provisoires à vérifier avant toute publication."
+  },
+  {
+   "n": 33,
+   "titre": "Messagerie et facturation",
+   "origine": "Proposition ChatGPT",
+   "statut": "À valider",
+   "existant": "Rien.",
+   "manque": "Boîte mail fictive alimentée par les événements réels (commande, livraison, facture, SAV).",
+   "dependances": [
+    31,
+    6
+   ],
+   "complexite": "M",
+   "priorite": "P2",
+   "phase": 4,
+   "validation_requise": "Valider."
+  },
+  {
+   "n": 34,
+   "titre": "Sauvetage d'aquariums",
+   "origine": "Proposition ChatGPT",
+   "statut": "À valider",
+   "existant": "Rien ; `buildShowTank` montre qu'on peut générer un état simulé cohérent.",
+   "manque": "Scénarios à partir d'états simulés (filtre en panne, algues, population malade).",
+   "dependances": [
+    31,
+    11,
+    15,
+    18
+   ],
+   "complexite": "L",
+   "priorite": "P3",
+   "phase": 7,
+   "validation_requise": "Valider après les maladies."
+  },
+  {
+   "n": 35,
+   "titre": "Organismes surprises",
+   "origine": "Proposition ChatGPT",
+   "statut": "À valider",
+   "existant": "Rien.",
+   "manque": "Introductions accidentelles plausibles (escargots, aiptasia, planaires) liées aux achats.",
+   "dependances": [
+    12,
+    38,
+    50
+   ],
+   "complexite": "L",
+   "priorite": "P3",
+   "phase": 7,
+   "validation_requise": "Valider après la microfaune."
+  },
+  {
+   "n": 36,
+   "titre": "FishSocial",
+   "origine": "Proposition ChatGPT",
+   "statut": "À valider",
+   "existant": "Rien.",
+   "manque": "Réseau fictif : photos, albums, commentaires cohérents avec les réalisations du joueur.",
+   "dependances": [
+    21,
+    31
+   ],
+   "complexite": "M",
+   "priorite": "P3",
+   "phase": 7,
+   "validation_requise": "À arbitrer : risque de dérive hors périmètre."
+  },
+  {
+   "n": 37,
+   "titre": "Activités professionnelles facultatives",
+   "origine": "Proposition ChatGPT",
+   "statut": "À valider",
+   "existant": "Rien.",
+   "manque": "Élevage, plantes, boutures, aquascaping, réparation, achat-revente.",
+   "dependances": [
+    9,
+    23,
+    22
+   ],
+   "complexite": "L",
+   "priorite": "P3",
+   "phase": 7,
+   "validation_requise": "Valider le périmètre (ni magasin, ni personnel)."
+  },
+  {
+   "n": 38,
+   "titre": "Microscope et laboratoire",
+   "origine": "Proposition ChatGPT",
+   "statut": "À étudier",
+   "existant": "Rien.",
+   "manque": "Observation de prélèvements, identification d'algues et de parasites, grossissements ; besoin de données documentées (V5, V6).",
+   "dependances": [
+    11,
+    35,
+    50
+   ],
+   "complexite": "L",
+   "priorite": "P3",
+   "phase": 7,
+   "validation_requise": "À étudier après les données."
+  },
+  {
+   "n": 39,
+   "titre": "AquaConnect",
+   "origine": "Proposition ChatGPT",
+   "statut": "À valider",
+   "existant": "Sondes de pH, d'O₂, de salinité ; programmation d'éclairage ; pas d'interface unifiée.",
+   "manque": "Interface de contrôle des équipements connectés, historique, alertes, consommation.",
+   "dependances": [
+    7,
+    28
+   ],
+   "complexite": "L",
+   "priorite": "P3",
+   "phase": 7,
+   "validation_requise": "Valider."
+  },
+  {
+   "n": 40,
+   "titre": "Garanties, SAV et pièces détachées",
+   "origine": "Proposition ChatGPT",
+   "statut": "Partiellement développé",
+   "existant": "Usure et pannes (MTBF) existent.",
+   "manque": "Date d'achat, garantie, référence, pièces compatibles, retour, remplacement.",
+   "dependances": [
+    6,
+    7,
+    32
+   ],
+   "complexite": "L",
+   "priorite": "P3",
+   "phase": 5,
+   "validation_requise": "Valider."
+  },
+  {
+   "n": 41,
+   "titre": "Location de matériel",
+   "origine": "Proposition ChatGPT",
+   "statut": "À étudier",
+   "existant": "Rien.",
+   "manque": "Étudier l'intérêt réel avant tout développement.",
+   "dependances": [
+    6
+   ],
+   "complexite": "S",
+   "priorite": "P3",
+   "phase": 7,
+   "validation_requise": "Recommandation : ne pas développer sans besoin démontré."
+  },
+  {
+   "n": 42,
+   "titre": "Réputation des vendeurs",
+   "origine": "Proposition ChatGPT",
+   "statut": "À valider",
+   "existant": "Rien.",
+   "manque": "Réputation issue d'un historique simulé ; réputation du joueur vendeur.",
+   "dependances": [
+    22,
+    23,
+    31
+   ],
+   "complexite": "M",
+   "priorite": "P3",
+   "phase": 7,
+   "validation_requise": "Valider."
+  },
+  {
+   "n": 43,
+   "titre": "Carnet naturaliste",
+   "origine": "Proposition ChatGPT",
+   "statut": "À valider",
+   "existant": "Encyclopédie du prototype et catalogue de 49 taxons non jouables.",
+   "manque": "Carnet des observations (espèce, date, aquarium, photo, comportements).",
+   "dependances": [
+    17,
+    21
+   ],
+   "complexite": "M",
+   "priorite": "P3",
+   "phase": 7,
+   "validation_requise": "Valider."
+  }
+ ]
+}
