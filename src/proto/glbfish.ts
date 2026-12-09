@@ -1,0 +1,82 @@
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { KTX2Loader } from 'three/examples/jsm/loaders/KTX2Loader.js';
+import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
+import * as SkeletonUtils from 'three/examples/jsm/utils/SkeletonUtils.js';
+import { patch } from './shading';
+import type { FishInstance } from './fish3d';
+
+/** Modèles GLB produits par Codex (1 unité = 1 cm, +Y haut, +Z avant), avec repli procédural tant qu'ils ne sont pas chargés. */
+export const GLB_FILES: Record<string, { adultCm: number; file: (lod: number) => string }> = {
+  neon: { adultCm: 3.5, file: (l) => `models/neon/fish_paracheirodon-innesi_lod${l}.glb` },
+};
+
+interface Tpl { scene: THREE.Group; clips: Map<string, THREE.AnimationClip>; }
+const tpl = new Map<string, Tpl>();          // clé "id:lod"
+const pending = new Map<string, Promise<void>>();
+let loader: GLTFLoader | null = null;
+const base = import.meta.env.BASE_URL || '/';
+
+export function initGLB(renderer: THREE.WebGLRenderer) {
+  const ktx = new KTX2Loader().setTranscoderPath(base + 'basis/').detectSupport(renderer);
+  loader = new GLTFLoader().setKTX2Loader(ktx).setMeshoptDecoder(MeshoptDecoder);
+}
+
+/** Lance le chargement (asynchrone) ; renvoie une promesse résolue quand le LOD est prêt (jamais rejetée : le repli reste actif). */
+export function loadGLB(id: string, lod: number): Promise<void> {
+  const k = id + ':' + lod; const def = GLB_FILES[id];
+  if (!def || !loader || tpl.has(k)) return Promise.resolve();
+  let p = pending.get(k); if (p) return p;
+  p = new Promise<void>((res) => loader!.load(base + def.file(lod), (g) => {
+    tpl.set(k, { scene: g.scene, clips: new Map(g.animations.map((a) => [a.name, a])) }); res();
+  }, undefined, (e) => { console.warn('GLB indisponible, repli procédural :', k, e); res(); }));
+  pending.set(k, p); return p;
+}
+export const hasGLB = (id: string) => tpl.has(id + ':0');
+
+export interface GlbFish extends FishInstance { tick(dt: number, o: { state: string; spd: number; dist: number; sick: number }): void; }
+
+export function makeGLBFish(id: string, seed: number): GlbFish | null {
+  const def = GLB_FILES[id]; if (!def || !tpl.has(id + ':0')) return null;
+  const group = new THREE.Group();
+  const holder = new THREE.Group(); holder.rotation.y = Math.PI / 2; holder.scale.setScalar(1 / def.adultCm); group.add(holder);   // +Z (glTF) → +X (jeu), 1 cm → échelle unitaire
+  const mats: THREE.MeshStandardMaterial[] = [];
+  // cible de clic invisible (le raycast ignore la visibilité du matériau, pas les squelettes animés)
+  const pick = new THREE.Mesh(new THREE.BoxGeometry(1, 0.3, 0.3), new THREE.MeshBasicMaterial({ visible: false })); group.add(pick);
+  const cur = { lod: -1, mixer: null as THREE.AnimationMixer | null, root: null as THREE.Object3D | null, clip: '', actions: new Map<string, THREE.AnimationAction>() };
+  const matCache = new Map<THREE.Material, THREE.MeshStandardMaterial>();
+  const setLod = (lod: number) => {
+    const t = tpl.get(id + ':' + lod); if (!t || lod === cur.lod) return;
+    const prev = cur.clip, prevT = cur.clip && cur.mixer ? cur.actions.get(cur.clip)?.time ?? 0 : 0;
+    if (cur.root) { holder.remove(cur.root); cur.mixer?.stopAllAction(); }
+    const root = SkeletonUtils.clone(t.scene); holder.add(root);
+    root.traverse((o) => {
+      const m = o as THREE.Mesh; if (!m.isMesh) return; m.frustumCulled = false; m.castShadow = lod === 0;
+      const src = m.material as THREE.MeshStandardMaterial;
+      let c = matCache.get(src); if (!c) { c = src.clone(); patch(c, { caustics: true }); matCache.set(src, c); mats.push(c); }
+      m.material = c;
+    });
+    cur.root = root; cur.lod = lod; cur.mixer = new THREE.AnimationMixer(root); cur.actions.clear();
+    for (const [n, a] of t.clips) { const ac = cur.mixer.clipAction(a); ac.enabled = true; cur.actions.set(n, ac); }
+    cur.clip = ''; if (prev) { play(prev, prevT); }
+  };
+  const play = (name: string, t0?: number) => {
+    const next = cur.actions.get(name); if (!next || name === cur.clip) return;
+    const old = cur.actions.get(cur.clip);
+    next.reset(); if (t0 !== undefined) next.time = t0; next.setEffectiveWeight(1).play();
+    if (old && old !== next) old.crossFadeTo(next, 0.35, false);
+    cur.clip = name;
+  };
+  setLod(0); play('swim_slow', (seed * 2) % 2);
+  const inst: GlbFish = {
+    group, body: pick, fins: pick, mats, u: { uL: { value: 1 }, uSwim: { value: 0 }, uPhase: { value: 0 }, uOmega: { value: 0 } },
+    tick(dt, o) {
+      const want = o.dist > 170 ? 2 : o.dist > 80 ? 1 : 0; if (tpl.has(id + ':' + want)) setLod(want); else if (want && !tpl.has(id + ':' + want)) void loadGLB(id, want);
+      const clip = o.state === 'dead' ? 'dead' : o.sick > 0.55 ? 'sick' : o.state === 'forage' && o.spd < 0.25 ? 'eat' : o.spd < 0.12 ? 'idle_hover' : o.spd > 0.55 ? 'swim_fast' : 'swim_slow';
+      play(clip); if (cur.clip !== 'dead') for (const a of cur.actions.values()) a.timeScale = 0.7 + o.spd * 1.1; 
+      cur.mixer?.update(dt);
+      const g = 1 - o.sick * 0.35; for (const m of mats) m.color.setScalar(g);
+    },
+  };
+  return inst;
+}
