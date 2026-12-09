@@ -411,8 +411,10 @@ export function feedAbstract(t: Tank, foodId: string, mg: number) {
   for (let pass = 0; pass < 3 && left > 0.1; pass++) {
     const hungry = eaters.filter((f) => f.gut < gutCap(f) * 1.0);
     if (!hungry.length) break;
-    const share = left / hungry.length;
-    for (const f of hungry) { const take = Math.min(share * f.traits.app, gutCap(f) * 1.1 - f.gut); f.gut += take * fd.nut; left -= take; }
+    // parts proportionnelles à l'appétit (capacité digestive × gloutonnerie) : un gros poisson mange plus qu'un petit, sinon il est affamé par un banc de petits
+    const wSum = hungry.reduce((m, f) => m + gutCap(f) * f.traits.app, 0) || 1;
+    const pool = left;
+    for (const f of hungry) { const take = Math.min(pool * (gutCap(f) * f.traits.app) / wSum, gutCap(f) * 1.1 - f.gut); f.gut += take * fd.nut; left -= take; }
   }
   if (left > 0) { t.bio.detS += left * 0.75; t.bio.detW += left * 0.25; }
 }

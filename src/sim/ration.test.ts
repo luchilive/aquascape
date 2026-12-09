@@ -8,14 +8,14 @@ beforeEach(() => { FEATURES.outages = false; Date.now = () => 1_700_000_000_000;
 afterEach(() => { Math.random = realRandom; Date.now = realNow; });
 
 describe('bac de démonstration : ration et peuplement', () => {
-  it('les gros poissons de fond ne meurent pas de faim avec l’entretien automatique (20 jours)', () => {
+  it('les gros poissons de fond (cory, ancistrus) ne meurent pas de faim avec l’entretien automatique (20 jours)', () => {
     const g = buildShowTank('fresh'); const t = g.tanks[0]; let now = Date.now(); const famine: string[] = [];
     for (let h = 0; h < 24 * 20; h++) {
       simulate(g, 3600, now, false); now += 3600 * 1000;
       for (const f of t.fish) if (f.state === 'dead' && f.cause === 'famine' && !(f as { _c?: boolean })._c) { (f as { _c?: boolean })._c = true; famine.push(f.sp); }
       if (h % 6 === 5) autopilot(g, true, now);
     }
-    expect(famine.filter((s) => s === 'cory').length).toBe(0);
+    expect(famine.filter((s) => s === 'cory' || s === 'ancistrus').length).toBe(0);
   }, 120_000);
   it('le peuplement de démonstration est compatible avec une eau tendre et acide', () => {
     const g = buildShowTank('fresh'); const sp = new Set(g.tanks[0].fish.map((f) => f.sp));
@@ -28,5 +28,15 @@ describe('bac de démonstration : ration et peuplement', () => {
     const alive = t.fish.filter((f) => f.state !== 'dead'); const chromis = alive.filter((f) => f.sp === 'chromis').length;
     expect(alive.length).toBeGreaterThanOrEqual(10);   // avant correctif du pH : 9 morts sur 15
     expect(chromis).toBeLessThanOrEqual(25);            // avant : explosion de population
+  }, 200_000);
+  it('les chirurgiens du récif ne meurent pas de faim (30 jours, graine fixe)', () => {
+    let x = 99; Math.random = () => (x = (x * 1664525 + 1013904223) >>> 0) / 4294967296;
+    const g = buildShowTank('salt'); const t = g.tanks[0]; let now = Date.now(); const famine: string[] = [];
+    for (let h = 0; h < 24 * 30; h++) {
+      simulate(g, 3600, now, false); now += 3600 * 1000;
+      for (const f of t.fish) if (f.state === 'dead' && f.cause === 'famine' && !(f as { _c?: boolean })._c) { (f as { _c?: boolean })._c = true; famine.push(f.sp); }
+      if (h % 6 === 5) autopilot(g, true, now);
+    }
+    expect(famine).toEqual([]);
   }, 200_000);
 });

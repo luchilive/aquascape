@@ -74,3 +74,13 @@ Mesures sur 3 graines aléatoires, 40 jours simulés, entretien automatique.
 **Résultat** (30 jours, 3 graines) : 2 graines sur 3 gardent 13 poissons sur 15 ; la graine 4242 perd encore 6 poissons.
 
 **Reste ouvert** : famine des chirurgiens (herbivores sans algues dans le bac), chirurgien bleu sous son volume minimum (852 L pour 1 000 L), stress de fond encore à 30–35 pour les demoiselles, origine de l'excès de CO₂ non élucidée.
+
+## 10. Famine des gros herbivores (ancistrus, chirurgiens) : cause et correctif (9 déc. 2026)
+
+**Cause** : `feedAbstract` (`src/sim/step.ts`) répartissait la ration à parts égales par tête : un ancistrus de 13 g recevait autant qu'un néon de 0,5 g. De plus le plafond de dose de l'entretien automatique (8 unités ≈ 1,2 g de flocons) était très inférieur au besoin d'un récif (≈ 45 g/jour), et 4 repas par jour ne couvraient pas le métabolisme (≈ 2,4 remplissages digestifs par jour) quand l'aliment tournait sur 4 types dont la moitié n'était pas mangée par l'espèce.
+
+**Correctifs** : parts proportionnelles à la capacité digestive × appétit ; plafond de dose 8 → 80 ; 6 repas par jour dans l'entretien automatique.
+
+**Résultat** (30 jours) : ancistrus et cory à réserve 1,0 (l'ancistrus se reproduit : 9 individus) ; plus aucune mort par famine dans le récif sur les 3 graines testées.
+
+**Nouveau problème constaté** : effondrement soudain d'O₂ (≈ 0 mg/L) avec pH ≈ 6,8, ammoniac et nitrites en pic, vers le jour 8 à 11 dans le récif (graines 7 et 4242) ; cause non identifiée (aucune panne programmée). Morts par infection bactérienne et stress chronique restantes.
