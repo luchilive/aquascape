@@ -10,7 +10,7 @@ import { PLANTS } from '../data/materials';
 import { buildWorld } from './world';
 import { buildSubstrate, buildRock, buildWood, buildPlant } from './scape';
 import { makeFish, type FishInstance } from './fish3d';
-import { initGLB, loadGLB, makeGLBFish, GLB_FILES, type GlbFish } from './glbfish';
+import { initGLB, loadGLB, makeGLBFish, GLB_FILES, glbKey, type GlbFish } from './glbfish';
 import { Post, MODES } from './post';
 import { U } from './shading';
 import { clamp, lerp } from './util';
@@ -31,7 +31,7 @@ const g = buildShowTank('fresh'); const tank = activeTank(g); const D0 = derive(
 const L = D0.innerL, Dp = D0.innerD, H = D0.innerH; const waterY = waterHeight(tank);
 const world = buildWorld(renderer, L, H, Dp, waterY);
 initGLB(renderer);
-for (const id of Object.keys(GLB_FILES)) void loadGLB(id, 0).then(() => { for (const [k, e] of fishMap) if (e.f.sp === id && !(e.inst as GlbFish).tick) { world.root.remove(e.inst.group); fishMap.delete(k); } });
+for (const id of Object.keys(GLB_FILES)) void loadGLB(id, 0).then(() => { for (const [k, e] of fishMap) if (glbKey(e.f.sp, e.f.sex) === id && !(e.inst as GlbFish).tick) { world.root.remove(e.inst.group); fishMap.delete(k); } });
 const scene = world.scene;
 
 // Décor depuis les objets réellement placés dans le bac
@@ -63,7 +63,7 @@ function syncFish() {
   const seen = new Set<number>();
   for (const f of tank.fish) {
     seen.add(f.id); let e = fishMap.get(f.id);
-    if (!e) { const sp = speciesById(f.sp); const sd = (f.id * 0.37) % 1; const inst: FishInstance = (useGLB ? makeGLBFish(f.sp, sd) : null) ?? makeFish(sp, sd); inst.group.userData.fid = f.id; inst.body.userData.fid = f.id; world.root.add(inst.group); e = { inst, f, q: new THREE.Quaternion(), sw: 0.5 }; fishMap.set(f.id, e); }
+    if (!e) { const sp = speciesById(f.sp); const sd = (f.id * 0.37) % 1; const inst: FishInstance = (useGLB ? makeGLBFish(glbKey(f.sp, f.sex), sd) : null) ?? makeFish(sp, sd); inst.group.userData.fid = f.id; inst.body.userData.fid = f.id; world.root.add(inst.group); e = { inst, f, q: new THREE.Quaternion(), sw: 0.5 }; fishMap.set(f.id, e); }
     e.f = f;
   }
   for (const [id, e] of fishMap) if (!seen.has(id)) { world.root.remove(e.inst.group); fishMap.delete(id); }
@@ -222,7 +222,7 @@ const studioSp = qp.get('studio'); let studio: FishInstance | null = null as Fis
 const allStudio: FishInstance[] = [];
 if (studioSp === 'all') { const ids = ['neon', 'guppy', 'rasbora', 'cory', 'angel', 'discus', 'ancistrus', 'piranha']; ids.forEach((id, i) => { const sp = speciesById(id); const fi = makeFish(sp, i * 0.13); fi.group.scale.setScalar(sp.adult * 1.7); fi.group.position.set(-66 + (i % 4) * 44, H * 0.5 + (i < 4 ? 14 : -14), 0); fi.u.uSwim.value = 0.3; fi.u.uOmega.value = 4; world.root.add(fi.group); allStudio.push(fi); }); camMode = 'libre'; controls.enabled = false; for (const o of scapeObjs) o.visible = false; }
 if (studioSp && studioSp !== 'all') { const sp = speciesById(studioSp); studio = makeFish(sp, 0.3); studio.group.scale.setScalar(Math.min(28, 2.6 * 28 / Math.max(...[sp.adult]) * 0 + 24)); studio.group.position.set(0, H * 0.5, 0); studio.u.uSwim.value = 0.35; studio.u.uOmega.value = 5; world.root.add(studio.group); camMode = 'libre'; controls.enabled = false; for (const o of scapeObjs) o.visible = false; }
-if (studio && useGLB) void loadGLB(studioSp!, 0).then(() => { const g = makeGLBFish(studioSp!, 0.3); if (!g) return; const old = studio!; g.group.scale.copy(old.group.scale); g.group.position.copy(old.group.position); world.root.remove(old.group); world.root.add(g.group); studio = g; });
+if (studio && useGLB) void loadGLB(glbKey(studioSp!), 0).then(() => { const g = makeGLBFish(glbKey(studioSp!), 0.3); if (!g) return; const old = studio!; g.group.scale.copy(old.group.scale); g.group.position.copy(old.group.position); world.root.remove(old.group); world.root.add(g.group); studio = g; });
 // ── Boucle ──
 let last = performance.now(), acc = 0, T = 0, fps = 60, frames = 0, fpsAcc = 0; const info = $('info'); let slow = 0;
 syncFish(); btnState(); if (studio || allStudio.length) for (const e of fishMap.values()) e.inst.group.visible = false;

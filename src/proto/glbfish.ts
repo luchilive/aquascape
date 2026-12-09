@@ -9,7 +9,15 @@ import type { FishInstance } from './fish3d';
 /** Modèles GLB produits par Codex (1 unité = 1 cm, +Y haut, +Z avant), avec repli procédural tant qu'ils ne sont pas chargés. */
 export const GLB_FILES: Record<string, { adultCm: number; file: (lod: number) => string }> = {
   neon: { adultCm: 3.5, file: (l) => `models/neon/fish_paracheirodon-innesi_lod${l}.glb` },
+  cardinal: { adultCm: 4.5, file: (l) => `models/cardinal/fish_paracheirodon-axelrodi_lod${l}.glb` },
+  rasbora: { adultCm: 4.5, file: (l) => `models/rasbora/fish_trigonostigma-heteromorpha_lod${l}.glb` },
+  cory: { adultCm: 7, file: (l) => `models/cory/fish_corydoras-aeneus_lod${l}.glb` },
+  'guppy-m': { adultCm: 5, file: (l) => `models/guppy-m/fish_poecilia-reticulata-m_lod${l}.glb` },
+  'guppy-f': { adultCm: 5, file: (l) => `models/guppy-f/fish_poecilia-reticulata-f_lod${l}.glb` },
+  angel: { adultCm: 12, file: (l) => `models/angel/fish_pterophyllum-scalare_lod${l}.glb` },
 };
+/** Clé de modèle : le guppy a un GLB par sexe. */
+export const glbKey = (sp: string, sex?: string) => (sp === 'guppy' ? 'guppy-' + (sex === 'f' ? 'f' : 'm') : sp);
 
 interface Tpl { scene: THREE.Group; clips: Map<string, THREE.AnimationClip>; }
 const tpl = new Map<string, Tpl>();          // clé "id:lod"
