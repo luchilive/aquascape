@@ -495,7 +495,8 @@ export function buyFish(g: Game, t: Tank, spId: string, n: number, acclimate: bo
   for (let i = 0; i < n; i++) {
     const f = makeFish(g, t, spId, { carrier: Math.random() < carrierP });
     f.stress = 28 + shock * (acclimate ? 0.22 : 1);
-    f.y = waterHeight(t) - 4; f.state = 'cruise';
+    f.y = s.invert ? floorAt(t, f.z) + 1.5 : waterHeight(t) - 4; f.state = 'cruise';   // les invertébrés sont posés au fond
+    if (s.invert) f.home.y = f.y;
     t.fish.push(f);
   }
   seen(g, 'sp:' + spId);

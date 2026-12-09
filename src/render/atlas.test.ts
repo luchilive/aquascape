@@ -10,7 +10,8 @@ import { EQUIPMENT } from '../data/equipment';
 import { SHIPPED_ATLASES, validAtlas, type AtlasData } from './atlas';
 
 const dir = resolve('public/assets/sprites');
-const definitions = { fish: SPECIES, props: HARDSCAPE, plants: PLANTS, equipment: EQUIPMENT, 'ui-decor': [] };
+// Les invertébrés (ajoutés après les atlas 2D, suspendus) n'ont pas de sprite : le moteur 2D utilise son repli.
+const definitions = { fish: SPECIES.filter((s) => !s.invert), props: HARDSCAPE, plants: PLANTS, equipment: EQUIPMENT, 'ui-decor': [] };
 const read = (category: string): AtlasData => JSON.parse(readFileSync(resolve(dir, category + '.json'), 'utf8'));
 const widths: Record<string, number> = { neon:22, cardinal:24, guppy:22, cory:28, rasbora:22, ancistrus:40, angel:48, discus:56, piranha:44, oscar:64, clown:32, chromis:26, gramma:30, pseudo:30, yellowtang:46, bluetang:52 };
 
@@ -82,8 +83,8 @@ describe('Atlas livrés — couverture des définitions et format', () => {
   }
   it('poissons: 6 poses + mort + ich, et deux sexes distincts pour le guppy', () => {
     const data = read('fish');
-    expect(Object.keys(data.assets).sort()).toEqual(SPECIES.map(s => s.id).sort());
-    for (const sp of SPECIES) for (const variant of sp.id === 'guppy' ? ['m', 'f'] : ['default']) {
+    expect(Object.keys(data.assets).sort()).toEqual(SPECIES.filter(s => !s.invert).map(s => s.id).sort());
+    for (const sp of SPECIES.filter(s => !s.invert)) for (const variant of sp.id === 'guppy' ? ['m', 'f'] : ['default']) {
       const normal = data.assets[sp.id][variant];
       const dead = data.assets[sp.id][variant + '-dead'];
       const sick = data.assets[sp.id][variant + '-sick'];

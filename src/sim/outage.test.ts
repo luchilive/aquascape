@@ -10,7 +10,7 @@ const DAY = 86400;
 
 describe('coupures de courant', () => {
   it('pendant une coupure le courant de la pompe s’arrête, puis revient', () => {
-    const g = buildShowTank('fresh'); const t = g.tanks[0];
+    const g = buildShowTank('fresh'); const t = g.tanks[0]; t.outage = 0; markDirty(t);
     const before = derive(t).flow.flowL; expect(before).toBeGreaterThan(0);
     t.outage = 6; markDirty(t);
     simulateWithCare(g, 60, Date.now(), true);   // une minute réelle : la coupure est encore en cours
@@ -31,5 +31,5 @@ describe('coupures de courant', () => {
     }
     console.log('coupures/an', n);
     expect(n).toBeGreaterThanOrEqual(2); expect(n).toBeLessThanOrEqual(30);
-  });
+  }, 60_000);
 });

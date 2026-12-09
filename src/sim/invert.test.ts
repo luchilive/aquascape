@@ -1,0 +1,37 @@
+import { describe, it, expect, beforeEach, afterEach } from 'vitest';
+import { buildShowTank, simulateWithCare } from './preset';
+import { buyFish, dose } from './game';
+import { FEATURES } from './step';
+import { SPECIES } from '../data/species';
+
+const realRandom = Math.random;
+beforeEach(() => { FEATURES.outages = false; let x = 4242; Math.random = () => (x = (x * 1664525 + 1013904223) >>> 0) / 4294967296; });
+afterEach(() => { Math.random = realRandom; });
+const DAY = 86400;
+
+describe('invertébrés', () => {
+  it('3 invertébrés jouables, aucun ne nage en banc ni n’est prédateur', () => {
+    const inv = SPECIES.filter((s) => s.invert);
+    expect(inv.map((s) => s.id).sort()).toEqual(['lysmata', 'neocaridina', 'neritina']);
+    for (const s of inv) { expect(s.predator).toBe(false); expect(s.school).toBe(1); }
+  });
+  it('les crevettes cerises se reproduisent, restent bornées à 60 et ne contractent jamais l’ich', () => {
+    const g = buildShowTank('fresh'); const t = g.tanks[0]; g.money = 1e6;
+    expect(buyFish(g, t, 'neocaridina', 8, true).ok).toBe(true);
+    let now = Date.now(), max = 0, sick = 0;
+    for (let d = 0; d < 30; d += 3) {
+      simulateWithCare(g, 3 * DAY, now, true); now += 3 * DAY * 1000;
+      const sh = t.fish.filter((f) => f.sp === 'neocaridina' && f.state !== 'dead');
+      max = Math.max(max, sh.length); sick += sh.filter((f) => f.disease).length;
+    }
+    expect(max).toBeGreaterThan(8); expect(max).toBeLessThanOrEqual(60); expect(sick).toBe(0);
+  }, 60_000);
+  it('un traitement médicamenteux tue les crevettes', () => {
+    const g = buildShowTank('fresh'); const t = g.tanks[0]; g.money = 1e6; g.inv.med_ich = 5;
+    buyFish(g, t, 'neocaridina', 6, true);
+    dose(g, t, 'med_ich', 2);
+    let now = Date.now(), killed = 0;
+    for (let d = 0; d < 2; d++) { const r = simulateWithCare(g, DAY, now, true); now += DAY * 1000; killed += r.events.filter((e) => e.msg.includes('Crevette cerise') && e.msg.includes('traitement')).length; }
+    expect(killed).toBeGreaterThan(0);
+  }, 30_000);
+});

@@ -40,6 +40,8 @@ export interface SpeciesDef {
   zone: [number, number]; school: number; aggr: number; terr: number;
   noct: number; speed: number; hide: number; flow: number;
   suscept: number; hardy: number; graze: number; minL: number;
+  /** Invertébré : insensible aux maladies de poissons, détruit par les médicaments, ne nage pas en banc. */
+  invert?: boolean;
   repro: Repro; look: Look; desc: string; tips: string[];
 }
 
@@ -253,6 +255,41 @@ export const SPECIES: SpeciesDef[] = [
       pat: [{ t: 'patch', x: 0.5, y: -0.08, r: 0.2, c: '#0a0e2a', o: 'palette' }] },
     desc: 'Le « poisson Dory » : bleu royal à palette noire. Grand nageur qui exige beaucoup de place, d’oxygène et de courant. Peut atteindre 30 cm et vivre plus de vingt ans.',
     tips: ['Volume très important (≥ 1000 L idéal).', 'Fragile face aux points blancs : quarantaine.'],
+  },
+  // ───────────── INVERTÉBRÉS (valeurs indicatives, fiches à vérifier ; modèles 3D provisoires) ─────────────
+  {
+    id: 'neocaridina', fr: 'Crevette cerise', latin: 'Neocaridina davidi', water: 'fresh', family: 'Atyidés', origin: 'Taïwan (lignées d’élevage)', invert: true,
+    lvl: 1, price: 3, adult: 3, juv: 0.8, life: 2, growDays: 120, ma: 0.018,
+    temp: [18, 23, 28], ph: [6.5, 8.0], gh: [4, 14], o2min: 4, nh3: 0.02, no2: 0.1, no3: 40,
+    herb: 0.7, eats: ['flakes', 'micro', 'wafer', 'nori'], mouth: 0, predator: false, zone: [0.96, 0.04], school: 1, aggr: 0, terr: 0,
+    noct: 0.3, speed: 0.5, hide: 0.5, flow: 0.15, suscept: 0, hardy: 0.35, graze: 0.5, minL: 20,
+    repro: { type: 'livebearer', gestDays: 21, brood: [8, 28], matDays: 100, cooldownDays: 25, fryLen: 0.3, implemented: true },
+    look: { hgt: 0.2, belly: 0.5, head: 0.7, back: 0.55, tail: { type: 'fan', len: 0.25, span: 0.18 }, cols: { top: '#a8231b', mid: '#d2392b', low: '#e8806a', fin: 'rgba(220,90,70,0.6)', eye: '#101010' } },
+    desc: 'Petite crevette d’eau douce qui broute les algues et les films de nourriture. Se reproduit facilement dans un bac stable : les femelles portent leurs œufs sous l’abdomen.',
+    tips: ['Très sensible aux médicaments, au cuivre et aux écarts de qualité d’eau.', 'Tous les poissons dont la bouche dépasse 1 cm la mangent : cachettes (mousse, plantes) indispensables.', 'Eau stable, cycle de l’azote établi.'],
+  },
+  {
+    id: 'neritina', fr: 'Néritine', latin: 'Neritina natalensis', water: 'fresh', family: 'Neritidés', origin: 'Afrique de l’Est', invert: true,
+    lvl: 1, price: 4, adult: 2.5, juv: 1, life: 2, growDays: 300, ma: 0.045,
+    temp: [22, 26, 28], ph: [7.2, 8.4], gh: [8, 20], o2min: 3, nh3: 0.05, no2: 0.3, no3: 80,
+    herb: 1, eats: ['nori', 'wafer'], mouth: 0, predator: false, zone: [0.9, 0.08], school: 1, aggr: 0, terr: 0,
+    noct: 0.4, speed: 0.15, hide: 0.1, flow: 0.1, suscept: 0, hardy: 0.5, graze: 1.1, minL: 40,
+    repro: { type: 'none', matDays: 365, implemented: false },
+    look: { hgt: 0.6, belly: 0.5, head: 0.2, back: 0.7, flat: true, tail: { type: 'round', len: 0.05, span: 0.1 }, cols: { top: '#3b2f1f', mid: '#7a5a2a', low: '#c9a050', fin: 'rgba(150,120,70,0.5)' } },
+    desc: 'Escargot brouteur d’algues très efficace, qui nettoie vitres et décor. Ne se reproduit pas en eau douce, donc il ne prolifère pas.',
+    tips: ['Préfère une eau dure : l’eau acide ronge sa coquille.', 'Peut sortir du bac si le niveau est trop haut : couvrir.', 'Sensible aux médicaments.'],
+  },
+  {
+    id: 'lysmata', fr: 'Crevette nettoyeuse', latin: 'Lysmata amboinensis', water: 'salt', family: 'Lysmatidés', origin: 'Indo-Pacifique', invert: true,
+    lvl: 2, price: 28, adult: 6, juv: 2, life: 3, growDays: 240, ma: 0.009,
+    temp: [24, 26, 28], ph: [8.1, 8.4], sal: [33, 36], o2min: 5, nh3: 0.02, no2: 0.1, no3: 25,
+    herb: 0.1, eats: ['frozen', 'pellets', 'flakes'], mouth: 0, predator: false, zone: [0.9, 0.08], school: 1, aggr: 0.05, terr: 0,
+    noct: 0.3, speed: 0.5, hide: 0.6, flow: 0.2, suscept: 0, hardy: 0.3, graze: 0, minL: 100,
+    repro: { type: 'none', matDays: 400, implemented: false },
+    look: { hgt: 0.2, belly: 0.5, head: 0.7, back: 0.55, tail: { type: 'fan', len: 0.25, span: 0.2 }, cols: { top: '#d9d6cc', mid: '#e8dcc8', low: '#f2ece0', fin: 'rgba(240,235,225,0.6)', eye: '#101010' },
+      pat: [{ t: 'hstripe', y: 0.0, w: 0.1, c: '#c43a24', a: 0.05, b: 0.95 }] },
+    desc: 'Crevette rayée rouge et blanc qui picore les débris et nettoie les poissons de leurs parasites. Craint les médicaments et les variations de salinité.',
+    tips: ['Ne supporte ni cuivre ni médicaments, et très mal les écarts de salinité.', 'Les grosses poissons carnivores la mangent.', 'Les larves ne sont pas élevables en bac : pas de reproduction.'],
   },
 ];
 

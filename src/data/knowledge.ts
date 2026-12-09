@@ -48,6 +48,9 @@ export const SPECIES_META: SpeciesMeta[] = [
   { id: 'pseudo', taxon: 'Pseudochromis fridmani', synonyms: [], status: 'provisional', evidence: [REF('13', 'estimation de départ')] },
   { id: 'yellowtang', taxon: 'Zebrasoma flavescens', synonyms: [], status: 'provisional', evidence: [REF('13', 'estimation de départ')] },
   { id: 'bluetang', taxon: 'Paracanthurus hepatus', synonyms: [], status: 'provisional', evidence: [REF('13', 'estimation de départ')] },
+  { id: 'neocaridina', taxon: 'Neocaridina davidi', synonyms: ['Neocaridina heteropoda'], status: 'provisional', evidence: [REF('12', 'invertébré ajouté le 9 déc. 2026', 'Valeurs indicatives, aucune source consultée.')] },
+  { id: 'neritina', taxon: 'Neritina natalensis', synonyms: [], status: 'provisional', evidence: [REF('12', 'invertébré ajouté le 9 déc. 2026', 'Valeurs indicatives, aucune source consultée.')] },
+  { id: 'lysmata', taxon: 'Lysmata amboinensis', synonyms: [], status: 'provisional', evidence: [REF('13', 'invertébré ajouté le 9 déc. 2026', 'Valeurs indicatives, aucune source consultée.')] },
 ];
 
 
@@ -114,11 +117,8 @@ const ROWS: Row[] = [
   ['centropyge', 'Centropyge bispinosa', 'Poisson-ange bispinosa', 'fish', 'salt', [8, 10], [24, 27], 'Peut picorer des coraux.'],
   ['pseudocheilinus', 'Pseudocheilinus hexataenia', 'Labre à six lignes', 'fish', 'salt', [7, 8], [24, 27], 'Microfaune, agressivité possible.'],
   // Invertébrés et macroalgues (§14)
-  ['neocaridina', 'Neocaridina davidi', 'Crevette cerise', 'invertebrate', 'fresh', null, null, 'Biofilm, détritus ; proie des poissons.'],
   ['caridina', 'Caridina multidentata', 'Crevette amano', 'invertebrate', 'fresh', null, null, 'Algues ; développement larvaire distinct.'],
-  ['neritina', 'Neritina spp.', 'Néritine', 'invertebrate', 'fresh', null, null, 'Brouteuse.'],
   ['melanoides', 'Melanoides tuberculata', 'Mélanie', 'invertebrate', 'fresh', null, null, 'Fouille le sol.'],
-  ['lysmata', 'Lysmata amboinensis', 'Crevette nettoyeuse', 'invertebrate', 'salt', null, null, 'Mue, alimentation.'],
   ['alpheus', 'Alpheus spp.', 'Crevette pistolet', 'invertebrate', 'salt', null, null, 'Terrier, symbiose avec certains gobies.'],
   ['trochus', 'Trochus spp.', 'Troque', 'invertebrate', 'salt', null, null, 'Brouteur.'],
   ['nassarius', 'Nassarius spp.', 'Nassarius', 'invertebrate', 'salt', null, null, 'Charognard du sable.'],

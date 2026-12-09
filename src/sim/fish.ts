@@ -138,10 +138,12 @@ export function stepFishLife(g: Game, t: Tank, dtReal: number, hm: number, hb: n
     // — maladies
     const path = t.bio.pathogens;
     if (!f.disease) {
+      if (s.invert) { /* les invertébrés n'attrapent pas les maladies de poissons */ } else {
       const kindSalt = s.water === 'salt';
       const p = 1 - Math.exp(-hm * s.suscept * path * (0.03 + 0.55 * f.stress / 100) * (f.carrier ? 4 : 1));
       if (Math.random() < p) f.disease = { id: kindSalt ? 'cryptocaryon' : 'ich', sev: 0.08 };
       else if (f.stress > 55 && (C.no3ppm > 55 || t.bio.detS / Math.max(1, C.V) > 4) && Math.random() < 0.015 * hm * s.suscept) f.disease = { id: 'finrot', sev: 0.1 };
+      }
     } else {
       const d = f.disease; const bact = d.id === 'finrot';
       const matched = C.med > 0.08 && ((bact && C.medKind === 'med_bact') || (!bact && C.medKind === 'med_ich'));
@@ -160,6 +162,7 @@ export function stepFishLife(g: Game, t: Tank, dtReal: number, hm: number, hb: n
     const lifeH = s.life * 8760;
     const old = f.ageH / lifeH;
     if (Math.random() < 1 - Math.exp(-hb * Math.exp(12 * (old - 1)) / (0.06 * lifeH))) { dmg += 200; cause = 'vieillesse'; }
+    if (s.invert && C.med > 0.03) { dmg += 400 * C.med; cause = cause || 'traitement médicamenteux'; }
     f.health -= dmg * hm;
     if (dmg < 0.02 && f.stress < 38 && f.reserve > 0.35 && !f.disease) f.health = Math.min(100, f.health + 0.4 * hm * (1 + (1 - f.health / 100)));
     if (f.health <= 0) { f.state = 'dead'; f.cause = cause || 'cause inconnue'; f.deadH = 0; R.deaths.push(f); continue; }
@@ -172,7 +175,10 @@ export function stepFishLife(g: Game, t: Tank, dtReal: number, hm: number, hb: n
         if (f.preg) {
           f.preg.t -= hb * (f.health > 50 ? 1 : 0.5);
           if (f.preg.t <= 0 && nAlive < 400) {
-            for (let i = 0; i < f.preg.n; i++) {
+            // invertébrés : seule une partie des larves survit, et la colonie est bornée par la surface de biofilm (≈ 1 individu / 12 L, 60 max)
+            const room = s.invert ? Math.max(0, Math.min(60, Math.round(t.water.L / 12)) - (counts[f.sp] ?? 0)) : Infinity;
+            const nBorn = s.invert ? Math.min(room, Math.round(f.preg.n * 0.4)) : f.preg.n;
+            for (let i = 0; i < nBorn; i++) {
               const fry = makeFish(g, t, f.sp, { len: rp.fryLen ?? 0.7, ageH: 0, at: { x: f.x + rr(-3, 3), y: f.y + rr(-2, 2), z: clamp(f.z + rr(-0.1, 0.1), 0, 1) } });
               fry.reserve = 0.8; fry.gut = gutCap(fry, s) * 0.3; R.births.push(fry);
             }
@@ -190,8 +196,11 @@ export function stepFishLife(g: Game, t: Tank, dtReal: number, hm: number, hb: n
 
   // — ponte (espèces à œufs) : un couple mature, en bonne santé, dans une eau adaptée, pond sur un support
   t.clutches = t.clutches ?? [];
+  // limite de charge : un bac déjà dense (> 0,2 g de poisson par litre) ne voit pas de nouvelles pontes
+  const loadGL = alive.reduce((m, q) => m + fishMass(q), 0) / Math.max(10, C.V);
   for (const f of alive) {
     const s = speciesById(f.sp), rp = s.repro;
+    if (loadGL > 0.2) break;
     if (!rp.implemented || !rp.eggs || f.sex !== 'f' || f.state === 'dead') continue;
     if (f.cd) f.cd = Math.max(0, f.cd - hb);
     const mature = f.ageH > rp.matDays * 24 && isAdult(f, s);
@@ -211,7 +220,8 @@ export function stepFishLife(g: Game, t: Tank, dtReal: number, hm: number, hb: n
     }
   }
   // — œufs : prédation, moisissure (eau dégradée), éclosion ; la garde parentale protège la ponte
-  const HATCH_CAP = 60;   // limite de simulation : au plus 60 alevins affichés par ponte
+  // Survie des alevins jusqu'à l'éclosion simulée : très faible en bac communautaire (≈ 4 %), meilleure avec garde (≈ 15 %) ; au plus 20 alevins affichés par ponte
+  const HATCH_CAP = 20;
   for (const c of t.clutches) {
     const s = speciesById(c.sp), rp = s.repro;
     const parent = alive.find((q) => q.id === c.by && q.health > 30);
@@ -225,7 +235,7 @@ export function stepFishLife(g: Game, t: Tank, dtReal: number, hm: number, hb: n
     c.n -= dead; c.t -= hb * (C.T < s.temp[0] ? 0.7 : 1);
     if (c.n <= 0) { c.t = -1; R.lost.push({ sp: c.sp, n: 0, why: guarded ? 'moisissure' : 'mangés' }); continue; }
     if (c.t <= 0) {
-      const k = Math.min(c.n, HATCH_CAP, Math.max(0, 400 - nAlive));
+      const k = Math.min(HATCH_CAP, Math.round(c.n * (c.guard ? 0.15 : 0.04)), Math.max(0, 400 - nAlive));
       for (let i = 0; i < k; i++) {
         const fry = makeFish(g, t, c.sp, { len: rp.fryLen ?? 0.4, ageH: 0, at: { x: c.x + rr(-3, 3), y: c.y + rr(0, 4), z: clamp(c.z + rr(-0.05, 0.05), 0, 1) } });
         fry.reserve = 0.8; fry.gut = gutCap(fry, s) * 0.3; R.births.push(fry);
