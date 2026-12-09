@@ -95,7 +95,12 @@ Plein écran, caméra frontale / immersion, suivi d'un poisson, mouvements ciné
 | Mobile / iPhone | basse (PC first) | profil bas, ou désactiver la 3D en dessous d'un seuil |
 | Cohérence sim ↔ rendu | haute | contrat : la vue ne lit que l'état simulé, tests sur les dérivés visuels |
 
-## 10. Décisions à valider par Lucas
+## 10. Décisions prises par Lucas (9 déc. 2026)
+
+- **Interface** : ambiance de la direction **C · Rivière** (verre fumé chaud, serif italique, coins arrondis) + **tableaux de bord, graphiques et statistiques de B · Atelier** (chiffres à chasse fixe, courbes, jauges, tableaux denses). Maquette hybride : « E · Rivière + Atelier » (`/maquettes.html`). Principe : chaque mesure a sa courbe.
+- **Pixel** : **très peu** → mode 2 « Pixel très fin » par défaut ; les autres modes restent en option.
+
+## 11. Décisions restant à valider
 
 1. Direction d'interface : A Verre, B Atelier, C Rivière, D Instrument (ou mélange).
 2. Niveau de pixel par défaut (recommandation : 3 · cinéma) et le laisser réglable.

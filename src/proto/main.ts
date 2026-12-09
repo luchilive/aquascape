@@ -99,7 +99,7 @@ function updateCamera(dt: number, t: number) {
 const post = new Post(renderer);
 function resize() { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); post.resize(w, h); }
 addEventListener('resize', resize);
-let modeIdx = Math.max(0, MODES.findIndex((m) => m.id === qp.get('mode'))); post.mode = MODES[modeIdx]; resize();
+let modeIdx = Math.max(0, MODES.findIndex((m) => m.id === (qp.get('mode') ?? 'fine'))); post.mode = MODES[modeIdx]; resize();
 
 // ── Jour / nuit ──
 let dayTarget = qp.get('time') === 'night' ? 0 : 1; let day = dayTarget; let autoDay = qp.has('auto');
