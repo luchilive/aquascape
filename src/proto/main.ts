@@ -155,7 +155,24 @@ group('Rendu', MODES.map((m, i) => [m.id, `${i + 1} · ${m.label}`]), (id) => se
 group('Ambiance', [['day', 'Jour'], ['night', 'Nuit'], ['auto', 'Cycle'], ['clock', 'Heure réelle']], (id) => setAmb(id as Settings['amb']), 'amb');
 group('Caméra', [['fixe', 'Fixe'], ['libre', 'Libre'], ['suivi', 'Suivi'], ['immersif', 'Immersion'], ['cine', 'Ciné']], (id) => setCam(id as typeof camMode), 'cam');
 group('Qualité', PROFILES.map((q) => [q.id, q.label]), (id) => applyProfile(id), 'qual');
-group('Affichage', [['dash', 'Tableau de bord'], ['shop', 'Boutique'], ['mis', 'Missions'], ['set', 'Réglages'], ['enc', 'Encyclopédie'], ['inv', 'Inventaire'], ['wall', 'Fond d’écran'], ['fs', 'Plein écran'], ['hide', 'Masquer']], (id) => { if (id === 'dash') { panels.closeAll(); screens.closeSettings(); dash.toggle(); } else if (id === 'shop') panels.shop(); else if (id === 'set') screens.settings(); else if (id === 'mis') panels.missions(); else if (id === 'enc') panels.encyclo(); else if (id === 'inv') panels.inventory(); else if (id === 'wall') toggleWall(); else if (id === 'fs') toggleFS(); else toggleUI(); }, 'disp');
+group('Affichage', [['wall', 'Fond d’écran'], ['fs', 'Plein écran'], ['hide', 'Masquer']], (id) => { if (id === 'wall') toggleWall(); else if (id === 'fs') toggleFS(); else toggleUI(); }, 'disp');
+// ── Dock de navigation (direction E) : les écrans ; les contrôles de vue sont derrière « Vue » ──
+const IC: Record<string, string> = {
+  dash: '<path d="M4 19V9M10 19V4M16 19v-7M22 19H2"/>', shop: '<path d="M5 8h14l-1 12H6zM9 8a3 3 0 016 0"/>', mis: '<path d="M6 21V4M6 5h11l-2 4 2 4H6"/>',
+  enc: '<path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 19a2 2 0 012-2h13"/>', inv: '<path d="M3 8l9-5 9 5v9l-9 5-9-5zM3 8l9 5 9-5M12 13v9"/>',
+  set: '<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>', view: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+};
+const dock = document.createElement('div'); dock.id = 'dock'; dock.className = 'panel';
+const DOCK: [string, string][] = [['dash', 'Tableau de bord'], ['shop', 'Boutique'], ['mis', 'Missions'], ['enc', 'Encyclopédie'], ['inv', 'Inventaire'], ['set', 'Réglages'], ['view', 'Vue']];
+for (const [id, lab] of DOCK) { const b = document.createElement('button'); b.dataset.d = id; b.innerHTML = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${IC[id]}</svg><span>${lab}</span>`; b.onclick = () => dockGo(id); dock.append(b); }
+$('ui').append(dock); bar.style.display = 'none';
+function dockGo(id: string) {
+  if (id === 'dash') { panels.closeAll(); screens.closeSettings(); dash.toggle(); } else if (id === 'shop') panels.shop(); else if (id === 'mis') panels.missions(); else if (id === 'enc') panels.encyclo();
+  else if (id === 'inv') panels.inventory(); else if (id === 'set') screens.settings(); else { bar.style.display = bar.style.display === 'none' ? 'flex' : 'none'; }
+  dockState();
+}
+function dockState() { for (const b of dock.querySelectorAll('button')) { const id = (b as HTMLElement).dataset.d!; const on = id === 'dash' ? dash.visible : id === 'shop' ? panels.open === 'shop' : id === 'mis' ? panels.open === 'missions' : id === 'enc' ? panels.open === 'encyclo' : id === 'inv' ? panels.open === 'inventory' : id === 'set' ? screens.settingsOpen : bar.style.display !== 'none'; b.classList.toggle('on', on); } }
+setInterval(dockState, 300);
 function setMode(i: number) { modeIdx = (i + MODES.length) % MODES.length; post.setMode(MODES[modeIdx]); btnState(); persist(); }
 function btnState() { for (const b of bar.querySelectorAll('button')) { const bb = b as HTMLButtonElement; const g2 = bb.dataset.g, id = bb.dataset.id; bb.classList.toggle('on', (g2 === 'mode' && id === MODES[modeIdx].id) || (g2 === 'qual' && id === prof.id) || (g2 === 'cam' && id === camMode) || (g2 === 'amb' && ((id === 'clock' && clockDay) || (id === 'auto' && autoDay) || (!autoDay && !clockDay && ((id === 'day' && dayTarget === 1) || (id === 'night' && dayTarget === 0)))))); } }
 function setAmb(id: Settings['amb']) { autoDay = id === 'auto'; clockDay = id === 'clock'; if (id === 'day') dayTarget = 1; if (id === 'night') dayTarget = 0; btnState(); persist(); }
@@ -176,7 +193,7 @@ function toggleWall(on?: boolean) {
 addEventListener('mousemove', wallIdle);
 if (qp.has('wall')) setTimeout(() => toggleWall(true), 400);
 function toggleUI() { $('ui').classList.toggle('hide'); $('clock').style.display = $('ui').classList.contains('hide') ? 'block' : 'none'; }
-addEventListener('keydown', (e) => { if ((e.target as HTMLElement).tagName === 'INPUT') return; const k = e.key.toLowerCase(); if (k === 'b') { panels.closeAll(); screens.closeSettings(); dash.toggle(); return; } if (k === 's') { panels.shop(); return; } if (k === 'm') { panels.missions(); return; } if (k === 'e') { panels.encyclo(); return; } if (k === 'r') { screens.settings(); return; } if (k === 'i') { panels.inventory(); return; } if (k >= '1' && k <= '4') setMode(+k - 1); else if (k === 'd') { autoDay = false; dayTarget = dayTarget > 0.5 ? 0 : 1; btnState(); } else if (k === 'c') { const o = ['fixe', 'libre', 'suivi', 'immersif', 'cine'] as const; setCam(o[(o.indexOf(camMode) + 1) % o.length]); } else if (k === 'f') toggleFS(); else if (k === 'h') toggleUI(); else if (k === 'w') toggleWall(); else if (k === 'escape' && wall) toggleWall(false); else if (k === 'q') { applyProfile(PROFILES[(PROFILES.indexOf(prof) + 1) % PROFILES.length].id); } else if (k === 'a') { autoDay = !autoDay; btnState(); } });
+addEventListener('keydown', (e) => { if ((e.target as HTMLElement).tagName === 'INPUT') return; const k = e.key.toLowerCase(); if (k === 'b') { dockGo('dash'); return; } if (k === 's') { dockGo('shop'); return; } if (k === 'm') { dockGo('mis'); return; } if (k === 'e') { dockGo('enc'); return; } if (k === 'r') { dockGo('set'); return; } if (k === 'i') { dockGo('inv'); return; } if (k === 'v') { dockGo('view'); return; } if (k >= '1' && k <= '4') setMode(+k - 1); else if (k === 'd') { autoDay = false; dayTarget = dayTarget > 0.5 ? 0 : 1; btnState(); } else if (k === 'c') { const o = ['fixe', 'libre', 'suivi', 'immersif', 'cine'] as const; setCam(o[(o.indexOf(camMode) + 1) % o.length]); } else if (k === 'f') toggleFS(); else if (k === 'h') toggleUI(); else if (k === 'w') toggleWall(); else if (k === 'escape' && wall) toggleWall(false); else if (k === 'q') { applyProfile(PROFILES[(PROFILES.indexOf(prof) + 1) % PROFILES.length].id); } else if (k === 'a') { autoDay = !autoDay; btnState(); } });
 // clic poisson → fiche
 const ray = new THREE.Raycaster(); const ptr = new THREE.Vector2();
 canvas.addEventListener('click', (ev) => {
