@@ -39,7 +39,7 @@ export function newTank(name: string, waterType: WaterType, dims: TankDims, mode
     water: freshWater(0, 20, waterType), substrate: null, items: [], fish: [], food: [],
     bio: { aob: 0, nob: 0, algaeG: 0, algaeW: 0, detW: 0, detS: 0, pathogens: 0, pathKind: 'ich', med: 0, medKind: '' },
     cabinet, quarantine: false, createdAt: Date.now(), log: [], history: [], tests: {},
-    stats: { cleanDays: 0, stableDays: 0, maxPop: 0, births: 0, deaths: 0, cycled: false }, gameH: 0, lastWC: 0, settings: { tech: false },
+    stats: { cleanDays: 0, stableDays: 0, maxPop: 0, births: 0, deaths: 0, cycled: false }, gameH: 0, lastWC: 0, settings: { tech: false }, clutches: [],
   };
 }
 

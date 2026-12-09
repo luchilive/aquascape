@@ -99,7 +99,7 @@ export function migrate(g: Game): Game {
   g.stock = g.stock ?? { saltL: 0, saltReady: 0, saltSal: 35 };
   g.ledger = g.ledger ?? { spent: 0, earned: 0, power: 0 };
   g.learned = g.learned ?? {}; g.seen = g.seen ?? []; g.ach = g.ach ?? []; g.log = g.log ?? [];
-  for (const t of g.tanks) { t.food = t.food ?? []; t.history = t.history ?? []; t.tests = t.tests ?? {}; t.settings = t.settings ?? { tech: false }; markDirty(t); }
+  for (const t of g.tanks) { t.food = t.food ?? []; t.history = t.history ?? []; t.tests = t.tests ?? {}; t.settings = t.settings ?? { tech: false }; t.clutches = t.clutches ?? []; markDirty(t); }
   g.v = 1; return g;
 }
 export const currentSaveKey = () => saveKey;

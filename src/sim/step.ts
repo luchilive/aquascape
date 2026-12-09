@@ -332,6 +332,7 @@ export function stepTank(g: Game, t: Tank, dt: number, env: Env): void {
     logTo(g, 'bad', `${speciesById(f.sp).fr} mort${f.sex === 'f' ? 'e' : ''} dans ${t.name} : ${f.cause}.`, t, env.now);
     const s = speciesById(f.sp); (g as Game & { _deaths?: number })._deaths = ((g as Game & { _deaths?: number })._deaths ?? 0) + 1; void s;
   }
+  for (const sp of R.spawns) logTo(g, 'good', `${speciesById(sp.sp).fr} : ponte de ${sp.n} œufs dans ${t.name}.`, t, env.now);
   for (const f of R.births) t.fish.push(f);
   if (R.births.length) { t.stats.births += R.births.length; logTo(g, 'good', `${R.births.length} alevin${R.births.length > 1 ? 's' : ''} de ${speciesById(R.births[0].sp).fr} dans ${t.name} !`, t, env.now); }
   t.fish = t.fish.filter((f) => !(f.state === 'dead' && f.health === -999));

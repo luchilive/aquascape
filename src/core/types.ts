@@ -97,6 +97,7 @@ export interface Food { id: number; kind: string; x: number; y: number; z: numbe
 export interface TankDims { l: number; h: number; d: number; glass: number; }
 export interface SubstrateState { def: string; depth: number; slope: number; liters: number; age: number; }
 
+export interface Clutch { id: number; sp: string; x: number; y: number; z: number; n: number; t: number; by: number; guard: boolean }
 export interface Tank {
   id: string; name: string; waterType: WaterType; dims: TankDims;
   model: string;               // 'start1000' | 'std60' | 'custom' …
@@ -117,6 +118,7 @@ export interface Tank {
   gameH: number;               // heures de jeu écoulées pour ce bac
   lastWC: number;
   settings: { tech: boolean };
+  clutches?: Clutch[];
 }
 export interface HistPoint { t: number; temp: number; ph: number; tan: number; no2: number; no3: number; o2: number; po4: number; kh: number; sal: number }
 

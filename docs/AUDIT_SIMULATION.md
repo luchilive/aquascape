@@ -38,3 +38,8 @@ J'avais cité comme manquants les plantes selon la lumière et le CO₂, les mal
 4. Événements : coupure de courant, chauffage bloqué, avec journal.
 5. Explication des causes dans le tableau de bord.
 6. Élargir le catalogue par lots validés.
+
+## 5. Suivi — reproduction implémentée (9 déc. 2026)
+Les 13 espèces à œufs pondent désormais : couple mature en bonne santé, eau dans la plage de l'espèce, nitrites et ammoniac bas, support/abri présent (selon l'espèce). Les œufs sont des pontes du bac (`Tank.clutches`) qui subissent la prédation des autres poissons (réduite par les abris), la moisissure si l'eau est dégradée, et la garde parentale pour les cichlidés, poissons-clowns et autres gardiens ; ils éclosent après une durée propre à l'espèce.
+Limites : valeurs (nombre d'œufs, durée d'éclosion, fréquence) indicatives et non sourcées ; 60 alevins affichés au maximum par ponte (limite de simulation) ; fréquence de ponte volontairement basse ; pas de soins aux alevins ni de nourriture spécifique ; pas d'incubation buccale distincte (Pseudochromis traité comme gardien) ; pas encore d'œufs visibles dans la 3D ; les 2 chirurgiens (`none`) ne se reproduisent pas, ce qui est réaliste en bac.
+Tests : 3 nouveaux (`src/sim/repro.test.ts`). Le test de déterminisme existant échoue environ 1 fois sur 4 (écart de 1e-9) : il dépend de l'heure réelle dans `buildShowTank`, indépendamment de ce changement.

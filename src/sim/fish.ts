@@ -1,4 +1,4 @@
-import type { Fish, Game, Tank } from '../core/types';
+import type { Clutch, Fish, Game, Tank } from '../core/types';
 import { clamp, gauss, outside, rr, pick } from '../core/util';
 import { speciesById, type SpeciesDef } from '../data/species';
 import { derive, floorAt, waterHeight } from './tank';
@@ -55,12 +55,12 @@ export function rangeStress(v: number, lo: number, hi: number): number {
   return 7 * ((v - mid) / half) ** 2;
 }
 
-export interface LifeResult { tanN: number; po4: number; detW: number; o2: number; co2: number; deaths: Fish[]; births: Fish[]; hunts: { pred: Fish; prey: Fish; win: boolean }[]; harass: { by: Fish; to: Fish }[] }
+export interface LifeResult { tanN: number; po4: number; detW: number; o2: number; co2: number; deaths: Fish[]; births: Fish[]; spawns: { sp: string; n: number }[]; lost: { sp: string; n: number; why: string }[]; hunts: { pred: Fish; prey: Fish; win: boolean }[]; harass: { by: Fish; to: Fish }[] }
 
 /** Vie des poissons sur un pas : métabolisme, croissance, stress, santé, maladies, prédation, reproduction. */
 export function stepFishLife(g: Game, t: Tank, dtReal: number, hm: number, hb: number, hp: number, C: ChemSnap, online: boolean): LifeResult {
   const D = derive(t);
-  const R: LifeResult = { tanN: 0, po4: 0, detW: 0, o2: 0, co2: 0, deaths: [], births: [], hunts: [], harass: [] };
+  const R: LifeResult = { tanN: 0, po4: 0, detW: 0, o2: 0, co2: 0, deaths: [], births: [], spawns: [], lost: [], hunts: [], harass: [] };
   const alive = t.fish.filter((f) => f.state !== 'dead');
   const counts: Record<string, number> = {};
   for (const f of alive) counts[f.sp] = (counts[f.sp] ?? 0) + 1;
@@ -187,6 +187,53 @@ export function stepFishLife(g: Game, t: Tank, dtReal: number, hm: number, hb: n
       }
     }
   }
+
+  // — ponte (espèces à œufs) : un couple mature, en bonne santé, dans une eau adaptée, pond sur un support
+  t.clutches = t.clutches ?? [];
+  for (const f of alive) {
+    const s = speciesById(f.sp), rp = s.repro;
+    if (!rp.implemented || !rp.eggs || f.sex !== 'f' || f.state === 'dead') continue;
+    if (f.cd) f.cd = Math.max(0, f.cd - hb);
+    const mature = f.ageH > rp.matDays * 24 && isAdult(f, s);
+    if (!mature || f.cd || f.reserve < 0.55 || f.health < 60 || f.stress > 45) continue;
+    if (D.cover < (rp.needCover ?? 0)) continue;
+    if (C.T < s.temp[0] + 1 || C.T > s.temp[2] - 1 || C.ph < s.ph[0] || C.ph > s.ph[1] || (s.sal && (C.sal < s.sal[0] || C.sal > s.sal[1]))) continue;
+    if (C.no2N > 0.05 || C.nh3 > 0.01) continue;
+    const male = alive.find((m) => m.sp === f.sp && m.sex === 'm' && m.id !== f.id && m.ageH > rp.matDays * 24 * 0.8 && m.health > 50 && m.stress < 60);
+    if (!male) continue;
+    if (rp.guard && alive.filter((q) => q.sp === f.sp).length > 2 && s.terr > 0 && t.clutches.some((c) => c.sp === f.sp && c.guard)) continue;
+    // fréquence volontairement basse : en bac communautaire, la plupart des espèces pondent rarement
+    if (Math.random() < 1 - Math.exp(-hb * 0.0009 * (1 + (f.reserve - 0.55)))) {
+      const [a, b] = rp.eggs; const n = Math.round(rr(a, b) * clamp(f.len / f.lenMax, 0.6, 1.1));
+      t.clutches.push({ id: g.nid++, sp: f.sp, x: f.x, y: Math.min(f.y, floorAt(t, f.z) + 12), z: f.z, n, t: rp.hatchH ?? 48, by: f.id, guard: !!rp.guard });
+      f.cd = (rp.cooldownDays ?? 14) * 24; f.reserve = Math.max(0.2, f.reserve - 0.25);
+      R.spawns.push({ sp: f.sp, n });
+    }
+  }
+  // — œufs : prédation, moisissure (eau dégradée), éclosion ; la garde parentale protège la ponte
+  const HATCH_CAP = 60;   // limite de simulation : au plus 60 alevins affichés par ponte
+  for (const c of t.clutches) {
+    const s = speciesById(c.sp), rp = s.repro;
+    const parent = alive.find((q) => q.id === c.by && q.health > 30);
+    const guarded = c.guard && !!parent && parent.stress < 70;
+    const eaters = alive.filter((q) => q.len >= 1.5 && !(guarded && q.id === c.by)).length;
+    const eatRate = 0.0045 * eaters / (1 + 4 * clamp(D.cover, 0, 1)) * (guarded ? 0.08 : 1);
+    let loss = 1 - Math.exp(-eatRate * hb);
+    // moisissure : l'eau chargée en nitrites/ammoniac tue les œufs, la garde les nettoie en partie
+    if (C.no2N > 0.2 || C.nh3 > 0.02) loss = Math.max(loss, 1 - Math.exp(-hb * 0.03 * (guarded ? 0.4 : 1)));
+    const dead = Math.min(c.n, Math.round(c.n * loss + (Math.random() < (c.n * loss) % 1 ? 1 : 0)));
+    c.n -= dead; c.t -= hb * (C.T < s.temp[0] ? 0.7 : 1);
+    if (c.n <= 0) { c.t = -1; R.lost.push({ sp: c.sp, n: 0, why: guarded ? 'moisissure' : 'mangés' }); continue; }
+    if (c.t <= 0) {
+      const k = Math.min(c.n, HATCH_CAP, Math.max(0, 400 - nAlive));
+      for (let i = 0; i < k; i++) {
+        const fry = makeFish(g, t, c.sp, { len: rp.fryLen ?? 0.4, ageH: 0, at: { x: c.x + rr(-3, 3), y: c.y + rr(0, 4), z: clamp(c.z + rr(-0.05, 0.05), 0, 1) } });
+        fry.reserve = 0.8; fry.gut = gutCap(fry, s) * 0.3; R.births.push(fry);
+      }
+      R.lost.push({ sp: c.sp, n: c.n - k, why: 'écl' });
+    }
+  }
+  t.clutches = t.clutches.filter((c) => c.t > 0 && c.n > 0);
 
   // — prédation (hasard fondé sur la faim, la taille de la bouche, les abris et la dilution du banc)
   const dayLit = C.lit;
