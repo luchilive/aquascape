@@ -36,3 +36,7 @@ Les mesures sur matériel réel (4K, Safari iPhone, 24 h) restent à faire ; voi
 ## Transférer une partie entre appareils
 
 Réglages › Sauvegarde : **Copier un code de transfert** (gzip + base64 + somme de contrôle, aucun serveur), puis **Importer un code** sur l'autre appareil (le presse-papiers est lu, sinon coller dans la zone). La partie de l'appareil d'arrivée est remplacée après confirmation. Les deux appareils évoluent ensuite séparément : ce n'est pas une synchronisation continue.
+
+## Test d'endurance (24 h)
+
+Ouvrir `/?debug=1&soak=1&wallpaper=1` sur l'écran d'atelier et laisser tourner. Un échantillon par minute (FPS min/moyen, pire image, mémoire JS, taille de sauvegarde, palier, erreurs) est conservé dans le navigateur (jusqu'à ~33 h). Le panneau affiche un résumé ; **Maj+E** exporte le JSON complet, **Maj+R** efface. Verdict mémoire : pente de régression sur la seconde moitié des mesures, « croissance suspecte » au-dessus de 5 Mo/h après au moins 4 h ; « mesure indisponible » sur Safari (pas de `performance.memory`). Garder l'onglet visible : un onglet masqué est ralenti par le navigateur et fausse les FPS.

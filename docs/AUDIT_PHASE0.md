@@ -59,3 +59,7 @@ Dépôt public ; aucun test matériel possible depuis cette session ; pas de sou
 
 ## 16. Limites d'infrastructure et de budget
 Aucun coût engagé. Vercel : plan non vérifié. Stockage navigateur limité (de l'ordre de quelques Mo en `localStorage`) : migration vers IndexedDB à prévoir avant l'ajout massif de contenu. Pas d'API d'IA.
+
+## Suite Phase 1 : outil d'endurance (livré)
+`src/core/soak.ts` + panneau `?debug=1&soak=1` : voir le README. 6 tests sur l'analyse (24 h stables, fuite de 20 Mo/h détectée, trop court, mémoire non mesurable, paliers/erreurs). Vérifié dans le navigateur : l'échantillon est bien enregistré (FPS non significatifs, volet masqué). **Aucune mesure de 24 h n'a été faite** ; une sauvegarde de partie bien remplie (bac de démonstration, 40 poissons) pèse 40 Ko.
+Déjà présents et non refaits : plein écran (touche et bouton), molette/zoom, raccourcis clavier (`main.ts`).
