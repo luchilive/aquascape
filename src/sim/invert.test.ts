@@ -4,9 +4,9 @@ import { buyFish, dose } from './game';
 import { FEATURES } from './step';
 import { SPECIES } from '../data/species';
 
-const realRandom = Math.random;
-beforeEach(() => { FEATURES.outages = false; let x = 4242; Math.random = () => (x = (x * 1664525 + 1013904223) >>> 0) / 4294967296; });
-afterEach(() => { Math.random = realRandom; });
+const realRandom = Math.random; const realNow = Date.now;
+beforeEach(() => { Date.now = () => 1_700_000_000_000; FEATURES.outages = false; let x = 4242; Math.random = () => (x = (x * 1664525 + 1013904223) >>> 0) / 4294967296; });
+afterEach(() => { Math.random = realRandom; Date.now = realNow; });
 const DAY = 86400;
 
 describe('invertébrés', () => {

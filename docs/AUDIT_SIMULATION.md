@@ -53,3 +53,11 @@ Tests : 3 nouveaux (`src/sim/repro.test.ts`). Le test de déterminisme existant 
 - **Reproduction corrigée** : une première version faisait passer les néons de 16 à 61 en 2 jours. Désormais : survie des alevins 4 % (15 % avec garde), 20 alevins max par ponte, pas de ponte si le bac dépasse 0,2 g de poisson par litre.
 - **Constat préexistant (non causé par ces changements, vérifié sur la version d'avant)** : sur 45 à 90 jours avec l'entretien automatique, la communauté du bac de démonstration est instable (néons, rasboras, ancistrus meurent de famine ou de stress, remplacés par l'autopilote) ; le guppy fait des pics de population suivis d'effondrements. À étudier séparément : c'est de l'équilibrage du moteur.
 - Tests : 80 (invertébrés, coupures, pontes).
+
+## 8. Enquête — instabilité de la communauté (9 déc. 2026)
+Mesures sur 3 graines aléatoires, 40 jours simulés, entretien automatique.
+- **Échelle de temps** : à l'échelle par défaut, 1 h simulée = 60 h de vie du poisson. Les « 120 jours » du premier constat représentaient plus de 15 ans : les morts de vieillesse des néons sont normales.
+- **Famine des poissons de fond** : une ration fixe (0,15 g par repas) affame tous les corydoras d'un bac seul (8/8 morts) ; avec une ration 4× plus forte, 0 mort. Corrigé : l'autopilote dose maintenant à 5 % de la biomasse par jour en 4 repas (famine des corydoras : 3 à 7 → 0 dans le bac mixte). Une sélection de l'aliment par déficit en mg a été essayée puis abandonnée : elle affame les petits poissons.
+- **Guppys** : l'aquasoil acidifie si vite que l'alcalinité retombe à ~0,1 dKH en une heure simulée même si l'autopilote la relève (pH 5,4–6). Un guppy (GH 8–22, pH ≥ 6,8) y meurt de stress. Le cardinal, plus sensible, y meurt aussi quand le KH est relevé. Le bac de démonstration ne contient plus de guppy : eau tendre, néons, corydoras, rasboras, ancistrus.
+- **Reste** : l'ancistrus (2 individus) meurt encore de faim dans 2 graines sur 3 (concurrence des corydoras pour les pastilles, brouteur d'algues). Le sol acidifie trop vite à l'échelle rapide : à calibrer si on veut garder des poissons d'eau dure dans un bac à sol nutritif.
+- **Tests** : 80 → 82 (ration, peuplement). Les tests de déterminisme et des crevettes figent l'horloge (`Date.now`) : ils étaient instables selon la milliseconde de lancement.

@@ -49,9 +49,10 @@ describe('simulation longue durée', () => {
 
   it('déterminisme : même graine aléatoire et même horloge = même état final', () => {
     const run = () => {
+      const realNow = Date.now; Date.now = () => 1_700_000_000_000;   // horloge figée : sinon la milliseconde de construction du bac change l'état
       let x = 12345; const orig = Math.random; Math.random = () => (x = (x * 1664525 + 1013904223) >>> 0) / 4294967296;
       try { const g = buildShowTank('fresh'); simulate(g, 2 * DAY, 1_700_000_000_000, false); const w = g.tanks[0].water; return [w.temp, w.ph, w.no3, w.o2, g.tanks[0].fish.filter((f) => f.state !== 'dead').length]; }
-      finally { Math.random = orig; }
+      finally { Math.random = orig; Date.now = realNow; }
     };
     const a = run(), b = run();
     console.log('déterminisme', a, b);

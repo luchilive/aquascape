@@ -4,8 +4,11 @@ import { bacteriaCapacity } from './step';
 import { gh as ghOf } from './chem';
 import { derive } from './tank';
 import { trueValue } from './game';
+import { fishMass } from './fish';
+import { foodById } from '../data/equipment';
 
-const FRESH_FISH: [string, number][] = [['neon', 16], ['cory', 8], ['rasbora', 8], ['guppy', 6], ['ancistrus', 2]];
+// biotope eau douce acide (sol nutritif) : le guppy (eau dure et alcaline) y meurt de stress et le cardinal est trop sensible aux dosages de l'autopilote : on garde des poissons d'eau tendre robustes
+const FRESH_FISH: [string, number][] = [['neon', 16], ['cory', 8], ['rasbora', 8], ['ancistrus', 2]];
 const SALT_FISH: [string, number][] = [['clown', 2], ['chromis', 8], ['gramma', 2], ['pseudo', 1], ['yellowtang', 1], ['bluetang', 1]];
 
 /** Aquarium de démonstration mûr, prêt à vivre tout seul (mode fond d'écran). */
@@ -54,6 +57,10 @@ function careTank(g: Game, t: Tank, nowMs: number) {
       if ((e.st.stock ?? 0) < 8) e.st.stock = 20;
       // alimentation variée comme chez un aquariophile : flocons, micro-granulés, pastilles pour le fond, surgelé
       e.st.food = (t.waterType === 'salt' ? ['flakes', 'micro', 'frozen', 'nori'] : ['flakes', 'micro', 'wafer', 'frozen'])[Math.floor(nowMs / (6 * 3600_000)) % 4];
+      { // la ration suit la biomasse (~5 % du poids vif par jour, 4 repas) : une dose fixe affame les gros poissons de fond
+        const bio = t.fish.reduce((m, f) => m + (f.state === 'dead' ? 0 : fishMass(f)), 0); const fd = foodById(e.st.food ?? 'flakes');
+        e.st.dose = Math.max(1, Math.min(8, bio * 0.05 / (e.st.times?.length || 4) / (0.15 * (fd.mass < 5 ? 1 : 3))));
+      }
     }
     if (e.def.kind === 'co2' && (e.st.stock ?? 0) < 20) e.st.stock = e.def.cap;
     if (e.def.kind === 'ato') refillAto(g, t);
