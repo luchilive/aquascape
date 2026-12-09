@@ -38,3 +38,9 @@ Limites connues : testé sur 28 jours seulement, en eau douce ; le récif en 1:1
 
 - Écart corrigé : l'appoint (manuel et osmolateur) à l'eau du robinet ajoutait Ca/Mg/KH mais pas NO3/PO4.
 - Non couvert (le référentiel les demande, le moteur ne les modélise pas encore) : bilan d'azote fermé strict, calcification Ca/alcalinité en rapport stœchiométrique, quarantaine, incertitude des appareils de test par instrument, schéma de données Species/Evidence.
+
+## Couche de connaissances (référentiel §21)
+
+`src/data/knowledge.ts` (version 1) : statuts `verified` / `provisional` / `unknown`, preuves (`Evidence`), taxon accepté et synonymes par espèce jouable, et un **catalogue de travail** de 49 taxons du référentiel (poissons, invertébrés, groupes de coraux) non activés. `validateKnowledge()` + `knowledge.test.ts` vérifient : une fiche par espèce jouable, pas d'id dupliqué, taxon identique à `species.ts`, rien de `verified` sans preuve, aucun taxon du catalogue activé.
+Seuls néon et cardinal sont `verified` (d'après le référentiel). Aucune fiche n'a de seuil létal inventé. Pour activer un taxon : compléter une `SpeciesDef`, créer sa fiche `SPECIES_META`, puis le retirer du catalogue.
+Pas encore fait : import JSON versionné avec migrations, journal des modifications, fiches Physiology/Behavior séparées du moteur.

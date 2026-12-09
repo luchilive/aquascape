@@ -1,0 +1,137 @@
+// Couche « connaissances » : sépare ce que l'on sait (et avec quelle confiance) de ce que le moteur simule.
+// Référentiel AquaScape V1, §21 : statuts verified / provisional / unknown, jamais de seuil létal inventé.
+import { SPECIES } from './species';
+import { PLANTS } from './materials';
+
+export const KNOWLEDGE_VERSION = 1;
+export type Status = 'verified' | 'provisional' | 'unknown';
+export type Medium = 'fresh' | 'salt' | 'brackish';
+export type Kind = 'fish' | 'invertebrate' | 'coral' | 'plant' | 'macroalgae';
+
+export interface Evidence {
+  source: string;            // référence lisible
+  url?: string; accessed?: string;   // date de consultation ISO
+  field: string; value?: string; unit?: string;
+  confidence: 'high' | 'medium' | 'low';
+  note?: string;
+}
+export interface SpeciesMeta {
+  id: string;                // identifiant stable, relié aux assets (pas au nom commercial)
+  taxon: string;             // nom accepté
+  synonyms: string[];
+  status: Status;
+  evidence: Evidence[];
+}
+export interface CatalogueEntry {
+  id: string; taxon: string; fr: string; kind: Kind; medium: Medium;
+  adultCm?: [number, number]; tempC?: [number, number];
+  note: string; status: Status; activated: false;
+}
+
+const REF = (sec: string, field: string, note?: string): Evidence => ({ source: `Référentiel AquaScape V1 §${sec}`, field, confidence: 'medium', note });
+
+/** Métadonnées des espèces réellement jouables. Seuls néon et cardinal sont « verified » par le référentiel. */
+export const SPECIES_META: SpeciesMeta[] = [
+  { id: 'neon', taxon: 'Paracheirodon innesi', synonyms: [], status: 'verified', evidence: [REF('11', 'taille et température', 'Validé individuellement selon le référentiel (réf. [11])')] },
+  { id: 'cardinal', taxon: 'Paracheirodon axelrodi', synonyms: [], status: 'verified', evidence: [REF('11', 'taille et température', 'Validé individuellement selon le référentiel (réf. [11])')] },
+  { id: 'guppy', taxon: 'Poecilia reticulata', synonyms: [], status: 'provisional', evidence: [REF('11', 'plage thermique indicative')] },
+  { id: 'cory', taxon: 'Corydoras aeneus', synonyms: ['Hoplosternum aeneum'], status: 'provisional', evidence: [REF('12', 'genre ; taxonomie des corydoradinés évolutive')] },
+  { id: 'rasbora', taxon: 'Trigonostigma heteromorpha', synonyms: ['Rasbora heteromorpha'], status: 'provisional', evidence: [REF('11', 'plage thermique indicative')] },
+  { id: 'ancistrus', taxon: 'Ancistrus cirrhosus', synonyms: [], status: 'provisional', evidence: [REF('12', 'genre Ancistrus spp.')] },
+  { id: 'angel', taxon: 'Pterophyllum scalare', synonyms: [], status: 'provisional', evidence: [REF('12', 'plage thermique indicative')] },
+  { id: 'discus', taxon: 'Symphysodon aequifasciatus', synonyms: [], status: 'provisional', evidence: [REF('12', 'genre Symphysodon spp.')] },
+  { id: 'piranha', taxon: 'Pygocentrus nattereri', synonyms: [], status: 'provisional', evidence: [REF('12', 'plage thermique indicative')] },
+  { id: 'oscar', taxon: 'Astronotus ocellatus', synonyms: [], status: 'provisional', evidence: [REF('12', 'plage thermique indicative')] },
+  { id: 'clown', taxon: 'Amphiprion ocellaris', synonyms: [], status: 'provisional', evidence: [REF('13', 'estimation de départ')] },
+  { id: 'chromis', taxon: 'Chromis viridis', synonyms: [], status: 'provisional', evidence: [REF('13', 'estimation de départ')] },
+  { id: 'gramma', taxon: 'Gramma loreto', synonyms: [], status: 'provisional', evidence: [REF('13', 'estimation de départ')] },
+  { id: 'pseudo', taxon: 'Pseudochromis fridmani', synonyms: [], status: 'provisional', evidence: [REF('13', 'estimation de départ')] },
+  { id: 'yellowtang', taxon: 'Zebrasoma flavescens', synonyms: [], status: 'provisional', evidence: [REF('13', 'estimation de départ')] },
+  { id: 'bluetang', taxon: 'Paracanthurus hepatus', synonyms: [], status: 'provisional', evidence: [REF('13', 'estimation de départ')] },
+];
+
+type Row = [id: string, taxon: string, fr: string, kind: Kind, medium: Medium, adult: [number, number] | null, temp: [number, number] | null, note: string];
+const ROWS: Row[] = [
+  // Eau douce communautaire (§11)
+  ['faux_neon', 'Paracheirodon simulans', 'Faux néon', 'fish', 'fresh', [2, 3], [23, 28], 'Banc, eau très douce.'],
+  ['tetra_amande', 'Hyphessobrycon amandae', 'Tétra amande', 'fish', 'fresh', [2, 3], [23, 28], 'Banc calme, petites proies.'],
+  ['nez_rouge', 'Hemigrammus rhodostomus', 'Tétra nez rouge', 'fish', 'fresh', [4, 5], [24, 28], 'Banc serré, eau stable.'],
+  ['danio', 'Danio rerio', 'Danio zébré', 'fish', 'fresh', [4, 6], [18, 25], 'Actif, nage libre, en groupe.'],
+  ['neon_chinois', 'Tanichthys albonubes', 'Néon chinois', 'fish', 'fresh', [3, 4], [16, 22], 'Groupe, eau fraîche.'],
+  ['molly', 'Poecilia sphenops', 'Molly', 'fish', 'fresh', [6, 10], [24, 28], 'Omnivore, eau minéralisée.'],
+  ['platy', 'Xiphophorus maculatus', 'Platy', 'fish', 'fresh', [4, 6], [22, 26], 'Vivipare, eau dure.'],
+  ['xipho', 'Xiphophorus hellerii', 'Porte-épée', 'fish', 'fresh', [8, 12], [22, 27], 'Nage active, compétition entre mâles.'],
+  ['betta', 'Betta splendens', 'Combattant', 'fish', 'fresh', [6, 8], [25, 28], 'Territorial, courant faible, accès à la surface.'],
+  ['gourami_miel', 'Trichogaster chuna', 'Gourami miel', 'fish', 'fresh', [4, 5], [24, 28], 'Calme, surface, végétation.'],
+  ['barbus_tetrazona', 'Puntigrus tetrazona', 'Barbus de Sumatra', 'fish', 'fresh', [5, 7], [22, 27], 'Groupe actif, risque de mordillage.'],
+  // Fond et cichlidés (§12)
+  ['cory_paleatus', 'Corydoras paleatus', 'Corydoras poivré', 'fish', 'fresh', [6, 7], [18, 24], 'Eau plutôt fraîche.'],
+  ['cory_sterbai', 'Corydoras sterbai', 'Corydoras de Sterba', 'fish', 'fresh', [6, 7], [24, 28], 'Compatible eau chaude.'],
+  ['otocinclus', 'Otocinclus spp.', 'Otocinclus', 'fish', 'fresh', [3, 5], [22, 27], 'Groupe, biofilm, bac mature.'],
+  ['pangio', 'Pangio kuhlii', 'Loche coolie', 'fish', 'fresh', [8, 12], [24, 28], 'Fond, cachettes, crépusculaire.'],
+  ['ramirezi', 'Mikrogeophagus ramirezi', 'Ramirezi', 'fish', 'fresh', [5, 7], [27, 30], 'Couple, eau chaude.'],
+  ['apisto', 'Apistogramma cacatuoides', 'Apistogramma', 'fish', 'fresh', [5, 9], [23, 27], 'Cavités.'],
+  ['pelvicachromis', 'Pelvicachromis pulcher', 'Pelvicachromis', 'fish', 'fresh', [7, 10], [24, 27], 'Couple, cavités.'],
+  ['labidochromis', 'Labidochromis caeruleus', 'Labidochromis jaune', 'fish', 'fresh', [10, 12], [24, 27], 'Malawi, eau alcaline.'],
+  ['multifasciatus', 'Neolamprologus multifasciatus', 'Multifasciatus', 'fish', 'fresh', [3, 5], [24, 27], 'Tanganyika, coquilles.'],
+  ['poisson_rouge', 'Carassius auratus', 'Poisson rouge', 'fish', 'fresh', [20, 35], [15, 23], 'Forte charge, eau fraîche.'],
+  // Marins (§13)
+  ['clown_percula', 'Amphiprion percula', 'Clown percula', 'fish', 'salt', [7, 10], [24, 27], 'Territoire, couple.'],
+  ['kauderni', 'Pterapogon kauderni', 'Apogon de Banggai', 'fish', 'salt', [7, 9], [24, 27], 'Incubation buccale par le mâle.'],
+  ['magnifica', 'Nemateleotris magnifica', 'Gobie-fléchette', 'fish', 'salt', [7, 9], [24, 27], 'Terriers, timide, saute.'],
+  ['cinctus', 'Cryptocentrus cinctus', 'Gobie jaune', 'fish', 'salt', [8, 10], [24, 27], 'Terrier, symbiose possible avec Alpheus.'],
+  ['blenny_fasciatus', 'Salarias fasciatus', 'Blennie brouteuse', 'fish', 'salt', [12, 14], [24, 27], 'Brouteuse, bac mature.'],
+  ['mandarin', 'Synchiropus splendidus', 'Mandarin', 'fish', 'salt', [6, 8], [24, 27], 'Microfaune, alimentation spécialisée.'],
+  ['halichoeres', 'Halichoeres chrysus', 'Labre jaune', 'fish', 'salt', [10, 12], [24, 27], 'Sable pour s’enfouir.'],
+  ['centropyge', 'Centropyge bispinosa', 'Poisson-ange bispinosa', 'fish', 'salt', [8, 10], [24, 27], 'Peut picorer des coraux.'],
+  ['pseudocheilinus', 'Pseudocheilinus hexataenia', 'Labre à six lignes', 'fish', 'salt', [7, 8], [24, 27], 'Microfaune, agressivité possible.'],
+  // Invertébrés et macroalgues (§14)
+  ['neocaridina', 'Neocaridina davidi', 'Crevette cerise', 'invertebrate', 'fresh', null, null, 'Biofilm, détritus ; proie des poissons.'],
+  ['caridina', 'Caridina multidentata', 'Crevette amano', 'invertebrate', 'fresh', null, null, 'Algues ; développement larvaire distinct.'],
+  ['neritina', 'Neritina spp.', 'Néritine', 'invertebrate', 'fresh', null, null, 'Brouteuse.'],
+  ['melanoides', 'Melanoides tuberculata', 'Mélanie', 'invertebrate', 'fresh', null, null, 'Fouille le sol.'],
+  ['lysmata', 'Lysmata amboinensis', 'Crevette nettoyeuse', 'invertebrate', 'salt', null, null, 'Mue, alimentation.'],
+  ['alpheus', 'Alpheus spp.', 'Crevette pistolet', 'invertebrate', 'salt', null, null, 'Terrier, symbiose avec certains gobies.'],
+  ['trochus', 'Trochus spp.', 'Troque', 'invertebrate', 'salt', null, null, 'Brouteur.'],
+  ['nassarius', 'Nassarius spp.', 'Nassarius', 'invertebrate', 'salt', null, null, 'Charognard du sable.'],
+  ['paguristes', 'Paguristes spp.', 'Bernard-l’ermite', 'invertebrate', 'salt', null, null, 'Besoin de coquilles.'],
+  ['mespilia', 'Mespilia globulus', 'Oursin globuleux', 'invertebrate', 'salt', null, null, 'Algues, déplace les objets.'],
+  ['tridacna', 'Tridacna spp.', 'Bénitier', 'invertebrate', 'salt', null, null, 'Photosymbiose, calcification.'],
+  ['entacmaea', 'Entacmaea quadricolor', 'Anémone bulle', 'invertebrate', 'salt', null, null, 'Mobile, urticante.'],
+  // Coraux, par groupe aquariophile (§15) : regroupements, pas des taxons
+  ['soft_sarcophyton', 'Sarcophyton / Sinularia', 'Coraux mous (cuir)', 'coral', 'salt', null, null, 'Lumière faible à moyenne.'],
+  ['soft_xenia', 'Xenia / Clavularia', 'Xenia', 'coral', 'salt', null, null, 'Colonisation.'],
+  ['zoa', 'Zoanthus / Palythoa', 'Zoanthaires', 'coral', 'salt', null, null, 'Risque de palytoxine réel.'],
+  ['lps_euphyllia', 'Fimbriaphyllia / Euphyllia', 'Euphyllies', 'coral', 'salt', null, null, 'LPS, distance avec les voisins.'],
+  ['lps_goniopora', 'Goniopora', 'Goniopora', 'coral', 'salt', null, null, 'Besoins propres à l’espèce.'],
+  ['sps_montipora', 'Montipora', 'Montipora', 'coral', 'salt', null, null, 'SPS, lumière moyenne-forte.'],
+  ['sps_acropora', 'Acropora', 'Acropora', 'coral', 'salt', null, null, 'SPS, stabilité chimique exigeante.'],
+  ['tubastraea', 'Tubastraea', 'Tubastraea', 'coral', 'salt', null, null, 'Non photosynthétique : nourrissage indispensable.'],
+];
+/** Catalogue de travail : disponible pour les données, jamais activé dans le jeu tant que la fiche n'est pas validée. */
+export const CATALOGUE: CatalogueEntry[] = ROWS.map(([id, taxon, fr, kind, medium, adult, temp, note]) => ({
+  id, taxon, fr, kind, medium, adultCm: adult ?? undefined, tempC: temp ?? undefined, note, status: 'provisional', activated: false,
+}));
+
+/** Contrôles de cohérence du jeu de connaissances. Retourne la liste des problèmes (vide = cohérent). */
+export function validateKnowledge(): string[] {
+  const bad: string[] = [];
+  const ids = new Set<string>();
+  for (const m of SPECIES_META) {
+    if (ids.has(m.id)) bad.push(`id dupliqué : ${m.id}`); ids.add(m.id);
+    const sp = SPECIES.find((s) => s.id === m.id);
+    if (!sp) { bad.push(`fiche sans espèce jouable : ${m.id}`); continue; }
+    if (sp.latin !== m.taxon) bad.push(`${m.id} : taxon « ${m.taxon} » ≠ espèce « ${sp.latin} »`);
+    if (m.status === 'verified' && m.evidence.length === 0) bad.push(`${m.id} : verified sans preuve`);
+  }
+  for (const s of SPECIES) if (!ids.has(s.id)) bad.push(`espèce jouable sans fiche de connaissances : ${s.id}`);
+  for (const c of CATALOGUE) {
+    if (ids.has(c.id)) bad.push(`catalogue : id déjà utilisé par une espèce jouable : ${c.id}`); ids.add(c.id);
+    if (PLANTS.some((p) => p.id === c.id)) bad.push(`catalogue : collision avec une plante : ${c.id}`);
+    if (c.adultCm && c.adultCm[0] > c.adultCm[1]) bad.push(`${c.id} : taille inversée`);
+    if (c.tempC && c.tempC[0] >= c.tempC[1]) bad.push(`${c.id} : températures inversées`);
+    if (c.status === 'verified') bad.push(`${c.id} : le catalogue de travail ne peut pas être « verified »`);
+    if (c.medium !== 'salt' && c.kind === 'coral') bad.push(`${c.id} : corail hors eau de mer`);
+  }
+  return bad;
+}
