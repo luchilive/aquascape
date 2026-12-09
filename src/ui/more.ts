@@ -3,6 +3,7 @@ import { TIME_SCALES, setTimeScale } from '../core/types';
 import { eur, fmt } from '../core/util';
 import { audio } from '../audio/ambience';
 import { SPECIES, speciesById } from '../data/species';
+import { encodeTransfer, decodeTransfer } from '../core/transfer';
 import { ACHIEVEMENTS, exportSave, importSave, INCOME_PER_HOUR, LEVELS, level, save } from '../sim/game';
 import { derive } from '../sim/tank';
 import { app, say } from './ctx';
@@ -85,6 +86,7 @@ export function openSettings() {
   openSheet('Réglages', (b, sh) => {
     const g = app.g;
     const chk = (label: string, val: boolean, set: (v: boolean) => void) => h('label', { class: 'sw2' }, h('input', { type: 'checkbox', checked: val, onChange: (e: Event) => { set((e.target as HTMLInputElement).checked); app.persist(); } }), label);
+    const codeBox = h('textarea', { rows: 3, placeholder: 'Code de transfert : collez-le ici si le presse-papiers est refusé', style: { width: '100%', marginTop: '8px', fontSize: '12px' } }) as HTMLTextAreaElement;
     const vol = h('input', { type: 'range', min: 0, max: 1, step: 0.05, value: g.settings.volume, onInput: (e: Event) => { g.settings.volume = +(e.target as HTMLInputElement).value; audio.setVolume(g.settings.volume); } });
     const q = h('select', { onChange: (e: Event) => { g.settings.quality = (e.target as HTMLSelectElement).value as typeof g.settings.quality; app.view.quality = g.settings.quality; app.view.resize(); app.persist(); } }, ...([['auto', 'Qualité : automatique'], ['high', 'Qualité : élevée'], ['low', 'Qualité : économe (batterie)']] as const).map(([v, l]) => h('option', { value: v, selected: g.settings.quality === v }, l)));
     const wall = app.isWall();
@@ -104,7 +106,9 @@ export function openSettings() {
       h('div', { class: 'card' }, h('h3', null, 'Sauvegarde'), h('p', { class: 'hint' }, 'La partie est enregistrée automatiquement dans ce navigateur. Exportez-la pour la sauvegarder ou la transférer sur un autre appareil.'),
         h('div', { class: 'row wrap' }, h('button', { class: 'btn sm sec', onClick: () => { save(g); const blob = new Blob([exportSave(g)], { type: 'application/json' }); const a = h('a', { href: URL.createObjectURL(blob), download: `aquascape-${new Date().toISOString().slice(0, 10)}.json` }); document.body.append(a); a.click(); a.remove(); } }, 'Exporter'),
           h('button', { class: 'btn sm sec', onClick: () => { const f = h('input', { type: 'file', accept: 'application/json,.json' }); f.onchange = async () => { const file = f.files?.[0]; if (!file) return; const ng = importSave(await file.text()); if (!ng) { toast('Fichier invalide.', 'bad'); return; } confirmBox('Remplacer la partie actuelle par cette sauvegarde ?', 'Importer', () => { Object.assign(g, ng); app.view.reset(app.tank()); app.refresh(); app.persist(); toast('Sauvegarde importée.', 'good'); sh.close(); }, true); }; f.click(); } }, 'Importer'),
-          h('button', { class: 'btn sm bad', onClick: () => confirmBox('Effacer définitivement cette partie et en recommencer une nouvelle ?', 'Effacer', () => { localStorage.removeItem('aquascape.save.v1'); location.reload(); }, true) }, 'Nouvelle partie'))),
+          h('button', { class: 'btn sm sec', onClick: async () => { save(g); const code = await encodeTransfer(exportSave(g)); try { await navigator.clipboard.writeText(code); toast(`Code copié (${Math.round(code.length / 1024)} Ko) : collez-le sur l’autre appareil.`, 'good'); } catch { codeBox.value = code; codeBox.select(); toast('Copiez le code affiché ci-dessous.', 'info'); } } }, 'Copier un code de transfert'),
+          h('button', { class: 'btn sm sec', onClick: async () => { let raw = codeBox.value.trim(); if (!raw) { try { raw = (await navigator.clipboard.readText()).trim(); } catch { /* collage manuel */ } } const json = raw ? await decodeTransfer(raw) : null; const ng = json ? importSave(json) : null; if (!ng) { toast('Code invalide ou incomplet : collez-le dans la zone, en entier.', 'bad'); return; } confirmBox('Remplacer la partie de cet appareil par celle du code ? Elle sera définitivement écrasée.', 'Importer', () => { Object.assign(g, ng); app.view.reset(app.tank()); app.refresh(); app.persist(); codeBox.value = ''; toast('Partie transférée.', 'good'); sh.close(); }, true); } }, 'Importer un code'),
+          h('button', { class: 'btn sm bad', onClick: () => confirmBox('Effacer définitivement cette partie et en recommencer une nouvelle ?', 'Effacer', () => { localStorage.removeItem('aquascape.save.v1'); location.reload(); }, true) }, 'Nouvelle partie')), codeBox),
       h('div', { class: 'hint', style: { textAlign: 'center' } }, 'AquaScape · prototype v0.1 — simulation pédagogique simplifiée'));
   });
   void say;

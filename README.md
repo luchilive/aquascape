@@ -32,3 +32,7 @@ Touches : `F` ou double-clic = plein écran, `C` = horloge. Options : `&fps=60`,
 `?debug=1` affiche FPS, temps d'image/rendu/simulation, nombre de poissons et de particules, taille de sauvegarde, uptime, erreurs et mémoire (si le navigateur l'expose).
 Réglages > Mode d'affichage : profils Éco (15 i/s, pixels plus gros), Standard (30), Fluide (60), Ultra (60, pixels fins). Un gouverneur baisse la cadence d'un palier si le calcul dépasse 70 % du budget pendant 6 s, et la remonte après 90 s sous 30 % (jamais au-dessus du profil choisi). `&fps=` force une cadence sans adaptation.
 Les mesures sur matériel réel (4K, Safari iPhone, 24 h) restent à faire ; voir docs/ROADMAP.md.
+
+## Transférer une partie entre appareils
+
+Réglages › Sauvegarde : **Copier un code de transfert** (gzip + base64 + somme de contrôle, aucun serveur), puis **Importer un code** sur l'autre appareil (le presse-papiers est lu, sinon coller dans la zone). La partie de l'appareil d'arrivée est remplacée après confirmation. Les deux appareils évoluent ensuite séparément : ce n'est pas une synchronisation continue.
