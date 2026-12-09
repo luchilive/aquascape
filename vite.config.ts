@@ -3,6 +3,18 @@ import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
+// Outil de développement : enregistre une capture envoyée par la page (POST /__snap?name=x).
+function snapPlugin(): Plugin {
+  return { name: 'aquascape-snap', apply: 'serve', configureServer(srv) {
+    srv.middlewares.use('/__snap', (req, res) => {
+      const name = (new URL(req.url ?? '', 'http://x').searchParams.get('name') ?? 'snap').replace(/[^a-z0-9_-]/gi, '');
+      const chunks: Buffer[] = []; req.on('data', (c) => chunks.push(c)); req.on('end', () => {
+        const d = Buffer.concat(chunks).toString().replace(/^data:image\/\w+;base64,/, '');
+        import('node:fs').then((fs) => { fs.mkdirSync('shots', { recursive: true }); fs.writeFileSync(`shots/${name}.png`, Buffer.from(d, 'base64')); res.end('ok'); });
+      });
+    });
+  } };
+}
 // Génère sw.js avec la liste des fichiers du build (précache) et une version dérivée du contenu.
 function swPlugin(): Plugin {
   return {
@@ -50,7 +62,7 @@ self.addEventListener('fetch', (e) => {
 `;
 
 export default defineConfig({
-  plugins: [swPlugin()],
-  build: { target: 'es2020', sourcemap: false, chunkSizeWarningLimit: 900 },
+  plugins: [snapPlugin(), swPlugin()],
+  build: { target: 'es2020', rollupOptions: { input: { main: resolve('index.html'), proto3d: resolve('proto3d.html'), maquettes: resolve('maquettes.html') } }, sourcemap: false, chunkSizeWarningLimit: 900 },
   test: { environment: 'node', include: ['src/**/*.test.ts'] },
 } as any);
