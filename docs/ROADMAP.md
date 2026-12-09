@@ -31,3 +31,10 @@ Trouvé et corrigé :
 Réglages > Échelle de temps : `real` (1 jour réel = 1 jour d'aquarium, croissance des nitrifiants ×0,3) ou `fast` (par défaut, 1 min réelle = 1 h biologique). Test `long.test.ts` : fishless cycle à 1:1 avec 2 mg/L d'ammoniaque tous les 2 jours → pic de nitrites ≈ J15, nitrates > 5 mg/L à J20, cycle bouclé vers J30 (réel : 3 à 6 semaines).
 Bac peuplé en 1:1 (réglé) : le bac d'eau douce de démonstration tient 28 jours réels avec 40/40 poissons, pH ≈ 7,0, KH ≈ 3,7, 25 °C (test `long.test.ts`, graine fixe). Causes trouvées puis corrigées : cardinaux en eau trop dure (retirés), scalaires qui dévorent les néons (retirés du bac de démonstration : un scalaire adulte mange les petits tétras), poissons de fond affamés (l'automate alterne flocons, micro-granulés, pastilles et surgelé), alcalinité et GH épuisées par l'aquasoil (l'automate dose KH+/GH+ comme un aquariophile), portage de maladie aléatoire à l'achat (bac de démonstration en quarantaine, sans maladie).
 Limites connues : testé sur 28 jours seulement, en eau douce ; le récif en 1:1 n'est pas validé ; un bac que le joueur peuple lui-même en 1:1 n'a pas été testé de bout en bout.
+
+## Audit du référentiel d'aquariophilie (9 déc. 2026)
+
+`src/sim/referentiel.test.ts` reprend les critères de recette du référentiel : conversions N→NO3/NO2/NH3, fraction NH3, relation KH/pH, saturation O2, changement d'eau 20 % (100 → 80 mg/L), évaporation avec sel conservé, appoint sans ajout de sel, absence de NaN et de stock négatif sur 7 jours, rattrapage pas fins vs grand pas.
+
+- Écart corrigé : l'appoint (manuel et osmolateur) à l'eau du robinet ajoutait Ca/Mg/KH mais pas NO3/PO4.
+- Non couvert (le référentiel les demande, le moteur ne les modélise pas encore) : bilan d'azote fermé strict, calcification Ca/alcalinité en rapport stœchiométrique, quarantaine, incertitude des appareils de test par instrument, schéma de données Species/Evidence.

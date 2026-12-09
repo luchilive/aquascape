@@ -150,7 +150,7 @@ export function stepTank(g: Game, t: Tank, dt: number, env: Env): void {
         const f = (w.L + D.sump) / (w.L + D.sump + add);
         w.L += add; e.st.stock! -= add;
         for (const k of ['sal', 'alk', 'ca', 'mg', 'no3', 'po4', 'tannin', 'no2', 'tan'] as const) w[k] *= f;
-        if (!hasRO && t.waterType === 'fresh') { w.alk += TAP.alk * (1 - f); w.ca += TAP.ca * (1 - f); w.mg += TAP.mg * (1 - f); }
+        if (!hasRO && t.waterType === 'fresh') { w.alk += TAP.alk * (1 - f); w.ca += TAP.ca * (1 - f); w.mg += TAP.mg * (1 - f); w.no3 += TAP.no3 * (1 - f); w.po4 += TAP.po4 * (1 - f); }
       }
     }
   }

@@ -350,7 +350,7 @@ export function topUp(g: Game, t: Tank): Res {
   spend(g, cost);
   const f = (w.L + D.sump) / (w.L + D.sump + add);
   w.L += add; for (const k of ['sal', 'alk', 'ca', 'mg', 'no3', 'po4', 'tannin', 'no2', 'tan'] as const) w[k] *= f;
-  if (!hasRO && t.waterType === 'fresh') { w.alk += TAP.alk * (1 - f); w.ca += TAP.ca * (1 - f); w.mg += TAP.mg * (1 - f); }
+  if (!hasRO && t.waterType === 'fresh') { w.alk += TAP.alk * (1 - f); w.ca += TAP.ca * (1 - f); w.mg += TAP.mg * (1 - f); w.no3 += TAP.no3 * (1 - f); w.po4 += TAP.po4 * (1 - f); }
   w.ph = calcPH(w); markDirty(t);
   return ok(`${fmt(add, 1)} L d’eau ${hasRO || t.waterType === 'salt' ? 'osmosée' : 'du robinet'} ajoutés.`);
 }
