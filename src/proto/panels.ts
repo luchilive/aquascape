@@ -4,7 +4,7 @@
 import type { Game, Tank } from '../core/types';
 import { SPECIES, type SpeciesDef } from '../data/species';
 import { HARDSCAPE, PLANTS } from '../data/materials';
-import { addHardscape, addPlant, buyFish, hasUnlocked, level, levelOf, LEVELS, toggleEquip } from '../sim/game';
+import { addHardscape, addPlant, buyFish, hasUnlocked, level, levelOf, LEVELS, toggleEquip, awardXP, earn } from '../sim/game';
 import { CATALOGUE, SPECIES_META } from '../data/knowledge';
 import { CONSUMABLES, FOODS, eqById } from '../data/equipment';
 
@@ -47,6 +47,7 @@ export function makePanels(getG: () => Game, getTank: () => Tank, host: HTMLElem
 .pe .ms.done .pb i{background:#9fbf7a}.pe .ms .ck{color:#9fbf7a;font-style:normal;margin-right:6px}
 .pe .xp{margin-bottom:14px;padding:14px 18px;border-radius:16px;background:rgba(20,18,12,.45);border:1px solid rgba(230,214,170,.22);display:flex;gap:18px;align-items:center}
 .pe .xp .lv{font-family:ui-monospace,Menlo,monospace;font-size:30px;color:#fff6df}.pe .xp .pb{flex:1}.pe .xp small{font-family:ui-monospace,Menlo,monospace;color:#cdbf9b;font-size:12px}
+.pe .rw{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:12px;font-style:italic;color:#b9ad8a}.pe .rw em{color:#9fbf7a}.pe .rw .btn{padding:4px 14px;font-size:12px}
 .pe .foot{margin-top:12px;font-size:12px;font-style:italic;color:#9a8f72}
 
 .pe .enc{display:grid;grid-template-columns:300px 1fr;gap:18px;min-height:520px}
@@ -127,32 +128,38 @@ export function makePanels(getG: () => Game, getTank: () => Tank, host: HTMLElem
       toast(r.msg, !r.ok); renderShop(); shopEl.scrollTop = scroll;
     }
   });
-  misEl.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('[data-a="close"]')) api.missions(false); });
+  misEl.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest('[data-a]') as HTMLElement | null; if (!b) return;
+    if (b.dataset.a === 'close') { api.missions(false); return; }
+    if (b.dataset.a === 'claim') { const g = getG(), id = 'm:' + b.dataset.id; if (g.ach.includes(id)) return; g.ach.push(id); awardXP(g, +b.dataset.xp!, 'mission accomplie'); earn(g, +b.dataset.eur!); toast(`Récompense reçue : ${b.dataset.xp} XP et ${b.dataset.eur} €`); const sc = misEl.scrollTop; renderMis(); misEl.scrollTop = sc; }
+  });
 
-  interface M { t: string; d: string; v: number; goal: number; unit?: string }
+  interface M { id: string; t: string; d: string; v: number; goal: number; unit?: string; xp: number; eur: number }
+  // Récompenses PROPOSÉES (à ajuster) : l'XP fait monter de niveau, l'argent est un bonus modeste.
+  const REW: Record<string, [number, number]> = { cycle: [60, 50], banc: [40, 30], stable: [80, 60], propre: [50, 40], naissance: [70, 50], commu: [40, 30], jardin: [30, 25], pertes: [60, 40], pop: [100, 80], nitrates: [20, 10] };
   function renderMis() {
     const g = getG(), t = getTank(); const list = (() => {
       const alive = t.fish.filter((x) => x.state !== 'dead'); const neon = alive.filter((x) => x.sp === 'neon' && x.health > 80).length;
       const plants = t.items.filter((i) => i.kind === 'plant').length; const sp = new Set(alive.map((x) => x.sp)).size;
       return [
-        { t: 'Premier cycle', d: 'Faire s’installer les bactéries nitrifiantes : ammonium et nitrites à zéro, nitrates présents.', v: t.stats.cycled ? 1 : 0, goal: 1 },
-        { t: 'Banc harmonieux', d: 'Entretenir 12 néons en bonne santé (plus de 80 %).', v: neon, goal: 12 },
-        { t: 'Eau stable', d: 'Garder une eau stable pendant 14 jours.', v: t.stats.stableDays, goal: 14, unit: ' j' },
-        { t: 'Bac impeccable', d: 'Tenir le bac propre pendant 7 jours.', v: t.stats.cleanDays, goal: 7, unit: ' j' },
-        { t: 'Première naissance', d: 'Voir naître un alevin dans le bac.', v: Math.min(1, t.stats.births), goal: 1 },
-        { t: 'Communauté', d: 'Faire cohabiter 6 espèces différentes.', v: sp, goal: 6 },
-        { t: 'Jardin dense', d: 'Planter 20 plantes.', v: plants, goal: 20 },
-        { t: 'Aucune perte', d: 'Aucun poisson mort depuis la création du bac.', v: t.stats.deaths === 0 ? 1 : 0, goal: 1 },
-        { t: 'Grande population', d: 'Atteindre 60 poissons simultanés.', v: t.stats.maxPop, goal: 60 },
-        { t: 'Nitrates maîtrisés', d: 'Nitrates sous 10 mg/L en ce moment.', v: t.water.no3 < 10 ? 1 : 0, goal: 1 },
+        { id: 'cycle', xp: REW.cycle[0], eur: REW.cycle[1], t: 'Premier cycle', d: 'Faire s’installer les bactéries nitrifiantes : ammonium et nitrites à zéro, nitrates présents.', v: t.stats.cycled ? 1 : 0, goal: 1 },
+        { id: 'banc', xp: REW.banc[0], eur: REW.banc[1], t: 'Banc harmonieux', d: 'Entretenir 12 néons en bonne santé (plus de 80 %).', v: neon, goal: 12 },
+        { id: 'stable', xp: REW.stable[0], eur: REW.stable[1], t: 'Eau stable', d: 'Garder une eau stable pendant 14 jours.', v: t.stats.stableDays, goal: 14, unit: ' j' },
+        { id: 'propre', xp: REW.propre[0], eur: REW.propre[1], t: 'Bac impeccable', d: 'Tenir le bac propre pendant 7 jours.', v: t.stats.cleanDays, goal: 7, unit: ' j' },
+        { id: 'naissance', xp: REW.naissance[0], eur: REW.naissance[1], t: 'Première naissance', d: 'Voir naître un alevin dans le bac.', v: Math.min(1, t.stats.births), goal: 1 },
+        { id: 'commu', xp: REW.commu[0], eur: REW.commu[1], t: 'Communauté', d: 'Faire cohabiter 6 espèces différentes.', v: sp, goal: 6 },
+        { id: 'jardin', xp: REW.jardin[0], eur: REW.jardin[1], t: 'Jardin dense', d: 'Planter 20 plantes.', v: plants, goal: 20 },
+        { id: 'pertes', xp: REW.pertes[0], eur: REW.pertes[1], t: 'Aucune perte', d: 'Aucun poisson mort depuis la création du bac.', v: t.stats.deaths === 0 ? 1 : 0, goal: 1 },
+        { id: 'pop', xp: REW.pop[0], eur: REW.pop[1], t: 'Grande population', d: 'Atteindre 60 poissons simultanés.', v: t.stats.maxPop, goal: 60 },
+        { id: 'nitrates', xp: REW.nitrates[0], eur: REW.nitrates[1], t: 'Nitrates maîtrisés', d: 'Nitrates sous 10 mg/L en ce moment.', v: t.water.no3 < 10 ? 1 : 0, goal: 1 },
       ] as M[];
     })();
     const lv = level(g), lo = LEVELS[lv - 1] ?? 0, hi = LEVELS[lv] ?? lo; const pct = hi > lo ? Math.min(100, (g.xp - lo) / (hi - lo) * 100) : 100;
     const done = list.filter((m) => m.v >= m.goal).length;
     misEl.innerHTML = `<div class="head"><div><h2>Missions</h2><div class="sub">${done} accomplies sur ${list.length} · ${t.name}</div></div><button class="x" data-a="close">Fermer · M</button></div>
       <div class="xp"><span class="lv">Niv. ${lv}</span><div class="pb"><i style="width:${pct}%"></i></div><small>${hi > lo ? `${Math.round(g.xp)} / ${hi} XP` : `${Math.round(g.xp)} XP · niveau max`}</small></div>
-      <div class="mi">${list.map((m) => { const ok = m.v >= m.goal; const p = Math.min(100, m.v / m.goal * 100); return `<div class="ms${ok ? ' done' : ''}"><div class="t"><span>${ok ? '<span class="ck">✓</span>' : ''}${m.t}</span><b>${m.goal === 1 ? (ok ? 'accomplie' : 'en cours') : `${Math.min(m.v, m.goal)} / ${m.goal}${m.unit ?? ''}`}</b></div><div class="d">${m.d}</div><div class="pb"><i style="width:${p}%"></i></div></div>`; }).join('')}</div>
-      <div class="foot">Progression calculée depuis l’état réel du bac. Les récompenses (XP, argent) restent à définir avec toi.</div>`;
+      <div class="mi">${list.map((m) => { const ok = m.v >= m.goal; const p = Math.min(100, m.v / m.goal * 100); return `<div class="ms${ok ? ' done' : ''}"><div class="t"><span>${ok ? '<span class="ck">✓</span>' : ''}${m.t}</span><b>${m.goal === 1 ? (ok ? 'accomplie' : 'en cours') : `${Math.min(m.v, m.goal)} / ${m.goal}${m.unit ?? ''}`}</b></div><div class="d">${m.d}</div><div class="pb"><i style="width:${p}%"></i></div><div class="rw"><span>Récompense : ${m.xp} XP · ${m.eur} €</span>${g.ach.includes('m:' + m.id) ? '<em>réclamée</em>' : `<button class="btn" data-a="claim" data-id="${m.id}" data-xp="${m.xp}" data-eur="${m.eur}" ${ok ? '' : 'disabled'}>Réclamer</button>`}</div></div>`; }).join('')}</div>
+      <div class="foot">Progression calculée depuis l’état réel du bac. Les récompenses sont des propositions à ajuster.</div>`;
     void levelOf;
   }
 

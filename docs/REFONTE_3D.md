@@ -100,6 +100,8 @@ Plein écran, caméra frontale / immersion, suivi d'un poisson, mouvements ciné
 - **Interface** : ambiance de la direction **C · Rivière** (verre fumé chaud, serif italique, coins arrondis) + **tableaux de bord, graphiques et statistiques de B · Atelier** (chiffres à chasse fixe, courbes, jauges, tableaux denses). Maquette hybride : « E · Rivière + Atelier » (`/maquettes.html`). Principe : chaque mesure a sa courbe.
 - **Pixel** : **très peu** → mode 2 « Pixel très fin » par défaut ; les autres modes restent en option.
 
+- **Validées le 9 déc. 2026 (« oui à tout »)** : généraliser l'interface E après le lot pilote ; créer un vrai système de missions avec récompenses (valeurs proposées par Claude, ajustables) ; cible 30 i/s en 4K par défaut, 60 i/s en option ; abandon du moteur 2D après la bascule.
+
 ## 11. Décisions restant à valider
 
 1. Direction d'interface : A Verre, B Atelier, C Rivière, D Instrument (ou mélange).
