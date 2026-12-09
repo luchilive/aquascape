@@ -1,0 +1,73 @@
+// Réglages et écran d'accueil — direction E. Réutilise les styles .pe définis par panels.ts.
+export interface Settings { mode: string; prof: string; amb: 'day' | 'night' | 'auto' | 'clock'; cam: string; idle: number; clock: boolean; info: boolean }
+export const DEFAULTS: Settings = { mode: 'fine', prof: 'std', amb: 'day', cam: 'fixe', idle: 4, clock: false, info: true };
+const KEY = 'aquascape.proto.settings';
+export function loadSettings(): Settings { try { return { ...DEFAULTS, ...(JSON.parse(localStorage.getItem(KEY) ?? '{}') as Partial<Settings>) }; } catch { return { ...DEFAULTS }; } }
+export function saveSettings(s: Settings) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch { /* stockage indisponible */ } }
+
+export interface Screens { settings(show?: boolean): void; home(show?: boolean): void; closeSettings(): void; readonly settingsOpen: boolean }
+
+interface Opt { id: string; label: string; sub?: string }
+export function makeScreens(o: {
+  host: HTMLElement; state: Settings; apply: (s: Settings) => void; onOpen: () => void;
+  modes: Opt[]; profiles: Opt[];
+  summary: () => { name: string; fish: number; state: string };
+  go: { enter(): void; wall(): void; shop(): void };
+}): Screens {
+  const st = document.createElement('style');
+  st.textContent = `
+.pe .sg{margin:0 0 20px}.pe .sg h4{margin:0 0 8px;font-weight:400;font-style:italic;font-size:14px;color:#9fbf7a}
+.pe .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.pe .op{font:inherit;text-align:left;color:#e8dcc0;background:rgba(20,18,12,.5);border:1px solid rgba(230,214,170,.24);border-radius:14px;padding:11px 14px;cursor:pointer}
+.pe .op b{display:block;font-weight:400;font-style:italic;font-size:15px;color:#fff6df}.pe .op small{display:block;font-size:11.5px;color:#b9ad8a;margin-top:2px;font-style:italic}
+.pe .op:hover{background:rgba(255,248,225,.07)}.pe .op.on{background:rgba(217,197,138,.2);border-color:#d9c58a}
+#homep{text-align:center;padding:46px 40px 40px;width:min(640px,92vw)}#homep h1{margin:0;font-weight:400;font-style:italic;font-size:56px;color:#fff6df;letter-spacing:.02em}
+#homep .tg{font-style:italic;color:#cdbf9b;margin:6px 0 22px;font-size:15px}#homep .sm{display:inline-flex;gap:18px;padding:10px 22px;border-radius:999px;border:1px solid rgba(230,214,170,.28);font-size:13.5px;font-style:italic;color:#e8dcc0;margin-bottom:26px}
+#homep .sm b{font-family:ui-monospace,Menlo,monospace;font-style:normal;font-weight:400;color:#fff}
+#homep .bt{display:flex;flex-direction:column;gap:10px;align-items:center}#homep .bt button{font:inherit;font-style:italic;font-size:16px;border-radius:999px;padding:12px 34px;min-width:300px;cursor:pointer;border:1px solid #d9c58a;background:transparent;color:#e8dcc0}
+#homep .bt button.main{background:#d9c58a;color:#2a2210}#homep .bt button:hover{background:rgba(217,197,138,.28);color:#fff6df}#homep .bt button.main:hover{background:#ecd9a0;color:#2a2210}
+#homep .ft{margin-top:22px;font-size:12px;font-style:italic;color:#9a8f72}`;
+  document.head.append(st);
+  const mk = (id: string) => { const d = document.createElement('div'); d.className = 'pe'; d.id = id; o.host.append(d); return d; };
+  const setEl = mk('setp'), homeEl = mk('homep'); let s = { ...o.state }; let setOpen = false;
+
+  const grp = (title: string, key: keyof Settings, opts: Opt[]) => `<div class="sg"><h4>${title}</h4><div class="opts">${opts.map((x) => `<button class="op${String(s[key]) === x.id ? ' on' : ''}" data-k="${key}" data-v="${x.id}"><b>${x.label}</b>${x.sub ? `<small>${x.sub}</small>` : ''}</button>`).join('')}</div></div>`;
+  function renderSet() {
+    setEl.innerHTML = `<div class="head"><div><h2>Réglages</h2><div class="sub">Enregistrés sur cet appareil · appliqués immédiatement</div></div><button class="x" data-a="close">Fermer · R</button></div>
+      ${grp('Rendu', 'mode', o.modes)}${grp('Qualité graphique', 'prof', o.profiles)}
+      ${grp('Lumière', 'amb', [{ id: 'day', label: 'Jour', sub: 'lumière fixe' }, { id: 'night', label: 'Nuit', sub: 'ambiance nocturne' }, { id: 'auto', label: 'Cycle rapide', sub: 'une journée par minute (démo)' }, { id: 'clock', label: 'Heure réelle', sub: 'suit l’heure de ton PC' }])}
+      ${grp('Caméra', 'cam', [{ id: 'fixe', label: 'Fixe' }, { id: 'libre', label: 'Libre' }, { id: 'suivi', label: 'Suivi', sub: 'un poisson' }, { id: 'immersif', label: 'Immersion' }, { id: 'cine', label: 'Cinéma', sub: 'mouvements lents' }])}
+      ${grp('Fond d’écran : délai avant de masquer l’interface', 'idle', [{ id: '2', label: '2 s' }, { id: '4', label: '4 s' }, { id: '8', label: '8 s' }, { id: '15', label: '15 s' }])}
+      ${grp('Affichage', 'clock', [{ id: 'false', label: 'Horloge au fond d’écran seulement' }, { id: 'true', label: 'Horloge toujours visible' }])}
+      ${grp('Panneaux d’information (image/s, mémoire, aide)', 'info', [{ id: 'true', label: 'Afficher' }, { id: 'false', label: 'Masquer' }])}
+      <div class="foot">Raccourcis : 1-4 rendu · Q qualité · D jour/nuit · C caméra · W fond d’écran · B tableau de bord · S boutique · M missions · E encyclopédie · I inventaire · H masquer · F plein écran</div>`;
+  }
+  setEl.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest('[data-k],[data-a]') as HTMLElement | null; if (!b) return;
+    if (b.dataset.a === 'close') { api.settings(false); return; }
+    const k = b.dataset.k as keyof Settings, v = b.dataset.v!; const sc = setEl.scrollTop;
+    (s as unknown as Record<string, unknown>)[k] = k === 'idle' ? +v : k === 'clock' || k === 'info' ? v === 'true' : v;
+    saveSettings(s); o.apply(s); renderSet(); setEl.scrollTop = sc;
+  });
+
+  function renderHome() {
+    const m = o.summary();
+    homeEl.innerHTML = `<h1>AquaScape</h1><div class="tg">L’aquarium qui vit sur ton deuxième écran</div>
+      <div class="sm"><span>${m.name}</span><span><b>${m.fish}</b> poissons</span><span>état : <b>${m.state}</b></span></div>
+      <div class="bt"><button class="main" data-a="enter">Entrer dans l’aquarium</button><button data-a="wall">Mode fond d’écran</button><button data-a="shop">Boutique</button></div>
+      <div class="ft">Les poissons affichés sont des individus réellement simulés : croissance, santé et comportement se voient à l’écran.</div>`;
+  }
+  homeEl.addEventListener('click', (e) => {
+    const a = ((e.target as HTMLElement).closest('[data-a]') as HTMLElement | null)?.dataset.a; if (!a) return;
+    api.home(false); try { sessionStorage.setItem('aquascape.proto.home', '1'); } catch { /* ignoré */ }
+    if (a === 'wall') o.go.wall(); else if (a === 'shop') o.go.shop(); else o.go.enter();
+  });
+
+  const api: Screens = {
+    get settingsOpen() { return setOpen; },
+    settings(show) { const on = show ?? !setOpen; setOpen = on; if (on) { o.onOpen(); renderSet(); } setEl.classList.toggle('on', on); },
+    closeSettings() { setOpen = false; setEl.classList.remove('on'); },
+    home(show) { if (show) { renderHome(); } homeEl.classList.toggle('on', !!show); },
+  };
+  return api;
+}

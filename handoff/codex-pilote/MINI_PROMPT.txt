@@ -1,0 +1,9 @@
+Lance le pilote. Étape 1 : tableau d'analyse des modèles Blender existants (§0 du prompt), vérifié sur les vrais fichiers. Étape 2 : le néon bleu seul, tous les LOD, planche de contrôle et GIF de nage. Puis ARRÊTE-TOI et attends ma validation.
+
+Fais tout, et fais-le bien :
+- Respecte le brief à la lettre : unités en cm, axes glTF (Y haut, poisson vers +Z), origines, noms de fichiers, nœuds, os et clips d'animation exacts, budgets de triangles et de poids.
+- Qualité visuelle exigeante : anatomie réelle de Paracheirodon innesi, écailles, œil avec cornée, nageoires fines et translucides animées séparément, bande bleu néon et zone rouge fidèles. Aucun plastique plat, aucun contour noir, aucun effet autocollant, aucun pixel art.
+- Ne dis jamais « terminé » parce que ça fonctionne techniquement : regarde les rendus, critique-les, corrige, recommence jusqu'à ce que ce soit beau.
+- Valide : gltf-validator sans erreur, chargement réel dans Three.js, captures sur fond neutre et fond bleu eau, rapport chiffré (triangles, poids, mémoire texture).
+- Sois honnête : liste ce qui est faible, approximatif ou non vérifié.
+- Ne touche que public/models/* et tools/models/*, branche proto-3d. Aucune ressource tierce, aucun service payant.

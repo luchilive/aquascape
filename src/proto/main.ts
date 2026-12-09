@@ -15,9 +15,11 @@ import { U } from './shading';
 import { clamp, lerp } from './util';
 import { makeDashboard } from './dashboard';
 import { makePanels } from './panels';
+import { makeScreens, loadSettings, saveSettings, type Settings } from './screens';
 import type { Fish } from '../core/types';
 
 const qp = new URLSearchParams(location.search);
+const S0 = loadSettings();
 const canvas = document.getElementById('c') as HTMLCanvasElement;
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance', stencil: false });
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.toneMapping = THREE.NoToneMapping; renderer.autoClear = true;
@@ -85,9 +87,9 @@ function updateFish(dt: number, t: number) {
 // ── Caméra ──
 const camera = new THREE.PerspectiveCamera(30, 1, 5, 4000);
 const controls = new OrbitControls(camera, canvas); controls.enableDamping = true; controls.dampingFactor = 0.06; controls.target.set(0, H * 0.46, 0); controls.maxPolarAngle = Math.PI * 0.62; controls.minDistance = 8; controls.maxDistance = 600; controls.enabled = false;
-let camMode: 'fixe' | 'libre' | 'suivi' | 'immersif' | 'cine' = (qp.get('cam') as typeof camMode) || 'fixe'; let followId = -1;
+let camMode: 'fixe' | 'libre' | 'suivi' | 'immersif' | 'cine' = (qp.get('cam') as typeof camMode) || (S0.cam as typeof camMode) || 'fixe'; let followId = -1;
 function fitDist() { const vf = camera.fov * Math.PI / 180; const hf = 2 * Math.atan(Math.tan(vf / 2) * camera.aspect); return Math.max((H * 1.55) / 2 / Math.tan(vf / 2), (L * 1.18) / 2 / Math.tan(hf / 2)) ; }
-function setCam(m: typeof camMode) { camMode = m; controls.enabled = m === 'libre'; if (m === 'libre') { controls.update(); } btnState(); }
+function setCam(m: typeof camMode) { camMode = m; controls.enabled = m === 'libre'; if (m === 'libre') { controls.update(); } btnState(); if (!wall) persist(); }
 const fixedPos = () => new THREE.Vector3(0, H * 0.55, Dp / 2 + fitDist());
 camera.position.copy(fixedPos()); camera.lookAt(0, H * 0.46, 0);
 function updateCamera(dt: number, t: number) {
@@ -113,19 +115,19 @@ const PROFILES = [
   { id: 'high', label: 'Haute (60 i/s)', pr: 2, scale: 1, fps: 60, shadows: true },
   { id: 'ultra', label: 'Ultra 4K (60 i/s)', pr: 3, scale: 1, fps: 60, shadows: true },
 ];
-let prof = PROFILES[Math.max(0, PROFILES.findIndex((q) => q.id === (qp.get('q') ?? 'std')))];
+let prof = PROFILES[Math.max(0, PROFILES.findIndex((q) => q.id === (qp.get('q') ?? S0.prof)))];
 function applyProfile(id: string) {
   prof = PROFILES.find((q) => q.id === id) ?? prof; renderer.setPixelRatio(Math.min(devicePixelRatio, prof.pr)); post.scale = prof.scale;
   renderer.shadowMap.enabled = prof.shadows; renderer.shadowMap.needsUpdate = true; scene.traverse((o) => { const m = (o as THREE.Mesh).material; if (m) for (const mm of Array.isArray(m) ? m : [m]) mm.needsUpdate = true; });
-  resize(); btnState();
+  resize(); btnState(); persist();
 }
 function resize() { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); post.resize(w, h); }
 addEventListener('resize', resize);
 renderer.setPixelRatio(Math.min(devicePixelRatio, prof.pr)); post.scale = prof.scale; renderer.shadowMap.enabled = prof.shadows;
-let modeIdx = Math.max(0, MODES.findIndex((m) => m.id === (qp.get('mode') ?? 'fine'))); post.mode = MODES[modeIdx]; resize();
+let modeIdx = Math.max(0, MODES.findIndex((m) => m.id === (qp.get('mode') ?? S0.mode))); post.mode = MODES[modeIdx]; resize();
 
 // ── Jour / nuit ──
-let dayTarget = qp.get('time') === 'night' ? 0 : 1; let day = dayTarget; let autoDay = qp.has('auto'); let clockDay = false;
+let dayTarget = qp.get('time') === 'night' || S0.amb === 'night' ? 0 : 1; let day = dayTarget; let autoDay = qp.has('auto') || S0.amb === 'auto'; let clockDay = S0.amb === 'clock';
 world.setDay(day);
 
 // ── Interface ──
@@ -133,23 +135,40 @@ const $ = (id: string) => document.getElementById(id)!;
 const bar = $('bar');
 const group = (label: string, items: [string, string][], cb: (id: string) => void, cls: string) => { const d = document.createElement('div'); d.className = 'grp'; d.innerHTML = `<small>${label}</small>`; const r = document.createElement('div'); r.className = 'row'; for (const [id, lab] of items) { const b = document.createElement('button'); b.textContent = lab; b.dataset.id = id; b.dataset.g = cls; b.onclick = () => cb(id); r.append(b); } d.append(r); bar.append(d); };
 const dash = makeDashboard(() => tank, document.getElementById('ui') as HTMLElement);
-const panels = makePanels(() => g, () => tank, document.getElementById('ui') as HTMLElement, () => dash.toggle(false));
+let screens: ReturnType<typeof makeScreens>;
+const panels = makePanels(() => g, () => tank, document.getElementById('ui') as HTMLElement, () => { dash.toggle(false); screens?.closeSettings(); });
 if (qp.has('shop')) setTimeout(() => panels.shop(true), 500); if (qp.has('missions')) setTimeout(() => panels.missions(true), 500); if (qp.has('enc')) setTimeout(() => { panels.encyclo(true); }, 500); if (qp.has('inv')) setTimeout(() => panels.inventory(true), 500);
 if (qp.has('dash')) setTimeout(() => dash.toggle(true), 500);
+screens = makeScreens({
+  host: document.getElementById('ui') as HTMLElement, state: S0,
+  onOpen: () => { dash.toggle(false); panels.closeAll(); },
+  modes: MODES.map((m) => ({ id: m.id, label: m.label, sub: m.id === 'fine' ? 'recommandé' : undefined })), profiles: PROFILES.map((q) => ({ id: q.id, label: q.label })),
+  apply: (st) => { setMode(MODES.findIndex((m) => m.id === st.mode)); if (st.prof !== prof.id) applyProfile(st.prof); setAmb(st.amb); if (!wall) setCam(st.cam as typeof camMode); idleMs = st.idle * 1000; clockAlways = st.clock; showInfo = st.info; applyVis(); persist(); },
+  summary: () => { const alive = tank.fish.filter((f) => f.state !== 'dead').length; const w = tank.water; const bad = w.no2 > 0.3 || w.tan > 0.3 || w.no3 > 80 || w.o2 < 4.5; const warn = w.no2 > 0.05 || w.tan > 0.05 || w.no3 > 40 || w.o2 < 6; return { name: tank.name, fish: alive, state: bad ? 'critique' : warn ? 'à surveiller' : 'bon' }; },
+  go: { enter: () => undefined, wall: () => toggleWall(true), shop: () => panels.shop(true) },
+});
+const quietStart = ['shop', 'enc', 'inv', 'missions', 'dash', 'wall', 'studio', 'cam', 'nohome'].some((k) => qp.has(k));
+let homeSeen = false; try { homeSeen = sessionStorage.getItem('aquascape.proto.home') === '1'; } catch { /* ignoré */ }
+if (!quietStart && !homeSeen) setTimeout(() => screens.home(true), 900);
+if (qp.has('settings')) setTimeout(() => screens.settings(true), 500);
 group('Rendu', MODES.map((m, i) => [m.id, `${i + 1} · ${m.label}`]), (id) => setMode(MODES.findIndex((m) => m.id === id)), 'mode');
-group('Ambiance', [['day', 'Jour'], ['night', 'Nuit'], ['auto', 'Auto']], (id) => { autoDay = id === 'auto'; if (id === 'day') dayTarget = 1; if (id === 'night') dayTarget = 0; btnState(); }, 'amb');
+group('Ambiance', [['day', 'Jour'], ['night', 'Nuit'], ['auto', 'Cycle'], ['clock', 'Heure réelle']], (id) => setAmb(id as Settings['amb']), 'amb');
 group('Caméra', [['fixe', 'Fixe'], ['libre', 'Libre'], ['suivi', 'Suivi'], ['immersif', 'Immersion'], ['cine', 'Ciné']], (id) => setCam(id as typeof camMode), 'cam');
 group('Qualité', PROFILES.map((q) => [q.id, q.label]), (id) => applyProfile(id), 'qual');
-group('Affichage', [['dash', 'Tableau de bord'], ['shop', 'Boutique'], ['mis', 'Missions'], ['enc', 'Encyclopédie'], ['inv', 'Inventaire'], ['wall', 'Fond d’écran'], ['fs', 'Plein écran'], ['hide', 'Masquer']], (id) => { if (id === 'dash') { panels.closeAll(); dash.toggle(); } else if (id === 'shop') panels.shop(); else if (id === 'mis') panels.missions(); else if (id === 'enc') panels.encyclo(); else if (id === 'inv') panels.inventory(); else if (id === 'wall') toggleWall(); else if (id === 'fs') toggleFS(); else toggleUI(); }, 'disp');
-function setMode(i: number) { modeIdx = (i + MODES.length) % MODES.length; post.setMode(MODES[modeIdx]); btnState(); }
-function btnState() { for (const b of bar.querySelectorAll('button')) { const bb = b as HTMLButtonElement; const g2 = bb.dataset.g, id = bb.dataset.id; bb.classList.toggle('on', (g2 === 'mode' && id === MODES[modeIdx].id) || (g2 === 'qual' && id === prof.id) || (g2 === 'cam' && id === camMode) || (g2 === 'amb' && ((id === 'auto' && autoDay) || (!autoDay && ((id === 'day' && dayTarget === 1) || (id === 'night' && dayTarget === 0)))))); } }
+group('Affichage', [['dash', 'Tableau de bord'], ['shop', 'Boutique'], ['mis', 'Missions'], ['set', 'Réglages'], ['enc', 'Encyclopédie'], ['inv', 'Inventaire'], ['wall', 'Fond d’écran'], ['fs', 'Plein écran'], ['hide', 'Masquer']], (id) => { if (id === 'dash') { panels.closeAll(); screens.closeSettings(); dash.toggle(); } else if (id === 'shop') panels.shop(); else if (id === 'set') screens.settings(); else if (id === 'mis') panels.missions(); else if (id === 'enc') panels.encyclo(); else if (id === 'inv') panels.inventory(); else if (id === 'wall') toggleWall(); else if (id === 'fs') toggleFS(); else toggleUI(); }, 'disp');
+function setMode(i: number) { modeIdx = (i + MODES.length) % MODES.length; post.setMode(MODES[modeIdx]); btnState(); persist(); }
+function btnState() { for (const b of bar.querySelectorAll('button')) { const bb = b as HTMLButtonElement; const g2 = bb.dataset.g, id = bb.dataset.id; bb.classList.toggle('on', (g2 === 'mode' && id === MODES[modeIdx].id) || (g2 === 'qual' && id === prof.id) || (g2 === 'cam' && id === camMode) || (g2 === 'amb' && ((id === 'clock' && clockDay) || (id === 'auto' && autoDay) || (!autoDay && !clockDay && ((id === 'day' && dayTarget === 1) || (id === 'night' && dayTarget === 0)))))); } }
+function setAmb(id: Settings['amb']) { autoDay = id === 'auto'; clockDay = id === 'clock'; if (id === 'day') dayTarget = 1; if (id === 'night') dayTarget = 0; btnState(); persist(); }
+let idleMs = S0.idle * 1000; let clockAlways = S0.clock; let showInfo = S0.info;
+function persist() { saveSettings({ mode: MODES[modeIdx].id, prof: prof.id, amb: clockDay ? 'clock' : autoDay ? 'auto' : dayTarget > 0.5 ? 'day' : 'night', cam: camMode === 'libre' || wall ? camMode : camMode, idle: idleMs / 1000, clock: clockAlways, info: showInfo }); }
+function applyVis() { $('info').style.display = showInfo ? '' : 'none'; $('help').style.display = showInfo ? '' : 'none'; $('clock').style.display = wall || clockAlways ? 'block' : 'none'; }
 function toggleFS() { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen?.(); }
 // Fond d'écran : interface cachée, plein écran, caméra ciné, lumière suivant l'heure réelle, horloge discrète.
 // Un mouvement de souris révèle l'interface 4 s ; W ou Échap pour quitter.
-let wall = false; let idleT: ReturnType<typeof setTimeout> | undefined;
-function wallIdle() { if (!wall) return; $('ui').classList.remove('hide'); document.body.style.cursor = ''; clearTimeout(idleT); idleT = setTimeout(() => { if (wall) { $('ui').classList.add('hide'); document.body.style.cursor = 'none'; } }, 4000); }
+let wallPrev = { c: false, a: false }; let wall = false; let idleT: ReturnType<typeof setTimeout> | undefined;
+function wallIdle() { if (!wall) return; $('ui').classList.remove('hide'); document.body.style.cursor = ''; clearTimeout(idleT); idleT = setTimeout(() => { if (wall) { $('ui').classList.add('hide'); document.body.style.cursor = 'none'; } }, idleMs); }
 function toggleWall(on?: boolean) {
-  wall = on ?? !wall; clockDay = wall; autoDay = false; $('clock').style.display = wall ? 'block' : 'none';
+  const was = wall; wall = on ?? !wall; if (wall && !was) { wallPrev = { c: clockDay, a: autoDay }; clockDay = true; autoDay = false; } else if (!wall && was) { clockDay = wallPrev.c; autoDay = wallPrev.a; } applyVis();
   if (wall) { dash.toggle(false); setCam('cine'); $('ui').classList.add('hide'); document.body.style.cursor = 'none'; if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => undefined); }
   else { $('ui').classList.remove('hide'); document.body.style.cursor = ''; clearTimeout(idleT); setCam('fixe'); if (document.fullscreenElement) document.exitFullscreen(); }
   btnState();
@@ -157,7 +176,7 @@ function toggleWall(on?: boolean) {
 addEventListener('mousemove', wallIdle);
 if (qp.has('wall')) setTimeout(() => toggleWall(true), 400);
 function toggleUI() { $('ui').classList.toggle('hide'); $('clock').style.display = $('ui').classList.contains('hide') ? 'block' : 'none'; }
-addEventListener('keydown', (e) => { if ((e.target as HTMLElement).tagName === 'INPUT') return; const k = e.key.toLowerCase(); if (k === 'b') { panels.closeAll(); dash.toggle(); return; } if (k === 's') { panels.shop(); return; } if (k === 'm') { panels.missions(); return; } if (k === 'e') { panels.encyclo(); return; } if (k === 'i') { panels.inventory(); return; } if (k >= '1' && k <= '4') setMode(+k - 1); else if (k === 'd') { autoDay = false; dayTarget = dayTarget > 0.5 ? 0 : 1; btnState(); } else if (k === 'c') { const o = ['fixe', 'libre', 'suivi', 'immersif', 'cine'] as const; setCam(o[(o.indexOf(camMode) + 1) % o.length]); } else if (k === 'f') toggleFS(); else if (k === 'h') toggleUI(); else if (k === 'w') toggleWall(); else if (k === 'escape' && wall) toggleWall(false); else if (k === 'q') { applyProfile(PROFILES[(PROFILES.indexOf(prof) + 1) % PROFILES.length].id); } else if (k === 'a') { autoDay = !autoDay; btnState(); } });
+addEventListener('keydown', (e) => { if ((e.target as HTMLElement).tagName === 'INPUT') return; const k = e.key.toLowerCase(); if (k === 'b') { panels.closeAll(); screens.closeSettings(); dash.toggle(); return; } if (k === 's') { panels.shop(); return; } if (k === 'm') { panels.missions(); return; } if (k === 'e') { panels.encyclo(); return; } if (k === 'r') { screens.settings(); return; } if (k === 'i') { panels.inventory(); return; } if (k >= '1' && k <= '4') setMode(+k - 1); else if (k === 'd') { autoDay = false; dayTarget = dayTarget > 0.5 ? 0 : 1; btnState(); } else if (k === 'c') { const o = ['fixe', 'libre', 'suivi', 'immersif', 'cine'] as const; setCam(o[(o.indexOf(camMode) + 1) % o.length]); } else if (k === 'f') toggleFS(); else if (k === 'h') toggleUI(); else if (k === 'w') toggleWall(); else if (k === 'escape' && wall) toggleWall(false); else if (k === 'q') { applyProfile(PROFILES[(PROFILES.indexOf(prof) + 1) % PROFILES.length].id); } else if (k === 'a') { autoDay = !autoDay; btnState(); } });
 // clic poisson → fiche
 const ray = new THREE.Raycaster(); const ptr = new THREE.Vector2();
 canvas.addEventListener('click', (ev) => {
