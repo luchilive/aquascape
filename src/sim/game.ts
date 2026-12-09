@@ -430,20 +430,29 @@ export function trueValue(t: Tank, p: string): number {
   }
   return 0;
 }
-export function readKit(p: string, v: number): number {
-  const n = (s: number) => 1 + gauss() * s;
+/** Écart-type du biais systématique de chaque kit (relatif, sauf pH/salinité en absolu). */
+const KIT_SIGMA: Record<string, number> = { ph: 0.04, nh: 0.06, no2: 0.06, no3: 0.06, gh: 0.03, kh: 0.03, po4: 0.08, ca: 0.03, mg: 0.04, sal: 0.25, o2: 0.04 };
+/** Biais de l'appareil : tiré une seule fois, puis stable pour toute la partie. */
+export function kitBias(g: Pick<Game, 'calib'>, p: string): number {
+  g.calib = g.calib ?? {};
+  if (g.calib[p] === undefined) g.calib[p] = clamp(gauss(), -2, 2) * (KIT_SIGMA[p] ?? 0);
+  return g.calib[p];
+}
+/** Lecture d'un appareil : valeur vraie × biais persistant, puis résolution propre à l'appareil. Déterministe pour un même état. */
+export function readKit(p: string, v: number, bias = 0): number {
+  const n = 1 + bias;
   switch (p) {
-    case 'ph': return clamp(Math.round((v + gauss() * 0.04) * 10) / 10, 4, 9);
-    case 'nh': return quant(Math.max(0, v * n(0.06)), [0, 0.05, 0.1, 0.25, 0.5, 1, 2, 4, 8]);
-    case 'no2': return quant(Math.max(0, v * n(0.06)), [0, 0.05, 0.1, 0.25, 0.5, 1, 2, 5, 10]);
-    case 'no3': return quant(Math.max(0, v * n(0.06)), [0, 2, 5, 10, 20, 40, 60, 80, 120, 160, 250]);
-    case 'gh': return Math.max(0, Math.round(v * n(0.03)));
-    case 'kh': return Math.max(0, Math.round(v * n(0.03) * 2) / 2);
-    case 'po4': return quant(Math.max(0, v * n(0.08)), [0, 0.02, 0.05, 0.1, 0.25, 0.5, 1, 2, 5]);
-    case 'ca': return Math.round(v * n(0.03) / 10) * 10;
-    case 'mg': return Math.round(v * n(0.04) / 25) * 25;
-    case 'sal': return Math.round((v + gauss() * 0.25) * 10) / 10;
-    case 'o2': return Math.max(0, Math.round(v * n(0.04) * 2) / 2);
+    case 'ph': return clamp(Math.round((v + bias) * 10) / 10, 4, 9);
+    case 'nh': return quant(Math.max(0, v * n), [0, 0.05, 0.1, 0.25, 0.5, 1, 2, 4, 8]);
+    case 'no2': return quant(Math.max(0, v * n), [0, 0.05, 0.1, 0.25, 0.5, 1, 2, 5, 10]);
+    case 'no3': return quant(Math.max(0, v * n), [0, 2, 5, 10, 20, 40, 60, 80, 120, 160, 250]);
+    case 'gh': return Math.max(0, Math.round(v * n));
+    case 'kh': return Math.max(0, Math.round(v * n * 2) / 2);
+    case 'po4': return quant(Math.max(0, v * n), [0, 0.02, 0.05, 0.1, 0.25, 0.5, 1, 2, 5]);
+    case 'ca': return Math.round(v * n / 10) * 10;
+    case 'mg': return Math.round(v * n / 25) * 25;
+    case 'sal': return Math.round((v + bias) * 10) / 10;
+    case 'o2': return Math.max(0, Math.round(v * n * 2) / 2);
   }
   return v;
 }
@@ -454,7 +463,7 @@ export function testWater(g: Game, t: Tank, p: string): Res & { v?: number } {
   if (p === 'sal') { if ((g.inv.rg_sal ?? 0) < 1) return no('Il faut un réfractomètre (boutique › Consommables).'); }
   else if ((g.inv[need] ?? 0) < 1) return no(`Plus de réactif : ${consById(need).fr}.`);
   if (!unlimited && p !== 'sal') g.inv[need] -= 1;
-  const v = readKit(p, trueValue(t, p));
+  const v = readKit(p, trueValue(t, p), kitBias(g, p));
   t.tests[p] = { v, t: Date.now() };
   g.learned['test_' + p] = (g.learned['test_' + p] ?? 0) + 1; g.learned.tests = (g.learned.tests ?? 0) + 1;
   if (g.learned.tests <= 12 || g.learned.tests % 5 === 0) awardXP(g, 1);

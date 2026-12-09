@@ -37,10 +37,18 @@ Limites connues : testé sur 28 jours seulement, en eau douce ; le récif en 1:1
 `src/sim/referentiel.test.ts` reprend les critères de recette du référentiel : conversions N→NO3/NO2/NH3, fraction NH3, relation KH/pH, saturation O2, changement d'eau 20 % (100 → 80 mg/L), évaporation avec sel conservé, appoint sans ajout de sel, absence de NaN et de stock négatif sur 7 jours, rattrapage pas fins vs grand pas.
 
 - Écart corrigé : l'appoint (manuel et osmolateur) à l'eau du robinet ajoutait Ca/Mg/KH mais pas NO3/PO4.
-- Non couvert (le référentiel les demande, le moteur ne les modélise pas encore) : bilan d'azote fermé strict, calcification Ca/alcalinité en rapport stœchiométrique, quarantaine, incertitude des appareils de test par instrument, schéma de données Species/Evidence.
+- Fait ensuite (lot 2 du référentiel) : voir « Bilan d'azote, appareils, exposition » ci-dessous. Reste non couvert : schéma Physiology/Behavior séparé du moteur, corail réel (le helper `caco3Exchange` est prêt, il n'y a pas encore de corail dans le jeu).
 
 ## Couche de connaissances (référentiel §21)
 
 `src/data/knowledge.ts` (version 1) : statuts `verified` / `provisional` / `unknown`, preuves (`Evidence`), taxon accepté et synonymes par espèce jouable, et un **catalogue de travail** de 49 taxons du référentiel (poissons, invertébrés, groupes de coraux) non activés. `validateKnowledge()` + `knowledge.test.ts` vérifient : une fiche par espèce jouable, pas d'id dupliqué, taxon identique à `species.ts`, rien de `verified` sans preuve, aucun taxon du catalogue activé.
 Seuls néon et cardinal sont `verified` (d'après le référentiel). Aucune fiche n'a de seuil létal inventé. Pour activer un taxon : compléter une `SpeciesDef`, créer sa fiche `SPECIES_META`, puis le retirer du catalogue.
 Pas encore fait : import JSON versionné avec migrations, journal des modifications, fiches Physiology/Behavior séparées du moteur.
+
+## Bilan d'azote, appareils, exposition (référentiel §5, §17, §23-24)
+
+- **Azote** : sans poisson, plante ni lumière, TAN+NO2+NO3 (en mg N) est conservé à 3 % près sur 72 h réelles. Correctif : l'évaporation concentrait NO3 mais pas TAN/NO2 (perte de matière) ; elle concentre maintenant tous les solutés non volatils.
+- **Puits d'azote identifiés, non conservatifs** : (1) la dénitrification (export documenté NO3 → N2, ~2 %/h réelle à l'échelle rapide avec `denitPot` 0,29) ; (2) l'absorption par les algues vertes, qui retire du nitrate en continu même à saturation sans stocker l'azote dans une biomasse. Le second est un écart au référentiel (« ne pas masquer les erreurs de conservation ») : à traiter avec une biomasse d'algues explicite et un export par nettoyage.
+- **CaCO3** : `caco3Exchange(mg/L)` (chem.ts) applique 1 mol CaCO3 = 1 mol Ca + 2 éq d'alcalinité ; la dissolution des roches et du sol l'utilise. Calcification corallienne : à brancher quand les coraux existeront.
+- **Appareils** : l'incertitude est un biais persistant par appareil (`g.calib`, tiré une fois par partie) plus la résolution propre à chaque kit. Plus de bruit tiré à chaque lecture : deux tests sur la même eau donnent le même résultat. Les anciennes sauvegardes tirent leur biais à la première mesure.
+- **Exposition** : tests vérifiant qu'un bac sans agent ne tombe pas malade, que deux bacs isolés ne se contaminent pas, et qu'un poisson porteur transféré apporte l'agent.

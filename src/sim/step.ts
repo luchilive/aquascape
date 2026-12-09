@@ -3,7 +3,7 @@ import { clamp, rr } from '../core/util';
 import { foodById } from '../data/equipment';
 import { plantById, hardById, substrateById } from '../data/materials';
 import { speciesById } from '../data/species';
-import { calcPH, co2eq, gh as ghOf, nh3ppm, no3ppm, no2ppm, o2sat, phFactor, q10, tempFactor, TAP } from './chem';
+import { calcPH, caco3Exchange, co2eq, gh as ghOf, nh3ppm, no3ppm, no2ppm, o2sat, phFactor, q10, tempFactor, TAP } from './chem';
 import { derive, waterHeight, markDirty } from './tank';
 import { stepFishLife, fishMass, gutCap, type ChemSnap } from './fish';
 
@@ -140,7 +140,7 @@ export function stepTank(g: Game, t: Tank, dt: number, env: Env): void {
     const e = Math.min(w.L * 0.5, evap * hp);
     const f = V / Math.max(1, V - e);
     w.L -= e;
-    w.sal *= f; w.alk *= f; w.ca *= f; w.mg *= f; w.no3 *= f; w.po4 *= f; w.tannin *= f;
+    w.sal *= f; w.alk *= f; w.ca *= f; w.mg *= f; w.no3 *= f; w.po4 *= f; w.tannin *= f; w.tan *= f; w.no2 *= f; // solutés non volatils conservés
   }
   if (atoWanted) {
     for (const e of D.eq) if (e.def.kind === 'ato' && e.st.on && e.st.broken !== 'dead' && (e.st.stock ?? 0) > 0) {
@@ -174,7 +174,7 @@ export function stepTank(g: Game, t: Tank, dt: number, env: Env): void {
     if (t.substrate) { const sd = substrateById(t.substrate.def); rate += sd.dissolve * t.substrate.liters * 0.12; }
     const solub = clamp((8.25 - phNow) / 1.1, 0, 1.6) * (1 + w.co2 / 14);
     const mgCaCO3 = rate * solub * hb * 0.12 * (w.alk > 18 ? 0.2 : 1);
-    w.ca += mgCaCO3 * 0.4 / V; w.alk += mgCaCO3 / V / 17.86;
+    const dx = caco3Exchange(mgCaCO3 / V); w.ca += dx.dCa; w.alk += dx.dAlk;
   }
   if (D.soilL > 0 && t.substrate) {
     t.substrate.age += hb;

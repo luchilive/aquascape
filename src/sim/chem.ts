@@ -62,3 +62,9 @@ export function mixInto(w: Water, add: Partial<Water> & { L: number }) {
   }
   w.L = t;
 }
+
+/** Stœchiométrie CaCO₃ ↔ eau : dissoudre x mg/L de CaCO₃ ajoute x·40,08/100,09 mg/L de Ca et x/17,85 °dKH
+ *  (1 mol de CaCO₃ = 1 mol de Ca et 2 équivalents d'alcalinité). Passer x < 0 pour la calcification. */
+export function caco3Exchange(mgPerL: number): { dCa: number; dAlk: number } {
+  return { dCa: mgPerL * 40.08 / 100.09, dAlk: mgPerL / 17.85 };
+}

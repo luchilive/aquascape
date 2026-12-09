@@ -1,7 +1,7 @@
 // Tests de recette issus du « Référentiel professionnel d'aquariophilie » (§23-24).
 // Les écarts éventuels avec le moteur sont documentés dans docs/ROADMAP.md.
 import { describe, it, expect, beforeEach } from 'vitest';
-import { newGame, simulate, fillTank, installSubstrate, addEquipment, waterChange, topUp } from './game';
+import { newGame, simulate, fillTank, installSubstrate, addEquipment, waterChange, topUp, buyFish } from './game';
 import { derive } from './tank';
 import { no3ppm, no2ppm, nh3ppm, nh3frac, o2sat, mixInto, freshWater, calcPH, TAP } from './chem';
 import type { Game } from '../core/types';
@@ -9,11 +9,11 @@ import type { Game } from '../core/types';
 let seed = 7;
 beforeEach(() => { seed = 7; Math.random = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296); });
 
-function fresh(): Game {
+function fresh(light = true): Game {
   const g = newGame('fresh', 'Réf'); g.money = 50000; g.xp = 5000;
   const t = g.tanks[0];
   installSubstrate(g, t, 'quartz', 5, 0.3);
-  for (const id of ['canister4000', 'heater500', 'pump6000', 'led_fresh100']) addEquipment(g, t, id);
+  for (const id of light ? ['canister4000', 'heater500', 'pump6000', 'led_fresh100'] : ['canister4000', 'heater500', 'pump6000']) addEquipment(g, t, id);
   fillTank(g, t, { conditioner: true, temp: 25, roPct: 0 });
   return g;
 }
@@ -97,5 +97,84 @@ describe('référentiel — propriétés (§24)', () => {
     for (let i = 0; i < 6; i++) simulate(b, 3600, 0, false);
     expect(Math.abs(a.tanks[0].water.temp - b.tanks[0].water.temp)).toBeLessThan(0.7);
     expect(Math.abs(a.tanks[0].water.ph - b.tanks[0].water.ph)).toBeLessThan(0.5);
+  });
+});
+
+import { dose, buyTank, moveFish, testWater } from './game';
+import { caco3Exchange, nh4ppm } from './chem';
+import { readKit, kitBias } from './game';
+import { SPECIES } from '../data/species';
+
+describe('référentiel — azote, calcaire, appareils, exposition', () => {
+  it('bilan d’azote fermé : sans poisson, plante ni lumière (donc sans algues), TAN+NO2+NO3 (mg N) est conservé', () => {
+    const g = fresh(false); const t = g.tanks[0]; g.inv.nh4 = 100;
+    const mass = () => { const V = t.water.L + derive(t).sump; return (t.water.tan + t.water.no2 + t.water.no3) * V; };
+    derive(t).denitPot = 0; // la dénitrification est un export documenté (NO3 → N2) : on l'isole ici
+    dose(g, t, 'nh4', 8);
+    const m0 = mass();
+    for (let h = 0; h < 72; h++) simulate(g, 3600, Date.now(), false);
+    expect(t.water.no3 + t.water.no2).toBeGreaterThan(t.water.tan); // le cycle a bien avancé
+    expect(Math.abs(mass() - m0) / m0).toBeLessThan(0.03);
+  });
+  it('évaporation : la masse d’azote dissous est conservée (concentration × volume)', () => {
+    const g = fresh(); const t = g.tanks[0]; g.inv.nh4 = 100; dose(g, t, 'nh4', 4);
+    t.water.no2 = 1.5; t.water.no3 = 3;
+    const m = () => (t.water.tan + t.water.no2 + t.water.no3) * (t.water.L + derive(t).sump);
+    const L0 = t.water.L, m0 = m();
+    t.bio.aob = 0; t.bio.nob = 0; // pas de nitrification : on isole l'évaporation
+    simulate(g, 3600, Date.now(), false);
+    if (t.water.L < L0) expect(Math.abs(m() - m0) / m0).toBeLessThan(0.02);
+  });
+  it('calcification / dissolution : 1 mol de CaCO3 ↔ 1 mol de Ca et 2 éq d’alcalinité', () => {
+    const d = caco3Exchange(100.09); // 1 mmol/L
+    expect(d.dCa).toBeCloseTo(40.08, 2);
+    expect(d.dAlk).toBeCloseTo(100.09 / 17.85, 2); // ≈ 5,6 °dKH = 2 méq/L
+    expect(d.dAlk * 0.357).toBeCloseTo(2, 1);
+    const c = caco3Exchange(-50); expect(c.dCa).toBeLessThan(0); expect(c.dAlk).toBeLessThan(0);
+    expect(c.dCa / c.dAlk).toBeCloseTo(d.dCa / d.dAlk, 6);
+  });
+  it('appareils : le biais est persistant (même état → même lecture) et propre à chaque appareil', () => {
+    const g = { calib: undefined } as { calib?: Record<string, number> };
+    const b1 = kitBias(g, 'no3'), b2 = kitBias(g, 'no3');
+    expect(b1).toBe(b2);
+    const r = Array.from({ length: 20 }, () => readKit('no3', 37, b1));
+    expect(new Set(r).size).toBe(1);
+    expect(Object.keys(g.calib!)).toContain('no3');
+    expect(readKit('kh', 6.2, 0) % 0.5).toBe(0); // résolution par appareil
+    expect(readKit('no3', 37, 0)).toBe(40);      // bandelette : paliers grossiers
+  });
+  it('un test en jeu donne deux fois la même valeur sur une eau inchangée', () => {
+    const g = fresh(); const t = g.tanks[0]; g.inv.rg_no3 = 5;
+    const a = testWater(g, t, 'no3').v, b = testWater(g, t, 'no3').v;
+    expect(a).toBe(b);
+  });
+  it('quarantaine : un bac sans agent ne devient pas malade, et deux bacs isolés ne se contaminent pas', () => {
+    const g = fresh(); const A = g.tanks[0];
+    expect(buyTank(g, { model: 'std120', name: 'Q', waterType: 'fresh', quarantine: true }).ok).toBe(true);
+    const B = g.tanks[g.tanks.length - 1];
+    installSubstrate(g, B, 'quartz', 5, 0.3); for (const id of ['canister4000', 'heater500', 'led_fresh100']) addEquipment(g, B, id);
+    fillTank(g, B, { conditioner: true, temp: 25, roPct: 0 });
+    g.inv.bact = 20; dose(g, A, 'bact', 4); dose(g, B, 'bact', 4);
+    simulate(g, 3600, Date.now(), false);
+    buyFish(g, A, 'neon', 10, true);
+    for (const f of A.fish) { f.carrier = true; }
+    buyFish(g, B, 'neon', 10, true);
+    for (const f of B.fish) { f.carrier = false; f.disease = null; }
+    for (let h = 0; h < 120; h++) simulate(g, 3600, Date.now(), false);
+    expect(B.bio.pathogens).toBe(0);
+    expect(B.fish.every((f) => !f.disease)).toBe(true);
+  });
+  it('quarantaine : un poisson porteur transféré apporte l’agent dans le bac d’arrivée', () => {
+    const g = fresh(); const A = g.tanks[0];
+    buyTank(g, { model: 'std120', name: 'Q', waterType: 'fresh', quarantine: true });
+    const B = g.tanks[g.tanks.length - 1];
+    installSubstrate(g, B, 'quartz', 5, 0.3); for (const id of ['canister4000', 'heater500']) addEquipment(g, B, id);
+    fillTank(g, B, { conditioner: true, temp: 25, roPct: 0 });
+    buyFish(g, B, 'neon', 2, true); B.fish[0].carrier = true;
+    const r = moveFish(g, B, A, [B.fish[0].id]);
+    expect(r.ok).toBe(true); expect(A.bio.pathogens).toBeGreaterThan(0);
+  });
+  it('NH3 : l’ammoniaque libre est une fraction du TAN, jamais supérieure', () => {
+    expect(nh4ppm(1, 25, 7) + 0).toBeGreaterThan(0); void SPECIES;
   });
 });

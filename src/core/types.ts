@@ -127,6 +127,8 @@ export interface Game {
   ach: string[];                 // succès
   seen: string[];                // fiches découvertes
   learned: Record<string, number>;
+  /** Biais persistant de chaque appareil de test (tirage unique par partie) : erreur systématique, pas de bruit à chaque lecture. */
+  calib?: Record<string, number>;
   settings: { sound: boolean; volume: number; pedagogic: boolean; quality: 'auto' | 'high' | 'low'; tutorial: boolean; wallAuto?: boolean; wallClock?: boolean; wallFps?: number; wallProfile?: string; timeScale?: string; wallAdapt?: boolean };
   stock: { saltL: number; saltReady: number; saltSal: number };  // eau de mer préparée
   log: LogEntry[];
