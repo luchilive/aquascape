@@ -48,11 +48,13 @@ function ageFromLen(s: SpeciesDef, len: number): number {
 }
 export const isAdult = (f: Fish, s: SpeciesDef) => f.len >= f.lenMax * 0.78;
 
-export function rangeStress(v: number, lo: number, hi: number): number {
-  const mid = (lo + hi) / 2, half = Math.max((hi - lo) / 2, 0.01);
-  const o = outside(v, lo, hi);
-  if (o > 0) return 8 + 42 * Math.min(o, 2.5);
-  return 7 * ((v - mid) / half) ** 2;
+/** Stress hors plage. `minHalf` fixe une largeur d'échelle minimale (pH : une plage étroite de 0,4 unité ne doit pas rendre 0,15 unité d'écart aussi grave que 75 % de la demi-plage). Continue à la borne (7 → 7). */
+export function rangeStress(v: number, lo: number, hi: number, minHalf = 0.01): number {
+  const mid = (lo + hi) / 2, half = Math.max((hi - lo) / 2, minHalf);
+  const o = v < lo ? (lo - v) / half : v > hi ? (v - hi) / half : 0;
+  if (o > 0) return 7 + 43 * Math.min(o, 2.5);
+  const x = (v - mid) / Math.max((hi - lo) / 2, 0.01);
+  return 7 * x * x;
 }
 
 export interface LifeResult { tanN: number; po4: number; detW: number; o2: number; co2: number; deaths: Fish[]; births: Fish[]; spawns: { sp: string; n: number }[]; lost: { sp: string; n: number; why: string }[]; hunts: { pred: Fish; prey: Fish; win: boolean }[]; harass: { by: Fish; to: Fish }[] }
@@ -107,7 +109,7 @@ export function stepFishLife(g: Game, t: Tank, dtReal: number, hm: number, hb: n
     const tr = 1 - 0.12 * (f.traits.bold - 1);
     const addS = (v: number) => { sT += v; };
     addS(rangeStress(C.T, s.temp[0], s.temp[2]));
-    addS(rangeStress(C.ph, s.ph[0], s.ph[1]));
+    addS(rangeStress(C.ph, s.ph[0], s.ph[1], 0.5));
     if (s.water === 'fresh') { addS(rangeStress(C.gh, s.gh![0], s.gh![1]) * 0.8); if (C.sal > 3) addS(Math.min(60, C.sal * 3)); }
     else addS(rangeStress(C.sal, s.sal![0], s.sal![1]) * 1.2);
     if (C.o2 < s.o2min) { addS(30 * (1 - C.o2 / s.o2min)); if (C.o2 < s.o2min * 0.5) { const d = (1 - C.o2 / (s.o2min * 0.5)) * 6; dmg += d; cause = 'asphyxie'; } }
@@ -235,7 +237,10 @@ export function stepFishLife(g: Game, t: Tank, dtReal: number, hm: number, hb: n
     c.n -= dead; c.t -= hb * (C.T < s.temp[0] ? 0.7 : 1);
     if (c.n <= 0) { c.t = -1; R.lost.push({ sp: c.sp, n: 0, why: guarded ? 'moisissure' : 'mangés' }); continue; }
     if (c.t <= 0) {
-      const k = Math.min(HATCH_CAP, Math.round(c.n * (c.guard ? 0.15 : 0.04)), Math.max(0, 400 - nAlive));
+      // capacité d'accueil de l'espèce : plus le bac est peuplé de cette espèce (rapporté à son volume minimum et à la taille du banc), moins les alevins survivent
+      const cap = Math.max(4, Math.floor(C.V / s.minL * Math.max(s.school, 2)));
+      const room = clamp(1 - (counts[c.sp] ?? 0) / cap, 0, 1);
+      const k = Math.min(HATCH_CAP, Math.round(c.n * (c.guard ? 0.15 : 0.04) * room), Math.max(0, 400 - nAlive));
       for (let i = 0; i < k; i++) {
         const fry = makeFish(g, t, c.sp, { len: rp.fryLen ?? 0.4, ageH: 0, at: { x: c.x + rr(-3, 3), y: c.y + rr(0, 4), z: clamp(c.z + rr(-0.05, 0.05), 0, 1) } });
         fry.reserve = 0.8; fry.gut = gutCap(fry, s) * 0.3; R.births.push(fry);

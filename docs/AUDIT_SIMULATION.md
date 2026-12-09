@@ -61,3 +61,16 @@ Mesures sur 3 graines aléatoires, 40 jours simulés, entretien automatique.
 - **Guppys** : l'aquasoil acidifie si vite que l'alcalinité retombe à ~0,1 dKH en une heure simulée même si l'autopilote la relève (pH 5,4–6). Un guppy (GH 8–22, pH ≥ 6,8) y meurt de stress. Le cardinal, plus sensible, y meurt aussi quand le KH est relevé. Le bac de démonstration ne contient plus de guppy : eau tendre, néons, corydoras, rasboras, ancistrus.
 - **Reste** : l'ancistrus (2 individus) meurt encore de faim dans 2 graines sur 3 (concurrence des corydoras pour les pastilles, brouteur d'algues). Le sol acidifie trop vite à l'échelle rapide : à calibrer si on veut garder des poissons d'eau dure dans un bac à sol nutritif.
 - **Tests** : 80 → 82 (ration, peuplement). Les tests de déterminisme et des crevettes figent l'horloge (`Date.now`) : ils étaient instables selon la milliseconde de lancement.
+
+## 9. Récif de démonstration : effondrement et correctifs (9 déc. 2026)
+
+**Constat** : sur 20 jours avec entretien automatique, 9 poissons sur 15 mouraient. Décomposition du stress : le pH (≈ 7,85) hors plage marine (8,0–8,4) dominait de très loin. Pénalité de pH trop abrupte (saut de 8 points dès la borne, échelle = demi-plage de 0,2 unité) et pH structurellement bas (CO₂ ≈ 1,2–1,5 mg/L pour une cible de 0,81).
+
+**Correctifs** (`src/sim/fish.ts`, `src/sim/step.ts`) :
+1. `rangeStress` continue à la borne et échelle du pH au moins égale à 0,5 unité (paramètre `minHalf`).
+2. Source de CO₂ des bacs marins ramenée de 0,5 à 0,2 (calibrage de conception : le pH du récif passe de ≈ 7,82 à ≈ 7,92 ; ce n'est pas une valeur sourcée).
+3. Éclosion des alevins modulée par la capacité d'accueil de l'espèce (volume / volume minimum × taille du banc) : plus d'explosion à 78 demoiselles.
+
+**Résultat** (30 jours, 3 graines) : 2 graines sur 3 gardent 13 poissons sur 15 ; la graine 4242 perd encore 6 poissons.
+
+**Reste ouvert** : famine des chirurgiens (herbivores sans algues dans le bac), chirurgien bleu sous son volume minimum (852 L pour 1 000 L), stress de fond encore à 30–35 pour les demoiselles, origine de l'excès de CO₂ non élucidée.

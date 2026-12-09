@@ -21,4 +21,12 @@ describe('bac de démonstration : ration et peuplement', () => {
     const g = buildShowTank('fresh'); const sp = new Set(g.tanks[0].fish.map((f) => f.sp));
     expect(sp.has('guppy')).toBe(false);   // le guppy exige une eau dure et alcaline : il y meurt de stress
   });
+  it('le récif de démonstration ne s’effondre plus et ne déborde pas de demoiselles (30 jours, graine fixe)', () => {
+    let x = 7; Math.random = () => (x = (x * 1664525 + 1013904223) >>> 0) / 4294967296;
+    const g = buildShowTank('salt'); const t = g.tanks[0]; let now = Date.now();
+    for (let h = 0; h < 24 * 30; h++) { simulate(g, 3600, now, false); now += 3600 * 1000; if (h % 6 === 5) autopilot(g, true, now); }
+    const alive = t.fish.filter((f) => f.state !== 'dead'); const chromis = alive.filter((f) => f.sp === 'chromis').length;
+    expect(alive.length).toBeGreaterThanOrEqual(10);   // avant correctif du pH : 9 morts sur 15
+    expect(chromis).toBeLessThanOrEqual(25);            // avant : explosion de population
+  }, 200_000);
 });

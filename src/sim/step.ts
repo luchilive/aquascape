@@ -177,7 +177,7 @@ export function stepTank(g: Game, t: Tank, dt: number, env: Env): void {
   w.o2 += (osat - w.o2) * gx;
   const fr = t.waterType === 'fresh';
   w.co2 += (co2eq(w.temp) * (fr ? 3.2 : 1.3) - w.co2) * gx * 0.9;
-  w.co2 += (fr ? 1 : 0.5) * (60 + 18 * D.bioSA) * hp / V;
+  w.co2 += (fr ? 1 : 0.2) * (60 + 18 * D.bioSA) * hp / V;
   w.co2 += co2mg / V;
   w.chlorine *= Math.exp(-0.35 * (1 + agit) * hp);
 
