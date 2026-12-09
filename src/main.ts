@@ -23,7 +23,9 @@ import { preloadAtlases } from './render/atlas';
 import { Governor, profileOf } from './core/perf';
 import { setTimeScale } from './core/types';
 import { createDebug } from './ui/debug';
+import { onConflict } from './core/store';
 
+let conflictShown = false;
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const canvas = $<HTMLCanvasElement>('view');
 const hud = $('hud');
@@ -31,6 +33,7 @@ const view = new TankView(canvas);
 app.view = view;
 app.tank = () => activeTank(app.g);
 app.persist = () => { if (app.g) save(app.g); };
+onConflict(() => { if (!conflictShown) { conflictShown = true; toast('Cet aquarium a été modifié dans une autre fenêtre : rechargez cette page pour ne pas écraser la version la plus récente.', 'warn'); setTimeout(() => { conflictShown = false; }, 60_000); } });
 
 // ───────────────────────── Splash
 function splashFx() {

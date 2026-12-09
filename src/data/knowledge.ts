@@ -30,10 +30,10 @@ export interface CatalogueEntry {
 
 const REF = (sec: string, field: string, note?: string): Evidence => ({ source: `Référentiel AquaScape V1 §${sec}`, field, confidence: 'medium', note });
 
-/** Métadonnées des espèces réellement jouables. Seuls néon et cardinal sont « verified » par le référentiel. */
+/** Métadonnées des espèces réellement jouables. Aucune n'est « verified » tant qu'une source originale n'a pas été consultée donnée par donnée. */
 export const SPECIES_META: SpeciesMeta[] = [
-  { id: 'neon', taxon: 'Paracheirodon innesi', synonyms: [], status: 'verified', evidence: [REF('11', 'taille et température', 'Validé individuellement selon le référentiel (réf. [11])')] },
-  { id: 'cardinal', taxon: 'Paracheirodon axelrodi', synonyms: [], status: 'verified', evidence: [REF('11', 'taille et température', 'Validé individuellement selon le référentiel (réf. [11])')] },
+  { id: 'neon', taxon: 'Paracheirodon innesi', synonyms: [], status: 'provisional', evidence: [REF('11', 'taille et température', 'Le référentiel les dit validés, mais aucune source originale n’a été consultée : à vérifier donnée par donnée (Master Prompt V2 §8.6)')] },
+  { id: 'cardinal', taxon: 'Paracheirodon axelrodi', synonyms: [], status: 'provisional', evidence: [REF('11', 'taille et température', 'Le référentiel les dit validés, mais aucune source originale n’a été consultée : à vérifier donnée par donnée (Master Prompt V2 §8.6)')] },
   { id: 'guppy', taxon: 'Poecilia reticulata', synonyms: [], status: 'provisional', evidence: [REF('11', 'plage thermique indicative')] },
   { id: 'cory', taxon: 'Corydoras aeneus', synonyms: ['Hoplosternum aeneum'], status: 'provisional', evidence: [REF('12', 'genre ; taxonomie des corydoradinés évolutive')] },
   { id: 'rasbora', taxon: 'Trigonostigma heteromorpha', synonyms: ['Rasbora heteromorpha'], status: 'provisional', evidence: [REF('11', 'plage thermique indicative')] },

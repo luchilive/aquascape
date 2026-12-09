@@ -7,8 +7,8 @@ describe('connaissances (référentiel §21)', () => {
   it('toute espèce jouable a une fiche, et inversement', () => {
     expect(SPECIES_META.map((m) => m.id).sort()).toEqual(SPECIES.map((s) => s.id).sort());
   });
-  it('seuls néon et cardinal sont vérifiés (selon le référentiel)', () => {
-    expect(SPECIES_META.filter((m) => m.status === 'verified').map((m) => m.id).sort()).toEqual(['cardinal', 'neon']);
+  it('aucune fiche n’est « verified » sans source originale consultée (Master Prompt V2 §8.6)', () => {
+    expect(SPECIES_META.filter((m) => m.status === 'verified')).toEqual([]);
   });
   it('le catalogue de travail n’est jamais activé ni vérifié', () => {
     expect(CATALOGUE.length).toBeGreaterThan(40);

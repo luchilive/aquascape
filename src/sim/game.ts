@@ -4,6 +4,7 @@ import { CONSUMABLES, consById, eqById, FOODS, foodById, TANK_MODELS } from '../
 import { hardById, PLANTS, plantById, substrateById, SUBSTRATES } from '../data/materials';
 import { SPECIES, speciesById } from '../data/species';
 import { freshWater, mixInto, TAP, SEA, calcPH, gh as ghOf, nh3ppm, no3ppm, no2ppm, nh4ppm, o2sat } from './chem';
+import { readSave, validateGame, writeSave } from '../core/store';
 import { ALGAE_N_PER_M2, bacteriaCapacity, feedAbstract, logTo, stepTank, type Env } from './step';
 import { derive, floorAt, itemSize, markDirty, newEquipState, newTank, substrateLiters, waterHeight, innerDims, systemVolume } from './tank';
 import { makeFish, fishMass } from './fish';
@@ -78,15 +79,18 @@ export function simulate(g: Game, seconds: number, fromMs: number, online: boole
 
 // ───────── Sauvegarde
 export function save(g: Game): boolean {
-  try { g.lastSeen = Date.now(); localStorage.setItem(saveKey, JSON.stringify(g)); return true; } catch { return false; }
+  try { g.lastSeen = Date.now(); return writeSave(saveKey, JSON.stringify(g)) === 'ok'; } catch { return false; }
 }
 export function load(): Game | null {
   try {
-    const raw = localStorage.getItem(saveKey); if (!raw) return null;
+    const raw = readSave(saveKey); if (!raw) return null;
     const g = JSON.parse(raw) as Game;
+    if (validateGame(g)) { keepCorrupt(raw); return null; }
     return migrate(g);
-  } catch { return null; }
+  } catch { try { keepCorrupt(localStorage.getItem(saveKey)); } catch { /* rien à garder */ } return null; }
 }
+/** Une sauvegarde illisible n'est jamais écrasée sans trace : copie conservée sous « .corrupt ». */
+function keepCorrupt(raw: string | null) { if (raw) localStorage.setItem(saveKey + '.corrupt', raw); }
 export function migrate(g: Game): Game {
   g.settings = Object.assign({ sound: false, volume: 0.5, pedagogic: false, quality: 'auto', tutorial: true }, g.settings ?? {}) as Game['settings'];
   g.stock = g.stock ?? { saltL: 0, saltReady: 0, saltSal: 35 };
@@ -95,9 +99,10 @@ export function migrate(g: Game): Game {
   for (const t of g.tanks) { t.food = t.food ?? []; t.history = t.history ?? []; t.tests = t.tests ?? {}; t.settings = t.settings ?? { tech: false }; markDirty(t); }
   g.v = 1; return g;
 }
+export const currentSaveKey = () => saveKey;
 export function exportSave(g: Game): string { return JSON.stringify(g); }
 export function importSave(raw: string): Game | null {
-  try { const g = JSON.parse(raw) as Game; if (!g.tanks || !g.tanks.length) return null; return migrate(g); } catch { return null; }
+  try { const g = JSON.parse(raw) as Game; if (validateGame(g)) return null; return migrate(g); } catch { return null; }
 }
 
 // ───────── Aquariums
