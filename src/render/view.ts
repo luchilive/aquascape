@@ -11,6 +11,7 @@ import { derive, itemSize, waterHeight, floorAt } from '../sim/tank';
 import { drawCabinetUnit, drawHose, drawInTank, drawLightFixture } from './equipdraw';
 import { drawFishSprite, spriteFor } from './fishsprite';
 import { drawPlant, hardSprite } from './props';
+import { drawHardscapeAtlas } from './atlas-props';
 
 export type Mode = 'view' | 'feed' | 'edit';
 interface Rect { uid: string; x0: number; y0: number; x1: number; y1: number; z: number }
@@ -324,12 +325,16 @@ export class TankView {
       const ds = this.ds(it.z); const ppc = sc * ds;
       const sx = this.px(it.x);
       if (it.kind === 'rock' || it.kind === 'wood') {
-        const h = hardById(it.def); const s = h.sizes[it.size] ?? h.sizes[0]; const sp = hardSprite(it, ppc * this.dpr);
+        const h = hardById(it.def); const s = h.sizes[it.size] ?? h.sizes[0];
         const bw = s.w * ppc, bh = s.h * ppc; const sy = this.py(it.y, it.z);
         const shadowW = bw * 0.55; c.fillStyle = 'rgba(0,0,0,0.28)'; c.beginPath(); c.ellipse(sx, sy, shadowW, Math.max(3, bh * 0.07), 0, 0, 7); c.fill();
-        c.save(); c.translate(sx, sy); if (it.flip) c.scale(-1, 1);
-        c.drawImage(sp.cv, -bw / 2 - 4 * ppc / Math.max(2, ppc), -bh - 3, bw + 8 * ppc / Math.max(2, ppc), bh + 6);
-        c.restore();
+        // atlas Blender pixelisé si disponible ; sinon rendu procédural historique
+        if (!drawHardscapeAtlas(c, it.def, it.size, it.seed, sx, sy, ppc, it.flip)) {
+          const sp = hardSprite(it, ppc * this.dpr);
+          c.save(); c.translate(sx, sy); if (it.flip) c.scale(-1, 1);
+          c.drawImage(sp.cv, -bw / 2 - 4 * ppc / Math.max(2, ppc), -bh - 3, bw + 8 * ppc / Math.max(2, ppc), bh + 6);
+          c.restore();
+        }
         if (t.filled && t.bio.algaeG > 0.2) { c.fillStyle = `rgba(70,150,40,${(t.bio.algaeG - 0.2) * 0.3})`; c.fillRect(sx - bw / 2, sy - bh, bw, bh); }
         this.rects.push({ uid: it.uid, x0: sx - bw / 2, x1: sx + bw / 2, y0: sy - bh, y1: sy, z: it.z });
         if (it.uid === this.selected && this.mode === 'edit') this.sel(c, sx - bw / 2, sy - bh, bw, bh);

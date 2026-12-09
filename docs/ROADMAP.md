@@ -52,3 +52,7 @@ Pas encore fait : import JSON versionné avec migrations, journal des modificati
 - **CaCO3** : `caco3Exchange(mg/L)` (chem.ts) applique 1 mol CaCO3 = 1 mol Ca + 2 éq d'alcalinité ; la dissolution des roches et du sol l'utilise. Calcification corallienne : à brancher quand les coraux existeront.
 - **Appareils** : l'incertitude est un biais persistant par appareil (`g.calib`, tiré une fois par partie) plus la résolution propre à chaque kit. Plus de bruit tiré à chaque lecture : deux tests sur la même eau donnent le même résultat. Les anciennes sauvegardes tirent leur biais à la première mesure.
 - **Exposition** : tests vérifiant qu'un bac sans agent ne tombe pas malade, que deux bacs isolés ne se contaminent pas, et qu'un poisson porteur transféré apporte l'agent.
+
+## Lot A Codex intégré (roches et bois)
+
+`props.png/json` (111 sprites) sont branchés dans `TankView.drawItems` via `drawHardscapeAtlas` ; repli sur le rendu procédural si le cadre manque. Vérifié dans le navigateur (`/?wallpaper=1`) : roche et racine pixelisées, aucune erreur console. Non vérifié : les 10 matériaux dans toutes les tailles et le retournement (`flip`) en jeu, sur iPhone. Lots B à H de `docs/CODEX_PROMPT_LOT2.md` non livrés.
