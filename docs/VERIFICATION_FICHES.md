@@ -1,6 +1,6 @@
 # Vérification des fiches d'espèces — 9 décembre 2026
 
-Méthode : recherche web ciblée sur Seriously Fish et FishBase (eau douce), FishBase et guides d'aquariophilie marine (mer). **Limite importante** : les valeurs viennent des extraits renvoyés par la recherche ; les pages n'ont pas été ouvertes une à une. Les 16 fiches restent « provisional » (règle du projet : « verified » exige une source originale consultée donnée par donnée). Les sources, URL et date sont enregistrées dans `SPECIES_META` (`src/data/knowledge.ts`) et visibles dans l'encyclopédie.
+Méthode : recherche web ciblée sur Seriously Fish et FishBase (eau douce), FishBase et guides d'aquariophilie marine (mer). **Mise à jour (validation des sources)** : les 16 pages FishBase et les 10 pages Seriously Fish d'eau douce ont été téléchargées et lues ; les chiffres ci-dessous et dans `SPECIES_META` sont ceux des pages (confiance « high »). Les guides d'aquariophilie marine (confiance « low ») n'ont pas été ouverts. Les 16 fiches restent « provisional » car plusieurs champs n'ont aucune source (durée de vie, régime, comportement, reproduction). Les sources, URL et date sont enregistrées dans `SPECIES_META` (`src/data/knowledge.ts`) et visibles dans l'encyclopédie.
 
 ## Corrigé dans les données
 | Espèce | Avant | Après | Raison |
@@ -21,3 +21,9 @@ Méthode : recherche web ciblée sur Seriously Fish et FishBase (eau douce), Fis
 
 ## Suite proposée
 Ouvrir chaque page source et valider champ par champ pour passer des fiches en « verified » ; trancher SL/TL ; renommer l'ancistrus.
+
+## Validation des pages (suite)
+- Deux erreurs de ma première passe (issues des extraits de recherche) corrigées : taille du pseudochromis **6,3 cm TL** (et non 7,0 ; le jeu met 7) et température du gramma **22–27 °C** selon FishBase.
+- Aucune durée de vie dans FishBase pour les poissons d'eau douce ; seul Seriously Fish donne l'oscar (10–20 ans). Clown : FishBase cite 12 ans en captivité (communication personnelle). Piranha et tang jaune : seulement des paramètres de croissance, pas de durée de vie.
+- Pages non accessibles automatiquement : aucune pour les 26 pages lues ; les guides marins ne sont pas lus.
+- Les 4 valeurs de salinité/pH marins du jeu (30–37 psu, pH 8,0–8,4) n'ont aucune source scientifique ici.
