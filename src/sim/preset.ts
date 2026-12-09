@@ -6,6 +6,7 @@ import { derive } from './tank';
 import { trueValue } from './game';
 import { fishMass } from './fish';
 import { foodById } from '../data/equipment';
+import { speciesById } from '../data/species';
 
 // biotope eau douce acide (sol nutritif) : le guppy (eau dure et alcaline) y meurt de stress et le cardinal est trop sensible aux dosages de l'autopilote : on garde des poissons d'eau tendre robustes
 const FRESH_FISH: [string, number][] = [['neon', 16], ['cory', 8], ['rasbora', 8], ['ancistrus', 2]];
@@ -56,10 +57,12 @@ function careTank(g: Game, t: Tank, nowMs: number) {
     if (e.def.kind === 'feeder') {
       if ((e.st.stock ?? 0) < 8) e.st.stock = 20;
       // alimentation variée comme chez un aquariophile : flocons, micro-granulés, pastilles pour le fond, surgelé
-      e.st.food = (t.waterType === 'salt' ? ['flakes', 'micro', 'frozen', 'nori'] : ['flakes', 'micro', 'wafer', 'frozen'])[Math.floor(nowMs / (6 * 3600_000)) % 4];
+      e.st.food = (t.waterType === 'salt' ? ['flakes', 'nori', 'frozen', 'nori'] : ['flakes', 'micro', 'wafer', 'frozen'])[Math.floor(nowMs / (6 * 3600_000)) % 4];
       e.st.times = [7, 10, 13, 16, 19, 22];   // 6 petits repas : un gros poisson à jeun entre deux repas ne couvre pas son métabolisme avec 4
       { // la ration suit la biomasse (~5 % du poids vif par jour, 4 repas) : une dose fixe affame les gros poissons de fond
-        const bio = t.fish.reduce((m, f) => m + (f.state === 'dead' ? 0 : fishMass(f)), 0); const fd = foodById(e.st.food ?? 'flakes');
+        // seule la biomasse des poissons QUI MANGENT cet aliment compte : sinon le surplus pourrit (détritus -> ammoniac -> effondrement d'O₂)
+        const fd = foodById(e.st.food ?? 'flakes');
+        const bio = t.fish.reduce((m, f) => m + (f.state === 'dead' || !speciesById(f.sp).eats.includes(fd.kind as never) ? 0 : fishMass(f)), 0);
         e.st.dose = Math.max(1, Math.min(80, bio * 0.05 / (e.st.times?.length || 4) / (0.15 * (fd.mass < 5 ? 1 : 3))));
       }
     }
@@ -88,7 +91,8 @@ function careTank(g: Game, t: Tank, nowMs: number) {
 export function simulateWithCare(g: Game, seconds: number, fromMs: number, free: boolean): ReturnType<typeof simulate> {
   const total = ACCEL.bio > 10 ? Math.min(seconds, 7 * 86400) : seconds; let done = 0; let income = 0, power = 0, deaths = 0; const events: { lvl: string; msg: string }[] = [];
   while (done < total) {
-    const dt = Math.min(6 * 3600, total - done);
+    // pas de 10 min tant qu'il y a une dépouille (elle pourrit en ≈ 40 h de temps biologique : à ×60, moins d'une heure réelle) ; sinon 6 h
+    const dt = Math.min(g.tanks.some((t) => t.fish.some((f) => f.state === 'dead')) ? 600 : 6 * 3600, total - done);
     const r = simulate(g, dt, fromMs + done * 1000, false);
     income += r.income; power += r.power; deaths += r.deaths; events.push(...r.events);
     done += dt; autopilot(g, free, fromMs + done * 1000);

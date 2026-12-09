@@ -84,3 +84,13 @@ Mesures sur 3 graines aléatoires, 40 jours simulés, entretien automatique.
 **Résultat** (30 jours) : ancistrus et cory à réserve 1,0 (l'ancistrus se reproduit : 9 individus) ; plus aucune mort par famine dans le récif sur les 3 graines testées.
 
 **Nouveau problème constaté** : effondrement soudain d'O₂ (≈ 0 mg/L) avec pH ≈ 6,8, ammoniac et nitrites en pic, vers le jour 8 à 11 dans le récif (graines 7 et 4242) ; cause non identifiée (aucune panne programmée). Morts par infection bactérienne et stress chronique restantes.
+
+## 11. Effondrement d'oxygène du récif : cause et correctif (9 déc. 2026)
+
+**Cause** : la mort d'un gros poisson (chirurgien : 90 g de détritus pour 360 g de poisson) libère toute sa décomposition en ≈ 40 h de temps biologique, soit moins d'une heure réelle à ×60 : détritus ×70, ammoniac ≈ 10 mg/L, O₂ ≈ 0, pH ≈ 6,8, et tous les poissons voisins meurent. L'entretien automatique ne retirait la dépouille que toutes les 6 h simulées (donc 15 jours biologiques) lors du rattrapage hors ligne ; en ligne (toutes les 10 s) elle est retirée à temps.
+
+**Correctifs** : `simulateWithCare` avance par pas de 10 min tant qu'il y a une dépouille ; la dose du nourrisseur ne compte que la biomasse des espèces qui mangent l'aliment du moment (le surplus pourrissait) ; rotation salée `flakes / nori / frozen / nori` (le chirurgien jaune ne mange que flocons et nori).
+
+**Résultat** (rattrapage 30 jours, 3 graines) : plus aucun effondrement (ammoniac ≤ 0,02 mg/L sur 2 graines, pic 3,7 sur la 3e), mais le pseudochromis et le chirurgien bleu meurent encore (graines 99 et 4242 : jours 8 à 22 ; graine 7 : jour 29 avec 4 autres), vraisemblablement pH 7,9 pour une plage 8,1–8,4 et volume 852 L pour 1 000 L. Eau douce : aucune mort sauf néons de vieillesse.
+
+**Reste ouvert** : pH structurellement bas du récif, volume du chirurgien bleu, remplacement automatique des néons morts de vieillesse.

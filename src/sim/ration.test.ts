@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
-import { buildShowTank, autopilot } from './preset';
+import { buildShowTank, autopilot, simulateWithCare } from './preset';
 import { simulate } from './game';
 import { FEATURES } from './step';
 
@@ -38,5 +38,12 @@ describe('bac de démonstration : ration et peuplement', () => {
       if (h % 6 === 5) autopilot(g, true, now);
     }
     expect(famine).toEqual([]);
+  }, 200_000);
+  it('une dépouille de gros poisson n’effondre plus l’oxygène du récif (rattrapage hors ligne, 30 jours, graine fixe)', () => {
+    let x = 4242; Math.random = () => (x = (x * 1664525 + 1013904223) >>> 0) / 4294967296;
+    const g = buildShowTank('salt'); const t = g.tanks[0]; let now = Date.now(); let minO2 = 99, maxTan = 0;
+    for (let d = 0; d < 30; d++) { simulateWithCare(g, 86400, now, true); now += 86400 * 1000; minO2 = Math.min(minO2, t.water.o2); maxTan = Math.max(maxTan, t.water.tan); }
+    expect(minO2).toBeGreaterThan(3);      // avant : 0,0 mg/L (la dépouille pourrissait en moins d'une heure réelle à ×60)
+    expect(maxTan).toBeLessThan(1);        // avant : ≈ 10 mg/L d'ammoniac
   }, 200_000);
 });
