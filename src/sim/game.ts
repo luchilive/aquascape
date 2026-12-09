@@ -61,10 +61,13 @@ export function envAt(ms: number, online: boolean): Env {
 export interface Report { seconds: number; income: number; power: number; events: { lvl: string; msg: string }[]; deaths: number }
 /** Fait avancer la simulation de `seconds` réelles à partir de `fromMs`. */
 export function simulate(g: Game, seconds: number, fromMs: number, online: boolean): Report {
-  const el = Math.min(seconds, MAX_OFFLINE_S);
+  // Master Prompt V2 §04 : plus de plafond d'absence. Seule l'ancienne échelle « accélérée » (×60) le conserve : sans lui,
+  // un mois d'absence y vaudrait 5 ans d'aquarium. Le coût d'un rattrapage est mesuré (~0,03 ms par pas de 240 s, 1 an ≈ 4 s).
+  const el = ACCEL.bio > 10 ? Math.min(seconds, MAX_OFFLINE_S) : seconds;
   const logStart = g.log.length; const p0 = g.ledger.power; const d0 = g.tanks.reduce((s, t) => s + t.stats.deaths, 0);
   if (el <= 0) return { seconds: 0, income: 0, power: 0, events: [], deaths: 0 };
-  const step = online ? 1 : el > 86400 ? 240 : el > 7200 ? 120 : 60;
+  const base = el > 86400 ? 240 : el > 7200 ? 120 : 60;
+  const step = online ? 1 : Math.min(600, Math.max(base, Math.ceil(el / 400_000))); // au plus ~400 000 pas, même après des années
   let done = 0;
   while (done < el) {
     const dt = Math.min(step, el - done);

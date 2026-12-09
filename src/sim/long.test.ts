@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import { simulate, newGame, installSubstrate, addEquipment, fillTank, dose } from './game';
-import { setTimeScale } from '../core/types';
+import { ACCEL, setTimeScale } from '../core/types';
 import { buildShowTank, simulateWithCare } from './preset';
 import type { Game, Tank } from '../core/types';
 
@@ -100,4 +100,66 @@ describe('temps réel (échelle 1:1)', () => {
       expect(alive(t)).toBeGreaterThanOrEqual(Math.floor(start * 0.85));
     } finally { setTimeScale('fast'); }
   }, 60_000);
+});
+
+describe('temps hybride ×6 (Master Prompt V2 §04)', () => {
+  it('absence de 90 jours réels sans plafond : durée complète rattrapée, valeurs finies, rapide', () => {
+    setTimeScale('hybrid');
+    try {
+      const g = buildShowTank('fresh'); const t = g.tanks[0]; const start = alive(t);
+      const a0 = performance.now(); const r = simulate(g, 90 * DAY, Date.now(), false); const ms = performance.now() - a0;
+      console.log('hybride 90 j sans soin', { ms: Math.round(ms), morts: r.deaths, vivants: alive(t) + '/' + start, no3: t.water.no3.toFixed(0), ph: t.water.ph.toFixed(2) });
+      expect(r.seconds).toBe(90 * DAY);
+      expect(anomalies(g)).toEqual([]);
+      expect(ms).toBeLessThan(15_000);
+    } finally { setTimeScale('fast'); }
+  }, 60_000);
+
+  it('l’ancienne échelle accélérée garde son plafond de 7 jours (compatibilité)', () => {
+    setTimeScale('fast');
+    const g = buildShowTank('fresh');
+    expect(simulate(g, 30 * DAY, Date.now(), false).seconds).toBe(7 * DAY);
+  });
+
+  /** Cycle sans poisson : même apport d'ammoniaque par heure d'AQUARIUM, quelle que soit l'échelle. Retourne le jour d'aquarium du premier pic de nitrates. */
+  const cycleDay = (scale: 'real' | 'hybrid') => {
+    setTimeScale(scale);
+    try {
+      const k = ACCEL.bio;                                   // heures d'aquarium par heure réelle
+      const g = newGame('fresh', 'Cycle'); g.money = 50000; g.xp = 5000; const t = g.tanks[0];
+      installSubstrate(g, t, 'quartz', 5, 0.3);
+      for (const id of ['canister4000', 'heater500', 'heater500', 'pump6000', 'led_fresh100']) addEquipment(g, t, id);
+      fillTank(g, t, { conditioner: true, temp: 25, roPct: 0 });
+      g.inv.nh4 = 1000; const t0 = Date.now(); const start3 = t.water.no3; let first = -1, peak = 0;
+      const stepS = 3600 * 8 / k * 3;                        // 8 h d'aquarium × 3 = 1 dose (2 unités) toutes les 48 h d'aquarium
+      for (let i = 0; i < 28 * 24 / 8 / 3 * 3 && first < 0; i++) {
+        if (i % 3 === 0) dose(g, t, 'nh4', 2);
+        simulate(g, stepS / 3, t0 + i * stepS / 3 * 1000, false);
+        peak = Math.max(peak, t.water.no2);
+        if (t.water.no3 > start3 + 5) first = (i + 1) * (stepS / 3) / 3600 * k / 24;
+        expect(anomalies(g)).toEqual([]);
+      }
+      return { first, peak };
+    } finally { setTimeScale('fast'); }
+  };
+  it('cohérence des horloges : même cycle de l’azote en jours d’aquarium à ×1 et à ×6 (à 35 % près)', () => {
+    const a = cycleDay('real'), b = cycleDay('hybrid');
+    console.log('cycle sans poisson (jours d’aquarium)', { x1: a.first.toFixed(1), x6: b.first.toFixed(1), pic_no2_x1: a.peak.toFixed(2), pic_no2_x6: b.peak.toFixed(2) });
+    expect(a.first).toBeGreaterThan(0); expect(b.first).toBeGreaterThan(0);
+    expect(Math.abs(a.first - b.first) / a.first).toBeLessThan(0.35);
+    expect(b.peak).toBeGreaterThan(0.2);
+  }, 120_000);
+
+  it('bac peuplé entretenu : 28 jours réels (168 jours d’aquarium), valeurs possibles ; survie enregistrée, non réglée', () => {
+    setTimeScale('hybrid');
+    try {
+      const g = buildShowTank('fresh'); const t = g.tanks[0]; const start = alive(t);
+      simulateWithCare(g, 28 * DAY, Date.now(), true);
+      const w = t.water;
+      console.log('peuplé hybride 28 j', { vivants: alive(t) + '/' + start, morts: t.stats.deaths, ph: w.ph.toFixed(2), kh: w.alk.toFixed(1), temp: w.temp.toFixed(1), no3: w.no3.toFixed(1) });
+      expect(anomalies(g)).toEqual([]);
+      expect(alive(t)).toBeGreaterThan(0);
+      expect(w.ph).toBeGreaterThan(5.5); expect(w.ph).toBeLessThan(8.2);
+    } finally { setTimeScale('fast'); }
+  }, 120_000);
 });

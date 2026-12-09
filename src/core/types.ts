@@ -10,6 +10,10 @@ export const ACCEL = {
 /** Échelles de temps : « real » = vrai temps aquariophile (1 jour réel = 1 jour d'aquarium). */
 export const TIME_SCALES = {
   real: { label: 'Temps réel : 1 jour réel = 1 jour d’aquarium (cycle de l’azote en semaines)', phys: 1, bio: 1, metab: 1, bact: 0.3 },
+  // Master Prompt V2 §04 : temps hybride ×6 (1 h réelle = 6 h d'aquarium). La faim et la digestion restent à ×2 pour qu'un nourrissage
+  // quotidien suffise ; la nourriture est apportée en temps réel, donc la matière excrétée suit la matière ingérée. Les bactéries
+  // gardent le coefficient du temps réel (0,3) : un cycle de 4 à 8 semaines dure alors 5 à 9 jours réels.
+  hybrid: { label: 'Hybride ×6 : 1 heure réelle = 6 heures d’aquarium, 1 jour = 6 jours (expérimental : bac peuplé non validé, sans plafond d’absence)', phys: 6, bio: 6, metab: 2, bact: 0.3 },
   fast: { label: 'Accéléré : 1 minute réelle = 1 heure biologique (par défaut)', phys: 8, bio: 60, metab: 2, bact: 1 },
 } as const;
 export type TimeScaleId = keyof typeof TIME_SCALES;

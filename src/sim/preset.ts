@@ -78,7 +78,7 @@ function careTank(g: Game, t: Tank, nowMs: number) {
 /** Rattrapage hors ligne d'un bac autonome : l'entretien automatique passe toutes les 6 h simulées,
  *  comme s'il avait tourné pendant l'absence (sinon l'évaporation concentre les sels sans fin). */
 export function simulateWithCare(g: Game, seconds: number, fromMs: number, free: boolean): ReturnType<typeof simulate> {
-  const total = Math.min(seconds, 7 * 86400); let done = 0; let income = 0, power = 0, deaths = 0; const events: { lvl: string; msg: string }[] = [];
+  const total = ACCEL.bio > 10 ? Math.min(seconds, 7 * 86400) : seconds; let done = 0; let income = 0, power = 0, deaths = 0; const events: { lvl: string; msg: string }[] = [];
   while (done < total) {
     const dt = Math.min(6 * 3600, total - done);
     const r = simulate(g, dt, fromMs + done * 1000, false);

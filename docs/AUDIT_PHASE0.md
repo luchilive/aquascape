@@ -9,9 +9,9 @@ Application Vite + TypeScript strict, Canvas 2D, sans framework (~5,6 k lignes d
 Moteur de simulation séparé du rendu et testable sans interface ; tests déterministes (graine fixe) ; bilan d'azote fermé sur un cas simplifié ; rattrapage hors ligne par tranches ; repli procédural si un atlas manque ; code de transfert de partie ; service worker versionné par empreinte du contenu, y compris les sprites.
 
 ## 3. Problèmes identifiés
-- **Dépôt GitHub public** (`visibility: public`, vérifié par l'API). Action de Lucas : confirmer par email « Confirm access » dans l'onglet Chrome resté ouvert, ou Settings › Danger Zone › Change visibility › Private sur GitHub. Aucun secret n'est dans le dépôt (non scanné systématiquement : à faire).
+- **Dépôt GitHub public** (`visibility: public`, vérifié par l'API). Action de Lucas : confirmer par email « Confirm access » dans l'onglet Chrome resté ouvert, ou Settings › Danger Zone › Change visibility › Private sur GitHub. Scan des 83 fichiers suivis et de l'historique : aucun secret ni jeton trouvé. Une adresse e-mail de contact figure comme auteur des commits dans l'historique git (visible tant que le dépôt est public).
 - Sauvegarde : une seule clé `localStorage`, écrite toutes les 15 s, sans copie, sans protection entre deux fenêtres. **Corrigé en partie dans ce lot** (voir §11).
-- Plafond de 7 jours d'absence (`MAX_OFFLINE_S`) : contraire à la décision 04. Non levé : c'est un changement de gameplay de la Phase 2.
+- Plafond de 7 jours d'absence (`MAX_OFFLINE_S`) : contraire à la décision 04. **Levé pour les échelles `real` et `hybrid`** ; conservé uniquement pour l'ancienne échelle `fast` (×60, où un mois d'absence vaudrait 5 ans d'aquarium).
 - Démarrage : un aquarium pré-installé avec choix eau douce / eau de mer (décisions 02 et 03). À refondre en Phase 2.
 
 ## 4. Incohérences scientifiques
@@ -63,3 +63,9 @@ Aucun coût engagé. Vercel : plan non vérifié. Stockage navigateur limité (d
 ## Suite Phase 1 : outil d'endurance (livré)
 `src/core/soak.ts` + panneau `?debug=1&soak=1` : voir le README. 6 tests sur l'analyse (24 h stables, fuite de 20 Mo/h détectée, trop court, mémoire non mesurable, paliers/erreurs). Vérifié dans le navigateur : l'échantillon est bien enregistré (FPS non significatifs, volet masqué). **Aucune mesure de 24 h n'a été faite** ; une sauvegarde de partie bien remplie (bac de démonstration, 40 poissons) pèse 40 Ko.
 Déjà présents et non refaits : plein écran (touche et bouton), molette/zoom, raccourcis clavier (`main.ts`).
+
+## Lot « fais tout » (9 déc. 2026, suite)
+- Scan de secrets : aucun trouvé (voir §3). Documentation ajoutée : `DECISIONS.md` (état des vingt décisions), `COEFFICIENTS.md` (horloges et coefficients, approximations), `SYNC_STUDY.md` (étude de synchronisation, décision attendue de Lucas).
+- Échelle `hybrid` ×6 ajoutée, non défaut, étiquetée expérimentale. Plafond d'absence levé pour `real` et `hybrid` (90 jours réels rattrapés en 0,2 s ; bac sans soin : 0/40 survivants, pH 4,5, conséquence naturelle de 540 jours d'aquarium sans nourriture).
+- **Résultat positif** : sans poisson, le cycle de l'azote est identique en jours d'aquarium à ×1 et ×6 (20,7 j ; pic de nitrites 9,2).
+- **Résultat négatif, non corrigé** : bac de démonstration peuplé à ×6 sur 28 jours réels (168 jours d'aquarium) = 24 survivants sur 40 (25 morts, avec naissances), KH entre 0,5 et 1,9. Le sol technique consomme le KH six fois plus vite par jour réel que l'autopilote ne le dose. Aucun coefficient n'a été modifié pour faire passer le test (V2 §8.1) : le test enregistre le résultat et vérifie seulement la validité physique. Le passage de `hybrid` en défaut est bloqué tant que ce point n'est pas traité (modèle du sol et soins d'un joueur réaliste).
