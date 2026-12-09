@@ -42,3 +42,20 @@ Rocher `seiryu` et racine `mopani`, formes 0, tailles 1 à 3, à partir des `.bl
 
 ## Livrables et arrêt
 Par poisson : trois LOD, planche 4 vues × 2 fonds, GIF des 8 clips, rapport chiffré (triangles, poids, mémoire GPU, draw calls ; vise **moins de 14 appels de dessin par poisson**, fusionne les meshes statiques quand c'est possible). Rapport global honnête (faiblesses, non-vérifié). **Arrête-toi après le lot 1 et attends la validation** ; ne produis rien d'autre.
+
+## Descriptions visuelles de référence (recherche ChatGPT V2/V3, NON validées)
+Ces descriptions sont des indications d'apparence ; elles ne remplacent ni les photos de référence ni l'anatomie réelle. Si elles contredisent la biologie réelle, signale-le plutôt que de les suivre. Tailles : celles du jeu (`species.ts`, `materials.ts`), pas de ce tableau.
+
+- **cardinal** — Cardinalis (Paracheirodon axelrodi) : Rouge ventral presque sur toute longueur, bande bleue
+- **rasbora** — Rasbora arlequin (Trigonostigma heteromorpha) : Triangle noir sur flanc cuivré
+- **cory** — Corydoras bronze (Corydoras aeneus (syn. historique)) : Reflets bronze, plaques osseuses, barbilles
+- **guppy** — Guppy (Poecilia reticulata) : Dimorphisme, grandes caudales des variétés, motifs distincts
+- **angel** — Scalaire (Pterophyllum scalare) : Corps comprimé haut, nageoires triangulaires
+- **ancistrus** — Ancistrus (Ancistrus spp. (identité à préciser)) : Ventouse, plaques, excroissances mâle
+- **vallisneria** — Vallisnérie (Vallisneria spiralis) : Feuilles rubanées, arrière-plan, ombrage
+- **anubias** — Anubias nana (Anubias barteri var. nana) : Fixer sur roche ou bois ; feuilles épaisses ovales ; ne pas enterrer rhizome
+- **crypto** — Cryptocoryne wendtii (Cryptocoryne wendtii) : Rosette, feuilles gaufrées, fonte possible
+- **sword** — Échinodore (Echinodorus grisebachii) : Rosette, nutrition racinaire, grandes feuilles
+- **javafern** — Fougère de Java (Microsorum pteropus (nom horticole)) : Rhizome hors sol, feuilles lancéolées
+- **seiryu** — Pierre Seiryu : Gris bleuté, angles francs, fissures et veines blanches, relief stratifié.
+- **mopani** — Mopani : Nœuds massifs, alternance brun foncé et blond, rainures profondes, bouts usés.
