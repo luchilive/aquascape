@@ -65,7 +65,7 @@ La taille de pixel suit la hauteur d'écran (4K = même rendu qu'en 1080p). Plan
 
 ## 6. Mode fond d'écran premium (cahier des charges)
 
-Plein écran, caméra frontale / immersion, suivi d'un poisson, mouvements cinéma optionnels, transitions jour/nuit progressives, horloge discrète, interface entièrement masquable (souris au repos), profils de qualité, plafonnement d'images pour la veille 24 h, support double écran et 4K. Prototype : touches `F` (plein écran), `D` (jour/nuit), `C` (caméra), bouton « Masquer ». Reste à faire : transitions automatiques, horloge intégrée au prototype, test double écran réel.
+Plein écran, caméra frontale / immersion, suivi d'un poisson, mouvements cinéma optionnels, transitions jour/nuit progressives, horloge discrète, interface entièrement masquable (souris au repos), profils de qualité, plafonnement d'images pour la veille 24 h, support double écran et 4K. Prototype : touches `F` (plein écran), `D` (jour/nuit), `C` (caméra), bouton « Masquer ». Implémenté dans le prototype : touche `W` / bouton « Fond d’écran » (plein écran, caméra ciné, interface masquée, souris au repos = curseur caché, mouvement = interface 4 s, lumière jour/nuit suivant l’heure réelle avec transitions douces, horloge discrète), profils de qualité Éco / Standard / Haute / Ultra (touche `Q`, plafond 30 ou 60 i/s), compteur géométries/textures/tas JS (une mesure par minute, `__proto.memLog`). Reste à faire : test double écran réel, 24 h sur un vrai PC.
 
 ## 7. Résultats réellement obtenus
 
