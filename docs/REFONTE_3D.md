@@ -109,3 +109,6 @@ Plein écran, caméra frontale / immersion, suivi d'un poisson, mouvements ciné
 3. Lancement du lot pilote de modèles GLB (5 poissons, 3 plantes, 2 roches, 1 bois).
 4. Abandon du moteur 2D après la bascule.
 5. Cible de performance : 30 i/s en 4K par défaut, 60 i/s en option.
+
+## Validation du pilote GLB (9 déc. 2026)
+Lucas valide le néon bleu de Codex (« plus que valide »). Pipeline retenu : GLB 1 unité = 1 cm, +Y haut, +Z avant, 3 LOD, 8 clips, KTX2 + Meshopt, intégré par `src/proto/glbfish.ts` avec repli procédural. Suite : lancer les autres espèces par lots. Restent à traiter à l'intégration : masque de variation (alpha ORM), profilage des 14 appels de dessin par poisson en 4K, rendu avec le mode pixel.
