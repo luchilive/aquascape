@@ -56,3 +56,9 @@ Pas encore fait : import JSON versionné avec migrations, journal des modificati
 ## Lot A Codex intégré (roches et bois)
 
 `props.png/json` (111 sprites) sont branchés dans `TankView.drawItems` via `drawHardscapeAtlas` ; repli sur le rendu procédural si le cadre manque. Vérifié dans le navigateur (`/?wallpaper=1`) : roche et racine pixelisées, aucune erreur console. Non vérifié : les 10 matériaux dans toutes les tailles et le retournement (`flip`) en jeu, sur iPhone. Lots B à H de `docs/CODEX_PROMPT_LOT2.md` non livrés.
+
+## Algues : azote conservé (écart du référentiel fermé)
+
+Le film d'algues vertes est un stock d'azote : `algaeG × ALGAE_N_PER_M2 (150 mg N/m²) × (parois + sol)`. La croissance prélève du TAN puis du NO3 (et du PO4 au rapport N:P 7:1) ; le broutage et la mort rendent du TAN ; `cleanGlass` convertit l'azote retiré en détritus (7 % N) au lieu de le faire disparaître. L'ancien prélèvement continu de nitrate, même à saturation, est supprimé.
+Test : bac éclairé, azote dissous + algues + détritus conservé à 4 % près sur 72 h (hors dénitrification). Le bac de démonstration à 1:1 (28 j) et les rattrapages d'un an passent toujours.
+Effet attendu : les algues exportent moins de nitrate qu'avant, donc les changements d'eau pèsent plus dans le contrôle des nitrates. Non vérifié sur de longues durées avec un bac que le joueur gère lui-même.

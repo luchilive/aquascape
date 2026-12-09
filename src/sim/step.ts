@@ -60,6 +60,8 @@ export function ambientLit(t: Tank, hour: number): number {
 const prevMap = new WeakMap<Tank, { T: number; ph: number; sal: number; dT: number; dpH: number; dSal: number }>();
 const fPhoto = (par: number, need: number) => par / (par + 12 + 105 * need);
 
+/** mg d'azote stockés dans un film d'algues vertes couvrant 100 % d'un m² de paroi/sol (≈ 2 g de matière sèche à ~7 % d'N). */
+export const ALGAE_N_PER_M2 = 150;
 export function stepTank(g: Game, t: Tank, dt: number, env: Env): void {
   if (!t.filled) return;
   const D = derive(t);
@@ -286,12 +288,25 @@ export function stepTank(g: Game, t: Tank, dt: number, env: Env): void {
   let graze = 0;
   for (const f of t.fish) if (f.state !== 'dead') { const s = speciesById(f.sp); graze += s.graze * (f.len / 10); }
   const gG = (0.0045 * Math.pow(parMean / 70, 1.2) * nut * (1 - b.algaeG) - 0.0036 * graze * b.algaeG) * hb;
-  b.algaeG = clamp(b.algaeG + gG, 0, 1);
+  // L'azote des algues est un stock (algaeG × ALGAE_N_PER_M2 × surface) : la croissance le prélève (TAN d'abord, puis NO3),
+  // le broutage et la mort le rendent sous forme de TAN, le nettoyage le transforme en détritus. Rien n'est créé ni perdu.
+  const algPool = ALGAE_N_PER_M2 * (D.wallArea + D.area);
+  const g0 = b.algaeG;
+  let g1 = clamp(g0 + gG, 0, 1);
+  if (g1 > g0) {
+    const need = (g1 - g0) * algPool, availN = (w.tan + w.no3) * V * 0.8;
+    const take = Math.min(need, availN);
+    g1 = g0 + (algPool > 0 ? take / algPool : 0);
+    const fromTan = Math.min(take, w.tan * V); w.tan -= fromTan / V; w.no3 = Math.max(0, w.no3 - (take - fromTan) / V);
+    w.po4 = Math.max(0, w.po4 - take / 7 * 3.07 / V);
+  } else if (g1 < g0) {
+    const rel = (g0 - g1) * algPool; w.tan += rel / V; w.po4 += rel / 7 * 3.07 / V;
+  }
+  b.algaeG = g1;
   const uvK = uvFlow / V * 0.5;
   const gW = (0.012 * (parMean / 70) * nut * nut * (1 - b.algaeW) - (uvK * 0.6 + 0.0004 + (filterFlow / V) * 0.0007) * b.algaeW) * hb;
   b.algaeW = clamp(b.algaeW + gW, 0, 1);
   w.o2 -= b.algaeW * 0.02 * hp * (lightOn ? 0 : 1); // respiration nocturne des algues en suspension
-  w.po4 = Math.max(0, w.po4 - b.algaeG * 0.0004 * hb); w.no3 = Math.max(0, w.no3 - b.algaeG * 0.0008 * hb);
 
   // ───────── Médicaments, pathogènes
   b.med = Math.max(0, b.med - 0.006 * hb); if (b.med < 0.01) b.medKind = '';

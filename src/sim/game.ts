@@ -4,7 +4,7 @@ import { CONSUMABLES, consById, eqById, FOODS, foodById, TANK_MODELS } from '../
 import { hardById, PLANTS, plantById, substrateById, SUBSTRATES } from '../data/materials';
 import { SPECIES, speciesById } from '../data/species';
 import { freshWater, mixInto, TAP, SEA, calcPH, gh as ghOf, nh3ppm, no3ppm, no2ppm, nh4ppm, o2sat } from './chem';
-import { bacteriaCapacity, feedAbstract, logTo, stepTank, type Env } from './step';
+import { ALGAE_N_PER_M2, bacteriaCapacity, feedAbstract, logTo, stepTank, type Env } from './step';
 import { derive, floorAt, itemSize, markDirty, newEquipState, newTank, substrateLiters, waterHeight, innerDims, systemVolume } from './tank';
 import { makeFish, fishMass } from './fish';
 
@@ -367,7 +367,9 @@ export function siphon(g: Game, t: Tank): Res {
   return ok(`Fond siphonné : ${fmt(rem / 1000, 1)} g de détritus retirés.${r.ok ? ' ' + r.msg : ''}`);
 }
 export function cleanGlass(g: Game, t: Tank): Res {
-  const a = t.bio.algaeG; t.bio.algaeG = Math.min(a, 0.03); t.bio.detW += a * 800; awardXP(g, 1);
+  const a = t.bio.algaeG; const left = Math.min(a, 0.03); t.bio.algaeG = left;
+  const D = derive(t); t.bio.detW += (a - left) * ALGAE_N_PER_M2 * (D.wallArea + D.area) / 0.07; // N retiré du film → détritus (7 % N)
+  awardXP(g, 1);
   return ok(a > 0.05 ? 'Vitres nettoyées — les algues détachées retombent en suspension.' : 'Vitres déjà propres.');
 }
 export function removeDead(g: Game, t: Tank): Res {

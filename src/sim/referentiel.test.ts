@@ -100,7 +100,8 @@ describe('référentiel — propriétés (§24)', () => {
   });
 });
 
-import { dose, buyTank, moveFish, testWater } from './game';
+import { dose, buyTank, moveFish, testWater, cleanGlass } from './game';
+import { ALGAE_N_PER_M2 } from './step';
 import { caco3Exchange, nh4ppm } from './chem';
 import { readKit, kitBias } from './game';
 import { SPECIES } from '../data/species';
@@ -117,7 +118,7 @@ describe('référentiel — azote, calcaire, appareils, exposition', () => {
     expect(Math.abs(mass() - m0) / m0).toBeLessThan(0.03);
   });
   it('évaporation : la masse d’azote dissous est conservée (concentration × volume)', () => {
-    const g = fresh(); const t = g.tanks[0]; g.inv.nh4 = 100; dose(g, t, 'nh4', 4);
+    const g = fresh(false); const t = g.tanks[0]; g.inv.nh4 = 100; dose(g, t, 'nh4', 4);
     t.water.no2 = 1.5; t.water.no3 = 3;
     const m = () => (t.water.tan + t.water.no2 + t.water.no3) * (t.water.L + derive(t).sump);
     const L0 = t.water.L, m0 = m();
@@ -176,5 +177,27 @@ describe('référentiel — azote, calcaire, appareils, exposition', () => {
   });
   it('NH3 : l’ammoniaque libre est une fraction du TAN, jamais supérieure', () => {
     expect(nh4ppm(1, 25, 7) + 0).toBeGreaterThan(0); void SPECIES;
+  });
+});
+
+describe('référentiel — algues : azote stocké, rendu, exporté', () => {
+  const Ntot = (t: ReturnType<typeof fresh>['tanks'][0]) => {
+    const D = derive(t), V = t.water.L + D.sump;
+    return (t.water.tan + t.water.no2 + t.water.no3) * V + t.bio.algaeG * ALGAE_N_PER_M2 * (D.wallArea + D.area) + (t.bio.detW + t.bio.detS) * 0.07;
+  };
+  it('bac éclairé : azote dissous + algues + détritus conservé (hors dénitrification)', () => {
+    const g = fresh(true); const t = g.tanks[0]; g.inv.nh4 = 100;
+    derive(t).denitPot = 0; dose(g, t, 'nh4', 8);
+    const n0 = Ntot(t);
+    for (let h = 0; h < 72; h++) simulate(g, 3600, Date.now(), false);
+    expect(t.bio.algaeG).toBeGreaterThan(0.05); // les algues ont bien poussé
+    expect(Math.abs(Ntot(t) - n0) / n0).toBeLessThan(0.04);
+  });
+  it('nettoyer les vitres déplace l’azote des algues vers le détritus, sans le créer', () => {
+    const g = fresh(true); const t = g.tanks[0];
+    t.bio.algaeG = 0.8; const n0 = Ntot(t);
+    cleanGlass(g, t);
+    expect(t.bio.algaeG).toBeLessThanOrEqual(0.03);
+    expect(Math.abs(Ntot(t) - n0) / n0).toBeLessThan(0.01);
   });
 });
