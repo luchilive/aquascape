@@ -14,6 +14,7 @@ import { Post, MODES } from './post';
 import { U } from './shading';
 import { clamp, lerp } from './util';
 import { makeDashboard } from './dashboard';
+import { makePanels } from './panels';
 import type { Fish } from '../core/types';
 
 const qp = new URLSearchParams(location.search);
@@ -36,12 +37,19 @@ const place = (m: THREE.Object3D, it: { x: number; y: number; z: number; rot: nu
   m.position.set(it.x - L / 2, yBase, -Dp / 2 + it.z * Dp); m.rotation.y = it.rot; if (it.flip) m.scale.x = -1; world.root.add(m); scapeObjs.push(m);
 };
 const floorY = (x: number, z: number) => { let best = 0; const p = sub.geometry.attributes.position; const NX = 220, NZ = 100; const ix = clamp(Math.round((x / L + 0.5) * NX), 0, NX), iz = clamp(Math.round((z / Dp + 0.5) * NZ), 0, NZ); best = p.getY(iz * (NX + 1) + ix); return best; };
-for (const it of tank.items) {
-  const wx = it.x - L / 2, wz = -Dp / 2 + it.z * Dp;
-  if (it.kind === 'rock') { const m = buildRock(it); place(m, it, floorY(wx, wz) - 1.2); }
-  else if (it.kind === 'wood') { const m = buildWood(it); place(m, it, floorY(wx, wz) + 0.5); }
-  else if (it.kind === 'plant') { const d = PLANTS.find((p) => p.id === it.def); if (d) { const m = buildPlant(it, d); place(m, it, floorY(wx, wz) - 0.3); } }
+const itemMap = new Map<string, THREE.Object3D>();
+// Objets du bac → décor 3D. Rappelé chaque seconde : un achat (plante, roche, bois) apparaît en direct.
+function syncItems() {
+  for (const it of tank.items) {
+    if (itemMap.has(it.uid)) continue;
+    const wx = it.x - L / 2, wz = -Dp / 2 + it.z * Dp; let m: THREE.Object3D | null = null; let yb = 0;
+    if (it.kind === 'rock') { m = buildRock(it); yb = floorY(wx, wz) - 1.2; }
+    else if (it.kind === 'wood') { m = buildWood(it); yb = floorY(wx, wz) + 0.5; }
+    else if (it.kind === 'plant') { const d = PLANTS.find((p) => p.id === it.def); if (d) { m = buildPlant(it, d); yb = floorY(wx, wz) - 0.3; } }
+    if (m) { place(m, it, yb); itemMap.set(it.uid, m); }
+  }
 }
+syncItems();
 
 // ── Poissons : un individu simulé = un poisson affiché ──
 const fishMap = new Map<number, { inst: FishInstance; f: Fish; q: THREE.Quaternion; sw: number }>();
@@ -125,12 +133,14 @@ const $ = (id: string) => document.getElementById(id)!;
 const bar = $('bar');
 const group = (label: string, items: [string, string][], cb: (id: string) => void, cls: string) => { const d = document.createElement('div'); d.className = 'grp'; d.innerHTML = `<small>${label}</small>`; const r = document.createElement('div'); r.className = 'row'; for (const [id, lab] of items) { const b = document.createElement('button'); b.textContent = lab; b.dataset.id = id; b.dataset.g = cls; b.onclick = () => cb(id); r.append(b); } d.append(r); bar.append(d); };
 const dash = makeDashboard(() => tank, document.getElementById('ui') as HTMLElement);
+const panels = makePanels(() => g, () => tank, document.getElementById('ui') as HTMLElement, () => dash.toggle(false));
+if (qp.has('shop')) setTimeout(() => panels.shop(true), 500); if (qp.has('missions')) setTimeout(() => panels.missions(true), 500);
 if (qp.has('dash')) setTimeout(() => dash.toggle(true), 500);
 group('Rendu', MODES.map((m, i) => [m.id, `${i + 1} · ${m.label}`]), (id) => setMode(MODES.findIndex((m) => m.id === id)), 'mode');
 group('Ambiance', [['day', 'Jour'], ['night', 'Nuit'], ['auto', 'Auto']], (id) => { autoDay = id === 'auto'; if (id === 'day') dayTarget = 1; if (id === 'night') dayTarget = 0; btnState(); }, 'amb');
 group('Caméra', [['fixe', 'Fixe'], ['libre', 'Libre'], ['suivi', 'Suivi'], ['immersif', 'Immersion'], ['cine', 'Ciné']], (id) => setCam(id as typeof camMode), 'cam');
 group('Qualité', PROFILES.map((q) => [q.id, q.label]), (id) => applyProfile(id), 'qual');
-group('Affichage', [['dash', 'Tableau de bord'], ['wall', 'Fond d’écran'], ['fs', 'Plein écran'], ['hide', 'Masquer']], (id) => { if (id === 'dash') dash.toggle(); else if (id === 'wall') toggleWall(); else if (id === 'fs') toggleFS(); else toggleUI(); }, 'disp');
+group('Affichage', [['dash', 'Tableau de bord'], ['shop', 'Boutique'], ['mis', 'Missions'], ['wall', 'Fond d’écran'], ['fs', 'Plein écran'], ['hide', 'Masquer']], (id) => { if (id === 'dash') { panels.closeAll(); dash.toggle(); } else if (id === 'shop') panels.shop(); else if (id === 'mis') panels.missions(); else if (id === 'wall') toggleWall(); else if (id === 'fs') toggleFS(); else toggleUI(); }, 'disp');
 function setMode(i: number) { modeIdx = (i + MODES.length) % MODES.length; post.setMode(MODES[modeIdx]); btnState(); }
 function btnState() { for (const b of bar.querySelectorAll('button')) { const bb = b as HTMLButtonElement; const g2 = bb.dataset.g, id = bb.dataset.id; bb.classList.toggle('on', (g2 === 'mode' && id === MODES[modeIdx].id) || (g2 === 'qual' && id === prof.id) || (g2 === 'cam' && id === camMode) || (g2 === 'amb' && ((id === 'auto' && autoDay) || (!autoDay && ((id === 'day' && dayTarget === 1) || (id === 'night' && dayTarget === 0)))))); } }
 function toggleFS() { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen?.(); }
@@ -147,7 +157,7 @@ function toggleWall(on?: boolean) {
 addEventListener('mousemove', wallIdle);
 if (qp.has('wall')) setTimeout(() => toggleWall(true), 400);
 function toggleUI() { $('ui').classList.toggle('hide'); $('clock').style.display = $('ui').classList.contains('hide') ? 'block' : 'none'; }
-addEventListener('keydown', (e) => { const k = e.key.toLowerCase(); if (k === 'b') { dash.toggle(); return; } if (k >= '1' && k <= '4') setMode(+k - 1); else if (k === 'd') { autoDay = false; dayTarget = dayTarget > 0.5 ? 0 : 1; btnState(); } else if (k === 'c') { const o = ['fixe', 'libre', 'suivi', 'immersif', 'cine'] as const; setCam(o[(o.indexOf(camMode) + 1) % o.length]); } else if (k === 'f') toggleFS(); else if (k === 'h') toggleUI(); else if (k === 'w') toggleWall(); else if (k === 'escape' && wall) toggleWall(false); else if (k === 'q') { applyProfile(PROFILES[(PROFILES.indexOf(prof) + 1) % PROFILES.length].id); } else if (k === 'a') { autoDay = !autoDay; btnState(); } });
+addEventListener('keydown', (e) => { const k = e.key.toLowerCase(); if (k === 'b') { panels.closeAll(); dash.toggle(); return; } if (k === 's') { panels.shop(); return; } if (k === 'm') { panels.missions(); return; } if (k >= '1' && k <= '4') setMode(+k - 1); else if (k === 'd') { autoDay = false; dayTarget = dayTarget > 0.5 ? 0 : 1; btnState(); } else if (k === 'c') { const o = ['fixe', 'libre', 'suivi', 'immersif', 'cine'] as const; setCam(o[(o.indexOf(camMode) + 1) % o.length]); } else if (k === 'f') toggleFS(); else if (k === 'h') toggleUI(); else if (k === 'w') toggleWall(); else if (k === 'escape' && wall) toggleWall(false); else if (k === 'q') { applyProfile(PROFILES[(PROFILES.indexOf(prof) + 1) % PROFILES.length].id); } else if (k === 'a') { autoDay = !autoDay; btnState(); } });
 // clic poisson → fiche
 const ray = new THREE.Raycaster(); const ptr = new THREE.Vector2();
 canvas.addEventListener('click', (ev) => {
@@ -178,9 +188,9 @@ function loop(now: number) {
   if (now - last < 1000 / prof.fps - 2) { requestAnimationFrame(loop); return; }
   const dt = Math.min(0.1, (now - last) / 1000); last = now; T += dt; fpsAcc += dt; frames++;
   acc += dt; if (acc > 3) acc = 3; let steps = 0;
-  while (acc >= 1) { acc -= 1; simulate(g, 1, Date.now() - 1000, true); steps++; if (steps === 1) dash.update(); }
+  while (acc >= 1) { acc -= 1; simulate(g, 1, Date.now() - 1000, true); steps++; if (steps === 1) { dash.update(); panels.tick(); } }
   const env = envAt(Date.now(), true); stepMovement(g, tank, dt, env);
-  if (steps || ++slow % 60 === 0) { syncFish(); if (studio || allStudio.length) for (const e of fishMap.values()) e.inst.group.visible = false; }
+  if (steps || ++slow % 60 === 0) { syncItems(); syncFish(); if (studio || allStudio.length) for (const e of fishMap.values()) e.inst.group.visible = false; }
   if (clockDay) { const d0 = new Date(); const hr = d0.getHours() + d0.getMinutes() / 60; const sm = (a: number, b: number, x: number) => clamp((x - a) / (b - a), 0, 1); dayTarget = sm(6, 8.5, hr) * (1 - sm(19, 21.5, hr)); }
   else if (autoDay) { const h = (T / 60) % 1; dayTarget = clamp(0.5 + 0.9 * Math.sin(h * Math.PI * 2 - Math.PI / 2) * -1, 0, 1) ; }
   day = lerp(day, dayTarget, 1 - Math.exp(-dt * 0.9)); world.setDay(day); post.day = day; post.exposure = 0.95 + 0.25 * (1 - day) * 0 + 0.1 * day;
@@ -196,7 +206,7 @@ function loop(now: number) {
 const memLog: { t: number; geo: number; tex: number; heap: number; calls: number }[] = [];
 function memSample() { const m = renderer.info.memory; const pm = (performance as unknown as { memory?: { usedJSHeapSize: number } }).memory; memLog.push({ t: Date.now(), geo: m.geometries, tex: m.textures, heap: pm ? pm.usedJSHeapSize / 1048576 : 0, calls: renderer.info.render.calls }); if (memLog.length > 1500) memLog.shift(); }
 setInterval(memSample, 60000); setTimeout(memSample, 3000);
-(window as unknown as { __proto: unknown }).__proto = { showFish, memLog, toggleWall, applyProfile, setMode, setCam, scene, camera, renderer, post, world, tank, g, dash, setDay: (k: number) => { dayTarget = k; day = k; autoDay = false; } };
+(window as unknown as { __proto: unknown }).__proto = { showFish, memLog, toggleWall, applyProfile, setMode, setCam, scene, camera, renderer, post, world, tank, g, dash, panels, setDay: (k: number) => { dayTarget = k; day = k; autoDay = false; } };
 (window as unknown as { __snap: (n: string) => Promise<string> }).__snap = (n: string) => new Promise((res) => requestAnimationFrame(() => { post.render(scene, camera, T); const url = canvas.toDataURL('image/png'); fetch('/__snap?name=' + n, { method: 'POST', body: url }).then(() => res('ok')); }));
 requestAnimationFrame((t) => { last = t; loop(t); });
 setTimeout(() => { const l = document.getElementById('load'); if (l) { l.style.opacity = '0'; setTimeout(() => l.remove(), 900); } }, 600);
