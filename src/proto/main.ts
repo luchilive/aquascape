@@ -13,6 +13,7 @@ import { makeFish, type FishInstance } from './fish3d';
 import { Post, MODES } from './post';
 import { U } from './shading';
 import { clamp, lerp } from './util';
+import { makeDashboard } from './dashboard';
 import type { Fish } from '../core/types';
 
 const qp = new URLSearchParams(location.search);
@@ -109,15 +110,17 @@ world.setDay(day);
 const $ = (id: string) => document.getElementById(id)!;
 const bar = $('bar');
 const group = (label: string, items: [string, string][], cb: (id: string) => void, cls: string) => { const d = document.createElement('div'); d.className = 'grp'; d.innerHTML = `<small>${label}</small>`; const r = document.createElement('div'); r.className = 'row'; for (const [id, lab] of items) { const b = document.createElement('button'); b.textContent = lab; b.dataset.id = id; b.dataset.g = cls; b.onclick = () => cb(id); r.append(b); } d.append(r); bar.append(d); };
+const dash = makeDashboard(() => tank, document.getElementById('ui') as HTMLElement);
+if (qp.has('dash')) setTimeout(() => dash.toggle(true), 500);
 group('Rendu', MODES.map((m, i) => [m.id, `${i + 1} · ${m.label}`]), (id) => setMode(MODES.findIndex((m) => m.id === id)), 'mode');
 group('Ambiance', [['day', 'Jour'], ['night', 'Nuit'], ['auto', 'Auto']], (id) => { autoDay = id === 'auto'; if (id === 'day') dayTarget = 1; if (id === 'night') dayTarget = 0; btnState(); }, 'amb');
 group('Caméra', [['fixe', 'Fixe'], ['libre', 'Libre'], ['suivi', 'Suivi'], ['immersif', 'Immersion'], ['cine', 'Ciné']], (id) => setCam(id as typeof camMode), 'cam');
-group('Affichage', [['fs', 'Plein écran'], ['hide', 'Masquer']], (id) => { if (id === 'fs') toggleFS(); else toggleUI(); }, 'disp');
+group('Affichage', [['dash', 'Tableau de bord'], ['fs', 'Plein écran'], ['hide', 'Masquer']], (id) => { if (id === 'dash') dash.toggle(); else if (id === 'fs') toggleFS(); else toggleUI(); }, 'disp');
 function setMode(i: number) { modeIdx = (i + MODES.length) % MODES.length; post.setMode(MODES[modeIdx]); btnState(); }
 function btnState() { for (const b of bar.querySelectorAll('button')) { const bb = b as HTMLButtonElement; const g2 = bb.dataset.g, id = bb.dataset.id; bb.classList.toggle('on', (g2 === 'mode' && id === MODES[modeIdx].id) || (g2 === 'cam' && id === camMode) || (g2 === 'amb' && ((id === 'auto' && autoDay) || (!autoDay && ((id === 'day' && dayTarget === 1) || (id === 'night' && dayTarget === 0)))))); } }
 function toggleFS() { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen?.(); }
 function toggleUI() { $('ui').classList.toggle('hide'); $('clock').style.display = $('ui').classList.contains('hide') ? 'block' : 'none'; }
-addEventListener('keydown', (e) => { const k = e.key.toLowerCase(); if (k >= '1' && k <= '4') setMode(+k - 1); else if (k === 'd') { autoDay = false; dayTarget = dayTarget > 0.5 ? 0 : 1; btnState(); } else if (k === 'c') { const o = ['fixe', 'libre', 'suivi', 'immersif', 'cine'] as const; setCam(o[(o.indexOf(camMode) + 1) % o.length]); } else if (k === 'f') toggleFS(); else if (k === 'h') toggleUI(); else if (k === 'a') { autoDay = !autoDay; btnState(); } });
+addEventListener('keydown', (e) => { const k = e.key.toLowerCase(); if (k === 'b') { dash.toggle(); return; } if (k >= '1' && k <= '4') setMode(+k - 1); else if (k === 'd') { autoDay = false; dayTarget = dayTarget > 0.5 ? 0 : 1; btnState(); } else if (k === 'c') { const o = ['fixe', 'libre', 'suivi', 'immersif', 'cine'] as const; setCam(o[(o.indexOf(camMode) + 1) % o.length]); } else if (k === 'f') toggleFS(); else if (k === 'h') toggleUI(); else if (k === 'a') { autoDay = !autoDay; btnState(); } });
 // clic poisson → fiche
 const ray = new THREE.Raycaster(); const ptr = new THREE.Vector2();
 canvas.addEventListener('click', (ev) => {
@@ -128,7 +131,7 @@ canvas.addEventListener('click', (ev) => {
 function showFish(id: number) {
   const f = tank.fish.find((x) => x.id === id); if (!f) return; const sp = speciesById(f.sp); const el = $('fish'); el.style.display = 'block';
   const m = (label: string, v: number) => `<div style="font-size:11px;color:#8fb">${label}<div class="meter"><i style="width:${clamp(v, 0, 100)}%"></i></div></div>`;
-  el.innerHTML = `<h3>${f.name ?? sp.fr}</h3><em>${sp.latin}</em><div style="font-size:12px;color:#9cc;margin-bottom:8px">${f.sex === 'm' ? 'Mâle' : 'Femelle'} · ${f.len.toFixed(1)} cm · ${(f.ageH / 24 / 30).toFixed(1)} mois · ${f.state}</div>${m('Santé', f.health)}${m('Réserves', f.reserve)}${m('Stress', f.stress)}`;
+  el.innerHTML = `<h3>${f.name ?? sp.fr}</h3><em>${sp.latin}</em><div style="font-size:12px;color:#9cc;margin-bottom:8px">${f.sex === 'm' ? 'Mâle' : 'Femelle'} · ${f.len.toFixed(1)} cm · ${(f.ageH / 24 / 30).toFixed(1)} mois · ${f.state}</div>${m('Santé', f.health)}${m('Réserves', f.reserve * 100)}${m('Stress', f.stress)}`;
 }
 
 // ── Studio : un poisson grand format (?studio=espèce) pour juger la modélisation ──
@@ -142,7 +145,7 @@ syncFish(); btnState(); if (studio || allStudio.length) for (const e of fishMap.
 function loop(now: number) {
   const dt = Math.min(0.1, (now - last) / 1000); last = now; T += dt; fpsAcc += dt; frames++;
   acc += dt; if (acc > 3) acc = 3; let steps = 0;
-  while (acc >= 1) { acc -= 1; simulate(g, 1, Date.now() - 1000, true); steps++; }
+  while (acc >= 1) { acc -= 1; simulate(g, 1, Date.now() - 1000, true); steps++; if (steps === 1) dash.update(); }
   const env = envAt(Date.now(), true); stepMovement(g, tank, dt, env);
   if (steps || ++slow % 60 === 0) { syncFish(); if (studio || allStudio.length) for (const e of fishMap.values()) e.inst.group.visible = false; }
   if (autoDay) { const h = (T / 60) % 1; dayTarget = clamp(0.5 + 0.9 * Math.sin(h * Math.PI * 2 - Math.PI / 2) * -1, 0, 1) ; }
@@ -155,7 +158,7 @@ function loop(now: number) {
     const d = new Date(); $('clock').textContent = d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }); if ($('fish').style.display === 'block') showFish(followId); }
   requestAnimationFrame(loop);
 }
-(window as unknown as { __proto: unknown }).__proto = { setMode, setCam, scene, camera, renderer, post, world, tank, g, setDay: (k: number) => { dayTarget = k; day = k; autoDay = false; } };
+(window as unknown as { __proto: unknown }).__proto = { setMode, setCam, scene, camera, renderer, post, world, tank, g, dash, setDay: (k: number) => { dayTarget = k; day = k; autoDay = false; } };
 (window as unknown as { __snap: (n: string) => Promise<string> }).__snap = (n: string) => new Promise((res) => requestAnimationFrame(() => { post.render(scene, camera, T); const url = canvas.toDataURL('image/png'); fetch('/__snap?name=' + n, { method: 'POST', body: url }).then(() => res('ok')); }));
 requestAnimationFrame((t) => { last = t; loop(t); });
 setTimeout(() => { const l = document.getElementById('load'); if (l) { l.style.opacity = '0'; setTimeout(() => l.remove(), 900); } }, 600);
