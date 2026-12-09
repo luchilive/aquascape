@@ -1,0 +1,2 @@
+Lance le lot 1 (voir BRIEF_LOT_1.md) avec exactement le niveau du néon bleu validé : mêmes contrat GLB, même pipeline, même exigence.
+Ordre : cardinal, rasbora, cory, guppy (m/f), angel, ancistrus, puis les 5 plantes, puis seiryu et mopani. Un élément à la fois : regarde les rendus, critique-les, corrige. Réduis les draw calls (< 14 par poisson). Rapport honnête, puis ARRÊTE-TOI et attends ma validation. Ne touche que public/models/* et tools/models/*.
