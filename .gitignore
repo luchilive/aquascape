@@ -6,3 +6,4 @@ dist
 .claude
 .asset-build/
 __pycache__/
+shots/
