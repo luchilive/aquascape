@@ -15,7 +15,7 @@ export const ELEC_PRICE = 0.25 * 4;   // €/kWh de jeu (le temps réel est fact
 
 export function logTo(g: Game, lvl: 'info' | 'warn' | 'bad' | 'good', msg: string, t?: Tank, ts = Date.now()) {
   g.log.push({ t: ts, lvl, msg, tank: t?.id });
-  if (g.log.length > 150) g.log.splice(0, g.log.length - 150);
+  if (g.log.length > 400) g.log.splice(0, g.log.length - 400);
 }
 
 interface Lamp { cx: number; half: number; par: number; level: number }

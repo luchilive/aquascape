@@ -120,11 +120,15 @@ export interface Tank {
   lastWC: number;
   settings: { tech: boolean };
   clutches?: Clutch[];
+  /** Journal annoté : notes du joueur (les événements du moteur restent dans Game.log). */
+  notes?: JournalNote[];
   /** Coupure de courant en cours : heures RÉELLES restantes (tout le matériel s'arrête). */
   outage?: number;
 }
 export interface HistPoint { t: number; temp: number; ph: number; tan: number; no2: number; no3: number; o2: number; po4: number; kh: number; sal: number }
 
+/** Note du joueur dans le journal d'un bac. `ctx` = ce que le joueur pouvait observer à ce moment (jamais une valeur interne non mesurée). */
+export interface JournalNote { id: string; t: number; text: string; tag: 'observation' | 'action' | 'question' | 'idee'; edited?: boolean; ctx?: { fish: number; wcH: number | null; filled: boolean; tests: Record<string, { v: number; ageH: number }> } }
 export interface LogEntry { t: number; lvl: 'info' | 'warn' | 'bad' | 'good'; msg: string; tank?: string }
 
 export interface Game {
