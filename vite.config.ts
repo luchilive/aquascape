@@ -63,6 +63,6 @@ self.addEventListener('fetch', (e) => {
 
 export default defineConfig({
   plugins: [snapPlugin(), swPlugin()],
-  build: { target: 'es2020', rollupOptions: { input: { main: resolve('index.html'), proto3d: resolve('proto3d.html'), maquettes: resolve('maquettes.html') } }, sourcemap: false, chunkSizeWarningLimit: 900 },
+  build: { target: 'es2020', rollupOptions: { input: { main: resolve('index.html'), pixel: resolve('pixel.html'), maquettes: resolve('maquettes.html') } }, sourcemap: false, chunkSizeWarningLimit: 900 },
   test: { environment: 'node', include: ['src/**/*.test.ts'] },
 } as any);
