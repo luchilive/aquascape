@@ -245,6 +245,11 @@ function toggleWall(on?: boolean, desk = false) {
   const was = wall; wall = on ?? !wall; if (wall && !was) { wallPrev = { c: clockDay, a: autoDay }; clockDay = true; autoDay = false; } else if (!wall && was) { clockDay = wallPrev.c; autoDay = wallPrev.a; } applyVis();
   if (wall) { dash.toggle(false); setCam(desk ? 'bureau' : 'cine'); $('ui').classList.add('hide'); document.body.style.cursor = 'none'; if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => undefined); }
   else { $('ui').classList.remove('hide'); document.body.style.cursor = ''; clearTimeout(idleT); setCam('fixe'); if (document.fullscreenElement) document.exitFullscreen(); }
+  // Fond d'écran : plus d'effet verre (vitres, silicone, cadre, rampe) et raccourcis de sortie en tout petit, en bas.
+  scene.traverse((o) => { if (o.userData.glass) o.visible = !wall; });
+  let keys = document.getElementById('wallkeys');
+  if (wall && !keys) { keys = document.createElement('div'); keys.id = 'wallkeys'; keys.textContent = 'Échap ou W : quitter · H : interface · C : caméra · D : jour/nuit · F : plein écran'; keys.style.cssText = 'position:fixed;left:0;right:0;bottom:6px;text-align:center;font:10px system-ui,sans-serif;letter-spacing:.04em;color:#fff;opacity:.35;pointer-events:none;text-shadow:0 0 3px #000;z-index:5'; document.body.append(keys); }
+  if (keys) keys.style.display = wall ? 'block' : 'none';
   btnState();
 }
 addEventListener('mousemove', wallIdle);

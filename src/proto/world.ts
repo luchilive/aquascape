@@ -27,20 +27,20 @@ export function buildWorld(renderer: THREE.WebGLRenderer, L: number, H: number, 
 
   // Verre, silicone, meuble
   const gt = 0.9; const glassMat = new THREE.MeshPhysicalMaterial({ color: '#cfeeee', roughness: 0.03, metalness: 0, transmission: 0, transparent: true, opacity: 0.07, envMapIntensity: 0.45, side: THREE.DoubleSide, depthWrite: false });
-  const glass = (w: number, h: number, d: number, x: number, y: number, z: number) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), glassMat); m.position.set(x, y, z); m.renderOrder = 5; root.add(m); return m; };
+  const glass = (w: number, h: number, d: number, x: number, y: number, z: number) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), glassMat); m.position.set(x, y, z); m.renderOrder = 5; m.userData.glass = true; root.add(m); return m; };
   glass(L + gt * 2, H + 2, gt, 0, H / 2, D / 2 + gt / 2); glass(gt, H + 2, D, -L / 2 - gt / 2, H / 2, 0); glass(gt, H + 2, D, L / 2 + gt / 2, H / 2, 0); glass(L + gt * 2, gt, D + gt * 2, 0, -gt / 2, 0);
   const sil = new THREE.MeshStandardMaterial({ color: '#0a0c0e', roughness: 0.4 });
-  for (const sx of [-1, 1]) { const m = new THREE.Mesh(new THREE.BoxGeometry(0.6, H, 0.6), sil); m.position.set(sx * (L / 2 + 0.2), H / 2, D / 2 + 0.2); root.add(m); }
+  for (const sx of [-1, 1]) { const m = new THREE.Mesh(new THREE.BoxGeometry(0.6, H, 0.6), sil); m.position.set(sx * (L / 2 + 0.2), H / 2, D / 2 + 0.2); m.userData.glass = true; root.add(m); }
   const rim = new THREE.MeshStandardMaterial({ color: '#07090b', roughness: 0.5, metalness: 0.6 });
-  for (const [w, d, x, z] of [[L + 4, 3, 0, D / 2 + 1.5], [L + 4, 3, 0, -D / 2 - 1.5], [3, D + 4, -L / 2 - 1.5, 0], [3, D + 4, L / 2 + 1.5, 0]] as number[][]) { const m = new THREE.Mesh(new THREE.BoxGeometry(w, 1.4, d), rim); m.position.set(x, H + 1, z); root.add(m); }
+  for (const [w, d, x, z] of [[L + 4, 3, 0, D / 2 + 1.5], [L + 4, 3, 0, -D / 2 - 1.5], [3, D + 4, -L / 2 - 1.5, 0], [3, D + 4, L / 2 + 1.5, 0]] as number[][]) { const m = new THREE.Mesh(new THREE.BoxGeometry(w, 1.4, d), rim); m.position.set(x, H + 1, z); m.userData.glass = true; root.add(m); }
   const wood = new THREE.MeshStandardMaterial({ color: '#2b1f17', roughness: 0.55, metalness: 0.05 });
   const cab = new THREE.Mesh(new THREE.BoxGeometry(L + 8, 72, D + 8), wood); cab.position.set(0, -36 - 1.2, 0); cab.castShadow = true; cab.receiveShadow = true; root.add(cab);
   const desk = new THREE.Mesh(new THREE.PlaneGeometry(900, 500), new THREE.MeshStandardMaterial({ color: '#15110d', roughness: 0.85 })); desk.rotation.x = -Math.PI / 2; desk.position.y = -72.5; desk.receiveShadow = true; root.add(desk);
   const wall = new THREE.Mesh(new THREE.PlaneGeometry(900, 520), new THREE.MeshStandardMaterial({ color: '#12171b', roughness: 0.95 })); wall.position.set(0, 160, -D / 2 - 60); wall.receiveShadow = true; root.add(wall);
   // barre LED au-dessus
   const barMat = new THREE.MeshStandardMaterial({ color: '#e8f0f4', emissive: '#fff2dd', emissiveIntensity: 3, roughness: 0.4 });
-  const bar = new THREE.Mesh(new THREE.BoxGeometry(L * 0.86, 2.2, 5), barMat); bar.position.set(0, H + 6.5, D * 0.12); root.add(bar);
-  const barBody = new THREE.Mesh(new THREE.BoxGeometry(L * 0.9, 1.4, 7), rim); barBody.position.set(0, H + 8, D * 0.12); root.add(barBody);
+  const bar = new THREE.Mesh(new THREE.BoxGeometry(L * 0.86, 2.2, 5), barMat); bar.position.set(0, H + 6.5, D * 0.12); bar.userData.glass = true; root.add(bar);
+  const barBody = new THREE.Mesh(new THREE.BoxGeometry(L * 0.9, 1.4, 7), rim); barBody.position.set(0, H + 8, D * 0.12); barBody.userData.glass = true; root.add(barBody);
 
   // Fond intérieur (dégradé peint)
   const backMat = new THREE.ShaderMaterial({ uniforms: { ...U, uDay: { value: 1 } }, vertexShader: 'varying vec3 vWP; varying vec2 vUv; void main(){ vUv=uv; vec4 w=modelMatrix*vec4(position,1.); vWP=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }',
