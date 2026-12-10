@@ -7,6 +7,10 @@ Retour de Lucas après intégration du lot 1 : **la forme du guppy femelle est t
 - Hauteur (Z) : 2,23 cm nageoires comprises, mâle : 2,68 cm.
 - 2 536 triangles ; le corps de 5 cm doit rester exact.
 
+## Observation dans le prototype (Claude, vue studio `?studio=guppy&sex=f&dist=90`)
+- De profil, la hauteur du corps vaut environ 0,3 de sa longueur (mesure sur capture, approximative) : le profil est correct, mais le ventre reste en fuseau régulier, sans renflement d'abdomen de femelle.
+- La vue de face n'a pas pu être jugée : le décor du bac masquait le poisson. Le défaut perçu vient donc surtout de l'épaisseur latérale (1,14 cm pour une hauteur de 2,23 cm) et de l'absence de ventre arrondi.
+
 ## Ce qui est demandé
 1. **Volume du corps** : arrondir la section du flanc et surtout du ventre (femelle adulte, abdomen plein, silhouette de profil en goutte). Le dos reste peu bombé, le maximum de hauteur se place vers le tiers avant de l'abdomen puis le corps s'effile vers le pédoncule.
 2. **Épaisseur latérale** : augmenter nettement la largeur du tronc, vue de face ou de trois quarts, sans lui donner un aspect gonflé de poisson-ballon.

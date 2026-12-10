@@ -109,7 +109,7 @@ const fixedPos = () => new THREE.Vector3(0, H * 0.55, Dp / 2 + fitDist());
 camera.position.copy(fixedPos()); camera.lookAt(0, H * 0.46, 0);
 function updateCamera(dt: number, t: number) {
   if (allStudio.length) { camera.position.set(0, H * 0.5, 100); camera.lookAt(0, H * 0.5, 0); return; }
-  if (studio) { const a = qp.has('ang') ? +qp.get('ang')! : 0.0; camera.position.set(Math.sin(a) * 55, H * 0.5 + 6, Math.cos(a) * 55); camera.lookAt(0, H * 0.5, 0); return; }
+  if (studio) { const a = qp.has('ang') ? +qp.get('ang')! : 0.0; const dd = +(qp.get('dist') ?? 55); camera.position.set(Math.sin(a) * dd, H * 0.5 + 6 * dd / 55, Math.cos(a) * dd); camera.lookAt(0, H * 0.5, 0); return; }
   if (camMode === 'fixe') { const p = fixedPos(); camera.position.lerp(p, 1 - Math.exp(-dt * 3)); camera.lookAt(0, H * 0.44, 0); }
   else if (camMode === 'libre') controls.update();
   else if (camMode === 'suivi') {
@@ -232,7 +232,7 @@ const studioSp = qp.get('studio'); let studio: FishInstance | null = null as Fis
 const allStudio: FishInstance[] = [];
 if (studioSp === 'all') { const ids = ['neon', 'guppy', 'rasbora', 'cory', 'angel', 'discus', 'ancistrus', 'piranha']; ids.forEach((id, i) => { const sp = speciesById(id); const fi = makeFish(sp, i * 0.13); fi.group.scale.setScalar(sp.adult * 1.7); fi.group.position.set(-66 + (i % 4) * 44, H * 0.5 + (i < 4 ? 14 : -14), 0); fi.u.uSwim.value = 0.3; fi.u.uOmega.value = 4; world.root.add(fi.group); allStudio.push(fi); }); camMode = 'libre'; controls.enabled = false; for (const o of scapeObjs) o.visible = false; }
 if (studioSp && studioSp !== 'all') { const sp = speciesById(studioSp); studio = makeFish(sp, 0.3); studio.group.scale.setScalar(Math.min(28, 2.6 * 28 / Math.max(...[sp.adult]) * 0 + 24)); studio.group.position.set(0, H * 0.5, 0); studio.u.uSwim.value = 0.35; studio.u.uOmega.value = 5; world.root.add(studio.group); camMode = 'libre'; controls.enabled = false; for (const o of scapeObjs) o.visible = false; }
-if (studio && useGLB) void loadGLB(glbKey(studioSp!), 0).then(() => { const g = makeGLBFish(glbKey(studioSp!), 0.3); if (!g) return; const old = studio!; g.group.scale.copy(old.group.scale); g.group.position.copy(old.group.position); world.root.remove(old.group); world.root.add(g.group); studio = g; });
+if (studio && useGLB) void loadGLB(glbKey(studioSp!, qp.get('sex') ?? undefined), 0).then(() => { const g = makeGLBFish(glbKey(studioSp!, qp.get('sex') ?? undefined), 0.3); if (!g) return; const old = studio!; g.group.scale.copy(old.group.scale); g.group.position.copy(old.group.position); world.root.remove(old.group); world.root.add(g.group); studio = g; });
 // ── Boucle ──
 let last = performance.now(), acc = 0, T = 0, fps = 60, frames = 0, fpsAcc = 0; const info = $('info'); let slow = 0;
 syncFish(); btnState(); if (studio || allStudio.length) for (const e of fishMap.values()) e.inst.group.visible = false;
