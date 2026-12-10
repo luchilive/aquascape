@@ -87,3 +87,8 @@ Livraison Codex vérifiée (SHA256SUMS : 0 écart) : discus, piranha, oscar, clo
 ## Sol : message clarifié (2026-12-10)
 - Bac rempli sans sol : le message explique qu'il faut vider le bac (onglet Eau) avant de poser un sol.
 - Le rechargement de la scène après un changement de sol est voulu (reconstruction du monde 3D).
+
+## Objectifs : plus de récompense sur bac vide (2026-12-10)
+- Constat (test navigateur) : « Aucune perte » et « Nitrates maîtrisés » étaient réclamables sans aucun poisson (XP + € gratuits).
+- Correction : « Aucune perte » exige d'avoir hébergé au moins un poisson ; « Nitrates maîtrisés » exige des poissons présents.
+- Vérifié : « Réclamer » crédite XP et € une seule fois, le bouton disparaît.

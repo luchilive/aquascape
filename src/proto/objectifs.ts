@@ -18,9 +18,9 @@ export function objectifs(g: Game, t: Tank): M[] {
         { id: 'naissance', xp: REW.naissance[0], eur: REW.naissance[1], t: 'Première naissance', d: 'Voir naître un alevin dans le bac.', v: Math.min(1, t.stats.births), goal: 1 },
         { id: 'commu', xp: REW.commu[0], eur: REW.commu[1], t: 'Communauté', d: 'Faire cohabiter 6 espèces différentes.', v: sp, goal: 6 },
         { id: 'jardin', xp: REW.jardin[0], eur: REW.jardin[1], t: 'Jardin dense', d: 'Planter 20 plantes.', v: plants, goal: 20 },
-        { id: 'pertes', xp: REW.pertes[0], eur: REW.pertes[1], t: 'Aucune perte', d: 'Aucun poisson mort depuis la création du bac.', v: t.stats.deaths === 0 ? 1 : 0, goal: 1 },
+        { id: 'pertes', xp: REW.pertes[0], eur: REW.pertes[1], t: 'Aucune perte', d: 'Avoir hébergé des poissons sans aucune mort depuis la création du bac.', v: t.stats.deaths === 0 && t.stats.maxPop > 0 ? 1 : 0, goal: 1 },
         { id: 'pop', xp: REW.pop[0], eur: REW.pop[1], t: 'Grande population', d: 'Atteindre 60 poissons simultanés.', v: t.stats.maxPop, goal: 60 },
-        { id: 'nitrates', xp: REW.nitrates[0], eur: REW.nitrates[1], t: 'Nitrates maîtrisés', d: 'Nitrates sous 10 mg/L en ce moment.', v: t.water.no3 < 10 ? 1 : 0, goal: 1 },
+        { id: 'nitrates', xp: REW.nitrates[0], eur: REW.nitrates[1], t: 'Nitrates maîtrisés', d: 'Nitrates sous 10 mg/L en ce moment, avec des poissons dans le bac.', v: t.water.no3 < 10 && t.fish.length > 0 ? 1 : 0, goal: 1 },
       ] as M[];
     })()];
 }
