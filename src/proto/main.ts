@@ -189,13 +189,13 @@ const saveFiles = session.mode === 'partie' && !viewer ? {
   restore: (slot: string) => { const raw = readBackup(currentSaveKey(), slot as 'bak1'); return raw ? applySaveText(raw, 'Copie de secours') : 'Copie de secours introuvable.'; },
 } : undefined;
 const panels = makePanels(() => g, () => tank, document.getElementById('ui') as HTMLElement, () => { dash.toggle(false); screens?.closeSettings(); atelier.close(); net.close(); });
-const quetes = session.mode === 'partie' && !viewer ? makeQuetes(() => g, () => tank, document.getElementById('ui') as HTMLElement, (w) => dockGo(w), persistGame) : { update() { /* démo et second écran : pas de missions */ }, render() { /* idem */ } };
+const quetes = session.mode === 'partie' && !viewer ? makeQuetes(() => g, () => tank, document.getElementById('ui') as HTMLElement, (w) => dockGo(w), persistGame) : { open: false, toggle(_s?: boolean) { /* démo et second écran : pas de missions */ }, update() { /* idem */ }, render() { /* idem */ } };
 const atelier = makeAtelier(() => g, () => tank, document.getElementById('ui') as HTMLElement, () => { dash.toggle(false); screens?.closeSettings(); panels.closeAll(); net.close(); }, persistGame, () => { persistGame(); setTimeout(() => location.reload(), 350); });
 const net = makeInternet(() => g, () => tank, document.getElementById('ui') as HTMLElement, () => { dash.toggle(false); screens?.closeSettings(); panels.closeAll(); atelier.close(); }, persistGame);
 if (session.mode === 'partie') { if (viewer) startViewer(g, tank, (s) => { const n = $('v2'); n.textContent = s === 'ok' ? '' : s === 'attente' ? 'Second écran : en attente de la fenêtre principale…' : 'Second écran : cette partie n’affiche pas le même aquarium. Rechargez cette fenêtre.'; n.style.display = s === 'ok' ? 'none' : 'block'; }); else startPrimary(() => g); }
 // Sauvegarde automatique de la vraie partie : toutes les 20 s, à chaque achat, quand l'onglet se masque et à la fermeture.
 if (session.mode === 'partie') { setInterval(persistGame, 20000); addEventListener('beforeunload', persistGame); document.addEventListener('visibilitychange', () => { if (document.hidden) persistGame(); }); }
-if (qp.has('shop')) setTimeout(() => panels.shop(true), 500); if (qp.has('missions')) setTimeout(() => panels.missions(true), 500); if (qp.has('enc')) setTimeout(() => { panels.encyclo(true); }, 500); if (qp.has('inv')) setTimeout(() => panels.inventory(true), 500);
+if (qp.has('shop')) setTimeout(() => panels.shop(true), 500); if (qp.has('missions')) setTimeout(() => quetes.toggle(true), 500); if (qp.has('enc')) setTimeout(() => { panels.encyclo(true); }, 500); if (qp.has('inv')) setTimeout(() => panels.inventory(true), 500);
 if (qp.has('dash')) setTimeout(() => dash.toggle(true), 500);
 screens = makeScreens({
   host: document.getElementById('ui') as HTMLElement, state: S0,
@@ -235,11 +235,11 @@ function dockGo(id: string) {
   if (id !== 'net') net.close();
   if (id !== 'jrn') journal.close();
   if (id !== 'vac') vacances.close();
-  if (id === 'net') { panels.closeAll(); screens.closeSettings(); dash.toggle(false); net.toggle(); } else if (id === 'atl') atelier.toggle(); else if (id === 'vac') { panels.closeAll(); screens.closeSettings(); dash.toggle(false); vacances.toggle(); } else if (id === 'jrn') { panels.closeAll(); screens.closeSettings(); dash.toggle(false); journal.toggle(); } else if (id === 'dash') { panels.closeAll(); screens.closeSettings(); dash.toggle(); } else if (id === 'shop') panels.shop(); else if (id === 'mis') panels.missions(); else if (id === 'enc') panels.encyclo();
+  if (id === 'net') { panels.closeAll(); screens.closeSettings(); dash.toggle(false); net.toggle(); } else if (id === 'atl') atelier.toggle(); else if (id === 'vac') { panels.closeAll(); screens.closeSettings(); dash.toggle(false); vacances.toggle(); } else if (id === 'jrn') { panels.closeAll(); screens.closeSettings(); dash.toggle(false); journal.toggle(); } else if (id === 'dash') { panels.closeAll(); screens.closeSettings(); dash.toggle(); } else if (id === 'shop') panels.shop(); else if (id === 'mis') quetes.toggle(); else if (id === 'enc') panels.encyclo();
   else if (id === 'inv') panels.inventory(); else if (id === 'set') screens.settings(); else { bar.style.display = bar.style.display === 'none' ? 'flex' : 'none'; }
   dockState();
 }
-function dockState() { for (const b of dock.querySelectorAll('button')) { const id = (b as HTMLElement).dataset.d!; const on = id === 'dash' ? dash.visible : id === 'shop' ? panels.open === 'shop' : id === 'mis' ? panels.open === 'missions' : id === 'enc' ? panels.open === 'encyclo' : id === 'inv' ? panels.open === 'inventory' : id === 'atl' ? atelier.open : id === 'net' ? net.open : id === 'set' ? screens.settingsOpen : bar.style.display !== 'none'; b.classList.toggle('on', on); } }
+function dockState() { for (const b of dock.querySelectorAll('button')) { const id = (b as HTMLElement).dataset.d!; const on = id === 'dash' ? dash.visible : id === 'shop' ? panels.open === 'shop' : id === 'mis' ? quetes.open : id === 'enc' ? panels.open === 'encyclo' : id === 'inv' ? panels.open === 'inventory' : id === 'atl' ? atelier.open : id === 'net' ? net.open : id === 'set' ? screens.settingsOpen : bar.style.display !== 'none'; b.classList.toggle('on', on); } }
 setInterval(dockState, 300);
 function setMode(i: number) { modeIdx = (i + MODES.length) % MODES.length; post.setMode(MODES[modeIdx]); btnState(); persist(); }
 function btnState() { for (const b of bar.querySelectorAll('button')) { const bb = b as HTMLButtonElement; const g2 = bb.dataset.g, id = bb.dataset.id; bb.classList.toggle('on', (g2 === 'mode' && id === MODES[modeIdx].id) || (g2 === 'qual' && id === prof.id) || (g2 === 'cam' && id === camMode) || (g2 === 'amb' && ((id === 'clock' && clockDay) || (id === 'auto' && autoDay) || (!autoDay && !clockDay && ((id === 'day' && dayTarget === 1) || (id === 'night' && dayTarget === 0)))))); } }

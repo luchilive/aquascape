@@ -1,6 +1,8 @@
 // Panneau « Missions » à gauche : lancement (partir de zéro), puis quotidiennes, hebdomadaires et mensuelles. Replie/déplie ; tout vient de src/sim/quetes.ts.
 import type { Game, Tank } from '../core/types';
 import { barHtml, gaugeHtml } from '../core/gauge';
+import { level, levelOf, LEVELS } from '../sim/game';
+import { objectifs, reclamer } from './objectifs';
 import { lancement, PER_LABEL, periodOf, questsOf, tickLancement, tickQuetes, type Per } from '../sim/quetes';
 
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
@@ -25,7 +27,9 @@ export function makeQuetes(getG: () => Game, getTank: () => Tank, host: HTMLElem
     const lan = g.settings.assist === false ? [] : lancement(g, t); const lanDone = lan.filter((s) => s.fait).length; const lanReq = lan.filter((s) => !s.optionnel).every((s) => s.fait);
     const pers = (['d', 'w', 'm'] as Per[]).map((p) => ({ p, qs: questsOf(g, t, p, now) }));
     const tot = pers[0].qs.length, fait = pers[0].qs.filter((q) => q.fait).length;
-    let h = `<button class="qh" data-q="tog"><span>Missions</span><small>${lan.length && !lanReq ? `lancement ${lanDone}/${lan.length}` : tot ? `aujourd’hui ${fait}/${tot}` : ''}</small><i>▸</i></button><div class="qb">`;
+    const lv = level(g), lo = LEVELS[lv - 1] ?? 0, hi = LEVELS[lv] ?? lo; const pct = hi > lo ? Math.min(100, (g.xp - lo) / (hi - lo) * 100) : 100; void levelOf;
+    const obj = objectifs(g, t); const objOk = obj.filter((m) => m.v >= m.goal).length;
+    let h = `<button class="qh" data-q="tog"><span>Missions</span><small>${lan.length && !lanReq ? `lancement ${lanDone}/${lan.length}` : tot ? `aujourd’hui ${fait}/${tot}` : ''}</small><i>▸</i></button><div class="qb">${barHtml(`Niveau ${lv}`, pct / 100, hi > lo ? `${Math.round(g.xp)} / ${hi} XP` : `${Math.round(g.xp)} XP · max`, '')}`;
     if (lan.length) {
       const o = secOpen.has('lancement'); h += `<div class="qs"><button data-q="lancement"><span>Lancement</span><small>${lanReq ? 'terminé ✓' : `${lanDone}/${lan.length}`}</small></button>`;
       if (o) h += barHtml('Départ de zéro', lanDone / lan.length, `${lanDone} sur ${lan.length}`, lanReq ? 'done' : '') + lan.map((s) => `<div class="qm${s.fait ? ' ok' : ''}"><b>${s.fait ? '✓ ' : ''}${esc(s.titre)}${s.optionnel && !s.fait ? ' <small>(facultatif)</small>' : ''}</b>${s.fait ? '' : `<div class="why">${esc(s.pourquoi)}</div>${GO[s.ou] ? `<button data-go="${GO[s.ou]}">Ouvrir</button>` : ''}`}</div>`).join('');
@@ -37,10 +41,15 @@ export function makeQuetes(getG: () => Game, getTank: () => Tank, host: HTMLElem
       if (o) h += qs.length ? gaugeHtml(p === 'd' ? 'Fin de la journée' : p === 'w' ? 'Fin de la semaine' : 'Fin du mois', per.start, per.end) + qs.map((q) => `<div class="qm${q.fait ? ' ok' : ''}"><b>${q.fait ? '✓ ' : ''}${esc(q.titre)}</b> <small>+${q.xp} XP</small>${barHtml('', q.val / q.cible, `${q.val} / ${q.cible}`, q.fait ? 'done' : '')}<div class="why">${esc(q.pourquoi)}</div></div>`).join('') : '<div class="qm"><div class="why">Remplissez le bac pour débloquer les missions.</div></div>';
       h += '</div>';
     }
-    h += '<div class="qm"><div class="why">Les missions se lisent dans vos gestes réels. Récompense : de l’XP, jamais d’argent. Cibles et XP : paramètres de conception.</div></div></div>';
+    { const o = secOpen.has('obj'); h += `<div class="qs"><button data-q="obj"><span>Objectifs</span><small>${objOk}/${obj.length}</small></button>`;
+      if (o) h += obj.map((m) => { const ok = m.v >= m.goal; const got = g.ach.includes('m:' + m.id); return `<div class="qm${got ? ' ok' : ''}"><b>${ok ? '✓ ' : ''}${m.t}</b> <small>${m.xp} XP · ${m.eur} €</small>${barHtml('', Math.min(1, m.v / m.goal), m.goal === 1 ? (ok ? 'accompli' : 'en cours') : `${Math.min(m.v, m.goal)} / ${m.goal}${m.unit ?? ''}`, ok ? 'done' : '')}<div class="why">${m.d}</div>${got ? '<div class="why">réclamé</div>' : ok ? `<button data-claim="${m.id}">Réclamer</button>` : ''}</div>`; }).join('');
+      h += '</div>'; }
+    h += '<div class="qm"><div class="why">Les missions se lisent dans vos gestes réels. Missions périodiques : de l’XP seulement ; objectifs : XP et petit bonus. Cibles et XP : paramètres de conception.</div></div></div>';
     if (h === last) return; last = h; el.classList.toggle('open', open); el.innerHTML = h;
     el.querySelectorAll<HTMLElement>('[data-q]').forEach((b) => b.onclick = () => { const k = b.dataset.q!; if (k === 'tog') { open = !open; try { localStorage.setItem('aquascape.proto.quetes', open ? '1' : '0'); } catch { /* ignoré */ } } else if (secOpen.has(k)) secOpen.delete(k); else secOpen.add(k); last = ''; render(); });
+    el.querySelectorAll<HTMLElement>('[data-claim]').forEach((b) => b.onclick = () => { const m = objectifs(getG(), getTank()).find((x) => x.id === b.dataset.claim); if (m && reclamer(getG(), m)) { onChange(); last = ''; render(); } });
     el.querySelectorAll<HTMLElement>('[data-go]').forEach((b) => b.onclick = () => go(b.dataset.go!));
   }
-  return { update() { const g = getG(); const r = tickQuetes(g); const l = lancement(g, getTank()).length ? tickLancement(g, getTank()) : false; if (r.length || l) onChange(); render(); }, render };
+  const toggle = (show?: boolean) => { open = show ?? !open; try { localStorage.setItem('aquascape.proto.quetes', open ? '1' : '0'); } catch { /* ignoré */ } last = ''; render(); };
+  return { toggle, get open() { return open; }, update() { const g = getG(); const r = tickQuetes(g); const l = lancement(g, getTank()).length ? tickLancement(g, getTank()) : false; if (r.length || l) onChange(); render(); }, render };
 }

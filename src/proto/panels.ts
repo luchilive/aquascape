@@ -1,7 +1,6 @@
 // Boutique et missions — direction E (Rivière + Atelier), branchées sur la vraie simulation.
 // Les achats appellent les mêmes fonctions que le jeu (buyFish, addPlant, addHardscape) :
 // un poisson ou une plante achetés apparaissent aussitôt dans la scène 3D.
-import { lessons } from './lessons';
 import type { Game, Tank } from '../core/types';
 import { SPECIES, type SpeciesDef } from '../data/species';
 import { HARDSCAPE, PLANTS } from '../data/materials';
@@ -12,7 +11,7 @@ import { CONSUMABLES, FOODS, eqById } from '../data/equipment';
 const eur = (v: number) => v.toLocaleString('fr-FR', { maximumFractionDigits: v < 10 ? 2 : 0 }) + ' €';
 const f1 = (v: number) => v.toFixed(1).replace('.', ',');
 
-export interface Panels { shop(show?: boolean): void; missions(show?: boolean): void; encyclo(show?: boolean): void; inventory(show?: boolean): void; closeAll(): void; readonly open: 'shop' | 'missions' | 'encyclo' | 'inventory' | null; tick(): void }
+export interface Panels { shop(show?: boolean): void; encyclo(show?: boolean): void; inventory(show?: boolean): void; closeAll(): void; readonly open: 'shop' | 'encyclo' | 'inventory' | null; tick(): void }
 
 export function makePanels(getG: () => Game, getTank: () => Tank, host: HTMLElement, onOpen: () => void): Panels {
   const st = document.createElement('style');
@@ -77,11 +76,11 @@ export function makePanels(getG: () => Game, getTank: () => Tank, host: HTMLElem
 @media(max-width:900px){.pe .enc,.pe .inv2{grid-template-columns:1fr}.pe .grid{grid-template-columns:repeat(2,1fr)}.pe .mi{grid-template-columns:1fr}}`;
   document.head.append(st);
   const mk = (id: string) => { const d = document.createElement('div'); d.className = 'pe'; d.id = id; host.append(d); return d; };
-  const shopEl = mk('shopp'), misEl = mk('misp'), encEl = mk('encp'), invEl = mk('invp');
+  const shopEl = mk('shopp'), encEl = mk('encp'), invEl = mk('invp');
   const toastEl = document.createElement('div'); toastEl.id = 'toast'; host.append(toastEl);
   let tt: ReturnType<typeof setTimeout> | undefined;
   const toast = (m: string, bad = false) => { toastEl.textContent = m; toastEl.className = 'on' + (bad ? ' bad' : ''); clearTimeout(tt); tt = setTimeout(() => { toastEl.className = ''; }, 3200); };
-  let tab: 'fish' | 'plant' | 'hard' = 'fish'; let open: 'shop' | 'missions' | 'encyclo' | 'inventory' | null = null;
+  let tab: 'fish' | 'plant' | 'hard' = 'fish'; let open: 'shop' | 'encyclo' | 'inventory' | null = null;
   const qty = new Map<string, number>();
 
   const swatch = (cols: string[]) => `<div class="sw" style="background:linear-gradient(135deg,${cols.join(',')})"><i style="top:30%"></i><i style="top:62%"></i></div>`;
@@ -129,41 +128,7 @@ export function makePanels(getG: () => Game, getTank: () => Tank, host: HTMLElem
       toast(r.msg, !r.ok); renderShop(); shopEl.scrollTop = scroll;
     }
   });
-  misEl.addEventListener('click', (e) => {
-    const b = (e.target as HTMLElement).closest('[data-a]') as HTMLElement | null; if (!b) return;
-    if (b.dataset.a === 'close') { api.missions(false); return; }
-    if (b.dataset.a === 'claim') { const g = getG(), id = 'm:' + b.dataset.id; if (g.ach.includes(id)) return; g.ach.push(id); awardXP(g, +b.dataset.xp!, 'mission accomplie'); earn(g, +b.dataset.eur!); toast(`Récompense reçue : ${b.dataset.xp} XP et ${b.dataset.eur} €`); const sc = misEl.scrollTop; renderMis(); misEl.scrollTop = sc; }
-  });
 
-  interface M { id: string; t: string; d: string; v: number; goal: number; unit?: string; xp: number; eur: number }
-  // Récompenses PROPOSÉES (à ajuster) : l'XP fait monter de niveau, l'argent est un bonus modeste.
-  const REW: Record<string, [number, number]> = { cycle: [60, 50], banc: [40, 30], stable: [80, 60], propre: [50, 40], naissance: [70, 50], commu: [40, 30], jardin: [30, 25], pertes: [60, 40], pop: [100, 80], nitrates: [20, 10] };
-  function renderMis() {
-    const g = getG(), t = getTank(); const lessonList = g.emptyStart ? lessons(g, t).map((l) => ({ ...l, t: l.t, d: `${l.d} <i>Vous apprendrez : ${l.apprend}</i>` })) : [];
-    const list = [...lessonList, ...(() => {
-      const alive = t.fish.filter((x) => x.state !== 'dead'); const neon = alive.filter((x) => x.sp === 'neon' && x.health > 80).length;
-      const plants = t.items.filter((i) => i.kind === 'plant').length; const sp = new Set(alive.map((x) => x.sp)).size;
-      return [
-        { id: 'cycle', xp: REW.cycle[0], eur: REW.cycle[1], t: 'Premier cycle', d: 'Faire s’installer les bactéries nitrifiantes : ammonium et nitrites à zéro, nitrates présents.', v: t.stats.cycled ? 1 : 0, goal: 1 },
-        { id: 'banc', xp: REW.banc[0], eur: REW.banc[1], t: 'Banc harmonieux', d: 'Entretenir 12 néons en bonne santé (plus de 80 %).', v: neon, goal: 12 },
-        { id: 'stable', xp: REW.stable[0], eur: REW.stable[1], t: 'Eau stable', d: 'Garder une eau stable pendant 14 jours.', v: t.stats.stableDays, goal: 14, unit: ' j' },
-        { id: 'propre', xp: REW.propre[0], eur: REW.propre[1], t: 'Bac impeccable', d: 'Tenir le bac propre pendant 7 jours.', v: t.stats.cleanDays, goal: 7, unit: ' j' },
-        { id: 'naissance', xp: REW.naissance[0], eur: REW.naissance[1], t: 'Première naissance', d: 'Voir naître un alevin dans le bac.', v: Math.min(1, t.stats.births), goal: 1 },
-        { id: 'commu', xp: REW.commu[0], eur: REW.commu[1], t: 'Communauté', d: 'Faire cohabiter 6 espèces différentes.', v: sp, goal: 6 },
-        { id: 'jardin', xp: REW.jardin[0], eur: REW.jardin[1], t: 'Jardin dense', d: 'Planter 20 plantes.', v: plants, goal: 20 },
-        { id: 'pertes', xp: REW.pertes[0], eur: REW.pertes[1], t: 'Aucune perte', d: 'Aucun poisson mort depuis la création du bac.', v: t.stats.deaths === 0 ? 1 : 0, goal: 1 },
-        { id: 'pop', xp: REW.pop[0], eur: REW.pop[1], t: 'Grande population', d: 'Atteindre 60 poissons simultanés.', v: t.stats.maxPop, goal: 60 },
-        { id: 'nitrates', xp: REW.nitrates[0], eur: REW.nitrates[1], t: 'Nitrates maîtrisés', d: 'Nitrates sous 10 mg/L en ce moment.', v: t.water.no3 < 10 ? 1 : 0, goal: 1 },
-      ] as M[];
-    })()];
-    const lv = level(g), lo = LEVELS[lv - 1] ?? 0, hi = LEVELS[lv] ?? lo; const pct = hi > lo ? Math.min(100, (g.xp - lo) / (hi - lo) * 100) : 100;
-    const done = list.filter((m) => m.v >= m.goal).length;
-    misEl.innerHTML = `<div class="head"><div><h2>Missions</h2><div class="sub">${done} accomplies sur ${list.length} · ${t.name}</div></div><button class="x" data-a="close">Fermer · M</button></div>
-      <div class="xp"><span class="lv">Niv. ${lv}</span><div class="pb"><i style="width:${pct}%"></i></div><small>${hi > lo ? `${Math.round(g.xp)} / ${hi} XP` : `${Math.round(g.xp)} XP · niveau max`}</small></div>
-      <div class="mi">${list.map((m) => { const ok = m.v >= m.goal; const p = Math.min(100, m.v / m.goal * 100); return `<div class="ms${ok ? ' done' : ''}"><div class="t"><span>${ok ? '<span class="ck">✓</span>' : ''}${m.t}</span><b>${m.goal === 1 ? (ok ? 'accomplie' : 'en cours') : `${Math.min(m.v, m.goal)} / ${m.goal}${m.unit ?? ''}`}</b></div><div class="d">${m.d}</div><div class="pb"><i style="width:${p}%"></i></div><div class="rw"><span>Récompense : ${m.xp} XP · ${m.eur} €</span>${g.ach.includes('m:' + m.id) ? '<em>réclamée</em>' : `<button class="btn" data-a="claim" data-id="${m.id}" data-xp="${m.xp}" data-eur="${m.eur}" ${ok ? '' : 'disabled'}>Réclamer</button>`}</div></div>`; }).join('')}</div>
-      <div class="foot">Progression calculée depuis l’état réel du bac. Les récompenses sont des propositions à ajuster.</div>`;
-    void levelOf;
-  }
 
 
   // ── Encyclopédie ──
@@ -251,11 +216,10 @@ export function makePanels(getG: () => Game, getTank: () => Tank, host: HTMLElem
   const api: Panels = {
     get open() { return open; },
     shop(show) { const on = show ?? open !== 'shop'; this.closeAll(); if (on) { onOpen(); open = 'shop'; shopEl.classList.add('on'); renderShop(); } },
-    missions(show) { const on = show ?? open !== 'missions'; this.closeAll(); if (on) { onOpen(); open = 'missions'; misEl.classList.add('on'); renderMis(); } },
     encyclo(show) { const on = show ?? open !== 'encyclo'; this.closeAll(); if (on) { onOpen(); open = 'encyclo'; encEl.classList.add('on'); renderEnc(); } },
     inventory(show) { const on = show ?? open !== 'inventory'; this.closeAll(); if (on) { onOpen(); open = 'inventory'; invEl.classList.add('on'); renderInv(); } },
-    closeAll() { open = null; for (const el of [shopEl, misEl, encEl, invEl]) el.classList.remove('on'); },
-    tick() { if (open === 'missions') renderMis(); else if (open === 'inventory') { const sc = invEl.scrollTop; renderInv(); invEl.scrollTop = sc; } },
+    closeAll() { open = null; for (const el of [shopEl, encEl, invEl]) el.classList.remove('on'); },
+    tick() { if (open === 'inventory') { const sc = invEl.scrollTop; renderInv(); invEl.scrollTop = sc; } },
   };
   return api;
 }
