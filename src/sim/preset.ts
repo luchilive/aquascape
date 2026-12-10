@@ -73,6 +73,8 @@ function careTank(g: Game, t: Tank, nowMs: number) {
   }
   if (w.L < D.cap * 0.95) topUp(g, t);
   if (t.waterType === 'fresh' && w.alk < 3.5) { g.inv.khup = 999; dose(g, t, 'khup', 3); } // sol nourrissant : l'alcalinité est entretenue comme par un aquariophile
+  // récif : un aquariophile garde l'alcalinité vers 8–12 dKH (fiches du pseudochromis) ; on la ramène à 10 par petites doses, ce qui place le pH vers 8,1
+  if (t.waterType === 'salt' && w.alk < 9.5) { g.inv.khup = 999; dose(g, t, 'khup', Math.min(3, Math.max(1, Math.ceil((10 - w.alk) * w.L / 100)))); }
   if (t.waterType === 'fresh' && ghOf(w) < 3) { g.inv.ghup = 999; dose(g, t, 'ghup', 2); }
   if (t.fish.some((f) => f.state === 'dead')) removeDead(g, t);
   const no3 = trueValue(t, 'no3');

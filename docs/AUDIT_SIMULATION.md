@@ -133,3 +133,9 @@ Sources consultées (boutiques et sites d'aquariophilie, aucune revue scientifiq
 - Surpopulation de demoiselles (graine 4242) : une seule ponte donnait 17 alevins d'un coup (8 adultes → 25 poissons) car le plafond d'éclosion ne regardait que le nombre actuel, pas celui à ajouter. Les alevins sont maintenant limités à la capacité d'accueil restante : 19 demoiselles au jour 30 (capacité 21). Le test de la graine 4242 montre toujours la mort du pseudochromis et des chirurgiens aux jours 14–16 (pic de nitrites, NO₃ 3 mg/L), non expliquée.
 - Morts des jours 14–16 (graine 4242) : l'eau est saine jusqu'à la veille (O₂ 6,0–6,2 mg/L, TAN ≤ 0,03, NO₂ ≤ 0,03). Le pseudochromis (j14,3) puis le chirurgien bleu (j16,0) meurent de **stress chronique** (stress > 65 de façon durable) ; le pic de nitrites (NO₂ 2,4 mg/L, j16,1) est une **conséquence** de la dépouille de 32 cm, pas une cause. Le chirurgien jaune meurt 3 minutes après, étiqueté « asphyxie » alors que l'O₂ moyen reste ≥ 5 mg/L (étiquette de cause probablement trompeuse).
 - Le stress de fond vient surtout du pH : à 7,94 contre une plage 8,1–8,4, `rangeStress(…, 0,5)` donne 7 + 43 × (0,16 / 0,5) ≈ 21 points, soit le tiers d'un stress de 60. Ce barème n'a pas de source ; décision à prendre avec Lucas.
+
+## 15. pH du récif relevé par l'entretien automatique (10 déc. 2026)
+
+- L'entretien automatique ramène l'alcalinité du récif vers 10 dKH par petites doses (déclenchement sous 9,5 dKH, 3 doses maximum par passage) : plage 8–12 dKH citée par les fiches du pseudochromis.
+- Résultat (30 jours, pas de 10 min, graines 7, 99, 4242) : pH moyen 8,05–8,06 (avant 7,98), alcalinité ≈ 9,3 dKH, aucun mort (avant 1 à 3 morts). Stress du chirurgien bleu 47–64, du pseudochromis 50–65 : encore élevé sur la graine 4242.
+- Non traité : la charge biologique du récif de démonstration (> 1 g/L) reste le deuxième facteur de stress.
