@@ -129,3 +129,9 @@ Livraison Codex vérifiée (SHA256SUMS : 0 écart) : discus, piranha, oscar, clo
 - Vérifié (démo) : 34 particules lâchées, stock −34 mg, mission +1, les poissons montent à la surface, particules dessinées au bon endroit (test en rouge agrandi). Particules petites et vite mangées : visibilité en couleur réelle à juger par Lucas.
 - Non vérifié : partie réelle (pas de stock au départ : message d'achat), nourrir pendant une coupure de courant, bac d'eau salée, rendu fin des types (surgelé, pastilles, nori).
 - Étroit (< 720 px) : liste et message masqués, le bouton reste.
+
+## Ancres anatomiques et événements en 3D (2026-12-10)
+- Les événements du moteur (`worldEvents` : manger, mordre) n'étaient lus que par le rendu pixel ; la 3D les ignorait. Ils sont maintenant lus (`main.ts: drainEvents`) : bulles qui partent de la bouche du poisson concerné (`src/proto/effets.ts`) ; morsure = bulles rosées.
+- API `GlbFish.anchor(nom, out)` : position monde d'un os d'ancrage du modèle (`joint_mouth`, `joint_fin_dorsal`, …). Seule `mouth` est utilisée pour l'instant ; les poissons procéduraux (repli) utilisent la position de l'événement.
+- Vérifié : après un nourrissage, jusqu'à 7 bulles simultanées ; l'ancre `mouth` d'un néon est à ≈ 1,4 cm du centre du poisson. Rendu visuel des bulles non jugé en détail (petites, vite disparues).
+- Non utilisé : les autres ancres (nageoires, branchies) ; `splash` et `burst` ignorés en 3D.

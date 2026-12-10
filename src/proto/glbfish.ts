@@ -71,7 +71,11 @@ export function shareSkeleton(root: THREE.Object3D) {
   });
 }
 
-export interface GlbFish extends FishInstance { tick(dt: number, o: { state: string; spd: number; dist: number; sick: number }): void; }
+export interface GlbFish extends FishInstance {
+  tick(dt: number, o: { state: string; spd: number; dist: number; sick: number }): void;
+  /** Position monde d'une ancre anatomique du modèle (os `joint_<nom>` : mouth, fin_dorsal…) ; null si absente. */
+  anchor(name: string, out: THREE.Vector3): THREE.Vector3 | null;
+}
 
 export function makeGLBFish(id: string, seed: number): GlbFish | null {
   const def = GLB_FILES[id]; if (!def || !tpl.has(id + ':0')) return null;
@@ -109,6 +113,7 @@ export function makeGLBFish(id: string, seed: number): GlbFish | null {
   };
   setLod(0); play('swim_slow', (seed * 2) % 2);
   const inst: GlbFish = {
+    anchor(name, out) { const b = cur.root?.getObjectByName('joint_' + name); if (!b) return null; group.updateWorldMatrix(true, false); return b.getWorldPosition(out); },
     group, body: pick, fins: pick, mats, u: { uL: { value: 1 }, uSwim: { value: 0 }, uPhase: { value: 0 }, uOmega: { value: 0 } },
     tick(dt, o) {
       const want = o.dist > 170 ? 2 : o.dist > 80 ? 1 : 0; if (tpl.has(id + ':' + want)) setLod(want); else if (want && !tpl.has(id + ':' + want)) void loadGLB(id, want);

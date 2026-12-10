@@ -2,6 +2,8 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { session } from './session';
 import { makeNourrir } from './nourrir';
+import { makeEffets } from './effets';
+import { worldEvents } from '../sim/behave';
 import { makeQuetes } from './quetes';
 import { lampColor } from '../sim/lamp';
 import { eqById } from '../data/equipment';
@@ -93,6 +95,19 @@ function syncFish() {
   for (const [id, e] of fishMap) if (!seen.has(id)) { world.root.remove(e.inst.group); fishMap.delete(id); }
 }
 const tmpV = new THREE.Vector3(), tmpQ = new THREE.Quaternion(), tmpE = new THREE.Euler(), up = new THREE.Vector3(0, 1, 0);
+// Événements du moteur (manger, mordre) → bulles à la bouche du poisson le plus proche (ancre `joint_mouth` du modèle GLB, sinon position de l'événement).
+const evV = new THREE.Vector3();
+function drainEvents() {
+  for (const ev of worldEvents.splice(0)) {
+    if (ev.type !== 'eat' && ev.type !== 'bite') continue;
+    let best: { inst: FishInstance; f: Fish } | null = null, bd = 14;
+    for (const e of fishMap.values()) { const d = Math.hypot(e.f.x - ev.x, e.f.y - ev.y, (e.f.z - ev.z) * Dp); if (d < bd) { bd = d; best = e; } }
+    const gl = best?.inst as GlbFish | undefined;
+    const a = gl?.anchor ? gl.anchor('mouth', evV) : null;
+    const x = a ? a.x : ev.x - L / 2, y = a ? a.y : ev.y, z = a ? a.z : -Dp / 2 + ev.z * Dp;
+    effets.puff(x, y, z, ev.type === 'eat' ? 2 : 5, ev.type === 'bite');
+  }
+}
 function updateFish(dt: number, t: number) {
   for (const e of fishMap.values()) {
     const f = e.f, grp = e.inst.group; const dead = f.state === 'dead';
@@ -178,6 +193,7 @@ const journal = makeJournal(() => g, () => tank, document.getElementById('ui') a
 const vacances = makeVacances(() => g, () => tank, document.getElementById('ui') as HTMLElement, () => { dash.toggle(false); screens?.closeSettings(); panels.closeAll(); net.close(); atelier.close(); journal.close(); }, () => persistGame());
 let replacing = false;   // import en cours : plus aucune sauvegarde automatique ne doit réécrire l'ancienne partie
 const persistGame = () => { if (session.mode === 'partie' && !viewer && !replacing) save(g); };
+const effets = makeEffets(world.root, () => (tank.filled ? waterHeight(tank) : 0));
 const nourrir = makeNourrir(() => g, () => tank, world.root, L, Dp, persistGame);
 function applySaveText(raw: string, what: string): string | null {
   const r = importFile(raw); if (!r.ok) return r.error;
@@ -319,7 +335,7 @@ function loop(now: number) {
   if (clockDay) { const d0 = new Date(); const hr = d0.getHours() + d0.getMinutes() / 60; const sm = (a: number, b: number, x: number) => clamp((x - a) / (b - a), 0, 1); dayTarget = sm(6, 8.5, hr) * (1 - sm(19, 21.5, hr)); }
   else if (autoDay) { const h = (T / 60) % 1; dayTarget = clamp(0.5 + 0.9 * Math.sin(h * Math.PI * 2 - Math.PI / 2) * -1, 0, 1) ; }
   day = lerp(day, dayTarget, 1 - Math.exp(-dt * 0.9)); world.setDay(day); { const sm = lampTint(tank); world.setTint(sm, day); } post.day = day; post.exposure = 0.95 + 0.25 * (1 - day) * 0 + 0.1 * day;
-  world.setWet(tank.filled); world.setWaterY(tank.filled ? waterHeight(tank) : 0); world.update(T, dt); updateFish(dt, T); nourrir.update(); updateDecor(dt); { const gs = studio as GlbFish | null; if (gs && gs.tick) gs.tick(dt, { state: 'cruise', spd: 0.35, dist: 60, sick: 0 }); } updateCamera(dt, T);
+  world.setWet(tank.filled); world.setWaterY(tank.filled ? waterHeight(tank) : 0); world.update(T, dt); updateFish(dt, T); nourrir.update(); drainEvents(); effets.update(dt); updateDecor(dt); { const gs = studio as GlbFish | null; if (gs && gs.tick) gs.tick(dt, { state: 'cruise', spd: 0.35, dist: 60, sick: 0 }); } updateCamera(dt, T);
   const mp = world.motes.material as THREE.ShaderMaterial; const px = renderer.domElement.height / 1080; (mp.uniforms.uPx as { value: number }).value = px * (post.mode.px === 1 ? 1 : 1 / Math.max(1, post.mode.px * 0.9) * 1.6);
   (world.bubbles.material as THREE.ShaderMaterial).uniforms.uPx.value = (mp.uniforms.uPx as { value: number }).value;
   post.render(scene, camera, T);
@@ -332,6 +348,7 @@ const memLog: { t: number; geo: number; tex: number; heap: number; calls: number
 function memSample() { const m = renderer.info.memory; const pm = (performance as unknown as { memory?: { usedJSHeapSize: number } }).memory; memLog.push({ t: Date.now(), geo: m.geometries, tex: m.textures, heap: pm ? pm.usedJSHeapSize / 1048576 : 0, calls: renderer.info.render.calls }); if (memLog.length > 1500) memLog.shift(); }
 setInterval(memSample, 60000); setTimeout(memSample, 3000);
 (window as unknown as { __proto: unknown }).__proto = { showFish, memLog, toggleWall, applyProfile, setMode, setCam, scene, camera, renderer, post, world, tank, g, dash, panels, setDay: (k: number) => { dayTarget = k; day = k; autoDay = false; } };
+Object.assign((window as unknown as { __proto: object }).__proto, { effets, fishMap });
 (window as unknown as { __snap: (n: string) => Promise<string> }).__snap = (n: string) => new Promise((res) => requestAnimationFrame(() => { post.render(scene, camera, T); const url = canvas.toDataURL('image/png'); fetch('/__snap?name=' + n, { method: 'POST', body: url }).then(() => res('ok')); }));
 requestAnimationFrame((t) => { last = t; loop(t); });
 setTimeout(() => (window as unknown as { hideLoad?: () => void }).hideLoad?.(), 600);
