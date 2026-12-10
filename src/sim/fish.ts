@@ -240,7 +240,7 @@ export function stepFishLife(g: Game, t: Tank, dtReal: number, hm: number, hb: n
       // capacité d'accueil de l'espèce : plus le bac est peuplé de cette espèce (rapporté à son volume minimum et à la taille du banc), moins les alevins survivent
       const cap = Math.max(4, Math.floor(C.V / s.minL * Math.max(s.school, 2)));
       const room = clamp(1 - (counts[c.sp] ?? 0) / cap, 0, 1);
-      const k = Math.min(HATCH_CAP, Math.round(c.n * (c.guard ? 0.15 : 0.04) * room), Math.max(0, 400 - nAlive));
+      const k = Math.min(HATCH_CAP, Math.round(c.n * (c.guard ? 0.15 : 0.04) * room), Math.max(0, cap - (counts[c.sp] ?? 0)), Math.max(0, 400 - nAlive));   // jamais au-delà de la capacité d'accueil
       for (let i = 0; i < k; i++) {
         const fry = makeFish(g, t, c.sp, { len: rp.fryLen ?? 0.4, ageH: 0, at: { x: c.x + rr(-3, 3), y: c.y + rr(0, 4), z: clamp(c.z + rr(-0.05, 0.05), 0, 1) } });
         fry.reserve = 0.8; fry.gut = gutCap(fry, s) * 0.3; R.births.push(fry);
