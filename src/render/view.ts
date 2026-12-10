@@ -25,6 +25,8 @@ export class TankView {
   W = 0; H = 0; dpr = 1; pixel = 3; pixelOverride = 0; pixelBias = 0;
   zoom = 4; camX = 80; camY = 40;
   mode: Mode = 'view'; tech = false; contemplation = false; overview = false;
+  /** Mode fond d'écran « l'écran est l'aquarium » : la vue est recadrée à l'intérieur de la vitre (ni cadre, ni meuble, ni marge). */
+  cover = false;
   selected: string | null = null;
   feeding = false; feedX = 0; pointerX = -1; pointerY = -1;
   topInset = 64; bottomInset = 120;
@@ -77,8 +79,20 @@ export class TankView {
     this.camY = ymid - (this.H / 2 - regionCenter) / this.zoom;
     this.overview = overview; this.clampCam(t);
   }
+  /** Zoom et centre qui remplissent tout l'écran avec l'intérieur du bac (recadrage, comme si l'écran était la vitre). */
+  coverFit(t: Tank) {
+    const { D, lift0 } = this.limits(t); const top = D.innerH + lift0 * 0.5;
+    this.zoom = Math.min(16, Math.max(this.W / D.innerL, this.H / top));
+    this.camX = D.innerL / 2; this.camY = top / 2; this.clampCam(t);
+  }
   clampCam(t: Tank) {
     const { min, max, lift0, D } = this.limits(t);
+    if (this.cover) {
+      this.zoom = clamp(Math.max(this.zoom, this.W / D.innerL, this.H / (D.innerH + lift0 * 0.5)), min, 16);
+      const vw = this.W / this.zoom, vh = this.H / this.zoom, top = D.innerH + lift0 * 0.5;
+      this.camX = vw >= D.innerL ? D.innerL / 2 : clamp(this.camX, vw / 2, D.innerL - vw / 2);
+      this.camY = vh >= top ? top / 2 : clamp(this.camY, vh / 2, top - vh / 2); return;
+    }
     this.zoom = clamp(this.zoom, min, max);
     const vw = this.W / this.zoom, vh = this.H / this.zoom;
     const x0 = -6, x1 = D.innerL + 6;

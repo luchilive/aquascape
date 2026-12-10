@@ -297,7 +297,7 @@ function begin(g: typeof app.g) {
 // ───────────────────────── Mode fond d'écran (bascule Jeu <-> Fond d'écran)
 let wallClockEl: HTMLElement | null = null; let zoomIn = () => {};
 function wallpaperInit(g: typeof app.g) {
-  zoomIn = () => { const t = app.tank(); view.reset(t); view.zoom = Math.min(view.limits(t).max, view.zoom * Number(qp.get('zoom') || 1.3)); view.clampCam(t); };
+  zoomIn = () => { const t = app.tank(); if (view.cover) { view.coverFit(t); return; } view.reset(t); view.zoom = Math.min(view.limits(t).max, view.zoom * Number(qp.get('zoom') || 1.3)); view.clampCam(t); };
   addEventListener('resize', () => { if (wallOn) setTimeout(zoomIn, 60); });
   setInterval(() => { if (WALL) autopilot(g, WALL); }, 10_000);
   // curseur et bouton de retour masqués après inactivité
@@ -322,13 +322,13 @@ function wallpaperInit(g: typeof app.g) {
 function applyClock() { if (wallClockEl) wallClockEl.style.display = wallOn && (app.g.settings.wallClock ?? qp.get('clock') === '1') ? 'block' : 'none'; }
 function enterWall() {
   wallOn = true; closeSheet(); app.setMode('view'); cardEl?.remove(); cardEl = null; guideEl?.remove(); guideEl = null;
-  document.body.classList.add('contemplate', 'wall'); view.contemplation = true;
+  document.body.classList.add('contemplate', 'wall'); view.contemplation = true; view.cover = true;
   const px = Number(qp.get('px')); if (px >= 2 && px <= 8) view.pixelOverride = px; view.resize();
   zoomIn(); applyClock(); if (WALL) autopilot(app.g, WALL); app.refresh();
   (window as unknown as { __lockWake?: () => void }).__lockWake?.();
   document.body.classList.remove('idle'); setTimeout(() => document.body.classList.add('idle'), 3500);
 }
 function exitWall() {
-  wallOn = false; document.body.classList.remove('contemplate', 'wall', 'idle'); view.contemplation = false; view.pixelOverride = 0; view.pixelBias = 0; view.resize();
+  wallOn = false; document.body.classList.remove('contemplate', 'wall', 'idle'); view.contemplation = false; view.cover = false; view.pixelOverride = 0; view.pixelBias = 0; view.resize();
   if (document.fullscreenElement) void document.exitFullscreen(); view.reset(app.tank()); applyClock(); app.refresh(); renderCtx(); updateGuide();
 }
