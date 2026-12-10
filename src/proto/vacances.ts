@@ -2,7 +2,8 @@
 // Aucune protection automatique : rien ici n'agit sur la partie à part les gestes explicites du joueur.
 import type { Game, Tank } from '../core/types';
 import { refillAto } from '../sim/game';
-import { checkup, forecast, loadFeeder, setFeeder, type Finding, type Forecast } from '../sim/vacation';
+import { barHtml } from '../core/gauge';
+import { autonomies, checkup, forecast, loadFeeder, setFeeder, type Finding, type Forecast } from '../sim/vacation';
 
 export interface Vacances { toggle(show?: boolean): void; close(): void; readonly open: boolean }
 const esc = (s: string) => s.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]!));
@@ -20,6 +21,7 @@ export function makeVacances(getG: () => Game, getTank: () => Tank, host: HTMLEl
     el.innerHTML = `<div class="head"><div><h2>Mode vacances</h2><div class="sub">${esc(t.name)} · préparer une absence</div></div><button class="x" id="vx">Fermer</button></div>
       <div class="sub">Rien n’est protégé automatiquement : un bac bien préparé tient, un bac négligé en subit les conséquences. Ce panneau vous montre l’état des réserves et vous laisse faire les gestes d’avant-départ.</div>
       <div class="row"><label>Durée de l’absence : <select id="vd">${[2, 3, 5, 7, 10, 14, 21, 30].map((d) => `<option${d === days ? ' selected' : ''} value="${d}">${d} jours</option>`).join('')}</select></label></div>
+      <h3>Autonomie des réserves</h3>${autonomies(g, t, days).map((x) => barHtml(x.label, x.ratio, x.text, x.wait ? 'wait' : '')).join('') || '<div class="sub">Aucune réserve à suivre (pas de distributeur ni d’osmolateur).</div>'}
       <h3>État avant départ</h3>${list(checkup(g, t, days))}
       <h3>Gestes d’avant-départ</h3>
       <div class="row"><button class="btn" id="vf">Remplir le distributeur depuis le stock</button><button class="btn" id="va">Remplir l’osmolateur</button>

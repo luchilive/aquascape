@@ -135,3 +135,11 @@ Livraison Codex vérifiée (SHA256SUMS : 0 écart) : discus, piranha, oscar, clo
 - API `GlbFish.anchor(nom, out)` : position monde d'un os d'ancrage du modèle (`joint_mouth`, `joint_fin_dorsal`, …). Seule `mouth` est utilisée pour l'instant ; les poissons procéduraux (repli) utilisent la position de l'événement.
 - Vérifié : après un nourrissage, jusqu'à 7 bulles simultanées ; l'ancre `mouth` d'un néon est à ≈ 1,4 cm du centre du poisson. Rendu visuel des bulles non jugé en détail (petites, vite disparues).
 - Non utilisé : les autres ancres (nageoires, branchies) ; `splash` et `burst` ignorés en 3D.
+
+## Jauges : jeunes, gestation, quarantaine, vacances (2026-12-10)
+- Tableau de bord › Minuteries du bac : **Jeunes** (par espèce : taille moyenne vs taille adulte, jours de bac avant la maturité sexuelle — même critère `isAdult` que le moteur), **Gestation** (progression et alevins attendus, lue dans `preg`), **Quarantaine** (bac marqué quarantaine : jours de bac du dernier arrivé vs repère de 21 j).
+- Moteur : `Fish.quarantineH` (champ existant, jusqu'ici inutilisé) s'incrémente maintenant dans un bac de quarantaine et garde son total si le poisson est transféré ; aucune règle de jeu n'en dépend.
+- Mode vacances : section « Autonomie des réserves » (distributeur : min(réserve, stock)/ration rapportée à la durée choisie ; osmolateur : réserve/capacité), mêmes données que le constat existant.
+- Le repère de 21 jours de quarantaine est un **paramètre de conception sans source** ; à valider ou ajuster par Lucas.
+- Vérifié : tests moteur (autonomie, heures de quarantaine) ; navigateur (démo) : barres Jeunes et Quarantaine avec valeurs cohérentes sur des poissons modifiés pour l'occasion, barre d'autonomie = 33,3 j identique au constat.
+- Non vérifié : gestation sur une vraie femelle gravide (barre non observée) ; panneau vacances avec osmolateur ; aucun parcours « acheter un bac de quarantaine » de bout en bout.

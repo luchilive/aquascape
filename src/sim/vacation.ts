@@ -14,7 +14,7 @@ export type Sev = 'ok' | 'info' | 'warn' | 'bad';
 export interface Finding { id: string; label: string; sev: Sev; detail: string }
 
 const DAY = 86400;
-const eqOf = (t: Tank, kind: string) => t.items.filter((i) => i.kind === 'equip' && i.eq && eqById(i.def).kind === kind);
+export const eqOf = (t: Tank, kind: string) => t.items.filter((i) => i.kind === 'equip' && i.eq && eqById(i.def).kind === kind);
 
 /** Grammes distribués par jour par un distributeur (même formule que le moteur : `portion` dans step.ts). */
 export function feederDailyGrams(st: { food?: string; dose?: number; times?: number[] }): number {
@@ -106,4 +106,21 @@ export function setFeeder(g: Game, t: Tank, o: { dose?: number; times?: number[]
   if (o.dose != null) st.dose = Math.min(3, Math.max(0.5, o.dose));
   if (o.times) st.times = [...new Set(o.times.filter((h) => h >= 0 && h < 24))].sort((a, b) => a - b);
   const m = `Distributeur programmé : ${st.times?.length ?? 0} distribution(s) par jour, ration ×${st.dose ?? 1}.`; logAct(g, m, t); return { ok: true, msg: m };
+}
+
+export interface Autonomie { label: string; ratio: number; text: string; wait: boolean }
+/** Barres d'autonomie des réserves pour une absence de `days` jours (mêmes données que `checkup`). Lecture seule. */
+export function autonomies(g: Game, t: Tank, days: number): Autonomie[] {
+  const out: Autonomie[] = [];
+  if (!t.filled) return out;
+  for (const f of eqOf(t, 'feeder')) {
+    const st = f.eq!; const daily = feederDailyGrams(st); if (st.broken || !st.on || daily <= 0) { out.push({ label: 'Distributeur', ratio: 0, text: st.broken ? 'en panne' : !st.on ? 'éteint' : 'aucun horaire', wait: true }); continue; }
+    const auto = Math.min(st.stock ?? 0, g.inv[st.food ?? 'flakes'] ?? 0) / daily;
+    out.push({ label: 'Distributeur — autonomie', ratio: auto / days, text: `${auto.toFixed(1)} j sur ${days} j`, wait: auto < days });
+  }
+  for (const a of eqOf(t, 'ato')) {
+    const cap = eqById(a.def).cap ?? 20; const stock = a.eq!.stock ?? 0;
+    out.push({ label: 'Osmolateur — réserve', ratio: stock / cap, text: a.eq!.broken ? 'en panne' : !a.eq!.on ? 'éteint' : `${stock.toFixed(1)} / ${cap} L`, wait: !!a.eq!.broken || !a.eq!.on || stock / cap < 0.25 });
+  }
+  return out;
 }

@@ -348,7 +348,7 @@ const memLog: { t: number; geo: number; tex: number; heap: number; calls: number
 function memSample() { const m = renderer.info.memory; const pm = (performance as unknown as { memory?: { usedJSHeapSize: number } }).memory; memLog.push({ t: Date.now(), geo: m.geometries, tex: m.textures, heap: pm ? pm.usedJSHeapSize / 1048576 : 0, calls: renderer.info.render.calls }); if (memLog.length > 1500) memLog.shift(); }
 setInterval(memSample, 60000); setTimeout(memSample, 3000);
 (window as unknown as { __proto: unknown }).__proto = { showFish, memLog, toggleWall, applyProfile, setMode, setCam, scene, camera, renderer, post, world, tank, g, dash, panels, setDay: (k: number) => { dayTarget = k; day = k; autoDay = false; } };
-Object.assign((window as unknown as { __proto: object }).__proto, { effets, fishMap });
+Object.assign((window as unknown as { __proto: object }).__proto, { effets, fishMap, dockGo });
 (window as unknown as { __snap: (n: string) => Promise<string> }).__snap = (n: string) => new Promise((res) => requestAnimationFrame(() => { post.render(scene, camera, T); const url = canvas.toDataURL('image/png'); fetch('/__snap?name=' + n, { method: 'POST', body: url }).then(() => res('ok')); }));
 requestAnimationFrame((t) => { last = t; loop(t); });
 setTimeout(() => (window as unknown as { hideLoad?: () => void }).hideLoad?.(), 600);

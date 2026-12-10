@@ -105,6 +105,7 @@ export function stepFishLife(g: Game, t: Tank, dtReal: number, hm: number, hb: n
     const tOk = clamp(1 - outside(C.T, s.temp[0], s.temp[2]) * 0.6, 0.1, 1);
     f.len += Math.max(0, (f.lenMax - f.len) * k * hb * feed * tOk * (f.health / 100) * (feed > 0.35 ? 1 : 0.1));
     f.ageH += hb;
+    if (t.quarantine) f.quarantineH = (f.quarantineH ?? 0) + hb;   // heures de bac passées en quarantaine (garde son total si le poisson est ensuite transféré)
     // — stress cible
     let sT = 0, dmg = 0, cause = '';
     // Cause de mort = la source qui a infligé le plus de dégâts ce pas (et non la dernière ou la première posée).

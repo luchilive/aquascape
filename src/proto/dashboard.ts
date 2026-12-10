@@ -2,12 +2,15 @@
 // Lit uniquement l'état simulé (tank.water, tank.history, tank.fish) ; n'écrit rien.
 import type { Tank, HistPoint } from '../core/types';
 import { speciesById } from '../data/species';
+import { isAdult } from '../sim/fish';
 import { derive } from '../sim/tank';
 import { barHtml } from '../core/gauge';
 import { eqById } from '../data/equipment';
 import { medTimeline, MED_CONC_MAX } from '../data/meds';
 
 type Lvl = 'ok' | 'warn' | 'bad';
+/** Durée d'observation en quarantaine proposée comme repère (3 semaines) : paramètre de conception, pas une règle du moteur. */
+const QUAR_DAYS = 21;
 interface Param {
   id: keyof HistPoint | 'nh'; label: string; unit: string; dec: number;
   get: (t: Tank) => number; lo: number; hi: number;            // plage d'affichage de la jauge
@@ -147,6 +150,13 @@ export function makeDashboard(tank: () => Tank, host: HTMLElement): Dashboard {
     for (const m of medTimeline(t.bio)) rows.push(barHtml(`${m.fr} — dans l’eau`, m.conc / MED_CONC_MAX, m.hEffective > 0 ? `agit encore ≈ ${f(m.hEffective, 0)} h de bac · disparu dans ≈ ${f(m.hGone, 0)} h` : `n’agit plus · disparaît dans ≈ ${f(m.hGone, 0)} h`, m.hEffective > 0 ? '' : 'wait'));
     const sick = t.fish.filter((x) => x.state !== 'dead' && x.disease);
     if (sick.length) { const avg = sick.reduce((s, x) => s + x.disease!.sev, 0) / sick.length; rows.push(barHtml(`Maladie — ${sick.length} poisson${sick.length > 1 ? 's' : ''} touché${sick.length > 1 ? 's' : ''}`, avg, `gravité moyenne ${Math.round(avg * 100)} %`, 'wait')); }
+    // Jeunes : progression de taille vers l'âge adulte (la maturité sexuelle exige aussi l'âge, comme dans le moteur)
+    const young = new Map<string, typeof t.fish>(); for (const x of t.fish) if (x.state !== 'dead' && !isAdult(x, speciesById(x.sp))) { const a2 = young.get(x.sp) ?? []; a2.push(x); young.set(x.sp, a2); }
+    for (const [spId, fs] of young) { const s = speciesById(spId); const p = fs.reduce((q, x) => q + Math.min(1, x.len / (x.lenMax * 0.78)), 0) / fs.length; const len = fs.reduce((q, x) => q + x.len, 0) / fs.length;
+      const mat = s.repro?.matDays ? Math.max(0, ...fs.map((x) => (s.repro.matDays * 24 - x.ageH) / 24)) : 0;
+      rows.push(barHtml(`Jeunes ${s.fr} (${fs.length})`, p, `${f(len, 1)} cm sur ≈ ${f(fs[0].lenMax, 1)} cm adultes${mat > 0 ? ` · maturité sexuelle dans ≈ ${f(mat, 0)} j de bac` : ''}`)); }
+    for (const x of t.fish) if (x.state !== 'dead' && x.preg) { const s = speciesById(x.sp); const tot = (s.repro?.gestDays ?? 0) * 24; if (tot > 0) rows.push(barHtml(`Gestation — ${s.fr}`, 1 - x.preg.t / tot, `mise bas dans ≈ ${x.preg.t < 1 ? '< 1' : f(x.preg.t, 0)} h de bac · ${x.preg.n} alevins attendus`)); }
+    if (t.quarantine) { const qf = t.fish.filter((x) => x.state !== 'dead'); if (qf.length) { const mn = Math.min(...qf.map((x) => x.quarantineH ?? 0)) / 24; rows.push(barHtml('Quarantaine — observation du dernier arrivé', mn / QUAR_DAYS, `${f(mn, 1)} j de bac · repère ≈ ${QUAR_DAYS} j (à adapter : repère de conception)`)); } }
     for (const c of t.clutches ?? []) { const t0 = c.t0 ?? Math.max(c.t, 1); rows.push(barHtml(`Ponte de ${speciesById(c.sp).fr} (${c.n} œufs)`, 1 - c.t / t0, `éclosion dans ${c.t < 1 ? '< 1' : Math.round(c.t)} h`)); }
     return rows.length ? `<div class="card" style="margin-top:12px"><h3>Minuteries du bac</h3>${rows.join('')}</div>` : '';
   }
