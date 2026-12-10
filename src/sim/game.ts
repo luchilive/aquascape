@@ -7,6 +7,7 @@ import { SPECIES, speciesById } from '../data/species';
 import { freshWater, mixInto, TAP, SEA, calcPH, gh as ghOf, nh3ppm, no3ppm, no2ppm, nh4ppm, o2sat } from './chem';
 import { readSave, validateGame, writeSave } from '../core/store';
 import { checksum } from '../core/transfer';
+import { processOrders } from './commerce';
 import { ALGAE_N_PER_M2, bacteriaCapacity, feedAbstract, logAct, logTo, stepTank, type Env } from './step';
 import { derive, floorAt, itemSize, markDirty, newEquipState, newTank, substrateLiters, waterHeight, innerDims, systemVolume } from './tank';
 import { makeFish, fishMass } from './fish';
@@ -94,6 +95,7 @@ export function simulate(g: Game, seconds: number, fromMs: number, online: boole
     done += dt;
   }
   // Revenu passif : seulement pour les anciennes parties (sans le réglage) ; les parties de zéro ne gagnent que ce qu'elles gagnent réellement (ventes, etc.)
+  processOrders(g, fromMs + el * 1000);
   const inc = g.tanks.length && g.settings.passiveIncome !== false ? el / 3600 * INCOME_PER_HOUR : 0; earn(g, inc);
   const evs = g.log.slice(Math.max(0, logStart - 0)).map((e) => ({ lvl: e.lvl, msg: e.msg }));
   return { seconds: el, income: inc, power: g.ledger.power - p0, events: evs, deaths: g.tanks.reduce((s, t) => s + t.stats.deaths, 0) - d0 };
@@ -117,7 +119,7 @@ export function migrate(g: Game): Game {
   g.settings = Object.assign({ sound: false, volume: 0.5, pedagogic: false, quality: 'auto', tutorial: true }, g.settings ?? {}) as Game['settings'];
   g.stock = g.stock ?? { saltL: 0, saltReady: 0, saltSal: 35 };
   g.ledger = g.ledger ?? { spent: 0, earned: 0, power: 0 };
-  g.learned = g.learned ?? {}; g.seen = g.seen ?? []; g.ach = g.ach ?? []; g.log = g.log ?? [];
+  g.orders = g.orders ?? []; g.learned = g.learned ?? {}; g.seen = g.seen ?? []; g.ach = g.ach ?? []; g.log = g.log ?? [];
   for (const t of g.tanks) { t.food = t.food ?? []; t.history = t.history ?? []; t.tests = t.tests ?? {}; t.settings = t.settings ?? { tech: false }; t.clutches = t.clutches ?? []; t.notes = t.notes ?? []; markDirty(t); }
   if ((g.rev ?? 1) < 2) {   // discus : 17 → 14 cm de corps (sources 14,0 et 13,7 cm SL) ; même animal, même masse (ma recalé)
     for (const t of g.tanks) for (const f of t.fish) if (f.sp === 'discus') { f.len *= 14 / 17; f.lenMax *= 14 / 17; }
@@ -536,13 +538,13 @@ export function testWater(g: Game, t: Tank, p: string): Res & { v?: number } {
 
 // ───────── Poissons
 export function acclimTemp(): number { return 24; }
-function buyFish0(g: Game, t: Tank, spId: string, n: number, acclimate: boolean): Res {
+function buyFish0(g: Game, t: Tank, spId: string, n: number, acclimate: boolean, prepaid = false): Res {
   const s = speciesById(spId);
   if (!hasUnlocked(g, s.lvl)) return no(`Débloqué au niveau ${s.lvl}.`);
   if (s.water !== t.waterType) return no(`${s.fr} vit en eau ${s.water === 'salt' ? 'de mer' : 'douce'} — ${t.name} est en eau ${t.waterType === 'salt' ? 'de mer' : 'douce'}. (Le jeu ne l’interdit pas… mais les poissons ne survivraient pas : mettez un autre bac en eau adaptée.)`);
   if (!t.filled) return no('L’aquarium n’est pas encore rempli d’eau.');
-  const price = s.price * n; if (!canAfford(g, price)) return no(`Il manque ${eur(price - g.money)}.`);
-  spend(g, price);
+  const price = s.price * n;
+  if (!prepaid) { if (!canAfford(g, price)) return no(`Il manque ${eur(price - g.money)}.`); spend(g, price); }
   const w = t.water;
   const shock = Math.abs(w.temp - 24) * 4 + Math.abs(w.ph - 7.4) * 18 + Math.abs(w.sal - (s.water === 'salt' ? 35 : 0.3)) * 1.5;
   const carrierP = (s.suscept > 0.7 ? 0.22 : 0.09) * (t.quarantine ? 1 : 1);
@@ -556,7 +558,7 @@ function buyFish0(g: Game, t: Tank, spId: string, n: number, acclimate: boolean)
   seen(g, 'sp:' + spId);
   if (!g.ach.includes('first_fish')) { g.ach.push('first_fish'); awardXP(g, 30, 'Premiers poissons'); }
   const risk = !t.stats.cycled ? ' Le cycle de l’azote n’est pas établi : surveillez l’ammoniac.' : '';
-  return ok(`${n} × ${s.fr} introduit${n > 1 ? 's' : ''} (${eur(price)}).${acclimate ? '' : ' Sans acclimatation, le choc est plus fort.'}${risk}`);
+  return ok(`${n} × ${s.fr} introduit${n > 1 ? 's' : ''}${prepaid ? ' (commande livrée)' : ` (${eur(price)})`}.${acclimate ? '' : ' Sans acclimatation, le choc est plus fort.'}${risk}`);
 }
 function sellFish0(g: Game, t: Tank, id: number): Res {
   const f = t.fish.find((x) => x.id === id); if (!f) return no('Introuvable.');

@@ -1,0 +1,107 @@
+// Catalogue commun, commandes et livraisons. UN SEUL catalogue, UNE SEULE économie : tout passe par g.money, g.inv et les mêmes fonctions du moteur
+// (buyFish pour les animaux). Les sites fictifs ne sont que des vitrines de ce module (règle d'architecture du Master Prompt V3.0, §55).
+// ⚠ Les délais, frais, stocks et promotions ci-dessous sont des PARAMÈTRES DE CONCEPTION, pas des observations du marché réel : à équilibrer.
+//   Stocks et promotions sont tirés d'une graine par jour (identiques pour tous les sites et rechargements d'une même journée).
+import type { Game, Order, OrderLine, Tank } from '../core/types';
+import { CONSUMABLES, FOODS } from '../data/equipment';
+import { SPECIES } from '../data/species';
+import { uid } from '../core/util';
+import { buyFish, hasUnlocked, spend } from './game';
+import { logTo } from './step';
+
+export const HOUR = 3_600_000;
+/** Heures RÉELLES de livraison par type de produit (le jeu court plus vite que le temps réel). */
+export const DELIVERY_H = { fish: 2, food: 1, consumable: 1 } as const;
+export const SHIPPING = { fee: 4.9, freeOver: 60, expressFee: 6, expressFactor: 0.25, shipFraction: 0.25 } as const;
+export const SUPPLIER = 'fishland';
+
+export interface Offer { id: string; kind: OrderLine['kind']; defId: string; name: string; base: number; price: number; promo: number; stock: number; unit: string; water?: 'fresh' | 'salt'; lvl: number }
+
+const DAYMS = 86_400_000;
+export const dayIndex = (now: number) => Math.floor(now / DAYMS);
+function hash(s: string): number { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } h ^= h >>> 13; h = Math.imul(h, 0x5bd1e995); return (h ^ (h >>> 15)) >>> 0; }
+const r2 = (x: number) => Math.round(x * 100) / 100;
+
+function market(g: Game, now: number) { const d = dayIndex(now); if (!g.market || g.market.day !== d) g.market = { day: d, sold: {} }; return g.market; }
+
+/** Catalogue du jour (même pour tous les sites). `now` fixe la journée, donc stocks et promotions. */
+export function catalogue(g: Game, now: number): Offer[] {
+  const m = market(g, now); const day = dayIndex(now); const out: Offer[] = [];
+  const push = (id: string, kind: Offer['kind'], defId: string, name: string, base: number, unit: string, lvl: number, water: Offer['water'], big: boolean) => {
+    const h = hash(`${day}|${id}`); const rupture = h % 100 < (big ? 7 : 3);
+    const stock0 = rupture ? 0 : (big ? 3 + ((h >>> 8) % 10) : 12 + ((h >>> 8) % 20));
+    const h2 = hash(`promo|${day}|${id}`); const promo = h2 % 100 < 12 ? (10 + ((h2 >>> 8) % 16)) / 100 : 0;
+    out.push({ id, kind, defId, name, base, price: r2(base * (1 - promo)), promo, stock: Math.max(0, stock0 - (m.sold[id] ?? 0)), unit, water, lvl });
+  };
+  for (const s of SPECIES) push(`fish:${s.id}`, 'fish', s.id, s.fr, s.price, 'poisson', s.lvl, s.water, true);
+  for (const f of FOODS) push(`food:${f.id}`, 'food', f.id, f.fr, f.price, `${f.pkg} g`, 1, undefined, false);
+  for (const c of CONSUMABLES) push(`cons:${c.id}`, 'consumable', c.id, c.fr, c.price, `${c.qty} ${c.unit}`, c.lvl, c.water as Offer['water'], false);
+  return out;
+}
+
+export interface Quote { ok: boolean; msg: string; goods: number; shipping: number; total: number; hours: number; lines: OrderLine[] }
+export function quote(g: Game, now: number, req: { lines: { offerId: string; qty: number }[]; tank?: Tank; express?: boolean }): Quote {
+  const bad = (msg: string): Quote => ({ ok: false, msg, goods: 0, shipping: 0, total: 0, hours: 0, lines: [] });
+  if (!req.lines.length) return bad('Le panier est vide.');
+  const cat = new Map(catalogue(g, now).map((o) => [o.id, o])); const lines: OrderLine[] = []; let goods = 0; let hours = 0; const seen = new Set<string>();
+  for (const l of req.lines) {
+    const o = cat.get(l.offerId); if (!o) return bad('Produit inconnu.');
+    if (seen.has(l.offerId)) return bad('Produit en double dans le panier.'); seen.add(l.offerId);
+    if (!Number.isInteger(l.qty) || l.qty < 1 || l.qty > 50) return bad(`Quantité invalide pour ${o.name} (1 à 50).`);
+    if (!hasUnlocked(g, o.lvl)) return bad(`${o.name} : débloqué au niveau ${o.lvl}.`);
+    if (o.stock <= 0) return bad(`${o.name} : en rupture de stock aujourd’hui.`);
+    if (l.qty > o.stock) return bad(`${o.name} : ${o.stock} en stock seulement.`);
+    if (o.kind === 'fish') {
+      if (!req.tank) return bad('Choisissez l’aquarium de livraison.');
+      if (o.water && o.water !== req.tank.waterType) return bad(`${o.name} ne vit pas en eau ${req.tank.waterType === 'salt' ? 'de mer' : 'douce'} : « ${req.tank.name} » n’est pas adapté.`);
+    }
+    goods += o.price * l.qty; hours = Math.max(hours, DELIVERY_H[o.kind]); lines.push({ offerId: o.id, kind: o.kind, defId: o.defId, name: o.name, qty: l.qty, unit: o.price });
+  }
+  goods = r2(goods); const express = !!req.express;
+  const shipping = r2((goods >= SHIPPING.freeOver ? 0 : SHIPPING.fee) + (express ? SHIPPING.expressFee : 0));
+  return { ok: true, msg: '', goods, shipping, total: r2(goods + shipping), hours: hours * (express ? SHIPPING.expressFactor : 1), lines };
+}
+
+export function placeOrder(g: Game, now: number, req: { lines: { offerId: string; qty: number }[]; tank?: Tank; express?: boolean; acclimate?: boolean }): { ok: boolean; msg: string; order?: Order } {
+  const q = quote(g, now, req); if (!q.ok) return { ok: false, msg: q.msg };
+  if (g.money < q.total) return { ok: false, msg: `Il manque ${r2(q.total - g.money)} €.` };
+  spend(g, q.total); const m = market(g, now); for (const l of q.lines) m.sold[l.offerId] = (m.sold[l.offerId] ?? 0) + l.qty;
+  const eta = now + q.hours * HOUR;
+  const o: Order = { id: uid('cmd'), supplier: SUPPLIER, tank: req.tank?.id, acclimate: req.acclimate !== false, lines: q.lines, goods: q.goods, shipping: q.shipping, express: !!req.express, placed: now, shipAt: now + (eta - now) * SHIPPING.shipFraction, eta, status: 'commandee' };
+  (g.orders = g.orders ?? []).push(o);
+  logTo(g, 'info', `Commande ${o.id.slice(-5)} confirmée (${q.total.toFixed(2)} € dont ${q.shipping.toFixed(2)} € de port) : livraison prévue dans ${q.hours >= 1 ? `${q.hours.toFixed(q.hours % 1 ? 1 : 0)} h` : `${Math.round(q.hours * 60)} min`} (temps réel).`, req.tank, now);
+  return { ok: true, msg: `Commande confirmée : ${q.total.toFixed(2)} €.`, order: o };
+}
+
+const refund = (g: Game, x: number) => { g.money += x; g.ledger.spent = Math.max(0, g.ledger.spent - x); };
+export function cancelOrder(g: Game, id: string, now: number): { ok: boolean; msg: string } {
+  const o = g.orders?.find((x) => x.id === id); if (!o) return { ok: false, msg: 'Commande introuvable.' };
+  if (o.status !== 'commandee') return { ok: false, msg: 'Le colis est déjà expédié : annulation impossible.' };
+  refund(g, o.goods + o.shipping); o.status = 'annulee'; o.note = 'Annulée avant expédition : remboursée en totalité.';
+  const m = g.market; if (m && m.day === dayIndex(o.placed)) for (const l of o.lines) m.sold[l.offerId] = Math.max(0, (m.sold[l.offerId] ?? 0) - l.qty);
+  logTo(g, 'info', `Commande ${o.id.slice(-5)} annulée avant expédition : remboursée.`, g.tanks.find((t) => t.id === o.tank), now);
+  return { ok: true, msg: 'Commande annulée et remboursée.' };
+}
+
+/** Fait avancer les commandes jusqu'à `now` (appelée par simulate : fonctionne aussi après une absence). */
+export function processOrders(g: Game, now: number) {
+  if (!g.orders?.length) return;
+  for (const o of g.orders) {
+    if (o.status === 'commandee' && now >= o.shipAt) { o.status = 'expediee'; logTo(g, 'info', `Commande ${o.id.slice(-5)} expédiée.`, g.tanks.find((t) => t.id === o.tank), o.shipAt); }
+    if (o.status !== 'expediee' || now < o.eta) continue;
+    const t = g.tanks.find((x) => x.id === o.tank); const notes: string[] = []; let returned = 0;
+    for (const l of o.lines) {
+      if (l.kind === 'fish') {
+        const r = t && t.filled ? buyFish(g, t, l.defId, l.qty, o.acclimate !== false, true) : { ok: false, msg: t ? `« ${t.name} » n’est pas rempli d’eau` : 'aquarium introuvable' };
+        if (!r.ok) { const v = l.unit * l.qty; refund(g, v); returned += v; notes.push(`${l.qty} × ${l.name} renvoyé(s) au fournisseur et remboursé(s) (${r.msg.replace(/\.$/, '')})`); }
+      } else {
+        const f = FOODS.find((x) => x.id === l.defId); const c = CONSUMABLES.find((x) => x.id === l.defId); const per = f ? f.pkg : c ? c.qty : 0;
+        g.inv[l.defId] = (g.inv[l.defId] ?? 0) + per * l.qty;
+      }
+    }
+    o.status = returned >= o.goods - 1e-9 ? 'retournee' : 'livree'; o.note = notes.join(' ; ') || undefined;
+    logTo(g, returned ? 'warn' : 'good', `Commande ${o.id.slice(-5)} ${returned ? 'livrée avec problème' : 'livrée'}${notes.length ? ` : ${notes.join(' ; ')}` : ''}.`, t, o.eta);
+  }
+  const fin = g.orders.filter((o) => o.status === 'livree' || o.status === 'annulee' || o.status === 'retournee');
+  if (fin.length > 40) { const drop = new Set(fin.slice(0, fin.length - 40).map((o) => o.id)); g.orders = g.orders.filter((o) => !drop.has(o.id)); }
+}
