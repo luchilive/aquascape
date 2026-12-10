@@ -44,6 +44,20 @@ export function loadGLB(id: string, lod: number): Promise<void> {
 export const glbLoader = () => loader;
 export const hasGLB = (id: string) => tpl.has(id + ':0');
 
+
+/** Les maillages d'un même poisson (corps, nageoires…) viennent d'une seule « skin » mais three leur crée un squelette chacun :
+ *  on les fait partager le premier, ce qui évite ≈ 9 mises à jour d'os et 9 textures d'os par poisson. */
+export function shareSkeleton(root: THREE.Object3D) {
+  let first: THREE.Skeleton | null = null;
+  root.traverse((o) => {
+    const m = o as THREE.SkinnedMesh; if (!m.isSkinnedMesh) return;
+    if (!first) { first = m.skeleton; return; }
+    const sk = m.skeleton;
+    if (sk === first || sk.bones.length !== first.bones.length || sk.bones.some((b, i) => b !== first!.bones[i])) return;
+    m.bind(first, m.bindMatrix); sk.dispose();
+  });
+}
+
 export interface GlbFish extends FishInstance { tick(dt: number, o: { state: string; spd: number; dist: number; sick: number }): void; }
 
 export function makeGLBFish(id: string, seed: number): GlbFish | null {
@@ -59,7 +73,7 @@ export function makeGLBFish(id: string, seed: number): GlbFish | null {
     const t = tpl.get(id + ':' + lod); if (!t || lod === cur.lod) return;
     const prev = cur.clip, prevT = cur.clip && cur.mixer ? cur.actions.get(cur.clip)?.time ?? 0 : 0;
     if (cur.root) { holder.remove(cur.root); cur.mixer?.stopAllAction(); }
-    const root = SkeletonUtils.clone(t.scene); holder.add(root);
+    const root = SkeletonUtils.clone(t.scene); shareSkeleton(root); holder.add(root);
     root.traverse((o) => {
       const m = o as THREE.Mesh; if (!m.isMesh) return; m.frustumCulled = false; m.castShadow = lod === 0;
       const src = m.material as THREE.MeshStandardMaterial;

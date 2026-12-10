@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import * as SkeletonUtils from 'three/examples/jsm/utils/SkeletonUtils.js';
-import { glbLoader } from './glbfish';
+import { glbLoader, shareSkeleton } from './glbfish';
 import { patch } from './shading';
 
 /** Plantes et décors GLB (lot 1 de Codex), avec repli procédural tant qu'ils ne sont pas chargés. 1 unité = 1 cm. */
@@ -41,7 +41,7 @@ export function makeGLBPlant(id: string, startH: number, maxH: number, H: number
   const f = (H - startH) / Math.max(1, maxH - startH); const st = f < 0.33 ? 'young' : f < 0.75 ? 'mature' : 'dense';
   const t = tpl.get(`${id}:${st}`); if (!t) return null;
   const hSt = st === 'young' ? startH : st === 'dense' ? maxH : (startH + maxH) / 2;
-  const root = SkeletonUtils.clone(t.scene); finish(root);
+  const root = SkeletonUtils.clone(t.scene); shareSkeleton(root); finish(root);
   const grp = new THREE.Group(); grp.add(root);
   const k = Math.min(1.3, Math.max(0.75, H / hSt)); grp.scale.setScalar(k * (0.94 + ((seed * 7.3) % 1) * 0.12));
   if (t.clip) { const mx = new THREE.AnimationMixer(root); const a = mx.clipAction(t.clip); a.time = (seed * 3.7) % t.clip.duration; a.play(); mixers.push(mx); }
