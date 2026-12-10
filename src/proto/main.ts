@@ -247,7 +247,7 @@ function setMode(i: number) { modeIdx = (i + MODES.length) % MODES.length; post.
 /** Couleur de la rampe haut de gamme allumée du bac (selon l'heure locale), sinon null (lumière classique). */
 function lampTint(t: typeof tank): string | null {
   const d = new Date(); const hr = d.getHours() + d.getMinutes() / 60;
-  for (const it of t.items) { if (it.kind !== 'equip') continue; const def = eqById(it.def); if (def.kind === 'light' && def.smart && it.eq?.on && it.eq.broken !== 'dead' && !(t.outage ?? 0)) return lampColor(hr, def.spectrum === 'marine'); }
+  for (const it of t.items) { if (it.kind !== 'equip') continue; const def = eqById(it.def); if (def.kind === 'light' && def.smart && it.eq?.on && it.eq.broken !== 'dead' && !(t.outage ?? 0)) return lampColor(hr, def.spectrum === 'marine', it.eq.tone ?? 0, it.eq.on_h ?? 8, it.eq.off_h ?? 20); }
   return null;
 }
 function btnState() { for (const b of bar.querySelectorAll('button')) { const bb = b as HTMLButtonElement; const g2 = bb.dataset.g, id = bb.dataset.id; bb.classList.toggle('on', (g2 === 'mode' && id === MODES[modeIdx].id) || (g2 === 'qual' && id === prof.id) || (g2 === 'cam' && id === camMode) || (g2 === 'amb' && ((id === 'clock' && clockDay) || (id === 'auto' && autoDay) || (!autoDay && !clockDay && ((id === 'day' && dayTarget === 1) || (id === 'night' && dayTarget === 0)))))); } }

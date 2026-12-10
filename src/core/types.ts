@@ -57,6 +57,7 @@ export interface EquipState {
   setpoint?: number;            // chauffage/refroidisseur
   power?: number;               // 0..1 réglage
   on_h?: number; off_h?: number;// photopériode (heure réelle)
+  ramp?: number; tone?: number; // rampe haut de gamme : durée d'aube/crépuscule (h) et décalage de teinte (-1 chaud … +1 froid)
   stock?: number;               // consommable embarqué (CO2 g, eau L, nourriture g)
   food?: string; times?: number[]; dose?: number; lastDrop?: number;
   duty?: number;                // rapport cyclique instantané 0..1

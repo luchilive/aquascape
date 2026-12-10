@@ -18,4 +18,15 @@ describe('lampe haut de gamme', () => {
     const l = EQUIPMENT.filter((e) => e.kind === 'light'); expect(l.some((e) => e.smart)).toBe(true); expect(l.some((e) => !e.smart)).toBe(true);
     expect(l.filter((e) => e.smart).every((e) => e.price > Math.max(...l.filter((x) => !x.smart && x.water === e.water).map((x) => x.price)))).toBe(true);
   });
+  it('réglages du joueur : la courbe suit la photopériode choisie et la teinte décale la couleur', () => {
+    expect(lampColor(10, false, 0, 8, 20)).toBe(lampColor(10));
+    expect(lampColor(10, false, 0, 10, 22)).toBe(lampColor(8));          // allumage décalé de 2 h : l'« aube » se déplace d'autant
+    expect(lampColor(22, false, 0, 10, 22)).toBe(lampColor(20));
+    const r = (h: string) => parseInt(h.slice(1, 3), 16), b = (h: string) => parseInt(h.slice(5, 7), 16);
+    expect(r(lampColor(13, false, -1)) - b(lampColor(13, false, -1))).toBeGreaterThan(r(lampColor(13)) - b(lampColor(13)));
+    expect(b(lampColor(13, false, 1)) - r(lampColor(13, false, 1))).toBeGreaterThan(b(lampColor(13)) - r(lampColor(13)));
+  });
+  it('la durée de rampe réglée change le niveau juste avant l’allumage', () => {
+    expect(lampLevel(8, 20, 6.5, 3)).toBeGreaterThan(lampLevel(8, 20, 6.5, 0.5));
+  });
 });

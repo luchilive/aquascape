@@ -50,7 +50,7 @@ export function lamps(t: Tank, hour: number): Lamp[] {
   const out: Lamp[] = [];
   for (const { item, def, st } of derive(t).eq) {
     if (def.kind !== 'light' || !st.on || st.broken === 'dead' || (t.outage ?? 0) > 0) continue;
-    const lvl = lampLevel(st.on_h ?? 8, st.off_h ?? 20, hour, def.smart ? 1.5 : 0.66) * (st.power ?? 1) * (1 - 0.25 * st.wear);
+    const lvl = lampLevel(st.on_h ?? 8, st.off_h ?? 20, hour, def.smart ? st.ramp ?? 1.5 : 0.66) * (st.power ?? 1) * (1 - 0.25 * st.wear);
     out.push({ cx: item.x, half: (def.len ?? 100) / 2, par: def.par ?? 50, level: lvl });
   }
   return out;
@@ -132,7 +132,7 @@ export function stepTank(g: Game, t: Tank, dt: number, env: Env): void {
         filterFlow += q; filters.push({ flow: q, st, def }); heatW += def.watts * 0.8; powerW += def.watts;
       }
     } else if (def.kind === 'light') {
-      const lvl = lampLevel(st.on_h ?? 8, st.off_h ?? 20, env.hour) * (st.power ?? 1);
+      const lvl = lampLevel(st.on_h ?? 8, st.off_h ?? 20, env.hour, def.smart ? st.ramp ?? 1.5 : 0.66) * (st.power ?? 1);
       if (running && lvl > 0.02) { heatW += def.watts * 0.22 * lvl; powerW += def.watts * lvl; }
     } else if (def.kind === 'skimmer') {
       if (running && wh > 20) { skim += (def.skim ?? 1000) * (1 - 0.5 * st.clog) * (1 - 0.2 * st.wear); powerW += def.watts; heatW += def.watts * 0.5; }
