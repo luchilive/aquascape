@@ -36,3 +36,14 @@ export function syncMeds(b: Bio) {
   for (const k in m) { if (m[k] < 0.01) { delete m[k]; continue; } tot += m[k]; if (m[k] > topV) { topV = m[k]; top = k; } }
   b.meds = m; b.med = tot; b.medKind = top;
 }
+
+/** Décroissance de la concentration d'un traitement : 0,006 par heure de bac (paramètre de conception, non sourcé). */
+export const MED_DECAY_PER_H = 0.006;
+/** Concentration minimale pour qu'un traitement agisse sur une maladie (paramètre de conception). */
+export const MED_EFFECT_MIN = 0.08;
+export const MED_CONC_MAX = 1.6;
+export interface MedLine { id: string; fr: string; conc: number; hEffective: number; hGone: number }
+/** Temps restant (en heures de bac) avant que chaque traitement présent cesse d'agir, puis disparaisse : déduit des mêmes constantes que le moteur. */
+export function medTimeline(b: Bio): MedLine[] {
+  const m = medsOf(b); return Object.keys(m).filter((k) => m[k] > 0.01 && MEDS[k]).map((k) => ({ id: k, fr: MEDS[k].fr, conc: m[k], hEffective: Math.max(0, (m[k] - MED_EFFECT_MIN) / MED_DECAY_PER_H), hGone: m[k] / MED_DECAY_PER_H }));
+}

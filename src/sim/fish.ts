@@ -1,7 +1,7 @@
 import type { Clutch, Fish, Game, Tank } from '../core/types';
 import { clamp, gauss, outside, rr, pick } from '../core/util';
 import { speciesById, type SpeciesDef } from '../data/species';
-import { MEDS } from '../data/meds';
+import { MEDS, MED_EFFECT_MIN } from '../data/meds';
 import { derive, floorAt, waterHeight } from './tank';
 import { q10, nh3ppm } from './chem';
 
@@ -152,7 +152,7 @@ export function stepFishLife(g: Game, t: Tank, dtReal: number, hm: number, hb: n
       }
     } else {
       const d = f.disease; const bact = d.id === 'finrot';
-      const cm = C.meds[bact ? 'med_bact' : 'med_ich'] ?? 0; const matched = cm > 0.08;
+      const cm = C.meds[bact ? 'med_bact' : 'med_ich'] ?? 0; const matched = cm > MED_EFFECT_MIN;
       d.sev += (0.05 + 0.05 * f.stress / 100) * hm * (bact ? 0.8 : 1);
       if (matched) d.sev -= 0.35 * cm * (MEDS[bact ? 'med_bact' : 'med_ich'].efficacite) * hm;
       if (f.stress < 22 && d.sev < 0.35) d.sev -= 0.012 * hm;

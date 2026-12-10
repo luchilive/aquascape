@@ -5,6 +5,7 @@ import { speciesById } from '../data/species';
 import { derive } from '../sim/tank';
 import { barHtml } from '../core/gauge';
 import { eqById } from '../data/equipment';
+import { medTimeline, MED_CONC_MAX } from '../data/meds';
 
 type Lvl = 'ok' | 'warn' | 'bad';
 interface Param {
@@ -143,6 +144,9 @@ export function makeDashboard(tank: () => Tank, host: HTMLElement): Dashboard {
       if (st.sav) { rows.push(barHtml(`${d.fr} — chez le SAV`, 0, 'voir Atelier › Appareils & SAV', 'wait')); continue; }
       if (d.cap && st.stock != null && (d.kind === 'co2' || d.kind === 'ato' || d.kind === 'feeder')) rows.push(barHtml(`${d.fr} — réserve`, st.stock / d.cap, `${f(st.stock, d.kind === 'ato' ? 1 : 0)} / ${d.cap} ${d.kind === 'ato' ? 'L' : 'g'}`, st.stock / d.cap < 0.15 ? 'wait' : ''));
       if (d.mtbf < 1e8) rows.push(barHtml(`${d.fr} — usure`, st.wear, `${Math.round(st.wear * 100)} % · ${Math.round(st.hours)} h de service`, st.broken || st.wear > 0.8 ? 'wait' : '')); }
+    for (const m of medTimeline(t.bio)) rows.push(barHtml(`${m.fr} — dans l’eau`, m.conc / MED_CONC_MAX, m.hEffective > 0 ? `agit encore ≈ ${f(m.hEffective, 0)} h de bac · disparu dans ≈ ${f(m.hGone, 0)} h` : `n’agit plus · disparaît dans ≈ ${f(m.hGone, 0)} h`, m.hEffective > 0 ? '' : 'wait'));
+    const sick = t.fish.filter((x) => x.state !== 'dead' && x.disease);
+    if (sick.length) { const avg = sick.reduce((s, x) => s + x.disease!.sev, 0) / sick.length; rows.push(barHtml(`Maladie — ${sick.length} poisson${sick.length > 1 ? 's' : ''} touché${sick.length > 1 ? 's' : ''}`, avg, `gravité moyenne ${Math.round(avg * 100)} %`, 'wait')); }
     for (const c of t.clutches ?? []) { const t0 = c.t0 ?? Math.max(c.t, 1); rows.push(barHtml(`Ponte de ${speciesById(c.sp).fr} (${c.n} œufs)`, 1 - c.t / t0, `éclosion dans ${c.t < 1 ? '< 1' : Math.round(c.t)} h`)); }
     return rows.length ? `<div class="card" style="margin-top:12px"><h3>Minuteries du bac</h3>${rows.join('')}</div>` : '';
   }

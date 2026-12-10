@@ -1,7 +1,7 @@
 import { ACCEL, type Game, type Tank } from '../core/types';
 import { clamp, rr } from '../core/util';
 import { foodById } from '../data/equipment';
-import { MEDS, medsOf, syncMeds } from '../data/meds';
+import { MEDS, MED_DECAY_PER_H, medsOf, syncMeds } from '../data/meds';
 import { plantById, hardById, substrateById } from '../data/materials';
 import { speciesById } from '../data/species';
 import { calcPH, caco3Exchange, co2eq, gh as ghOf, nh3ppm, no3ppm, no2ppm, o2sat, phFactor, q10, tempFactor, TAP } from './chem';
@@ -330,7 +330,7 @@ export function stepTank(g: Game, t: Tank, dt: number, env: Env): void {
   w.o2 -= b.algaeW * 0.02 * hp * (lightOn ? 0 : 1); // respiration nocturne des algues en suspension
 
   // ───────── Médicaments, pathogènes
-  { const m = (b.meds = medsOf(b)); for (const k in m) m[k] = Math.max(0, m[k] - 0.006 * hb); syncMeds(b); }
+  { const m = (b.meds = medsOf(b)); for (const k in m) m[k] = Math.max(0, m[k] - MED_DECAY_PER_H * hb); syncMeds(b); }
   b.pathogens = Math.max(0, b.pathogens - (0.012 + uvK * 0.6) * hm);
   const nonFree = !t.fish.some((f) => f.state !== 'dead');
   if (nonFree) b.pathogens = Math.max(0, b.pathogens - 0.05 * hm);
