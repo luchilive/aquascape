@@ -103,7 +103,17 @@ export function simulate(g: Game, seconds: number, fromMs: number, online: boole
 }
 
 // ───────── Sauvegarde
+let erased = false;
+/** Efface à 100 % la partie courante (sauvegarde, copies de secours, copie d'avant import, copie corrompue, métadonnées) et coupe toute écriture ultérieure :
+ *  sinon l'enregistrement automatique à la fermeture de la page recréerait la partie qu'on vient d'effacer. */
+export function eraseSave(): number {
+  erased = true; let n = 0;
+  const keys: string[] = []; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k) keys.push(k); }
+  for (const k of keys) if (k === saveKey || k.startsWith(saveKey + '.')) { localStorage.removeItem(k); n++; }
+  return n;
+}
 export function save(g: Game): boolean {
+  if (erased) return false;
   try { g.lastSeen = Date.now(); return writeSave(saveKey, JSON.stringify(g)) === 'ok'; } catch { return false; }
 }
 export function load(): Game | null {
