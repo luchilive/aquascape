@@ -20,10 +20,12 @@ export const SUPPLIER = 'fishland';
 /** Fournisseurs fictifs. Même catalogue de données, mais assortiment, prix, frais, délais et jour d'arrivage propres.
  *  ⚠ Tous ces chiffres sont des PARAMÈTRES DE CONCEPTION (pas des observations de marché) : leur but est de créer un vrai choix
  *  (le spécialiste est moins cher et mieux approvisionné sur son métier, mais plus lent et plus cher au port), à équilibrer. */
-export interface Supplier { id: string; name: string; kinds: OrderLine['kind'][]; eqKinds?: string[]; consGroups?: string[]; price: Partial<Record<OrderLine['kind'], number>>; fee: number; freeOver: number; extraH: number; arrivalDow: number; arrivalKinds: OrderLine['kind'][]; prefix: string }
+export interface Supplier { id: string; name: string; kinds: OrderLine['kind'][]; waters?: ('fresh' | 'salt')[]; eqKinds?: string[]; consGroups?: string[]; price: Partial<Record<OrderLine['kind'], number>>; fee: number; freeOver: number; extraH: number; arrivalDow: number; arrivalKinds: OrderLine['kind'][]; prefix: string }
 export const SUPPLIERS: Supplier[] = [
   { id: 'fishland', name: 'FishLand', kinds: ['fish', 'food', 'consumable', 'equip', 'part', 'plant', 'hard'], price: {}, fee: 4.9, freeOver: 60, extraH: 0, arrivalDow: 4, arrivalKinds: ['fish'], prefix: '' },
   { id: 'plantfish', name: 'PlantFish', kinds: ['plant', 'hard', 'equip', 'consumable'], eqKinds: ['light', 'co2'], consGroups: ['engrais'], price: { plant: 0.9, hard: 0.95, equip: 1, consumable: 0.95 }, fee: 6.9, freeOver: 45, extraH: 1, arrivalDow: 2, arrivalKinds: ['plant'], prefix: 'pf:' },
+  // ReefLand : spécialiste de l'eau de mer (poissons, sel, tests, écumeur, éclairage récif…). Pas de coraux : ils n'existent pas encore dans le jeu.
+  { id: 'reefland', name: 'ReefLand', kinds: ['fish', 'food', 'consumable', 'equip'], waters: ['salt'], eqKinds: ['skimmer', 'light', 'chiller', 'pump', 'probe', 'ato', 'ro', 'uv'], price: { fish: 0.92, consumable: 0.95, food: 1.05, equip: 1.03 }, fee: 7.9, freeOver: 90, extraH: 2, arrivalDow: 5, arrivalKinds: ['fish'], prefix: 'rl:' },
 ];
 export const supplierById = (id: string) => SUPPLIERS.find((s) => s.id === id) ?? SUPPLIERS[0];
 
@@ -43,6 +45,7 @@ export function catalogue(g: Game, now: number, supplierId: string = SUPPLIER): 
   const FISH: Cfg = { rupt: 7, min: 3, span: 10 }, SMALL: Cfg = { rupt: 3, min: 12, span: 20 }, PLANT: Cfg = { rupt: 5, min: 6, span: 10 }, GEAR: Cfg = { rupt: 8, min: 2, span: 6 }, HARD: Cfg = { rupt: 8, min: 2, span: 5 }, SMALLPARTS: Cfg = { rupt: 6, min: 3, span: 6 };
   const push = (rawId: string, kind: Offer['kind'], defId: string, name: string, base0: number, unit: string, lvl: number, water: Offer['water'], cfg0: Cfg, size?: number) => {
     if (!sup.kinds.includes(kind)) return;
+    if (sup.waters && water && !sup.waters.includes(water)) return;   // spécialiste d'un type d'eau : ni poissons ni produits de l'autre
     const id = sup.prefix + rawId; const base = r2(base0 * (sup.price[kind] ?? 1));
     const arrival = arrivalDay && sup.arrivalKinds.includes(kind);
     const cfg: Cfg = arrival ? { rupt: 0, min: Math.ceil(cfg0.min * 1.5), span: Math.ceil(cfg0.span * 1.5) } : cfg0;   // jour d'arrivage : pas de rupture, stock élargi

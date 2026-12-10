@@ -130,6 +130,28 @@ describe('deuxième fournisseur : PlantFish', () => {
     const arr = catalogue(g, t, 'plantfish').filter((o) => o.kind === 'plant'); expect(arr.every((o) => o.arrival && o.stock > 0)).toBe(true);
     const normal = catalogue(g, t + 86_400_000, 'plantfish').filter((o) => o.kind === 'plant'); expect(normal.every((o) => !o.arrival)).toBe(true);
     const avg = (l: typeof arr) => l.reduce((s, o) => s + o.stock, 0) / l.length; expect(avg(arr)).toBeGreaterThan(avg(normal));
-    expect(SUPPLIERS.length).toBe(2);
+    expect(SUPPLIERS.map((s) => s.id)).toEqual(["fishland", "plantfish", "reefland"]);
+  });
+});
+
+describe('troisième fournisseur : ReefLand', () => {
+  it('spécialiste eau de mer : aucun produit d’eau douce ; ni plantes ni décor ; pas de coraux (inexistants)', () => {
+    const { g } = setup(); const c = catalogue(g, T0, 'reefland');
+    expect(c.length).toBeGreaterThan(10); expect(c.every((o) => o.supplier === 'reefland' && o.id.startsWith('rl:'))).toBe(true);
+    expect(c.every((o) => o.water !== 'fresh')).toBe(true);
+    const kinds = new Set(c.map((o) => o.kind)); expect(kinds.has('plant')).toBe(false); expect(kinds.has('hard')).toBe(false); expect(kinds.has('fish')).toBe(true);
+    expect(c.filter((o) => o.kind === 'fish').every((o) => o.water === 'salt')).toBe(true);
+    expect(c.filter((o) => o.kind === 'equip').every((o) => /skimmer|led_|chiller|pump|wave|probe|ato|ro|uv/.test(o.defId))).toBe(true);
+    expect(c.some((o) => /coral|corail/i.test(o.defId + o.name))).toBe(false);
+  });
+  it('poissons marins moins chers que chez FishLand, port plus élevé, délai plus long ; les catalogues restent séparés', () => {
+    const { g } = setup(); const fl = catalogue(g, T0).find((o) => o.id === 'fish:clown')!, rl = catalogue(g, T0, 'reefland').find((o) => o.id === 'rl:fish:clown')!;
+    expect(rl.base).toBeLessThan(fl.base); expect(supplierById('reefland').fee).toBeGreaterThan(supplierById('fishland').fee); expect(supplierById('reefland').extraH).toBeGreaterThan(0);
+    expect(catalogue(g, T0).every((o) => !o.id.startsWith('rl:'))).toBe(true); expect(catalogue(g, T0, 'plantfish').every((o) => !o.id.startsWith('rl:'))).toBe(true);
+  });
+  it('un article ReefLand se commande chez ReefLand et reste introuvable chez FishLand', () => {
+    const { g } = setup(); const o = catalogue(g, T0, 'reefland').find((x) => x.kind === 'consumable' && x.stock >= 1)!;
+    expect(quote(g, T0, { lines: [{ offerId: o.id, qty: 1 }], supplier: 'reefland' }).ok).toBe(true);
+    expect(quote(g, T0, { lines: [{ offerId: o.id, qty: 1 }] }).ok).toBe(false);
   });
 });

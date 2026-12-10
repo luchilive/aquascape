@@ -143,3 +143,12 @@ Livraison Codex vérifiée (SHA256SUMS : 0 écart) : discus, piranha, oscar, clo
 - Le repère de 21 jours de quarantaine est un **paramètre de conception sans source** ; à valider ou ajuster par Lucas.
 - Vérifié : tests moteur (autonomie, heures de quarantaine) ; navigateur (démo) : barres Jeunes et Quarantaine avec valeurs cohérentes sur des poissons modifiés pour l'occasion, barre d'autonomie = 33,3 j identique au constat.
 - Non vérifié : gestation sur une vraie femelle gravide (barre non observée) ; panneau vacances avec osmolateur ; aucun parcours « acheter un bac de quarantaine » de bout en bout.
+
+## Troisième fournisseur ReefLand (2026-12-10)
+- **ReefLand** s'ouvre (SITES : « ouvert ») dans le même catalogue central (`SUPPLIERS`, préfixe `rl:`), sans seconde économie ni second inventaire. Spécialiste de l'eau de mer : poissons marins (clown, demoiselle, gramma, pseudochromis, chirurgiens, crevette nettoyeuse), nourriture, consommables (sel, calcium, réactifs…), matériel marin (écumeur, rampes LED marines, groupe froid, pompes, sondes, osmolateur, osmoseur, UV). Ni plantes, ni décor, ni pièces de rechange.
+- Paramètres de conception (non observés) : poissons −8 %, consommables −5 %, nourriture +5 %, matériel +3 % ; port 7,90 € (offert dès 90 €) ; +2 h de délai ; arrivage le samedi (poissons : pas de rupture, stock élargi).
+- Nouveau champ `Supplier.waters` : un spécialiste d'un type d'eau n'expose rien de l'autre ; si l'aquarium actif est en eau douce, le site l'explique au lieu d'afficher un catalogue vide.
+- **Aucun corail** : ils n'existent ni dans le moteur ni en 3D ; le site ne les promet pas (la note le dit).
+- Vérifié : 3 tests ajoutés (assortiment, prix/port/délai, séparation des catalogues) ; navigateur (bac converti temporairement en eau de mer, sauvegarde restaurée) : 7 poissons, 20 consommables, 13 matériels, commande de sel passée (2,09 € + 7,90 € de port, 3 h, budget −10 €).
+- Non vérifié : livraison et déballage d'une commande ReefLand de bout en bout ; achat de poissons marins dans un bac marin rempli ; jour d'arrivage du samedi en navigateur.
+- **Manque** : coraux (dépend du moteur et des modèles), occasion (LeBonFish), réputation.
