@@ -110,9 +110,10 @@ function updateFish(dt: number, t: number) {
 // ── Caméra ──
 const camera = new THREE.PerspectiveCamera(30, 1, 5, 4000);
 const controls = new OrbitControls(camera, canvas); controls.enableDamping = true; controls.dampingFactor = 0.06; controls.target.set(0, H * 0.46, 0); controls.maxPolarAngle = Math.PI * 0.62; controls.minDistance = 8; controls.maxDistance = 600; controls.enabled = false;
-let camMode: 'fixe' | 'libre' | 'suivi' | 'immersif' | 'cine' | 'bureau' | 'plein' = (qp.get('cam') as typeof camMode) || (S0.cam as typeof camMode) || 'fixe'; let followId = -1;
+let camMode: 'fixe' | 'libre' | 'suivi' | 'immersif' | 'cine' | 'bureau' | 'plein' = (qp.get('cam') as typeof camMode) || (S0.cam as typeof camMode) || 'fixe'; let followId = -1; if (!['fixe', 'libre', 'plein', 'bureau'].includes(camMode)) camMode = 'fixe';   // anciens réglages (suivi, immersion, cinéma) : ramenés à la vue classique
 function fitDist(mh = 1.3, ml = 1.08) { const vf = camera.fov * Math.PI / 180; const hf = 2 * Math.atan(Math.tan(vf / 2) * camera.aspect); return Math.max((H * mh) / 2 / Math.tan(vf / 2), (L * ml) / 2 / Math.tan(hf / 2)) ; }
-function setCam(m: typeof camMode) { camMode = m; controls.enabled = m === 'libre'; if (m === 'libre') { controls.update(); } btnState(); if (!wall) persist(); }
+function updateGlass() { scene.traverse((o) => { if (o.userData.glass) o.visible = !(wall || camMode === 'plein'); }); }
+function setCam(m: typeof camMode) { camMode = m; updateGlass(); controls.enabled = m === 'libre'; if (m === 'libre') { controls.update(); } btnState(); if (!wall) persist(); }
 const fixedPos = () => new THREE.Vector3(0, H * 0.55, Dp / 2 + fitDist());
 camera.position.copy(fixedPos()); camera.lookAt(0, H * 0.46, 0);
 function updateCamera(dt: number, t: number) {
@@ -209,7 +210,7 @@ if (!quietStart && !homeSeen) setTimeout(() => screens.home(true), 900);
 if (qp.has('settings')) setTimeout(() => screens.settings(true), 500);
 group('Rendu', MODES.map((m, i) => [m.id, `${i + 1} · ${m.label}`]), (id) => setMode(MODES.findIndex((m) => m.id === id)), 'mode');
 group('Ambiance', [['day', 'Jour'], ['night', 'Nuit'], ['auto', 'Cycle'], ['clock', 'Heure réelle']], (id) => setAmb(id as Settings['amb']), 'amb');
-group('Caméra', [['fixe', 'Fixe'], ['libre', 'Libre'], ['suivi', 'Suivi'], ['immersif', 'Immersion'], ['cine', 'Ciné'], ['bureau', 'Bureau'], ['plein', 'Plein cadre']], (id) => setCam(id as typeof camMode), 'cam');
+group('Caméra', [['fixe', 'Classique'], ['plein', 'Fond d’écran'], ['libre', 'Libre']], (id) => setCam(id as typeof camMode), 'cam');
 group('Qualité', PROFILES.map((q) => [q.id, q.label]), (id) => applyProfile(id), 'qual');
 group('Affichage', [['wall', 'Fond d’écran'], ['desk', 'Bureau'], ['fs', 'Plein écran'], ['hide', 'Masquer']], (id) => { if (id === 'desk') { if (wall) setCam(camMode === 'bureau' ? 'cine' : 'bureau'); else toggleWall(true, true); } else if (id === 'wall') toggleWall(); else if (id === 'fs') toggleFS(); else toggleUI(); }, 'disp');
 // ── Dock de navigation (direction E) : les écrans ; les contrôles de vue sont derrière « Vue » ──
@@ -254,7 +255,7 @@ function toggleWall(on?: boolean, desk = false) {
   if (wall) { dash.toggle(false); setCam(desk ? 'bureau' : 'plein'); $('ui').classList.add('hide'); document.body.style.cursor = 'none'; if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => undefined); }
   else { $('ui').classList.remove('hide'); document.body.style.cursor = ''; clearTimeout(idleT); setCam('fixe'); if (document.fullscreenElement) document.exitFullscreen(); }
   // Fond d'écran : plus d'effet verre (vitres, silicone, cadre, rampe) et raccourcis de sortie en tout petit, en bas.
-  scene.traverse((o) => { if (o.userData.glass) o.visible = !wall; });
+  updateGlass();
   let keys = document.getElementById('wallkeys');
   if (wall && !keys) { keys = document.createElement('div'); keys.id = 'wallkeys'; keys.textContent = 'Échap ou W : quitter · H : interface · C : caméra · D : jour/nuit · F : plein écran'; keys.style.cssText = 'position:fixed;left:0;right:0;bottom:6px;text-align:center;font:10px system-ui,sans-serif;letter-spacing:.04em;color:#fff;opacity:.35;pointer-events:none;text-shadow:0 0 3px #000;z-index:5'; document.body.append(keys); }
   if (keys) keys.style.display = wall ? 'block' : 'none';
@@ -264,7 +265,7 @@ addEventListener('mousemove', wallIdle);
 if (qp.has('wall')) setTimeout(() => toggleWall(true), 400);
 if (qp.has('bureau') || viewer) setTimeout(() => toggleWall(true, true), 400);   // mode bureau : vue frontale, interface cachée, lumière à l'heure réelle
 function toggleUI() { $('ui').classList.toggle('hide'); $('clock').style.display = $('ui').classList.contains('hide') ? 'block' : 'none'; }
-addEventListener('keydown', (e) => { if ((e.target as HTMLElement).tagName === 'INPUT') return; const k = e.key.toLowerCase(); if (k === 'b') { dockGo('dash'); return; } if (k === 's') { dockGo('shop'); return; } if (k === 'm') { dockGo('mis'); return; } if (k === 'e') { dockGo('enc'); return; } if (k === 'r') { dockGo('set'); return; } if (k === 'i') { dockGo('inv'); return; } if (k === 'v') { dockGo('view'); return; } if (k >= '1' && k <= '4') setMode(+k - 1); else if (k === 'd') { autoDay = false; dayTarget = dayTarget > 0.5 ? 0 : 1; btnState(); } else if (k === 'c') { const o = ['fixe', 'libre', 'suivi', 'immersif', 'cine', 'bureau', 'plein'] as const; setCam(o[(o.indexOf(camMode) + 1) % o.length]); } else if (k === 'f') toggleFS(); else if (k === 'h') toggleUI(); else if (k === 'w') toggleWall(); else if (k === 'escape' && wall) toggleWall(false); else if (k === 'q') { applyProfile(PROFILES[(PROFILES.indexOf(prof) + 1) % PROFILES.length].id); } else if (k === 'a') { autoDay = !autoDay; btnState(); } });
+addEventListener('keydown', (e) => { if ((e.target as HTMLElement).tagName === 'INPUT') return; const k = e.key.toLowerCase(); if (k === 'b') { dockGo('dash'); return; } if (k === 's') { dockGo('shop'); return; } if (k === 'm') { dockGo('mis'); return; } if (k === 'e') { dockGo('enc'); return; } if (k === 'r') { dockGo('set'); return; } if (k === 'i') { dockGo('inv'); return; } if (k === 'v') { dockGo('view'); return; } if (k >= '1' && k <= '4') setMode(+k - 1); else if (k === 'd') { autoDay = false; dayTarget = dayTarget > 0.5 ? 0 : 1; btnState(); } else if (k === 'c') { const o: (typeof camMode)[] = ['fixe', 'plein', 'libre']; setCam(o[(o.indexOf(camMode) + 1) % o.length]); } else if (k === 'f') toggleFS(); else if (k === 'h') toggleUI(); else if (k === 'w') toggleWall(); else if (k === 'escape' && wall) toggleWall(false); else if (k === 'q') { applyProfile(PROFILES[(PROFILES.indexOf(prof) + 1) % PROFILES.length].id); } else if (k === 'a') { autoDay = !autoDay; btnState(); } });
 // clic poisson → fiche
 const ray = new THREE.Raycaster(); const ptr = new THREE.Vector2();
 canvas.addEventListener('click', (ev) => {

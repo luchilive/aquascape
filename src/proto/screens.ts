@@ -37,7 +37,7 @@ export function makeScreens(o: {
     setEl.innerHTML = `<div class="head"><div><h2>Réglages</h2><div class="sub">Enregistrés sur cet appareil · appliqués immédiatement</div></div><button class="x" data-a="close">Fermer · R</button></div>
       ${grp('Rendu', 'mode', o.modes)}${grp('Qualité graphique', 'prof', o.profiles)}
       ${grp('Lumière', 'amb', [{ id: 'day', label: 'Jour', sub: 'lumière fixe' }, { id: 'night', label: 'Nuit', sub: 'ambiance nocturne' }, { id: 'auto', label: 'Cycle rapide', sub: 'une journée par minute (démo)' }, { id: 'clock', label: 'Heure réelle', sub: 'suit l’heure de ton PC' }])}
-      ${grp('Caméra', 'cam', [{ id: 'fixe', label: 'Fixe' }, { id: 'libre', label: 'Libre' }, { id: 'suivi', label: 'Suivi', sub: 'un poisson' }, { id: 'immersif', label: 'Immersion' }, { id: 'cine', label: 'Cinéma', sub: 'mouvements lents' }, { id: 'bureau', label: 'Bureau', sub: 'vue frontale serrée' }, { id: 'plein', label: 'Plein cadre', sub: 'l’écran est le bac' }])}
+      ${grp('Caméra', 'cam', [{ id: 'fixe', label: 'Classique', sub: 'tout l’aquarium, avec le verre' }, { id: 'plein', label: 'Fond d’écran', sub: 'plein cadre, sans verre' }, { id: 'libre', label: 'Libre', sub: 'orbite à la souris' }])}
       ${grp('Fond d’écran : délai avant de masquer l’interface', 'idle', [{ id: '2', label: '2 s' }, { id: '4', label: '4 s' }, { id: '8', label: '8 s' }, { id: '15', label: '15 s' }])}
       ${grp('Affichage', 'clock', [{ id: 'false', label: 'Horloge au fond d’écran seulement' }, { id: 'true', label: 'Horloge toujours visible' }])}
       ${grp('Panneaux d’information (image/s, mémoire, aide)', 'info', [{ id: 'true', label: 'Afficher' }, { id: 'false', label: 'Masquer' }])}
