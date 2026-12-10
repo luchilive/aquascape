@@ -334,7 +334,7 @@ export function serviceEquip(g: Game, t: Tank, uidv: string): Res {
   if (!canAfford(g, cost)) return no(`Il manque ${eur(cost - g.money)}.`);
   spend(g, cost); it.eq.wear = Math.max(0, it.eq.wear - 0.6); it.eq.hours *= 0.7;
   if (d.kind === 'filter' || d.kind === 'skimmer') { const k = it.eq.clog; it.eq.clog = Math.min(it.eq.clog, 0.04); if (d.kind === 'filter' && k > 0.1) { t.bio.aob *= 0.92; t.bio.nob *= 0.92; } }
-  markDirty(t); awardXP(g, 2);
+  markDirty(t); awardXP(g, 2); g.learned.service = (g.learned.service ?? 0) + 1;
   return ok(`${d.fr} entretenu (${eur(cost)}).`);
 }
 
@@ -449,6 +449,7 @@ export function siphon(g: Game, t: Tank): Res {
 export function cleanGlass(g: Game, t: Tank): Res {
   const a = t.bio.algaeG; const left = Math.min(a, 0.03); t.bio.algaeG = left;
   const D = derive(t); t.bio.detW += (a - left) * ALGAE_N_PER_M2 * (D.wallArea + D.area) / 0.07; // N retiré du film → détritus (7 % N)
+  if (a > 0.05) g.learned.glass = (g.learned.glass ?? 0) + 1;
   awardXP(g, 1);
   return ok(a > 0.05 ? 'Vitres nettoyées — les algues détachées retombent en suspension.' : 'Vitres déjà propres.');
 }
@@ -610,7 +611,7 @@ export function feedParticles(g: Game, t: Tank, foodId: string, x: number, n: nu
     t.food.push({ id: Math.floor(Math.random() * 1e9), kind: foodId, x: x + rr(-4, 4), y: wh - 0.4, z: Math.random(), vy: -rr(fd.sink * 0.8, fd.sink * 1.2) , mass: fd.mass, age: 0, landed: false });
     g.inv[foodId] -= fd.mass / 1000;
   }
-  if (cap > 0) logAct(g, `Nourrissage : ${fd.fr.toLowerCase()}.`, t);
+  if (cap > 0) { g.learned.feed = (g.learned.feed ?? 0) + 1; logAct(g, `Nourrissage : ${fd.fr.toLowerCase()}.`, t); }
   return cap;
 }
 export { feedAbstract };
@@ -627,7 +628,7 @@ export const fillTank = acted(fillTank0, (r) => r.msg || 'Aquarium rempli.');
 export const drainTank = acted(drainTank0);
 export const waterChange = acted(waterChange0);
 export const topUp = acted(topUp0);
-export const trimPlants = acted(trimPlants0);
+export const trimPlants: Act<[]> = (g, t) => { const r = acted(trimPlants0)(g, t); if (r.ok) g.learned.trim = (g.learned.trim ?? 0) + 1; return r; };
 export const dose = acted(dose0);
 export const buyFish = acted(buyFish0);
 export const sellFish = acted(sellFish0);

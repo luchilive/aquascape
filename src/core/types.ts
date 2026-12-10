@@ -140,6 +140,9 @@ export interface DepotItem { kind: 'equip' | 'plant' | 'hard' | 'part'; defId: s
 export interface Order { id: string; supplier: string; tank?: string; acclimate?: boolean; lines: OrderLine[]; goods: number; shipping: number; express: boolean; placed: number; shipAt: number; eta: number; status: 'commandee' | 'expediee' | 'livree' | 'annulee' | 'retournee'; note?: string }
 /** Dossier SAV : retour d'un appareil en panne au fournisseur (gratuit sous garantie), avec délai réel. */
 export interface Ticket { id: string; tank: string; uid: string; defId: string; name: string; warranty: boolean; cost: number; placed: number; eta: number; status: 'en_cours' | 'termine' | 'annule'; note?: string }
+/** Missions périodiques : un jeu de repères par période (jour, semaine, mois). `base` = compteurs au début de la période ; `done` = missions déjà récompensées. */
+export interface QuetePeriode { key: string; base: Record<string, number>; done: string[] }
+export interface Quetes { d?: QuetePeriode; w?: QuetePeriode; m?: QuetePeriode; lancement?: boolean }
 export interface LogEntry { t: number; lvl: 'info' | 'warn' | 'bad' | 'good'; msg: string; tank?: string; act?: string; n?: number }
 
 export interface Game {
@@ -148,7 +151,7 @@ export interface Game {
   rev?: number;
   created: number; lastSeen: number;
   /** Commandes du catalogue commun (voir sim/commerce.ts) et ventes du jour par offre (stocks). */
-  orders?: Order[]; depot?: DepotItem[]; tickets?: Ticket[]; market?: { day: number; sold: Record<string, number> };
+  orders?: Order[]; depot?: DepotItem[]; tickets?: Ticket[]; quetes?: Quetes; market?: { day: number; sold: Record<string, number> };
   money: number; xp: number;
   tanks: Tank[]; active: string;
   /** Partie commencée sans aquarium (n'a jamais acheté de bac). Seule une telle partie peut être sauvegardée sans bac. */
