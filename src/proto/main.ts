@@ -40,7 +40,7 @@ const rocks = tank.items.filter((i) => i.kind === 'rock' || i.kind === 'wood');
 const sub = buildSubstrate(tank, L, Dp, rocks); world.root.add(sub);
 const scapeObjs: THREE.Object3D[] = [sub];
 const place = (m: THREE.Object3D, it: { x: number; y: number; z: number; rot: number; flip: boolean }, yBase: number) => {
-  m.position.set(it.x - L / 2, yBase, -Dp / 2 + it.z * Dp); m.rotation.y = it.rot; if (it.flip) m.scale.x = -1; world.root.add(m); scapeObjs.push(m);
+  m.position.set(it.x - L / 2, yBase, -Dp / 2 + it.z * Dp); m.rotation.y = it.rot; if (it.flip) m.scale.x = -1; m.visible = !qp.has('studio'); world.root.add(m); scapeObjs.push(m);
 };
 const floorY = (x: number, z: number) => { let best = 0; const p = sub.geometry.attributes.position; const NX = 220, NZ = 100; const ix = clamp(Math.round((x / L + 0.5) * NX), 0, NX), iz = clamp(Math.round((z / Dp + 0.5) * NZ), 0, NZ); best = p.getY(iz * (NX + 1) + ix); return best; };
 const useGLB = qp.get('glb') !== '0' && (S0 as { models?: string }).models !== 'proc';

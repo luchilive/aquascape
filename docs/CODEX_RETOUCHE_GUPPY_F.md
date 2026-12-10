@@ -8,8 +8,10 @@ Retour de Lucas après intégration du lot 1 : **la forme du guppy femelle est t
 - 2 536 triangles ; le corps de 5 cm doit rester exact.
 
 ## Observation dans le prototype (Claude, vue studio `?studio=guppy&sex=f&dist=90`)
-- De profil, la hauteur du corps vaut environ 0,3 de sa longueur (mesure sur capture, approximative) : le profil est correct, mais le ventre reste en fuseau régulier, sans renflement d'abdomen de femelle.
-- La vue de face n'a pas pu être jugée : le décor du bac masquait le poisson. Le défaut perçu vient donc surtout de l'épaisseur latérale (1,14 cm pour une hauteur de 2,23 cm) et de l'absence de ventre arrondi.
+Captures dans `docs/retouche-guppy-f/` (`guppyf_profil`, `guppyf_3q`, `guppyf_face`, et `guppym_profil` pour comparaison), rendu du jeu sans décor.
+- **Profil** : le corps est un tube allongé de hauteur presque constante, ventre et dos presque parallèles du pectoral au pédoncule ; hauteur ≈ 0,3 de la longueur du corps (mesure sur capture). Pas de renflement d'abdomen derrière les pectorales, pédoncule caudal long et mince, museau en pointe. C'est ce qui donne l'effet « plat ».
+- **Trois quarts** : volume correct sur la tête, mais la partie arrière du corps s'effile tout de suite et le poisson ressemble à un fuseau.
+- **Face** : section en ovale vertical, bien plus haute que large (largeur ≈ 0,55 de la hauteur). L'épaisseur latérale ne paraît donc pas être le défaut principal ; il faut surtout gonfler la hauteur du ventre et raccourcir le pédoncule.
 
 ## Ce qui est demandé
 1. **Volume du corps** : arrondir la section du flanc et surtout du ventre (femelle adulte, abdomen plein, silhouette de profil en goutte). Le dos reste peu bombé, le maximum de hauteur se place vers le tiers avant de l'abdomen puis le corps s'effile vers le pédoncule.
