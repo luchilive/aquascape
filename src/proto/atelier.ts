@@ -2,7 +2,7 @@
 // Sol, matériel, eau, consommables. Rien n'est bloqué par l'interface : un refus vient du moteur (budget, bac plein d'eau, etc.) et son message est affiché tel quel.
 import { gaugeHtml, barHtml } from '../core/gauge';
 import type { Game, Tank } from '../core/types';
-import { addEquipment, repairEquip, serviceEquip, drainTank, fillTank, installSubstrate, topUp, toggleEquip, testWater, waterChange, buyStock, removeItem, PARAMS } from '../sim/game';
+import { addEquipment, repairEquip, serviceEquip, drainTank, fillTank, installSubstrate, topUp, prepareSaltwater, saltReady, toggleEquip, testWater, waterChange, buyStock, removeItem, PARAMS } from '../sim/game';
 import { infoHtml, INFO_CSS } from './info';
 import { CONSUMABLES, EQUIPMENT, FOODS, eqById } from '../data/equipment';
 import { SUBSTRATES, substrateById } from '../data/materials';
@@ -21,7 +21,7 @@ export interface Atelier { toggle(show?: boolean): void; close(): void; readonly
 export function makeAtelier(getG: () => Game, getTank: () => Tank, host: HTMLElement, onOpen: () => void, onChange: () => void, onRebuild: () => void): Atelier {
   const el = document.createElement('div'); el.className = 'pe'; host.append(el); const infoOpen = new Set<string>();
   if (!document.getElementById('info-css')) { const s = document.createElement('style'); s.id = 'info-css'; s.textContent = INFO_CSS; document.head.append(s); }
-  let tab: Tab = getG().settings.assist ? 'guide' : 'sol'; let msg = ''; let good = true; let depth = 5; let slope = 0.5; let cond = true; let temp = 25; let wcPct = 25;
+  let tab: Tab = getG().settings.assist ? 'guide' : 'sol'; let msg = ''; let good = true; let depth = 5; let slope = 0.5; let cond = true; let temp = 25; let wcPct = 25; let saltWant = 0; let saltSal = 35; let saltTimer = 0;
   const say = (r: { ok: boolean; msg: string }) => { msg = r.msg; good = r.ok; onChange(); render(); };
 
   function render() {
@@ -65,6 +65,7 @@ export function makeAtelier(getG: () => Game, getTank: () => Tank, host: HTMLEle
     } else if (tab === 'eau') {
       const tests = Object.entries(PARAMS).filter(([, p]) => !p.water || p.water === t.waterType);
       body = `<div class="sub">${t.filled ? `Bac rempli : ${w.L.toFixed(0)} L, ${w.temp.toFixed(1)} °C.` : 'Bac vide.'}</div>
+      ${t.waterType === 'salt' ? saltCard(g, w.L) : ''}
       <div class="buy" style="flex-wrap:wrap;gap:14px"><label><input type="checkbox" id="cd"${cond ? ' checked' : ''}> Conditionneur (stock : ${Math.floor(g.inv.conditioner ?? 0)})</label>
         <label>Température : <input type="number" id="tp" min="5" max="35" step="0.5" value="${temp}" style="width:70px"> °C</label>
         <button class="btn" id="fill">Remplir</button><button class="btn" id="drain">Vider</button></div>
@@ -106,7 +107,27 @@ export function makeAtelier(getG: () => Game, getTank: () => Tank, host: HTMLEle
     const wc = q<HTMLSelectElement>('#wc'); if (wc) wc.onchange = () => { wcPct = +wc.value; };
     const bt = (id: string, f: () => { ok: boolean; msg: string }) => { const b = q(id); if (b) b.onclick = () => say(f()); };
     bt('#fill', () => fillTank(g, t, { conditioner: cond, temp, roPct: 0 })); bt('#drain', () => drainTank(g, t));
+    const slq = q<HTMLInputElement>('#slq'), sls = q<HTMLInputElement>('#sls');
+    const slUpd = () => { const kg = saltWant * saltSal * 0.00095; (q('#slqv') as HTMLElement).textContent = saltWant + ' L'; (q('#slsv') as HTMLElement).textContent = saltSal + ' ‰'; (q('#slk') as HTMLElement).textContent = `Il faut ≈ ${kg.toFixed(1)} kg de sel${kg > (g.inv.salt ?? 0) ? ' — il en manque (Internet › Produits)' : ''}.`; };
+    if (slq) slq.oninput = () => { saltWant = +slq.value; slUpd(); };
+    if (sls) sls.oninput = () => { saltSal = +sls.value; slUpd(); };
+    bt('#saltprep', () => prepareSaltwater(g, saltWant, saltSal));
+    clearTimeout(saltTimer);
+    if (tab === 'eau' && t.waterType === 'salt' && g.stock.saltL > 0 && !saltReady(g)) saltTimer = window.setTimeout(() => { if (el.classList.contains('on') && tab === 'eau') render(); }, 1000);
     bt('#wcb', () => waterChange(g, t, { pct: wcPct, conditioner: cond, temp: w.temp, roPct: 0 })); bt('#top', () => topUp(g, t));
+  }
+  function saltCard(g: Game, L: number): string {
+    const have = g.stock.saltL; const ready = saltReady(g);
+    if (!saltWant) saltWant = Math.max(50, Math.round(L / 50) * 50);
+    const kg = saltWant * saltSal * 0.00095; const stock = g.inv.salt ?? 0;
+    const mixing = have > 0 && !ready;
+    return `<div class="buy" style="flex-direction:column;align-items:stretch;gap:8px;margin:10px 0"><b>Eau de mer artificielle</b>
+      <div class="sub">Préparée : ${Math.round(have)} L ${have > 0 ? (ready ? '(prête)' : '(en mélange…)') : ''} · sel en stock : ${stock.toFixed(1)} kg</div>
+      ${mixing ? gaugeHtml('Mélange et brassage', g.stock.saltReady - (25_000 + have * 70), g.stock.saltReady, 'wait') : ''}
+      <label>Quantité : <input type="range" id="slq" min="50" max="1200" step="50" value="${saltWant}"> <b id="slqv">${saltWant} L</b></label>
+      <label>Salinité : <input type="range" id="sls" min="30" max="38" step="0.5" value="${saltSal}"> <b id="slsv">${saltSal} ‰</b></label>
+      <div class="sub" id="slk">Il faut ≈ ${kg.toFixed(1)} kg de sel${kg > stock ? ' — il en manque (Internet › Produits)' : ''}.</div>
+      <div><button class="btn" id="saltprep">Préparer</button></div></div>`;
   }
   function toggle(show?: boolean) { const on = show ?? !el.classList.contains('on'); if (on) { onOpen(); msg = ''; render(); } el.classList.toggle('on', on); }
   return { toggle, close: () => el.classList.remove('on'), get open() { return el.classList.contains('on'); } };

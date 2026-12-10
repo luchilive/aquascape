@@ -98,3 +98,8 @@ Livraison Codex vérifiée (SHA256SUMS : 0 écart) : discus, piranha, oscar, clo
 - Plein cadre (touche C) : vitre masquée, caméra rapprochée ; rendu non jugé sur bac vide sans eau.
 - « Effacer ma partie » : bouton et confirmation présents dans le code ; non cliqué (suppression irréversible de la sauvegarde locale).
 - Jauge de mélange d'eau salée : n'existe que dans l'interface pixel (`src/ui/water.ts`) ; la 3D n'affiche qu'un message texte. À ajouter.
+
+## Eau de mer dans l'Atelier 3D (2026-12-10)
+- Atelier › Eau, bac d'eau salée : carte « Eau de mer artificielle » (quantité 50–1200 L, salinité 30–38 ‰, sel nécessaire, stock de sel), bouton Préparer et jauge « Mélange et brassage » qui se rafraîchit seule. Même moteur que l'interface pixel (`prepareSaltwater`, `saltReady`) ; aucune règle modifiée.
+- Vérifié en navigateur (bac converti en eau salée temporairement, sauvegarde restaurée ensuite) : refus sans sel avec le message du moteur ; achat de sel ; préparation de 50 L (1,7 kg consommés) ; jauge qui décompte (28 s → 25 s).
+- Non vérifié : fin du mélange (« prête ») puis remplissage d'un bac salé par ce circuit.
