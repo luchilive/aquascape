@@ -1,3 +1,4 @@
+import { gaugeEl } from '../core/gauge';
 import type { Tank } from '../core/types';
 import { eur, fmt } from '../core/util';
 import { derive } from '../sim/tank';
@@ -72,6 +73,7 @@ function fillForm(body: HTMLElement, t: Tank, render: () => void) {
     const wl = h('b', null, `${want} L`), sl = h('b', null, '35 ‰');
     body.append(h('div', { class: 'card' }, h('h3', null, 'Eau de mer artificielle'),
       h('div', { class: 'kv' }, h('span', null, 'Préparée'), h('b', null, `${fmt(have, 0)} L ${have > 0 ? (ready ? '(prête)' : '(en mélange…)') : ''}`)),
+      ...(have > 0 && !ready ? [gaugeEl('Mélange et brassage', g.stock.saltReady - (25_000 + have * 70), g.stock.saltReady, 'wait')] : []),
       h('div', { class: 'kv' }, h('span', null, 'Sel en stock'), h('b', null, `${fmt(g.inv.salt ?? 0, 1)} kg`)),
       h('div', { class: 'row' }, h('span', { class: 'grow' }, 'Quantité'), wl),
       h('input', { type: 'range', min: 50, max: 1200, step: 50, value: want, onInput: (e: Event) => { want = +(e.target as HTMLInputElement).value; wl.textContent = want + ' L'; } }),

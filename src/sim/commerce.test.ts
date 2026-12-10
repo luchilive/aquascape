@@ -102,3 +102,34 @@ describe('matériel, plantes et décor par commande', () => {
     const r = importFile(exportFile(g)); expect(r.ok && r.game.depot!.length).toBe(1);
   });
 });
+
+import { SUPPLIERS, supplierById, dayIndex } from './commerce';
+describe('deuxième fournisseur : PlantFish', () => {
+  it('assortiment spécialisé : plantes, décor, éclairage et CO₂, engrais — ni poissons ni nourriture', () => {
+    const { g } = setup(); const c = catalogue(g, T0, 'plantfish'); const kinds = new Set(c.map((o) => o.kind));
+    expect([...kinds].sort()).toEqual(['consumable', 'equip', 'hard', 'plant']);
+    expect(c.filter((o) => o.kind === 'equip').every((o) => /led_|co2/.test(o.defId))).toBe(true); expect(c.filter((o) => o.kind === 'consumable').every((o) => o.defId === 'fert')).toBe(true);
+    expect(c.every((o) => o.id.startsWith('pf:') && o.supplier === 'plantfish')).toBe(true); expect(catalogue(g, T0).every((o) => o.supplier === 'fishland' && !o.id.startsWith('pf:'))).toBe(true);
+  });
+  it('prix du spécialiste plus bas sur son métier, port plus élevé, seuil de gratuité plus bas, délai plus long', () => {
+    const { g } = setup(); const fl = catalogue(g, T0).find((o) => o.id === 'plant:anubias')!, pf = catalogue(g, T0, 'plantfish').find((o) => o.id === 'pf:plant:anubias')!;
+    expect(pf.base).toBeLessThan(fl.base); expect(supplierById('plantfish').fee).toBeGreaterThan(supplierById('fishland').fee); expect(supplierById('plantfish').freeOver).toBeLessThan(supplierById('fishland').freeOver);
+    const ofl = catalogue(g, T0).find((o) => o.kind === 'plant' && o.stock > 0)!; const opf = catalogue(g, T0, 'plantfish').find((o) => o.kind === 'plant' && o.stock > 0)!;
+    const qf = quote(g, T0, { lines: [{ offerId: ofl.id, qty: 1 }] }), qp = quote(g, T0, { lines: [{ offerId: opf.id, qty: 1 }], supplier: 'plantfish' });
+    expect(qf.ok && qp.ok).toBe(true); expect(qp.hours).toBeGreaterThan(qf.hours); expect(qp.shipping).toBeGreaterThan(qf.shipping);
+  });
+  it('un article d’un fournisseur est introuvable chez l’autre ; stocks indépendants ; la commande retient son fournisseur', () => {
+    const { g } = setup(); const o = catalogue(g, T0, 'plantfish').find((x) => x.kind === 'plant' && x.stock >= 2)!;
+    expect(quote(g, T0, { lines: [{ offerId: o.id, qty: 1 }] }).msg).toMatch(/inconnu/);
+    const flBefore = catalogue(g, T0).find((x) => x.id === 'plant:anubias')!.stock; const r = placeOrder(g, T0, { lines: [{ offerId: o.id, qty: 1 }], supplier: 'plantfish' });
+    expect(r.ok).toBe(true); expect(r.order!.supplier).toBe('plantfish'); expect(catalogue(g, T0).find((x) => x.id === 'plant:anubias')!.stock).toBe(flBefore);
+    simulate(g, 6 * 3600, T0, false); expect(g.orders![0].status).toBe('livree'); expect(g.depot!.some((d) => d.kind === 'plant')).toBe(true);
+  });
+  it('jour d’arrivage : pas de rupture et stocks élargis sur la catégorie d’arrivage, signalés', () => {
+    const { g } = setup(); const sup = supplierById('plantfish'); let t = T0; while (dayIndex(t) % 7 !== sup.arrivalDow) t += 86_400_000;
+    const arr = catalogue(g, t, 'plantfish').filter((o) => o.kind === 'plant'); expect(arr.every((o) => o.arrival && o.stock > 0)).toBe(true);
+    const normal = catalogue(g, t + 86_400_000, 'plantfish').filter((o) => o.kind === 'plant'); expect(normal.every((o) => !o.arrival)).toBe(true);
+    const avg = (l: typeof arr) => l.reduce((s, o) => s + o.stock, 0) / l.length; expect(avg(arr)).toBeGreaterThan(avg(normal));
+    expect(SUPPLIERS.length).toBe(2);
+  });
+});

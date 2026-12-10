@@ -17,7 +17,17 @@ export const DELIVERY_H = { fish: 2, food: 1, consumable: 1, plant: 2, hard: 3, 
 export const SHIPPING = { fee: 4.9, freeOver: 60, expressFee: 6, expressFactor: 0.25, shipFraction: 0.25 } as const;
 export const SUPPLIER = 'fishland';
 
-export interface Offer { id: string; kind: OrderLine['kind']; defId: string; name: string; base: number; price: number; promo: number; stock: number; unit: string; water?: 'fresh' | 'salt'; lvl: number; size?: number }
+/** Fournisseurs fictifs. Même catalogue de données, mais assortiment, prix, frais, délais et jour d'arrivage propres.
+ *  ⚠ Tous ces chiffres sont des PARAMÈTRES DE CONCEPTION (pas des observations de marché) : leur but est de créer un vrai choix
+ *  (le spécialiste est moins cher et mieux approvisionné sur son métier, mais plus lent et plus cher au port), à équilibrer. */
+export interface Supplier { id: string; name: string; kinds: OrderLine['kind'][]; eqKinds?: string[]; consGroups?: string[]; price: Partial<Record<OrderLine['kind'], number>>; fee: number; freeOver: number; extraH: number; arrivalDow: number; arrivalKinds: OrderLine['kind'][]; prefix: string }
+export const SUPPLIERS: Supplier[] = [
+  { id: 'fishland', name: 'FishLand', kinds: ['fish', 'food', 'consumable', 'equip', 'part', 'plant', 'hard'], price: {}, fee: 4.9, freeOver: 60, extraH: 0, arrivalDow: 4, arrivalKinds: ['fish'], prefix: '' },
+  { id: 'plantfish', name: 'PlantFish', kinds: ['plant', 'hard', 'equip', 'consumable'], eqKinds: ['light', 'co2'], consGroups: ['engrais'], price: { plant: 0.9, hard: 0.95, equip: 1, consumable: 0.95 }, fee: 6.9, freeOver: 45, extraH: 1, arrivalDow: 2, arrivalKinds: ['plant'], prefix: 'pf:' },
+];
+export const supplierById = (id: string) => SUPPLIERS.find((s) => s.id === id) ?? SUPPLIERS[0];
+
+export interface Offer { id: string; kind: OrderLine['kind']; defId: string; name: string; base: number; price: number; promo: number; stock: number; unit: string; water?: 'fresh' | 'salt'; lvl: number; size?: number; supplier: string; arrival?: boolean }
 
 const DAYMS = 86_400_000;
 export const dayIndex = (now: number) => Math.floor(now / DAYMS);
@@ -27,21 +37,25 @@ const r2 = (x: number) => Math.round(x * 100) / 100;
 function market(g: Game, now: number) { const d = dayIndex(now); if (!g.market || g.market.day !== d) g.market = { day: d, sold: {} }; return g.market; }
 
 /** Catalogue du jour (même pour tous les sites). `now` fixe la journée, donc stocks et promotions. */
-export function catalogue(g: Game, now: number): Offer[] {
-  const m = market(g, now); const day = dayIndex(now); const out: Offer[] = [];
+export function catalogue(g: Game, now: number, supplierId: string = SUPPLIER): Offer[] {
+  const sup = supplierById(supplierId); const m = market(g, now); const day = dayIndex(now); const out: Offer[] = []; const arrivalDay = day % 7 === sup.arrivalDow;
   type Cfg = { rupt: number; min: number; span: number };
   const FISH: Cfg = { rupt: 7, min: 3, span: 10 }, SMALL: Cfg = { rupt: 3, min: 12, span: 20 }, PLANT: Cfg = { rupt: 5, min: 6, span: 10 }, GEAR: Cfg = { rupt: 8, min: 2, span: 6 }, HARD: Cfg = { rupt: 8, min: 2, span: 5 }, SMALLPARTS: Cfg = { rupt: 6, min: 3, span: 6 };
-  const push = (id: string, kind: Offer['kind'], defId: string, name: string, base: number, unit: string, lvl: number, water: Offer['water'], cfg: Cfg, size?: number) => {
-    const h = hash(`${day}|${id}`); const rupture = h % 100 < cfg.rupt;
+  const push = (rawId: string, kind: Offer['kind'], defId: string, name: string, base0: number, unit: string, lvl: number, water: Offer['water'], cfg0: Cfg, size?: number) => {
+    if (!sup.kinds.includes(kind)) return;
+    const id = sup.prefix + rawId; const base = r2(base0 * (sup.price[kind] ?? 1));
+    const arrival = arrivalDay && sup.arrivalKinds.includes(kind);
+    const cfg: Cfg = arrival ? { rupt: 0, min: Math.ceil(cfg0.min * 1.5), span: Math.ceil(cfg0.span * 1.5) } : cfg0;   // jour d'arrivage : pas de rupture, stock élargi
+    const h = hash(`${sup.id}|${day}|${id}`); const rupture = h % 100 < cfg.rupt;
     const stock0 = rupture ? 0 : cfg.min + ((h >>> 8) % cfg.span);
-    const h2 = hash(`promo|${day}|${id}`); const promo = h2 % 100 < 12 ? (10 + ((h2 >>> 8) % 16)) / 100 : 0;
-    out.push({ id, kind, defId, name, base, price: r2(base * (1 - promo)), promo, stock: Math.max(0, stock0 - (m.sold[id] ?? 0)), unit, water, lvl, size });
+    const h2 = hash(`promo|${sup.id}|${day}|${id}`); const promo = h2 % 100 < 12 ? (10 + ((h2 >>> 8) % 16)) / 100 : 0;
+    out.push({ id, kind, defId, name, base, price: r2(base * (1 - promo)), promo, stock: Math.max(0, stock0 - (m.sold[id] ?? 0)), unit, water, lvl, size, supplier: sup.id, arrival: arrival || undefined });
   };
   const w = (x: string | undefined): Offer['water'] => (x === 'fresh' || x === 'salt' ? x : undefined);
   for (const s of SPECIES) push(`fish:${s.id}`, 'fish', s.id, s.fr, s.price, 'poisson', s.lvl, s.water, FISH);
   for (const f of FOODS) push(`food:${f.id}`, 'food', f.id, f.fr, f.price, `${f.pkg} g`, 1, undefined, SMALL);
-  for (const c of CONSUMABLES) push(`cons:${c.id}`, 'consumable', c.id, c.fr, c.price, `${c.qty} ${c.unit}`, c.lvl, w(c.water), SMALL);
-  for (const e of EQUIPMENT) push(`eq:${e.id}`, 'equip', e.id, e.fr, e.price, 'pièce', e.lvl, w(e.water), GEAR);
+  for (const c of CONSUMABLES) if (!sup.consGroups || sup.consGroups.includes(c.group)) push(`cons:${c.id}`, 'consumable', c.id, c.fr, c.price, `${c.qty} ${c.unit}`, c.lvl, w(c.water), SMALL);
+  for (const e of EQUIPMENT) if (!sup.eqKinds || sup.eqKinds.includes(e.kind)) push(`eq:${e.id}`, 'equip', e.id, e.fr, e.price, 'pièce', e.lvl, w(e.water), GEAR);
   for (const e of EQUIPMENT) push(`part:${e.id}`, 'part', e.id, `Pièce de rechange — ${e.fr}`, r2(e.price * PART_RATIO), 'pièce', e.lvl, w(e.water), SMALLPARTS);
   for (const p of PLANTS) push(`plant:${p.id}`, 'plant', p.id, p.fr, p.price, 'plant', p.lvl, w(p.water), PLANT);
   for (const h of HARDSCAPE) h.sizes.forEach((sz, i) => push(`hard:${h.id}:${i}`, 'hard', h.id, `${h.fr} (${sz.label.toLowerCase()})`, sz.price, 'pièce', h.lvl, w(h.water), HARD, i));
@@ -49,10 +63,10 @@ export function catalogue(g: Game, now: number): Offer[] {
 }
 
 export interface Quote { ok: boolean; msg: string; goods: number; shipping: number; total: number; hours: number; lines: OrderLine[] }
-export function quote(g: Game, now: number, req: { lines: { offerId: string; qty: number }[]; tank?: Tank; express?: boolean }): Quote {
+export function quote(g: Game, now: number, req: { lines: { offerId: string; qty: number }[]; tank?: Tank; express?: boolean; supplier?: string }): Quote {
   const bad = (msg: string): Quote => ({ ok: false, msg, goods: 0, shipping: 0, total: 0, hours: 0, lines: [] });
   if (!req.lines.length) return bad('Le panier est vide.');
-  const cat = new Map(catalogue(g, now).map((o) => [o.id, o])); const lines: OrderLine[] = []; let goods = 0; let hours = 0; const seen = new Set<string>();
+  const sup = supplierById(req.supplier ?? SUPPLIER); const cat = new Map(catalogue(g, now, sup.id).map((o) => [o.id, o])); const lines: OrderLine[] = []; let goods = 0; let hours = 0; const seen = new Set<string>();
   for (const l of req.lines) {
     const o = cat.get(l.offerId); if (!o) return bad('Produit inconnu.');
     if (seen.has(l.offerId)) return bad('Produit en double dans le panier.'); seen.add(l.offerId);
@@ -67,16 +81,16 @@ export function quote(g: Game, now: number, req: { lines: { offerId: string; qty
     goods += o.price * l.qty; hours = Math.max(hours, DELIVERY_H[o.kind]); lines.push({ offerId: o.id, kind: o.kind, defId: o.defId, name: o.name, qty: l.qty, unit: o.price, size: o.size });
   }
   goods = r2(goods); const express = !!req.express;
-  const shipping = r2((goods >= SHIPPING.freeOver ? 0 : SHIPPING.fee) + (express ? SHIPPING.expressFee : 0));
-  return { ok: true, msg: '', goods, shipping, total: r2(goods + shipping), hours: hours * (express ? SHIPPING.expressFactor : 1), lines };
+  const shipping = r2((goods >= sup.freeOver ? 0 : sup.fee) + (express ? SHIPPING.expressFee : 0));
+  return { ok: true, msg: '', goods, shipping, total: r2(goods + shipping), hours: (hours + sup.extraH) * (express ? SHIPPING.expressFactor : 1), lines };
 }
 
-export function placeOrder(g: Game, now: number, req: { lines: { offerId: string; qty: number }[]; tank?: Tank; express?: boolean; acclimate?: boolean }): { ok: boolean; msg: string; order?: Order } {
+export function placeOrder(g: Game, now: number, req: { lines: { offerId: string; qty: number }[]; tank?: Tank; express?: boolean; acclimate?: boolean; supplier?: string }): { ok: boolean; msg: string; order?: Order } {
   const q = quote(g, now, req); if (!q.ok) return { ok: false, msg: q.msg };
   if (g.money < q.total) return { ok: false, msg: `Il manque ${r2(q.total - g.money)} €.` };
   spend(g, q.total); const m = market(g, now); for (const l of q.lines) m.sold[l.offerId] = (m.sold[l.offerId] ?? 0) + l.qty;
   const eta = now + q.hours * HOUR;
-  const o: Order = { id: uid('cmd'), supplier: SUPPLIER, tank: req.tank?.id, acclimate: req.acclimate !== false, lines: q.lines, goods: q.goods, shipping: q.shipping, express: !!req.express, placed: now, shipAt: now + (eta - now) * SHIPPING.shipFraction, eta, status: 'commandee' };
+  const o: Order = { id: uid('cmd'), supplier: supplierById(req.supplier ?? SUPPLIER).id, tank: req.tank?.id, acclimate: req.acclimate !== false, lines: q.lines, goods: q.goods, shipping: q.shipping, express: !!req.express, placed: now, shipAt: now + (eta - now) * SHIPPING.shipFraction, eta, status: 'commandee' };
   (g.orders = g.orders ?? []).push(o);
   logTo(g, 'info', `Commande ${o.id.slice(-5)} confirmée (${q.total.toFixed(2)} € dont ${q.shipping.toFixed(2)} € de port) : livraison prévue dans ${q.hours >= 1 ? `${q.hours.toFixed(q.hours % 1 ? 1 : 0)} h` : `${Math.round(q.hours * 60)} min`} (temps réel).`, req.tank, now);
   return { ok: true, msg: `Commande confirmée : ${q.total.toFixed(2)} €.`, order: o };

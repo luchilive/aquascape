@@ -1,8 +1,9 @@
 // Navigateur Internet fictif. Chaque site a son identité, son état d'avancement et un lien avec le moteur.
 // Tout est fictif : aucune transaction réelle, aucune API payante. Le registre SITES prépare les sites futurs.
+import { gaugeHtml } from '../core/gauge';
 import type { Game, Tank } from '../core/types';
 import { sellFish } from '../sim/game';
-import { cancelOrder, catalogue, placeOrder, quote, SHIPPING } from '../sim/commerce';
+import { cancelOrder, catalogue, placeOrder, quote, SHIPPING, supplierById } from '../sim/commerce';
 import { SPECIES } from '../data/species';
 import { purchaseAdvice } from './guide';
 import { SPECIES_META } from '../data/knowledge';
@@ -15,7 +16,7 @@ export const SITES: Site[] = [
   { id: 'fishland', nom: 'FishLand', url: 'fishland.fict/poissons', accroche: 'Animalerie en ligne — livraison sous quelques heures', etat: 'ouvert', teinte: '#f0b45a', fond: '#241a0e', note: 'Achat d’animaux dans l’aquarium actif (mêmes prix et règles que la Boutique).' },
   { id: 'lebonfish', nom: 'LeBonFish', url: 'lebonfish.fict/annonces', accroche: 'Petites annonces entre aquariophiles', etat: 'prevu', teinte: '#d98a6a', fond: '#211410', note: 'Occasion, cessions, ventes d’alevins : nécessite un marché simulé (prix, vendeurs, défauts), pas encore construit.' },
   { id: 'reefland', nom: 'ReefLand', url: 'reefland.fict', accroche: 'Récifs & coraux', etat: 'prevu', teinte: '#e87fa0', fond: '#1e1018', note: 'Dépend des contrats corail/invertébrés (non livrés).' },
-  { id: 'plantfish', nom: 'PlantFish', url: 'plantfish.fict', accroche: 'Plantes & aquascaping', etat: 'prevu', teinte: '#8fd18f', fond: '#0f1f12', note: 'Dépend du référentiel plantes (V5+).' },
+  { id: 'plantfish', nom: 'PlantFish', url: 'plantfish.fict', accroche: 'Plantes, décor, éclairage — le spécialiste de l’aquascaping', etat: 'ouvert', teinte: '#8fd18f', fond: '#0f1f12', note: 'Second fournisseur : assortiment spécialisé, prix plus bas sur son métier, port plus élevé, un jour d’arrivage par semaine.' },
   { id: 'fishforum', nom: 'FishForum', url: 'fishforum.fict', accroche: 'Conseils de la communauté', etat: 'prevu', teinte: '#c4b0e8', fond: '#17142b', note: 'Contenu éditorial à écrire ; les conseils devront rester étiquetés « avis ».' },
   { id: 'fishlab', nom: 'FishLab', url: 'fishlab.fict', accroche: 'Analyses d’eau', etat: 'prevu', teinte: '#8fe0d6', fond: '#0d1f1e', note: 'Analyses en laboratoire : lié aux tests d’eau du moteur.' },
   { id: 'fishmarket', nom: 'FishMarket', url: 'fishmarket.fict/vendre', accroche: 'Vente de vos alevins et élevages', etat: 'ouvert', teinte: '#e8d98f', fond: '#221e0c', note: 'Seuls les poissons nés dans votre bac se vendent ; le prix dépend de l’espèce et de la taille atteinte.' },
@@ -62,20 +63,23 @@ export function makeInternet(getG: () => Game, getTank: () => Tank, host: HTMLEl
   let tab: Tab = 'poissons'; const cart = new Map<string, number>(); let express = false; let acclimate = true;
   const STAT: Record<string, string> = { commandee: 'commandée', expediee: 'expédiée', livree: 'livrée', annulee: 'annulée', retournee: 'renvoyée' };
   const dur = (ms: number) => ms <= 0 ? 'imminente' : ms < 3_600_000 ? `${Math.max(1, Math.round(ms / 60000))} min` : `${(ms / 3_600_000).toFixed(1)} h`;
-  function land(): string {
-    const t = getTank(); const g = getG(); const now = Date.now();
-    const cat = catalogue(g, now); const byId = new Map(cat.map((o) => [o.id, o]));
-    const q = quote(g, now, { lines: [...cart].map(([offerId, n]) => ({ offerId, qty: n })), tank: t, express });
+  function land(supId: string): string {
+    const sup = supplierById(supId); const t = getTank(); const g = getG(); const now = Date.now();
+    const cat = catalogue(g, now, sup.id); const byId = new Map(cat.map((o) => [o.id, o]));
+    const q = quote(g, now, { lines: [...cart].map(([offerId, n]) => ({ offerId, qty: n })), tank: t, express, supplier: sup.id });
     const hasFish = [...cart.keys()].some((k) => k.startsWith('fish:'));
-    const tabs: [Tab, string][] = [['poissons', 'Poissons'], ['food', 'Nourriture'], ['conso', 'Consommables'], ['equip', 'Matériel'], ['part', 'Pièces'], ['plant', 'Plantes'], ['hard', 'Décor'], ['cmd', `Mes commandes${(g.orders ?? []).some((o) => o.status === 'commandee' || o.status === 'expediee') ? ' ●' : ''}`]];
+    const KIND_OF: Record<string, string> = { poissons: 'fish', food: 'food', conso: 'consumable', equip: 'equip', part: 'part', plant: 'plant', hard: 'hard' };
+    if (tab !== 'cmd' && !cat.some((o) => o.kind === KIND_OF[tab])) tab = (Object.keys(KIND_OF) as Tab[]).find((k) => cat.some((o) => o.kind === KIND_OF[k])) ?? 'cmd';
+    const tabs0: [Tab, string][] = [['poissons', 'Poissons'], ['food', 'Nourriture'], ['conso', 'Consommables'], ['equip', 'Matériel'], ['part', 'Pièces'], ['plant', 'Plantes'], ['hard', 'Décor'], ['cmd', `Mes commandes${(g.orders ?? []).some((o) => o.status === 'commandee' || o.status === 'expediee') ? ' ●' : ''}`]];
+    const tabs = tabs0.filter(([id]) => id === 'cmd' || cat.some((o) => o.kind === KIND_OF[id]));
     const offers = (kind: string) => cat.filter((o) => o.kind === kind && (!o.water || o.water === t.waterType));
     const card = (o: typeof cat[0]) => { const s = o.kind === 'fish' ? SPECIES.find((x) => x.id === o.defId) : undefined; const n = cart.get(o.id) ?? 0; const dflt = Math.max(1, s && s.school >= 4 ? s.school : 1);
       return `<div class="it"><div class="nm">${o.name}${o.promo ? ` <span class="badge" style="color:#9fdc8a">−${Math.round(o.promo * 100)} %</span>` : ''}</div>${s ? `<div class="ds">${s.latin} · adulte ${s.adult} cm${s.school >= 4 ? ` · banc ≥ ${s.school}` : ''}</div>` : `<div class="ds">${o.unit}</div>`}
-        <div class="tags"><span class="tag">${o.stock > 0 ? `${o.stock} en stock` : 'rupture'}</span>${o.lvl > 1 ? `<span class="tag">niveau ${o.lvl}</span>` : ''}</div>
+        <div class="tags"><span class="tag">${o.stock > 0 ? `${o.stock} en stock` : 'rupture'}</span>${o.lvl > 1 ? `<span class="tag">niveau ${o.lvl}</span>` : ''}${o.arrival ? '<span class="tag ok">arrivage du jour</span>' : ''}</div>
         ${s && g.settings.assist ? purchaseAdvice(g, t, s.id, n || dflt).map((a) => `<div class="ds" style="color:#f0d08a">⚠ ${a}</div>`).join('') : ''}
         <div class="buy"><span class="pr">${o.promo ? `<s style="opacity:.55">${eur(o.base)}</s> ` : ''}${eur(o.price)}</span>${o.stock > 0 ? `<input type="number" min="1" max="${Math.min(50, o.stock)}" value="${n || dflt}" data-cq="${o.id}" style="width:56px"><button class="btn" data-add="${o.id}">${n ? 'Mettre à jour' : 'Au panier'}</button>` : ''}</div></div>`; };
     const orders = [...(g.orders ?? [])].reverse();
-    const body = tab === 'cmd' ? (orders.length ? `<table class="tbl"><tr><th>Commande</th><th>Contenu</th><th>Total</th><th>État</th><th></th></tr>${orders.map((o) => `<tr><td>${o.id.slice(-5)}<br><small>${new Date(o.placed).toLocaleString('fr-FR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}</small></td><td>${o.lines.map((l) => `${l.qty} × ${esc(l.name)}`).join(', ')}${o.note ? `<br><small>${esc(o.note)}</small>` : ''}</td><td>${eur(o.goods + o.shipping)}<br><small>dont port ${eur(o.shipping)}${o.express ? ' (express)' : ''}</small></td><td>${STAT[o.status]}${o.status === 'commandee' || o.status === 'expediee' ? `<br><small>arrivée dans ${dur(o.eta - now)}</small>` : ''}</td><td>${o.status === 'commandee' ? `<button class="btn" data-cx="${o.id}">Annuler</button>` : ''}</td></tr>`).join('')}</table>` : '<div class="tip">Aucune commande pour l’instant.</div>')
+    const body = tab === 'cmd' ? (orders.length ? `<table class="tbl"><tr><th>Commande</th><th>Contenu</th><th>Total</th><th>État</th><th></th></tr>${orders.map((o) => `<tr><td>${o.id.slice(-5)}<br><small>${supplierById(o.supplier).name} · ${new Date(o.placed).toLocaleString('fr-FR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}</small></td><td>${o.lines.map((l) => `${l.qty} × ${esc(l.name)}`).join(', ')}${o.note ? `<br><small>${esc(o.note)}</small>` : ''}</td><td>${eur(o.goods + o.shipping)}<br><small>dont port ${eur(o.shipping)}${o.express ? ' (express)' : ''}</small></td><td>${STAT[o.status]}${o.status === 'commandee' || o.status === 'expediee' ? `<br><small>arrivée dans ${dur(o.eta - now)}</small>${gaugeHtml(o.status === 'commandee' ? 'Préparation' : 'En route', o.placed, o.eta, o.status === 'commandee' ? 'wait' : '')}` : ''}</td><td>${o.status === 'commandee' ? `<button class="btn" data-cx="${o.id}">Annuler</button>` : ''}</td></tr>`).join('')}</table>` : '<div class="tip">Aucune commande pour l’instant.</div>')
       : `<div class="grid">${offers(({ poissons: 'fish', food: 'food', conso: 'consumable', equip: 'equip', part: 'part', plant: 'plant', hard: 'hard' } as Record<string, string>)[tab]).map(card).join('')}</div>`;
     const cartHtml = cart.size ? `<div class="tip" style="margin:10px 0"><b>Panier</b> — ${[...cart].map(([id, n]) => `${n} × ${esc(byId.get(id)?.name ?? id)} <button class="st" data-rm="${id}" title="Retirer">✕</button>`).join(' · ')}<br>
         ${q.ok ? `Marchandises ${eur(q.goods)} + port ${eur(q.shipping)}${q.shipping === 0 ? ' (offert)' : ''} = <b>${eur(q.total)}</b> · livraison dans ${dur(q.hours * 3_600_000)} (temps réel)` : `<span style="color:#e58f6e">${esc(q.msg)}</span>`}
@@ -93,13 +97,13 @@ export function makeInternet(getG: () => Game, getTank: () => Tank, host: HTMLEl
     let body = '';
     if (!site) body = `<div class="home">${SITES.map((s) => `<div class="it" data-go="${s.id}" style="border-color:${s.teinte}55"><div class="nm" style="color:${s.teinte}">${s.nom}</div><div class="ds">${s.accroche}</div><div class="buy"><span class="badge">${s.etat === 'ouvert' ? 'ouvert' : 'à venir'}</span></div></div>`).join('')}</div>`;
     else if (site.etat === 'prevu') body = `<div class="site" style="--tn:${site.teinte};background:${site.fond}"><h2>${site.nom}</h2><div class="sub">${site.accroche}</div><div class="tip">Ce site n’est pas encore construit. ${site.note}</div></div>`;
-    else body = `<div class="site" style="--tn:${site.teinte};background:${site.fond}"><h2>${site.nom}</h2><div class="sub">${site.accroche}</div>${site.id === 'wikifish' ? wiki() : site.id === 'fishmarket' ? market() : land()}</div>`;
+    else body = `<div class="site" style="--tn:${site.teinte};background:${site.fond}"><h2>${site.nom}</h2><div class="sub">${site.accroche}</div>${site.id === 'wikifish' ? wiki() : site.id === 'fishmarket' ? market() : land(site.id)}</div>`;
     el.innerHTML = `<div class="head"><div><h2>Internet</h2><div class="sub">Sites fictifs liés à la simulation</div></div><button class="x" id="nx">Fermer</button></div>
       <div class="bar"><button class="tab" id="nh">Accueil</button><div class="url">${site ? site.url : 'accueil.fict'}</div></div>${body}
       <div class="foot" style="color:${good ? '#9fbf7a' : '#e58f6e'};min-height:18px">${msg}</div>`;
     const q = <T extends HTMLElement>(s: string) => el.querySelector(s) as T;
     q('#nx').onclick = () => toggle(false); q('#nh').onclick = () => { page = 'home'; msg = ''; render(); };
-    el.querySelectorAll<HTMLElement>('[data-go]').forEach((b) => b.onclick = () => { page = b.dataset.go!; msg = ''; render(); });
+    el.querySelectorAll<HTMLElement>('[data-go]').forEach((b) => b.onclick = () => { page = b.dataset.go!; cart.clear(); msg = ''; render(); });
     el.querySelectorAll<HTMLElement>('[data-ws]').forEach((b) => b.onclick = () => { sel = b.dataset.ws!; render(); });
     el.querySelectorAll<HTMLElement>('[data-sl]').forEach((b) => b.onclick = () => { const r = sellFish(getG(), getTank(), +b.dataset.sl!); msg = r.msg; good = r.ok; if (r.ok) onChange(); render(); });
     el.querySelectorAll<HTMLElement>('[data-tab]').forEach((b) => b.onclick = () => { tab = b.dataset.tab as Tab; msg = ''; render(); });
@@ -108,7 +112,7 @@ export function makeInternet(getG: () => Game, getTank: () => Tank, host: HTMLEl
     const cx = el.querySelector('#cx') as HTMLInputElement | null; if (cx) cx.onchange = () => { express = cx.checked; render(); };
     const ca = el.querySelector('#ca') as HTMLInputElement | null; if (ca) ca.onchange = () => { acclimate = ca.checked; };
     const cc = el.querySelector('#cc') as HTMLElement | null; if (cc) cc.onclick = () => { cart.clear(); render(); };
-    const co = el.querySelector('#co') as HTMLElement | null; if (co) co.onclick = () => { const r = placeOrder(getG(), Date.now(), { lines: [...cart].map(([offerId, n]) => ({ offerId, qty: n })), tank: getTank(), express, acclimate }); msg = r.msg; good = r.ok; if (r.ok) { cart.clear(); tab = 'cmd'; onChange(); } render(); };
+    const co = el.querySelector('#co') as HTMLElement | null; if (co) co.onclick = () => { const r = placeOrder(getG(), Date.now(), { lines: [...cart].map(([offerId, n]) => ({ offerId, qty: n })), tank: getTank(), express, acclimate, supplier: supplierById(page).id }); msg = r.msg; good = r.ok; if (r.ok) { cart.clear(); tab = 'cmd'; onChange(); } render(); };
     el.querySelectorAll<HTMLElement>('[data-cx]').forEach((b) => b.onclick = () => { const r = cancelOrder(getG(), b.dataset.cx!, Date.now()); msg = r.msg; good = r.ok; if (r.ok) onChange(); render(); });
   }
   function toggle(show?: boolean) { const on = show ?? !el.classList.contains('on'); if (on) { onOpen(); msg = ''; render(); } el.classList.toggle('on', on); }
