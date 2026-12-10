@@ -1,0 +1,53 @@
+# État des 43 décisions et propositions — Master Prompt V3.0 (état au 10 déc. 2026)
+
+Source : `AquaScape_Master_Prompt_V3.0.pdf` (31 décisions + 12 propositions = 43). Légende : **Fait** = vérifié avec preuve ; **Partiel** = une partie existe ; **Absent** = rien ; **À vérifier** = je n'ai pas contrôlé dans le prototype 3D. « Moteur » = `src/sim` ; « proto » = `proto3d.html`. Aucune ligne n'est « Fait » sans preuve : aucune ne l'est entièrement.
+
+| # | Sujet | État | Preuve / ce qui manque |
+|---|---|---|---|
+| 1 | Commencement de partie | Partiel | Départ sans bac ni matériel, capital, achat libre, sans kit (tests `newgame.test.ts` + navigateur). Budgets 1 200 / 2 500 / 4 000 / 6 000 / 10 000 / illimité / libre proposés à l'écran de départ. **Manque** : construction assistée ; équilibrage des budgets sur V2/V3. |
+| 2 | Progression pédagogique | Partiel | Missions et encyclopédie existent. **Manque** : tutoriels, carnet de compétences, distinctions, conseiller ; missions non branchées à la partie de zéro. |
+| 3 | Temps hybride et absences | Partiel | Hybride ×6, rattrapage hors ligne, absence testée sur 15 jours sans pénalité artificielle (`AUDIT_SIMULATION` §18), page `ECHELLES_DE_TEMPS.md`. **Manque** : algues après absence non reproduites ; accélération manuelle à vérifier dans le proto ; défaut hybride non validé en bac peuplé. |
+| 4 | Alimentation réaliste | Partiel | Aliments, distributeurs, particules visibles, compétition alimentaire (moteur). Ancistrus survit avec entretien (essais §18). **Manque** : emplacement/vitesse d'immersion, péremption, nutrition individuelle à vérifier ; graine défavorable de l'Ancistrus non retestée. |
+| 5 | Préparation et cyclage | Partiel | Cycle bactérien simulé, bactéries en bouteille non magiques, tests d'eau dans l'Atelier. **Manque** : pierres vivantes/masses colonisées à vérifier, suivi de maturation dédié. |
+| 6 | Animalerie et économie | Partiel | FishLand (achat), FishMarket (revente des nés au bac), plus de revenu passif en partie de zéro. **Manque** : plusieurs fournisseurs, stocks/ruptures/promotions, négociation, livraisons, factures, revente de matériel. |
+| 7 | Maintenance et automatisation | Partiel | Moteur : changements d'eau, vitres, siphon, pannes, distributeurs, ATO. **Manque** : carnet de maintenance, usure/colmatage détaillés et équipements de secours à vérifier ; seul le changement d'eau est dans l'Atelier. |
+| 8 | Comportements individuels | Partiel | Individus simulés avec traits et état. **Manque** : hiérarchie, mémoire, relations : à vérifier. |
+| 9 | Reproduction et génétique | Partiel | Vivipares et pontes (corydoras) simulés ; vente des nés au bac. **Manque** : hérédité, lignées, incubation buccale, etc. |
+| 10 | Croissance végétale | Partiel | Biomasse des plantes dans le moteur. **Manque** : stades 3D, carences visibles : à vérifier. |
+| 11 | Maladies et traitements | Partiel | Points blancs, cryptocaryon, infection bactérienne ; médicaments. **Manque** : bibliothèque complète ; les médicaments détruisent encore tous les invertébrés (point 4 des corrections prioritaires, non traité). |
+| 12 | Marin et récifal | Partiel | Salinité, Ca, Mg, écumeur, ATO, récif de démonstration. **Manque** : coraux, anémones, microfaune. |
+| 13 | Aquascaping libre | Absent (proto) | Pas d'éditeur 3D dans le proto. |
+| 14 | Courants | À vérifier | Pompes comme équipement ; pas de champ de courant vérifié. |
+| 15 | Événements et imprévus | Partiel | Pannes d'équipement et coupures observées dans les journaux. **Manque** : canicules, fuites, configuration par mode. |
+| 16 | Plusieurs aquariums | Partiel | Moteur multi-bacs et transferts ; proto mono-bac. |
+| 17 | Journal du bac | Partiel | Journal d'événements du moteur. **Manque** : notes, graphiques annotés, photos. |
+| 18 | Assistant aquariophile | Absent | Seuls des conseils statiques. |
+| 19 | Ambiance sonore | À vérifier | Réglage son présent ; sons non contrôlés. |
+| 20 | Mode vacances | Absent | — |
+| 21 | Photo, vidéo, timelapse | Absent | Seulement l'outil de capture de développement. |
+| 22 | Marché de l'occasion | Absent | LeBonFish = page d'attente. |
+| 23 | Bourse aquariophile | Absent | — |
+| 24 | Concours et biotopes | Absent | AquaConnect = page d'attente. |
+| 25 | Laboratoire expérimental | Absent | FishLab = page d'attente. |
+| 26 | Conception prévisionnelle et devis | Absent | — |
+| 27 | Personnalisation | Partiel | Réglages de rendu et d'ambiance. |
+| 28 | Application compagnon iPhone | Non étudiée | Synchronisation gratuite à étudier ; un transfert manuel n'est pas une synchro. |
+| 29 | Mode fond d'écran | À vérifier | Existe (clé de sauvegarde séparée) ; non retesté ici. |
+| 30 | Généalogie et carnet de vie | Absent | — |
+| 31 | Internet intégré | Partiel | Registre de 12 sites ; WikiFish, FishLand, FishMarket ouverts ; services centraux partagés (pas de deuxième économie). **Manque** : 9 sites en attente. |
+| 32–43 | Propositions : marques fictives, messagerie/facturation, sauvetage, organismes surpris, FishSocial, activités pro, microscope, AquaConnect, garanties/SAV, location, réputation vendeurs, carnet naturaliste | Non étudiées | Phase 7 de la feuille de route, après validation de Lucas. FishSocial et AquaConnect n'existent que comme pages d'attente. |
+
+## Les 10 corrections prioritaires (section 54)
+1. Échelles de temps : documentées (`ECHELLES_DE_TEMPS.md`) — **fait côté documentation**, valeurs à valider.
+2. Ancistrus : survit avec entretien dans mes essais ; graine défavorable non retestée — **partiel**.
+3. Sol nutritif acidifiant : comportement attendu sans tampon ; correction non faite — **non traité**.
+4. Médicaments toxiques pour tous les invertébrés — **non traité**.
+5. Sauvegarde du proto 3D : sauvegarde auto avec copies de secours pour la partie de zéro — **partiel** (pas d'export/import, pas de migration testée).
+6. Commencement de partie dans le proto — **partiel** (voir décision 1).
+7. Données scientifiques confirmées — **non traité** (toutes les fiches restent « à vérifier »).
+8. Coraux — **absent**.
+9. Coût graphique par poisson — **non traité** ici ; protocole de test écrit (`PROTOCOLE_PERFORMANCE.md`).
+10. Profilage prolongé sur le PC final — **à faire par Lucas**.
+
+## Écart à signaler
+Le Master Prompt demande de ne pas modifier massivement `proto-3d` pendant la contre-expertise de Codex (section 58) tout en autorisant les travaux déjà autorisés. Les ajouts de cette session sont des fichiers nouveaux (`session`, `start`, `atelier`, `internet`) plus des branchements dans `main.ts`, sans toucher la version principale.
