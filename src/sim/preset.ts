@@ -47,10 +47,10 @@ export function autopilot(g: Game, free = true, nowMs = Date.now()) {
   g.inv.conditioner = 999; g.inv.flakes = Math.max(g.inv.flakes ?? 0, 500); g.inv.micro = Math.max(g.inv.micro ?? 0, 300); g.inv.wafer = Math.max(g.inv.wafer ?? 0, 300); g.inv.frozen = Math.max(g.inv.frozen ?? 0, 300); g.inv.pellets = Math.max(g.inv.pellets ?? 0, 300); g.inv.nori = Math.max(g.inv.nori ?? 0, 100);
   for (const t of g.tanks) {
     if (!t.filled) continue;
-    careTank(g, t, nowMs);
+    careTank(g, t, nowMs, free);
   }
 }
-function careTank(g: Game, t: Tank, nowMs: number) {
+function careTank(g: Game, t: Tank, nowMs: number, free: boolean) {
   const D = derive(t); const w = t.water;
   if (t.waterType === 'salt') { g.inv.salt = Math.max(g.inv.salt ?? 0, 100); if (g.stock.saltL < 300) { g.stock.saltL = 1500; g.stock.saltSal = 35; } g.stock.saltReady = 0; }
   for (const e of D.eq) {
@@ -85,7 +85,8 @@ function careTank(g: Game, t: Tank, nowMs: number) {
   if (t.bio.algaeG > 0.45) cleanGlass(g, t);
   if (t.items.some((i) => i.kind === 'plant' && (i.bio ?? 0) > 0.92)) trimPlants(g, t);
   const alive = t.fish.filter((f) => f.state !== 'dead').length;
-  if (alive < 5) for (const [sp, k] of t.waterType === 'salt' ? SALT_FISH.slice(0, 2) : FRESH_FISH.slice(0, 2)) buyFish(g, t, sp, k, true);
+  // Repeuplement : uniquement dans le bac de démonstration (budget illimité). Dans la partie du joueur, aucun poisson n'apparaît jamais sans achat ni commande.
+  if (free && alive < 5) for (const [sp, k] of t.waterType === 'salt' ? SALT_FISH.slice(0, 2) : FRESH_FISH.slice(0, 2)) buyFish(g, t, sp, k, true);
 }
 
 /** Rattrapage hors ligne d'un bac autonome : l'entretien automatique passe toutes les 6 h simulées,
