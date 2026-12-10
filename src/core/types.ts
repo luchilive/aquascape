@@ -129,7 +129,8 @@ export interface HistPoint { t: number; temp: number; ph: number; tan: number; n
 
 /** Note du joueur dans le journal d'un bac. `ctx` = ce que le joueur pouvait observer à ce moment (jamais une valeur interne non mesurée). */
 export interface JournalNote { id: string; t: number; text: string; tag: 'observation' | 'action' | 'question' | 'idee'; edited?: boolean; ctx?: { fish: number; wcH: number | null; filled: boolean; tests: Record<string, { v: number; ageH: number }> } }
-export interface LogEntry { t: number; lvl: 'info' | 'warn' | 'bad' | 'good'; msg: string; tank?: string }
+/** `act` : l'entrée est une action du joueur (clé de regroupement) ; `n` : nombre de répétitions regroupées. */
+export interface LogEntry { t: number; lvl: 'info' | 'warn' | 'bad' | 'good'; msg: string; tank?: string; act?: string; n?: number }
 
 export interface Game {
   v: number;

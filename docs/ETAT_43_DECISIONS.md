@@ -20,7 +20,7 @@ Source : `AquaScape_Master_Prompt_V3.0.pdf` (31 décisions + 12 propositions = 4
 | 14 | Courants | À vérifier | Pompes comme équipement ; pas de champ de courant vérifié. |
 | 15 | Événements et imprévus | Partiel | Pannes d'équipement et coupures observées dans les journaux. **Manque** : canicules, fuites, configuration par mode. |
 | 16 | Plusieurs aquariums | Partiel | Moteur multi-bacs et transferts ; proto mono-bac. |
-| 17 | Journal du bac | Partiel (étendu) | Notes du joueur (4 types, modifiables), frise mêlée aux événements du moteur, filtres, recherche, courbe annotée, export texte, notes conservées à l'export/import. **Manque** : photos, rappel programmé, événements automatiques pour chaque action du joueur. |
+| 17 | Journal du bac | Partiel (étendu) | Notes du joueur (4 types, modifiables), frise mêlée aux événements du moteur, filtres, recherche, courbe annotée, export texte, notes conservées à l'export/import. Actions du joueur inscrites automatiquement (regroupées ×n). **Manque** : photos, rappel programmé, actions de déplacement d'un poisson ou de marche/arrêt d'un appareil. |
 | 18 | Assistant aquariophile | Absent | Seuls des conseils statiques. |
 | 19 | Ambiance sonore | À vérifier | Réglage son présent ; sons non contrôlés. |
 | 20 | Mode vacances | Absent | — |

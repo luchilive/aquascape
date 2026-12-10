@@ -7,7 +7,7 @@ import { SPECIES, speciesById } from '../data/species';
 import { freshWater, mixInto, TAP, SEA, calcPH, gh as ghOf, nh3ppm, no3ppm, no2ppm, nh4ppm, o2sat } from './chem';
 import { readSave, validateGame, writeSave } from '../core/store';
 import { checksum } from '../core/transfer';
-import { ALGAE_N_PER_M2, bacteriaCapacity, feedAbstract, logTo, stepTank, type Env } from './step';
+import { ALGAE_N_PER_M2, bacteriaCapacity, feedAbstract, logAct, logTo, stepTank, type Env } from './step';
 import { derive, floorAt, itemSize, markDirty, newEquipState, newTank, substrateLiters, waterHeight, innerDims, systemVolume } from './tank';
 import { makeFish, fishMass } from './fish';
 
@@ -198,7 +198,7 @@ export function buyTank(g: Game, o: { model?: string; custom?: { l: number; h: n
 }
 
 // ───────── Installation du sol et des éléments
-export function installSubstrate(g: Game, t: Tank, defId: string, depth: number, slope: number): Res {
+function installSubstrate0(g: Game, t: Tank, defId: string, depth: number, slope: number): Res {
   if (t.filled) return no('Videz l’aquarium avant de changer le substrat.');
   const sd = substrateById(defId); if (!hasUnlocked(g, sd.lvl)) return no(`Débloqué au niveau ${sd.lvl}.`);
   if (sd.water !== 'both' && sd.water !== t.waterType) return no(`Ce substrat convient à l’eau ${sd.water === 'salt' ? 'de mer' : 'douce'}.`);
@@ -217,7 +217,7 @@ export function installSubstrate(g: Game, t: Tank, defId: string, depth: number,
 }
 export function seen(g: Game, key: string) { if (!g.seen.includes(key)) g.seen.push(key); }
 
-export function addHardscape(g: Game, t: Tank, defId: string, size: number): Res {
+function addHardscape0(g: Game, t: Tank, defId: string, size: number): Res {
   const h = hardById(defId); if (!hasUnlocked(g, h.lvl)) return no(`Débloqué au niveau ${h.lvl}.`);
   if (h.water !== 'both' && h.water !== t.waterType) return no(`Cet élément convient à l’eau ${h.water === 'salt' ? 'de mer' : 'douce'}.`);
   const s = h.sizes[size]; if (!canAfford(g, s.price)) return no(`Il manque ${eur(s.price - g.money)}.`);
@@ -229,7 +229,7 @@ export function addHardscape(g: Game, t: Tank, defId: string, size: number): Res
   if (t.filled && h.kind === 'wood' && t.waterType === 'fresh') logTo(g, 'info', 'Une racine fraîchement immergée va libérer des tanins : l’eau va jaunir et le pH baisser légèrement.', t);
   return ok(`${h.fr} (${s.label.toLowerCase()}) ajouté — placez-le en mode Aménager.`);
 }
-export function addPlant(g: Game, t: Tank, defId: string): Res {
+function addPlant0(g: Game, t: Tank, defId: string): Res {
   const p = plantById(defId); if (!hasUnlocked(g, p.lvl)) return no(`Débloquée au niveau ${p.lvl}.`);
   if (p.water !== t.waterType) return no(`Cette plante vit en eau ${p.water === 'salt' ? 'de mer' : 'douce'}.`);
   if (!t.substrate && p.type !== 'epiphyte' && p.type !== 'alga-ball') return no('Il faut d’abord installer un substrat pour y planter.');
@@ -242,7 +242,7 @@ export function addPlant(g: Game, t: Tank, defId: string): Res {
   markDirty(t); seen(g, 'plant:' + defId);
   return ok(`${p.fr} plantée.`);
 }
-export function addEquipment(g: Game, t: Tank, id: string): Res {
+function addEquipment0(g: Game, t: Tank, id: string): Res {
   const d = eqById(id); if (!hasUnlocked(g, d.lvl)) return no(`Débloqué au niveau ${d.lvl}.`);
   if (d.water !== 'both' && d.water !== t.waterType) return no(`Cet équipement est prévu pour l’eau ${d.water === 'salt' ? 'de mer' : 'douce'}.`);
   if (!canAfford(g, d.price)) return no(`Il manque ${eur(d.price - g.money)}.`);
@@ -284,7 +284,7 @@ export function rotateItem(t: Tank, uidv: string, delta: number) {
   if (it.kind === 'equip') it.rot = (it.rot + delta + 360) % 360; else it.flip = !it.flip;
   markDirty(t);
 }
-export function removeItem(g: Game, t: Tank, uidv: string): Res {
+function removeItem0(g: Game, t: Tank, uidv: string): Res {
   const i = t.items.findIndex((x) => x.uid === uidv); if (i < 0) return no('Introuvable.');
   const it = t.items[i];
   const before = bacteriaCapacity(t);
@@ -334,7 +334,7 @@ export function prepareSaltwater(g: Game, liters: number, sal: number): Res {
 }
 export const saltReady = (g: Game) => g.stock.saltL > 0 && Date.now() >= g.stock.saltReady;
 
-export function fillTank(g: Game, t: Tank, o: { conditioner: boolean; temp: number; roPct: number }): Res {
+function fillTank0(g: Game, t: Tank, o: { conditioner: boolean; temp: number; roPct: number }): Res {
   if (t.filled) return no('Déjà rempli.');
   const D = derive(t);
   const L = D.cap * 0.97;
@@ -361,7 +361,7 @@ export function fillTank(g: Game, t: Tank, o: { conditioner: boolean; temp: numb
   if (!g.ach.includes('first_fill')) { g.ach.push('first_fill'); awardXP(g, 25, 'Premier remplissage'); }
   return ok(`Aquarium rempli de ${fmt(L, 0)} L.`);
 }
-export function drainTank(g: Game, t: Tank): Res {
+function drainTank0(g: Game, t: Tank): Res {
   const n = t.fish.filter((f) => f.state !== 'dead').length;
   t.filled = false; t.water.L = 0; t.food = [];
   for (const f of t.fish) { if (f.state !== 'dead') { f.state = 'dead'; f.cause = 'hors de l’eau'; f.health = -999; } }
@@ -371,7 +371,7 @@ export function drainTank(g: Game, t: Tank): Res {
 
 // ───────── Entretien
 export interface WCOpts { pct: number; conditioner: boolean; temp: number; roPct: number }
-export function waterChange(g: Game, t: Tank, o: WCOpts): Res {
+function waterChange0(g: Game, t: Tank, o: WCOpts): Res {
   if (!t.filled) return no('L’aquarium est vide.');
   const D = derive(t); const w = t.water;
   const out = w.L * o.pct / 100;
@@ -402,7 +402,7 @@ export function waterChange(g: Game, t: Tank, o: WCOpts): Res {
   void gauss; void markDirty;
   return ok(`${fmt(out, 0)} L renouvelés (${o.pct} %).`);
 }
-export function topUp(g: Game, t: Tank): Res {
+function topUp0(g: Game, t: Tank): Res {
   if (!t.filled) return no('L’aquarium est vide.');
   const D = derive(t); const w = t.water;
   const add = D.cap * 0.985 - w.L; if (add < 0.5) return no('Le niveau est déjà au maximum.');
@@ -438,7 +438,7 @@ export function removeDead(g: Game, t: Tank): Res {
   if (!dead.length) return no('Aucune dépouille.');
   t.fish = t.fish.filter((f) => f.state !== 'dead'); return ok(`${dead.length} dépouille(s) retirée(s).`);
 }
-export function trimPlants(g: Game, t: Tank): Res {
+function trimPlants0(g: Game, t: Tank): Res {
   let earned = 0, n = 0;
   for (const it of t.items) if (it.kind === 'plant' && (it.bio ?? 0) > 0.7) {
     const p = plantById(it.def); const cut = (it.bio ?? 0) - 0.5; it.bio = 0.5; n++;
@@ -448,7 +448,7 @@ export function trimPlants(g: Game, t: Tank): Res {
   earn(g, earned); markDirty(t); awardXP(g, 3);
   return ok(`${n} plante(s) taillée(s) — boutures revendues ${eur(earned)}.`);
 }
-export function dose(g: Game, t: Tank, id: string, n: number): Res {
+function dose0(g: Game, t: Tank, id: string, n: number): Res {
   if (!t.filled) return no('L’aquarium est vide.');
   const c = consById(id); if ((g.inv[id] ?? 0) < n) return no(`Stock insuffisant (${g.inv[id] ?? 0}).`);
   const D = derive(t); const w = t.water; const V = systemVolume(t); const per100 = V / 100;
@@ -530,12 +530,13 @@ export function testWater(g: Game, t: Tank, p: string): Res & { v?: number } {
   t.tests[p] = { v, t: Date.now() };
   g.learned['test_' + p] = (g.learned['test_' + p] ?? 0) + 1; g.learned.tests = (g.learned.tests ?? 0) + 1;
   if (g.learned.tests <= 12 || g.learned.tests % 5 === 0) awardXP(g, 1);
+  logAct(g, `Test ${info.fr} : ${v.toFixed(info.dec ?? 1)} ${info.unit ?? ''}`.trim() + '.', t);
   return { ok: true, msg: '', v };
 }
 
 // ───────── Poissons
 export function acclimTemp(): number { return 24; }
-export function buyFish(g: Game, t: Tank, spId: string, n: number, acclimate: boolean): Res {
+function buyFish0(g: Game, t: Tank, spId: string, n: number, acclimate: boolean): Res {
   const s = speciesById(spId);
   if (!hasUnlocked(g, s.lvl)) return no(`Débloqué au niveau ${s.lvl}.`);
   if (s.water !== t.waterType) return no(`${s.fr} vit en eau ${s.water === 'salt' ? 'de mer' : 'douce'} — ${t.name} est en eau ${t.waterType === 'salt' ? 'de mer' : 'douce'}. (Le jeu ne l’interdit pas… mais les poissons ne survivraient pas : mettez un autre bac en eau adaptée.)`);
@@ -557,7 +558,7 @@ export function buyFish(g: Game, t: Tank, spId: string, n: number, acclimate: bo
   const risk = !t.stats.cycled ? ' Le cycle de l’azote n’est pas établi : surveillez l’ammoniac.' : '';
   return ok(`${n} × ${s.fr} introduit${n > 1 ? 's' : ''} (${eur(price)}).${acclimate ? '' : ' Sans acclimatation, le choc est plus fort.'}${risk}`);
 }
-export function sellFish(g: Game, t: Tank, id: number): Res {
+function sellFish0(g: Game, t: Tank, id: number): Res {
   const f = t.fish.find((x) => x.id === id); if (!f) return no('Introuvable.');
   if (!f.bred) return no('Seuls les poissons nés dans votre bac peuvent être revendus.');
   const s = speciesById(f.sp); const v = Math.max(1, s.price * 0.5 * Math.pow(f.len / s.adult, 1.2));
@@ -590,9 +591,27 @@ export function feedParticles(g: Game, t: Tank, foodId: string, x: number, n: nu
     t.food.push({ id: Math.floor(Math.random() * 1e9), kind: foodId, x: x + rr(-4, 4), y: wh - 0.4, z: Math.random(), vy: -rr(fd.sink * 0.8, fd.sink * 1.2) , mass: fd.mass, age: 0, landed: false });
     g.inv[foodId] -= fd.mass / 1000;
   }
+  if (cap > 0) logAct(g, `Nourrissage : ${fd.fr.toLowerCase()}.`, t);
   return cap;
 }
 export { feedAbstract };
+
+// ───────── Journal automatique : chaque action RÉUSSIE du joueur est inscrite au journal du bac (même texte que le message affiché au joueur).
+type Act<A extends unknown[]> = (g: Game, t: Tank, ...a: A) => Res;
+const acted = <A extends unknown[]>(f: Act<A>, say?: (r: Res, ...a: A) => string): Act<A> => (g, t, ...a) => { const r = f(g, t, ...a); if (r.ok) { const m = say ? say(r, ...a) : r.msg; if (m) logAct(g, m.replace(/\s+/g, ' ').trim(), t); } return r; };
+export const installSubstrate = acted(installSubstrate0);
+export const addHardscape = acted(addHardscape0, (r) => r.msg.split(' — ')[0] + '.');
+export const addPlant = acted(addPlant0);
+export const addEquipment = acted(addEquipment0, (r, id) => r.msg || `Matériel installé : ${eqById(id).fr}.`);
+export const removeItem = acted(removeItem0, (r) => `Élément retiré du bac. ${r.msg}`);
+export const fillTank = acted(fillTank0, (r) => r.msg || 'Aquarium rempli.');
+export const drainTank = acted(drainTank0);
+export const waterChange = acted(waterChange0);
+export const topUp = acted(topUp0);
+export const trimPlants = acted(trimPlants0);
+export const dose = acted(dose0);
+export const buyFish = acted(buyFish0);
+export const sellFish = acted(sellFish0);
 
 // ───────── Succès
 const ACH: { id: string; fr: string; xp: number; cash: number; test: (g: Game) => boolean }[] = [

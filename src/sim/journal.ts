@@ -31,16 +31,16 @@ export function editNote(t: Tank, id: string, text: string): boolean {
 }
 export function deleteNote(t: Tank, id: string): boolean { const i = t.notes?.findIndex((x) => x.id === id) ?? -1; if (i < 0) return false; t.notes!.splice(i, 1); return true; }
 
-export interface FeedItem { t: number; kind: 'note' | 'event'; lvl: LogEntry['lvl'] | 'note'; text: string; tag?: NoteTag; id?: string; ctx?: JournalNote['ctx']; edited?: boolean }
-export type Filter = 'tout' | 'notes' | 'evenements' | 'alertes';
+export interface FeedItem { t: number; kind: 'note' | 'event' | 'action'; lvl: LogEntry['lvl'] | 'note'; text: string; tag?: NoteTag; id?: string; ctx?: JournalNote['ctx']; edited?: boolean }
+export type Filter = 'tout' | 'notes' | 'actions' | 'evenements' | 'alertes';
 
 /** Frise du bac, la plus récente d'abord. Événements de ce bac et événements généraux (sans bac). */
 export function feed(g: Game, t: Tank, filter: Filter = 'tout', search = ''): FeedItem[] {
   const items: FeedItem[] = [];
   for (const n of t.notes ?? []) items.push({ t: n.t, kind: 'note', lvl: 'note', text: n.text, tag: n.tag, id: n.id, ctx: n.ctx, edited: n.edited });
-  for (const e of g.log) if (!e.tank || e.tank === t.id) items.push({ t: e.t, kind: 'event', lvl: e.lvl, text: e.msg });
+  for (const e of g.log) if (!e.tank || e.tank === t.id) items.push({ t: e.t, kind: e.act ? 'action' : 'event', lvl: e.lvl, text: e.msg });
   const q = search.trim().toLowerCase();
-  return items.filter((i) => (filter === 'tout' || (filter === 'notes' && i.kind === 'note') || (filter === 'evenements' && i.kind === 'event') || (filter === 'alertes' && i.kind === 'event' && (i.lvl === 'warn' || i.lvl === 'bad'))) && (!q || i.text.toLowerCase().includes(q))).sort((a, b) => b.t - a.t);
+  return items.filter((i) => (filter === 'tout' || (filter === 'notes' && i.kind === 'note') || (filter === 'actions' && i.kind === 'action') || (filter === 'evenements' && i.kind === 'event') || (filter === 'alertes' && i.kind === 'event' && (i.lvl === 'warn' || i.lvl === 'bad'))) && (!q || i.text.toLowerCase().includes(q))).sort((a, b) => b.t - a.t);
 }
 
 const fmtDate = (ms: number) => new Date(ms).toLocaleString('fr-FR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
@@ -48,7 +48,7 @@ const fmtDate = (ms: number) => new Date(ms).toLocaleString('fr-FR', { day: '2-d
 export function journalText(g: Game, t: Tank, now = Date.now()): string {
   const lines = [`Journal du bac « ${t.name} » — exporté le ${fmtDate(now)}`, ''];
   for (const i of [...feed(g, t)].reverse()) {
-    const head = `${fmtDate(i.t)} · ${i.kind === 'note' ? `Note (${TAGS[i.tag ?? 'observation']})` : i.lvl === 'bad' ? 'Alerte' : i.lvl === 'warn' ? 'Attention' : i.lvl === 'good' ? 'Réussite' : 'Événement'}`;
+    const head = `${fmtDate(i.t)} · ${i.kind === 'note' ? `Note (${TAGS[i.tag ?? 'observation']})` : i.kind === 'action' ? 'Action' : i.lvl === 'bad' ? 'Alerte' : i.lvl === 'warn' ? 'Attention' : i.lvl === 'good' ? 'Réussite' : 'Événement'}`;
     lines.push(`${head}${i.edited ? ' · modifiée' : ''}`, `  ${i.text}`);
     if (i.ctx) lines.push(`  (vu à ce moment : ${i.ctx.fish} poissons, ${i.ctx.wcH == null ? 'aucun changement d’eau noté' : `dernier changement d’eau il y a ${Math.round(i.ctx.wcH)} h`}${Object.keys(i.ctx.tests).length ? `, ${Object.keys(i.ctx.tests).length} test(s) faits` : ''})`);
   }
