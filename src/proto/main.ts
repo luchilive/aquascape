@@ -309,7 +309,7 @@ function loop(now: number) {
   if (now - last < 1000 / prof.fps - 2) { requestAnimationFrame(loop); return; }
   const dt = Math.min(0.1, (now - last) / 1000); last = now; T += dt; fpsAcc += dt; frames++;
   acc += dt; if (acc > 3) acc = 3; let steps = 0;
-  while (acc >= 1) { acc -= 1; if (!viewer) simulate(g, 1, Date.now() - 1000, true); steps++; if (steps === 1) { dash.update(); panels.tick(); quetes.update(); } }
+  while (acc >= 1) { acc -= 1; if (!viewer) simulate(g, 1, Date.now() - 1000, true); steps++; if (steps === 1) { dash.update(); panels.tick(); quetes.update(); { const pe = document.getElementById('purse'); if (pe) { if (session.mode === 'partie' && !viewer) { const v = isFinite(g.money) ? Math.round(g.money).toLocaleString('fr-FR') + ' €' : 'budget illimité'; pe.style.display = ''; if (pe.textContent !== v) pe.textContent = v; } } } } }
   const env = envAt(Date.now(), true); stepMovement(g, tank, dt, env);
   if (steps || ++slow % 60 === 0) { syncItems(); syncFish(); if (studio || allStudio.length) for (const e of fishMap.values()) e.inst.group.visible = false; }
   if (clockDay) { const d0 = new Date(); const hr = d0.getHours() + d0.getMinutes() / 60; const sm = (a: number, b: number, x: number) => clamp((x - a) / (b - a), 0, 1); dayTarget = sm(6, 8.5, hr) * (1 - sm(19, 21.5, hr)); }

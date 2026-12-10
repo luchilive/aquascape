@@ -5,11 +5,13 @@ import type { Game, Tank } from '../core/types';
 import { addEquipment, repairEquip, serviceEquip, drainTank, fillTank, installSubstrate, topUp, toggleEquip, testWater, waterChange, buyStock, removeItem, PARAMS } from '../sim/game';
 import { infoHtml, INFO_CSS } from './info';
 import { CONSUMABLES, EQUIPMENT, FOODS, eqById } from '../data/equipment';
-import { SUBSTRATES } from '../data/materials';
+import { SUBSTRATES, substrateById } from '../data/materials';
+import { substrateLiters } from '../sim/tank';
 import { guideSteps } from './guide';
 import { installFromDepot } from '../sim/commerce';
 import { diagnostic, repairOptions, sendToSav, warrantyOf } from '../sim/service';
 
+function subPreview(t: Tank, id: string, depth: number): string { const L = substrateLiters(t.dims, depth, 0.5); return `${depth} cm : ${Math.round(L)} L · ${eur(L * substrateById(id).price)}`; }
 const eur = (v: number) => v.toLocaleString('fr-FR', { maximumFractionDigits: v < 10 ? 2 : 0 }) + ' €';
 type Tab = 'guide' | 'colis' | 'sol' | 'mat' | 'sav' | 'eau' | 'cons';
 export interface Atelier { toggle(show?: boolean): void; close(): void; readonly open: boolean }
@@ -38,8 +40,8 @@ export function makeAtelier(getG: () => Game, getTank: () => Tank, host: HTMLEle
     } else if (tab === 'sol') {
       const cur = t.substrate ? SUBSTRATES.find((s) => s.id === t.substrate!.def) : null;
       body = `<div class="sub">${cur ? `Sol actuel : ${cur.fr}, ${t.substrate!.depth} cm (${Math.round(t.substrate!.liters)} L).` : 'Aucun sol installé.'} ${t.filled ? 'Videz le bac avant de changer de sol.' : ''}</div>
-      <div class="buy" style="margin-bottom:10px"><label>Épaisseur : <select id="dp">${[3, 5, 8, 10].map((d) => `<option${d === depth ? ' selected' : ''}>${d}</option>`).join('')}</select> cm</label></div>
-      <div class="grid">${SUBSTRATES.filter((s) => s.water === 'both' || s.water === t.waterType).map((s) => `<div class="it"><div class="nm">${s.fr}</div><div class="ds">${s.desc}</div><div class="buy"><span class="pr">${s.price.toLocaleString('fr-FR')} €/L</span><button class="btn" data-sub="${s.id}">Installer</button></div></div>`).join('')}</div>`;
+      <div class="buy" style="margin-bottom:10px;flex-wrap:wrap;gap:14px"><label style="display:flex;align-items:center;gap:8px">Épaisseur de la couche : <input type="range" id="dpr" min="1" max="15" step="0.5" value="${depth}" style="width:200px"> <input type="number" id="dp" min="1" max="15" step="0.5" value="${depth}" style="width:64px"> cm</label><span class="ds">Votre budget : <b>${isFinite(g.money) ? eur(g.money) : 'illimité'}</b>. Le volume et le prix de chaque sol sont calculés pour l’épaisseur choisie ; si vous remplacez un sol, 40 % de l’ancien est remboursé.</span></div>
+      <div class="grid">${SUBSTRATES.filter((s) => s.water === 'both' || s.water === t.waterType).map((s) => `<div class="it"><div class="nm">${s.fr}</div><div class="ds">${s.desc}</div><div class="buy"><span class="pr">${s.price.toLocaleString('fr-FR')} €/L</span><span class="ds" data-pv="${s.id}">${subPreview(t, s.id, depth)}</span><button class="btn" data-sub="${s.id}">Installer</button></div></div>`).join('')}</div>`;
     } else if (tab === 'sav') {
       const eqs = t.items.filter((i) => i.kind === 'equip' && i.eq); const now = Date.now();
       body = `<div class="sub">Garantie : ${365} jours de bac à partir de l'installation (paramètre de conception). Les appareils d'une ancienne partie n'ont pas de date : garantie inconnue. Un appareil en panne peut être réparé soi-même tout de suite, remis en état avec une pièce commandée (Internet › Pièces), ou renvoyé au fournisseur (gratuit sous garantie, payant sinon, 6 h réelles).</div>
@@ -80,7 +82,9 @@ export function makeAtelier(getG: () => Game, getTank: () => Tank, host: HTMLEle
     (q('#atx') as HTMLElement).onclick = () => toggle(false);
     el.querySelectorAll<HTMLElement>('[data-tab]').forEach((b) => b.onclick = () => { tab = b.dataset.tab as Tab; msg = ''; render(); });
     const as = q<HTMLInputElement>('#as'); if (as) as.onchange = () => { g.settings.assist = as.checked; onChange(); render(); };
-    const dp = q<HTMLSelectElement>('#dp'); if (dp) dp.onchange = () => { depth = +dp.value; };
+    const dp = q<HTMLInputElement>('#dp'), dpr = q<HTMLInputElement>('#dpr');
+    const setDepth = (v: number) => { depth = Math.min(15, Math.max(1, Math.round(v * 2) / 2 || 5)); if (dp && document.activeElement !== dp) dp.value = String(depth); if (dpr) dpr.value = String(depth); el.querySelectorAll<HTMLElement>('[data-pv]').forEach((x) => { x.textContent = subPreview(t, x.dataset.pv!, depth); }); };
+    if (dp) dp.oninput = () => setDepth(+dp.value); if (dpr) dpr.oninput = () => setDepth(+dpr.value);
     el.querySelectorAll<HTMLElement>('[data-sub]').forEach((b) => b.onclick = () => { const r = installSubstrate(g, t, b.dataset.sub!, depth, 0.5); say(r); if (r.ok) onRebuild(); });   // le sol est modelé une fois : on reconstruit la scène 3D
     el.querySelectorAll<HTMLElement>('[data-fx]').forEach((b) => b.onclick = () => say(repairEquip(g, t, b.dataset.fx!)));
     el.querySelectorAll<HTMLElement>('[data-mt]').forEach((b) => b.onclick = () => say(serviceEquip(g, t, b.dataset.mt!)));
