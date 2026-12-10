@@ -146,3 +146,21 @@ Sources consultées (boutiques et sites d'aquariophilie, aucune revue scientifiq
 - `adult` ramené à 14 cm ; le coefficient de masse `ma` est recalé de 0,045 à 0,0805 pour conserver la masse adulte du jeu (≈ 221 g), donc la charge biologique et les rations ne changent pas. La masse de 221 g n'est elle-même pas sourcée.
 - Test d'une sauvegarde existante : sans précaution, un discus adulte de 17 cm enregistré aurait pesé 0,0805 × 17³ ≈ 395 g au lieu de 221 g (+79 % de charge biologique) avec le nouveau coefficient.
 - Correctif : champ `rev` dans la sauvegarde (absent = révision 1) ; `migrate` ramène la longueur et la longueur maximale des discus de 17 à 14 cm (×14/17), une seule fois, puis passe `rev` à 2. Masse conservée (≈ 221 g). Nouveau test `migrate.test.ts` ; 86 tests sur 86.
+
+## 17. Coût de rendu mesuré avec les GLB du lot 1 (10 déc. 2026)
+
+Mesure faite dans le navigateur intégré de l'app (fenêtre étroite 278×761, rendu 417×1141, pas un PC ni du 4K), sur le « Jardin de l'atelier » (34 poissons, 22 plantes), en comptant les appels et triangles d'une passe de scène (ombres comprises) via `renderer.info`. Les i/s de cette fenêtre (22–30) ne sont pas représentatifs.
+
+| | GLB (`?glb` par défaut) | Procédural (`?glb=0`) |
+|---|---|---|
+| Appels de dessin | 495 | 155 |
+| Triangles | 227 000 | 495 000 |
+| Maillages visibles | 528 | 120 |
+| Maillages skinnés | 310 | 0 |
+| Squelettes distincts | 310 | 0 |
+| Textures GPU | 655 | 5 |
+
+- Les triangles baissent de moitié (décor GLB plus léger que le décor procédural), mais les appels triplent : un poisson GLB coûte 9 à 13 appels.
+- 310 squelettes distincts pour 34 poissons (≈ 9 par poisson) : chaque maillage skinné reçoit son propre squelette au clonage. Ce sont probablement eux qui portent les ≈ 600 textures GPU supplémentaires (une texture d'os par squelette) ; je n'ai pas isolé la part exacte.
+- Les textures de matière réellement différentes dans la scène sont au nombre de 40 : les clones partagent bien leurs cartes.
+- Piste d'optimisation à demander à Codex : un seul maillage skinné par poisson (corps, nageoires et yeux fusionnés), ou à moi : partager le squelette entre les maillages d'un même poisson. Rien n'est modifié.
