@@ -94,7 +94,6 @@ export function openSettings() {
     const modeRow = h('div', { class: 'card' }, h('h3', null, 'Mode d’affichage'),
       h('div', { class: 'row' }, h('button', { class: 'btn grow' + (wall ? ' sec' : ''), onClick: () => { sh.close(); app.setWall(false); } }, '🎮 Jeu'), h('button', { class: 'btn grow' + (wall ? '' : ' sec'), onClick: () => { sh.close(); app.setWall(true); } }, '🖥️ Fond d’écran')),
       h('p', { class: 'hint' }, 'Fond d’écran : interface masquée, caméra qui dérive, cadence réglable (profil Éco / Standard / Fluide / Ultra), écran maintenu allumé. Pour revenir : touchez le logo qui apparaît au bord de l’écran, ou touche G. F ou double-clic = plein écran.'),
-      chk('Pilote automatique en mode fond d’écran (nourrit, change l’eau, répare)', g.settings.wallAuto !== false, (v) => { g.settings.wallAuto = v; }),
       chk('Afficher l’horloge', !!g.settings.wallClock, (v) => { g.settings.wallClock = v; }),
       h('select', { onChange: (e: Event) => { g.settings.wallProfile = (e.target as HTMLSelectElement).value; app.persist(); } }, ...PROFILES.map((p) => h('option', { value: p.id, selected: profileOf(g.settings.wallProfile, g.settings.wallFps).id === p.id }, p.label))),
       chk('Adapter automatiquement la cadence si l’appareil peine', g.settings.wallAdapt !== false, (v) => { g.settings.wallAdapt = v; }));

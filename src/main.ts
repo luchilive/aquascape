@@ -230,7 +230,7 @@ function showReport(r: Report, away: number) {
 }
 function catchUp() {
   const g = app.g; const away = (Date.now() - g.lastSeen) / 1000; if (away < 20) return;
-  const auto = wallOn && (WALL || g.settings.wallAuto !== false);
+  const auto = WALL;   // le fond d'écran ne fait rien dans une vraie partie : l'entretien automatique n'existe que dans le bac de démonstration
   const r = auto ? simulateWithCare(g, away, g.lastSeen, WALL) : simulate(g, away, g.lastSeen, false); checkProgress(g); g.lastSeen = Date.now(); save(g); app.refresh(); renderCtx();
   if (away > 300) showReport(r, away);
 }
@@ -242,7 +242,7 @@ function begin(g: typeof app.g) {
   addEventListener('resize', fit); addEventListener('orientationchange', () => setTimeout(fit, 250));
   view.topInset = 64; view.bottomInset = 110; view.resize(); view.reset(app.tank());
   audio.enabled = g.settings.sound; if (g.settings.sound) audio.start(); audio.setVolume(g.settings.volume);
-  catchUp(); if (wallOn) autopilot(g, WALL); app.refresh(); renderCtx(); updateGuide();
+  catchUp(); if (WALL) autopilot(g, WALL); app.refresh(); renderCtx(); updateGuide();
   wallpaperInit(g); if (WALL) enterWall();
   if (!WALL && !g.seen.includes('welcome')) { g.seen.push('welcome'); setTimeout(openGuide, 900); }
   let last = performance.now(), acc = 0, slow = 0, autosave = 0, progress = 0;
@@ -299,7 +299,7 @@ let wallClockEl: HTMLElement | null = null; let zoomIn = () => {};
 function wallpaperInit(g: typeof app.g) {
   zoomIn = () => { const t = app.tank(); view.reset(t); view.zoom = Math.min(view.limits(t).max, view.zoom * Number(qp.get('zoom') || 1.3)); view.clampCam(t); };
   addEventListener('resize', () => { if (wallOn) setTimeout(zoomIn, 60); });
-  setInterval(() => { if (wallOn && (WALL || g.settings.wallAuto !== false)) autopilot(g, WALL); }, 10_000);
+  setInterval(() => { if (WALL) autopilot(g, WALL); }, 10_000);
   // curseur et bouton de retour masqués après inactivité
   let idle = 0; const wake = () => { document.body.classList.remove('idle'); clearTimeout(idle); if (wallOn) idle = window.setTimeout(() => document.body.classList.add('idle'), 3000); };
   addEventListener('mousemove', wake); addEventListener('pointerdown', wake);
@@ -324,7 +324,7 @@ function enterWall() {
   wallOn = true; closeSheet(); app.setMode('view'); cardEl?.remove(); cardEl = null; guideEl?.remove(); guideEl = null;
   document.body.classList.add('contemplate', 'wall'); view.contemplation = true;
   const px = Number(qp.get('px')); if (px >= 2 && px <= 8) view.pixelOverride = px; view.resize();
-  zoomIn(); applyClock(); if (WALL || app.g.settings.wallAuto !== false) autopilot(app.g, WALL); app.refresh();
+  zoomIn(); applyClock(); if (WALL) autopilot(app.g, WALL); app.refresh();
   (window as unknown as { __lockWake?: () => void }).__lockWake?.();
   document.body.classList.remove('idle'); setTimeout(() => document.body.classList.add('idle'), 3500);
 }
