@@ -42,7 +42,7 @@ export function newGameEmpty(o: { capital?: number; unlockAll?: boolean } = {}):
   const cap = Number.isFinite(o.capital) ? Math.min(1_000_000, Math.max(0, Math.round(o.capital as number))) : CAPITAL_STANDARD;
   const g: Game = {
     v: 1, rev: 2, created: Date.now(), lastSeen: Date.now(), money: cap, xp: 0, tanks: [], active: '', emptyStart: true, inv: {},
-    ach: [], seen: [], learned: {}, settings: { unlockAll: o.unlockAll ?? true, sound: false, volume: 0.5, pedagogic: false, quality: 'auto', tutorial: true },
+    ach: [], seen: [], learned: {}, settings: { unlockAll: o.unlockAll ?? true, passiveIncome: false, sound: false, volume: 0.5, pedagogic: false, quality: 'auto', tutorial: true },
     stock: { saltL: 0, saltReady: 0, saltSal: 35 }, log: [], nid: 1, ledger: { spent: 0, earned: 0, power: 0 }, tutorialDone: false,
   };
   logTo(g, 'info', `Nouvelle partie : ${cap.toLocaleString('fr-FR')} € de capital, ni aquarium ni matériel. À vous de construire.`);
@@ -91,7 +91,8 @@ export function simulate(g: Game, seconds: number, fromMs: number, online: boole
     for (const t of g.tanks) stepTank(g, t, dt, env);
     done += dt;
   }
-  const inc = g.tanks.length ? el / 3600 * INCOME_PER_HOUR : 0; earn(g, inc);   // sans aquarium, aucun revenu passif
+  // Revenu passif : seulement pour les anciennes parties (sans le réglage) ; les parties de zéro ne gagnent que ce qu'elles gagnent réellement (ventes, etc.)
+  const inc = g.tanks.length && g.settings.passiveIncome !== false ? el / 3600 * INCOME_PER_HOUR : 0; earn(g, inc);
   const evs = g.log.slice(Math.max(0, logStart - 0)).map((e) => ({ lvl: e.lvl, msg: e.msg }));
   return { seconds: el, income: inc, power: g.ledger.power - p0, events: evs, deaths: g.tanks.reduce((s, t) => s + t.stats.deaths, 0) - d0 };
 }

@@ -27,7 +27,7 @@ Joueur scripté : bac 250 L, sable, filtre externe, chauffage 300 W, LED, 3 vall
 3. **15 jours d'absence totale (aucun distributeur, aucun soin)** : 8 néons sur 8 morts, cause « famine ». Résultat compatible avec le souhait de Lucas (population presque entièrement morte).
 4. **Mais** : l'invasion d'algues attendue après une absence **n'est pas apparue** (algues de vitre 0,10 → 0,11) : le bac était pauvre en nutriments. À tester avec un bac suralimenté ou très peuplé ; à documenter dans le référentiel V7/V8.
 5. **Ce qui ne se déclenche qu'en ligne** : la prise de nourriture sous forme de particules se fait dans la couche de mouvement (`stepMovement`), pas dans `simulate`. Hors ligne, la nourriture n'est consommée que par les distributeurs ou l'alimentation abstraite (`feedAbstract`). À clarifier dans la documentation du temps.
-6. **Revenu passif** : `INCOME_PER_HOUR = 14 €` par heure réelle même hors connexion. En 21 jours d'un bac sans rien d'actif, cela rapporte ≈ 7 000 €, plus que le capital de départ. Tel quel, il rend l'économie sans enjeu. **Décision de gameplay à valider** (voir §5). Je l'ai seulement supprimé quand il n'y a aucun aquarium.
+6. **Revenu passif (décidé par Lucas : gains réellement gagnés ; supprimé pour les parties de zéro)** : `INCOME_PER_HOUR = 14 €` par heure réelle même hors connexion. En 21 jours d'un bac sans rien d'actif, cela rapporte ≈ 7 000 €, plus que le capital de départ. Tel quel, il rend l'économie sans enjeu. **Décision de gameplay à valider** (voir §5). Je l'ai seulement supprimé quand il n'y a aucun aquarium.
 7. **Ancistrus et sol nutritif** : non revérifiés dans cette tranche (prochain lot de stabilisation).
 8. **Étiquette « asphyxie »** : dans `src/sim/fish.ts`, elle n'est posée que si l'oxygène dissous tombe sous la moitié du minimum de l'espèce. Elle est donc correcte *quand elle apparaît*, mais ne dit rien de la cause (charge, température, panne de brassage). Non encore reproduite sur le récif ; lot suivant.
 
@@ -58,3 +58,8 @@ Joueur scripté : bac 250 L, sable, filtre externe, chauffage 300 W, LED, 3 vall
 - **V10 comportements** : fréquentation de la zone (surface/milieu/fond), distances de banc, agressivité en fonction du ratio sexuel.
 - **V11 génétique** : dimorphisme, variétés d'élevage, hérédité simple des couleurs.
 Les entrées doivent préserver : identifiant, valeur, unité, source, niveau de confiance, date.
+
+## 7. Décisions de Lucas (10 déc. 2026)
+1. Partie libre par défaut : **oui** (`unlockAll`).
+2. Revenu passif : **remplacé par des gains réellement gagnés**. Les parties de zéro ne reçoivent plus rien automatiquement (`settings.passiveIncome = false`) ; les anciennes parties gardent leur comportement. Restent à construire les sources de gains (revente d'alevins existe déjà ; concours, petites annonces via LeBonFish).
+3. Reconstruction de la scène 3D à l'achat d'un bac : en attente d'explication plus claire.

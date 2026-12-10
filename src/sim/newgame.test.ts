@@ -26,6 +26,11 @@ describe('nouvelle partie de zéro', () => {
     expect(validateGame(JSON.parse(exportSave(g)))).toBeNull();
     const back = importSave(exportSave(g)); expect(back).not.toBeNull(); expect(back!.money).toBe(4000); expect(back!.tanks).toHaveLength(0);
   });
+  it('partie de zéro : aucun revenu passif, même avec un bac actif ; une ancienne partie garde le sien', () => {
+    const g = newGameEmpty(); buyTank(g, { model: 'std120', name: 'B', waterType: 'fresh' }); const m0 = g.money; const r = simulate(g, 10 * DAY, Date.now(), false);
+    expect(r.income).toBe(0); expect(g.money).toBeLessThanOrEqual(m0);   // seule l'électricité coûte
+    const old = newGameEmpty(); old.settings.passiveIncome = undefined; buyTank(old, { model: 'std120', name: 'B', waterType: 'fresh' }); expect(simulate(old, 10 * DAY, Date.now(), false).income).toBeGreaterThan(0);
+  });
   it('une sauvegarde sans bac et sans structure reste rejetée (protection contre la corruption)', () => {
     expect(validateGame({ tanks: [], money: 1, lastSeen: 1, created: 1 })).not.toBeNull();
     const played = JSON.parse(exportSave(newGameEmpty())); played.ledger.spent = 190; expect(validateGame(played)).not.toBeNull();   // a acheté un bac puis tous ont disparu
