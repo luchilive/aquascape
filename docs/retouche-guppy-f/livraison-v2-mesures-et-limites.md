@@ -42,3 +42,7 @@ Planches profil, trois-quarts et face : pose au repos, même caméra orthographi
 L’épaisseur reste une estimation de volume. Le LOD2 reste plus facetté et son épaisseur mesurée est légèrement inférieure à la cible à cause de sa section polygonale. Les écailles, les petites bouches et la translucence MASK gardent les limites du lot validé ; elles n’ont pas été refaites ici. Aucune variation de gestation ou de gameplay n’est ajoutée.
 
 Livraison de remplacement : uniquement les trois GLB et le manifeste dans public/models/guppy-f/. Les sources modifiées restent celles de ce modèle. Arrêt après cette proposition ; validation de Lucas avant toute suite.
+
+---
+## Décision artistique (Lucas, 2026-12-10)
+Guppy femelle v2 **validé** après examen en bac (`?guppys=10`, captures dans `docs/captures-guppy-bac/`). Aucune retouche demandée.
