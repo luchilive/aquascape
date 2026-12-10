@@ -320,5 +320,5 @@ setInterval(memSample, 60000); setTimeout(memSample, 3000);
 (window as unknown as { __proto: unknown }).__proto = { showFish, memLog, toggleWall, applyProfile, setMode, setCam, scene, camera, renderer, post, world, tank, g, dash, panels, setDay: (k: number) => { dayTarget = k; day = k; autoDay = false; } };
 (window as unknown as { __snap: (n: string) => Promise<string> }).__snap = (n: string) => new Promise((res) => requestAnimationFrame(() => { post.render(scene, camera, T); const url = canvas.toDataURL('image/png'); fetch('/__snap?name=' + n, { method: 'POST', body: url }).then(() => res('ok')); }));
 requestAnimationFrame((t) => { last = t; loop(t); });
-setTimeout(() => { const l = document.getElementById('load'); if (l) { l.style.opacity = '0'; setTimeout(() => l.remove(), 900); } }, 600);
+setTimeout(() => (window as unknown as { hideLoad?: () => void }).hideLoad?.(), 600);
 void U;

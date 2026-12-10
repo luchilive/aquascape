@@ -7,7 +7,7 @@ import type { WaterType } from '../core/types';
 
 const g = session.g;
 const eur = (v: number) => v.toLocaleString('fr-FR', { maximumFractionDigits: 0 }) + ' €';
-document.getElementById('load')?.remove();
+(window as unknown as { hideLoad?: () => void }).hideLoad?.();
 const st = document.createElement('style');
 st.textContent = `
 #start{position:fixed;inset:0;overflow:auto;display:flex;justify-content:center;padding:40px 20px;background:radial-gradient(circle at 50% 30%,#1a2620,#05080a 72%);font-family:Georgia,"Iowan Old Style","Palatino Linotype",serif;color:#f3ecdd}
