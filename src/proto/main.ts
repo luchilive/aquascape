@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { session } from './session';
+import { makeNourrir } from './nourrir';
 import { makeQuetes } from './quetes';
 import { lampColor } from '../sim/lamp';
 import { eqById } from '../data/equipment';
@@ -177,6 +178,7 @@ const journal = makeJournal(() => g, () => tank, document.getElementById('ui') a
 const vacances = makeVacances(() => g, () => tank, document.getElementById('ui') as HTMLElement, () => { dash.toggle(false); screens?.closeSettings(); panels.closeAll(); net.close(); atelier.close(); journal.close(); }, () => persistGame());
 let replacing = false;   // import en cours : plus aucune sauvegarde automatique ne doit réécrire l'ancienne partie
 const persistGame = () => { if (session.mode === 'partie' && !viewer && !replacing) save(g); };
+const nourrir = makeNourrir(() => g, () => tank, world.root, L, Dp, persistGame);
 function applySaveText(raw: string, what: string): string | null {
   const r = importFile(raw); if (!r.ok) return r.error;
   const nb = r.game.tanks.reduce((n, t) => n + t.fish.length, 0);
@@ -277,7 +279,7 @@ addEventListener('mousemove', wallIdle);
 if (qp.has('wall')) setTimeout(() => toggleWall(true), 400);
 if (qp.has('bureau') || viewer) setTimeout(() => toggleWall(true, true), 400);   // mode bureau : vue frontale, interface cachée, lumière à l'heure réelle
 function toggleUI() { $('ui').classList.toggle('hide'); $('clock').style.display = $('ui').classList.contains('hide') ? 'block' : 'none'; }
-addEventListener('keydown', (e) => { if ((e.target as HTMLElement).tagName === 'INPUT') return; const k = e.key.toLowerCase(); if (k === 'b') { dockGo('dash'); return; } if (k === 's') { dockGo('shop'); return; } if (k === 'm') { dockGo('mis'); return; } if (k === 'e') { dockGo('enc'); return; } if (k === 'r') { dockGo('set'); return; } if (k === 'i') { dockGo('inv'); return; } if (k === 'v') { dockGo('view'); return; } if (k >= '1' && k <= '4') setMode(+k - 1); else if (k === 'd') { autoDay = false; dayTarget = dayTarget > 0.5 ? 0 : 1; btnState(); } else if (k === 'c') { const o: (typeof camMode)[] = ['fixe', 'plein', 'libre']; setCam(o[(o.indexOf(camMode) + 1) % o.length]); } else if (k === 'f') toggleFS(); else if (k === 'h') toggleUI(); else if (k === 'w') toggleWall(); else if (k === 'escape' && wall) toggleWall(false); else if (k === 'q') { applyProfile(PROFILES[(PROFILES.indexOf(prof) + 1) % PROFILES.length].id); } else if (k === 'a') { autoDay = !autoDay; btnState(); } });
+addEventListener('keydown', (e) => { if ((e.target as HTMLElement).tagName === 'INPUT') return; const k = e.key.toLowerCase(); if (k === 'b') { dockGo('dash'); return; } if (k === 's') { dockGo('shop'); return; } if (k === 'm') { dockGo('mis'); return; } if (k === 'n') { nourrir.feed(); return; } if (k === 'e') { dockGo('enc'); return; } if (k === 'r') { dockGo('set'); return; } if (k === 'i') { dockGo('inv'); return; } if (k === 'v') { dockGo('view'); return; } if (k >= '1' && k <= '4') setMode(+k - 1); else if (k === 'd') { autoDay = false; dayTarget = dayTarget > 0.5 ? 0 : 1; btnState(); } else if (k === 'c') { const o: (typeof camMode)[] = ['fixe', 'plein', 'libre']; setCam(o[(o.indexOf(camMode) + 1) % o.length]); } else if (k === 'f') toggleFS(); else if (k === 'h') toggleUI(); else if (k === 'w') toggleWall(); else if (k === 'escape' && wall) toggleWall(false); else if (k === 'q') { applyProfile(PROFILES[(PROFILES.indexOf(prof) + 1) % PROFILES.length].id); } else if (k === 'a') { autoDay = !autoDay; btnState(); } });
 // clic poisson → fiche
 const ray = new THREE.Raycaster(); const ptr = new THREE.Vector2();
 canvas.addEventListener('click', (ev) => {
@@ -317,7 +319,7 @@ function loop(now: number) {
   if (clockDay) { const d0 = new Date(); const hr = d0.getHours() + d0.getMinutes() / 60; const sm = (a: number, b: number, x: number) => clamp((x - a) / (b - a), 0, 1); dayTarget = sm(6, 8.5, hr) * (1 - sm(19, 21.5, hr)); }
   else if (autoDay) { const h = (T / 60) % 1; dayTarget = clamp(0.5 + 0.9 * Math.sin(h * Math.PI * 2 - Math.PI / 2) * -1, 0, 1) ; }
   day = lerp(day, dayTarget, 1 - Math.exp(-dt * 0.9)); world.setDay(day); { const sm = lampTint(tank); world.setTint(sm, day); } post.day = day; post.exposure = 0.95 + 0.25 * (1 - day) * 0 + 0.1 * day;
-  world.setWet(tank.filled); world.setWaterY(tank.filled ? waterHeight(tank) : 0); world.update(T, dt); updateFish(dt, T); updateDecor(dt); { const gs = studio as GlbFish | null; if (gs && gs.tick) gs.tick(dt, { state: 'cruise', spd: 0.35, dist: 60, sick: 0 }); } updateCamera(dt, T);
+  world.setWet(tank.filled); world.setWaterY(tank.filled ? waterHeight(tank) : 0); world.update(T, dt); updateFish(dt, T); nourrir.update(); updateDecor(dt); { const gs = studio as GlbFish | null; if (gs && gs.tick) gs.tick(dt, { state: 'cruise', spd: 0.35, dist: 60, sick: 0 }); } updateCamera(dt, T);
   const mp = world.motes.material as THREE.ShaderMaterial; const px = renderer.domElement.height / 1080; (mp.uniforms.uPx as { value: number }).value = px * (post.mode.px === 1 ? 1 : 1 / Math.max(1, post.mode.px * 0.9) * 1.6);
   (world.bubbles.material as THREE.ShaderMaterial).uniforms.uPx.value = (mp.uniforms.uPx as { value: number }).value;
   post.render(scene, camera, T);

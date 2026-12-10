@@ -121,3 +121,11 @@ Livraison Codex vérifiée (SHA256SUMS : 0 écart) : discus, piranha, oscar, clo
 - Vérifié : rendu studio du néon en mode debug ; banc mixte (néon, clown, discus, chromis) sans erreur console, variation discrète visible entre discus.
 - Non vérifié : effet sur chacune des 17 références ; le masque de chaque espèce n'a pas été inspecté une à une ; une rotation de teinte peut dénaturer une couleur d'identification (ex. bande bleue du néon) : à juger en bac.
 - Tests : les 170 passent quand le navigateur ne tourne pas en parallèle (délais dépassés sinon, sans lien avec le code).
+
+## Nourrissage dans la 3D (2026-12-10)
+- Constat : la 3D n'avait aucun moyen de nourrir (ni bouton, ni rendu de la nourriture) alors que le moteur gère `feedParticles` ; la mission « Nourrir » y était donc inatteignable.
+- Ajout (`src/proto/nourrir.ts`) : bouton « Nourrir » + liste des nourritures en stock dans la barre du haut (touche N), message de retour, particules de nourriture rendues depuis `tank.food` (couleur par type), compteur de mission `learned.feed` alimenté par le vrai moteur.
+- Dose : proportionnelle au nombre de poissons vivants (4–40 particules pour les petites, 2–12 pour les gros granulés/pastilles) — **paramètre de conception** ; l'excès est puni par la simulation, pas par l'interface.
+- Vérifié (démo) : 34 particules lâchées, stock −34 mg, mission +1, les poissons montent à la surface, particules dessinées au bon endroit (test en rouge agrandi). Particules petites et vite mangées : visibilité en couleur réelle à juger par Lucas.
+- Non vérifié : partie réelle (pas de stock au départ : message d'achat), nourrir pendant une coupure de courant, bac d'eau salée, rendu fin des types (surgelé, pastilles, nori).
+- Étroit (< 720 px) : liste et message masqués, le bouton reste.
