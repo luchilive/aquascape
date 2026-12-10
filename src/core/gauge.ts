@@ -27,3 +27,8 @@ export function gaugeHtml(label: string, startMs: number, endMs: number, cls = '
 export function gaugeEl(label: string, startMs: number, endMs: number, cls = ''): HTMLElement {
   const w = document.createElement('div'); w.innerHTML = gaugeHtml(label, startMs, endMs, cls); return w;
 }
+/** Jauge statique pour une durée en temps de SIMULATION (pas d'horloge murale) : réaffichée par le panneau qui l'emploie. `p` de 0 à 1. */
+export function barHtml(label: string, p: number, right: string, cls = ''): string {
+  start(); p = Math.min(1, Math.max(0, p));
+  return `<div class="tg ${cls}" role="progressbar" aria-label="${label}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(p * 100)}"><i style="width:${(p * 100).toFixed(1)}%;transition:none"></i></div><div class="tgl"><span>${label}</span><span>${right}</span></div>`;
+}

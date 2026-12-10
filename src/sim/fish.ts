@@ -223,7 +223,7 @@ export function stepFishLife(g: Game, t: Tank, dtReal: number, hm: number, hb: n
     // fréquence volontairement basse : en bac communautaire, la plupart des espèces pondent rarement
     if (Math.random() < 1 - Math.exp(-hb * 0.0009 * (1 + (f.reserve - 0.55)))) {
       const [a, b] = rp.eggs; const n = Math.round(rr(a, b) * clamp(f.len / f.lenMax, 0.6, 1.1));
-      t.clutches.push({ id: g.nid++, sp: f.sp, x: f.x, y: Math.min(f.y, floorAt(t, f.z) + 12), z: f.z, n, t: rp.hatchH ?? 48, by: f.id, guard: !!rp.guard });
+      t.clutches.push({ id: g.nid++, sp: f.sp, x: f.x, y: Math.min(f.y, floorAt(t, f.z) + 12), z: f.z, n, t: rp.hatchH ?? 48, t0: rp.hatchH ?? 48, by: f.id, guard: !!rp.guard });
       f.cd = (rp.cooldownDays ?? 14) * 24; f.reserve = Math.max(0.2, f.reserve - 0.25);
       R.spawns.push({ sp: f.sp, n });
     }

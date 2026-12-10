@@ -1,6 +1,6 @@
 // Atelier : construire et préparer le bac, pas à pas, avec les mêmes fonctions que le moteur (aucune règle propre à l'interface).
 // Sol, matériel, eau, consommables. Rien n'est bloqué par l'interface : un refus vient du moteur (budget, bac plein d'eau, etc.) et son message est affiché tel quel.
-import { gaugeHtml } from '../core/gauge';
+import { gaugeHtml, barHtml } from '../core/gauge';
 import type { Game, Tank } from '../core/types';
 import { addEquipment, repairEquip, serviceEquip, drainTank, fillTank, installSubstrate, topUp, toggleEquip, testWater, waterChange, buyStock, removeItem, PARAMS } from '../sim/game';
 import { CONSUMABLES, EQUIPMENT, FOODS, eqById } from '../data/equipment';
@@ -44,7 +44,7 @@ export function makeAtelier(getG: () => Game, getTank: () => Tank, host: HTMLEle
       ${eqs.length ? eqs.map((i) => { const d = eqById(i.def), st = i.eq!, w = warrantyOf(t, st), o = repairOptions(g, t, i); const tk = (g.tickets ?? []).find((x) => x.id === st.sav);
         const wl = w.state === 'sous' ? `sous garantie (${w.daysLeft} j de bac restants)` : w.state === 'hors' ? 'hors garantie' : 'garantie inconnue';
         return `<div class="it" style="margin-bottom:10px"><div class="nm">${d.fr} <small>${st.ref ?? 'sans référence'}</small></div><div class="tags"><span class="tag">usure ${Math.round(st.wear * 100)} %</span><span class="tag">${Math.round(st.hours)} h de service</span><span class="tag">${wl}</span></div>
-        <div class="ds">${diagnostic(st)}${tk ? ` Retour prévu dans ${Math.max(1, Math.round((tk.eta - now) / 60000))} min (temps réel).` : ''}</div>${tk ? gaugeHtml('Retour du fournisseur', tk.placed, tk.eta, 'wait') : ''}
+        ${barHtml('Usure', st.wear, `${Math.round(st.wear * 100)} %`, st.wear > 0.8 ? 'wait' : '')}${w.state === 'inconnue' ? '' : barHtml('Garantie restante', w.state === 'sous' ? w.daysLeft / 365 : 0, w.state === 'sous' ? `${w.daysLeft} j de bac` : 'expirée', w.state === 'sous' ? '' : 'wait')}<div class="ds">${diagnostic(st)}${tk ? ` Retour prévu dans ${Math.max(1, Math.round((tk.eta - now) / 60000))} min (temps réel).` : ''}</div>${tk ? gaugeHtml('Retour du fournisseur', tk.placed, tk.eta, 'wait') : ''}
         <div class="buy" style="flex-wrap:wrap;gap:8px">${st.sav ? '' : st.broken ? `<button class="btn" data-fx="${i.uid}">Réparer soi-même (${eur(o.selfRepair)})</button>${o.partsInDepot ? `<button class="btn" data-pt="${i.def}">Poser la pièce du dépôt</button>` : `<span class="ds">Pièce : ${eur(o.part)} (Internet › Pièces)</span>`}<button class="btn" data-sv="${i.uid}">Renvoyer au SAV (${o.sav ? eur(o.sav) : 'gratuit'})</button>` : `<button class="btn" data-mt="${i.uid}">Entretenir</button>`}</div></div>`; }).join('') : '<div class="tip">Aucun appareil installé.</div>'}`;
     } else if (tab === 'mat') {
       const mine = t.items.filter((i) => i.kind === 'equip');

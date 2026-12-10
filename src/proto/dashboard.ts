@@ -3,6 +3,8 @@
 import type { Tank, HistPoint } from '../core/types';
 import { speciesById } from '../data/species';
 import { derive } from '../sim/tank';
+import { barHtml } from '../core/gauge';
+import { eqById } from '../data/equipment';
 
 type Lvl = 'ok' | 'warn' | 'bad';
 interface Param {
@@ -133,6 +135,17 @@ export function makeDashboard(tank: () => Tank, host: HTMLElement): Dashboard {
     return buf.map(pick);
   };
 
+  /** Minuteries du bac : chaque barre est un temps ou une réserve qui s'écoule, lue dans l'état simulé. */
+  function timers(t: Tank): string {
+    const rows: string[] = []; const days = (ms: number) => ms / 86_400_000;
+    if (t.lastWC) { const d = days(Date.now() - t.lastWC); rows.push(barHtml('Dernier changement d’eau', d / 7, `il y a ${d < 1 ? `${Math.max(1, Math.round(d * 24))} h` : `${d.toFixed(1)} j`} · repère 7 j`, d > 7 ? 'wait' : '')); }
+    for (const it of t.items) if (it.kind === 'equip' && it.eq) { const d = eqById(it.def), st = it.eq;
+      if (st.sav) { rows.push(barHtml(`${d.fr} — chez le SAV`, 0, 'voir Atelier › Appareils & SAV', 'wait')); continue; }
+      if (d.cap && st.stock != null && (d.kind === 'co2' || d.kind === 'ato' || d.kind === 'feeder')) rows.push(barHtml(`${d.fr} — réserve`, st.stock / d.cap, `${f(st.stock, d.kind === 'ato' ? 1 : 0)} / ${d.cap} ${d.kind === 'ato' ? 'L' : 'g'}`, st.stock / d.cap < 0.15 ? 'wait' : ''));
+      if (d.mtbf < 1e8) rows.push(barHtml(`${d.fr} — usure`, st.wear, `${Math.round(st.wear * 100)} % · ${Math.round(st.hours)} h de service`, st.broken || st.wear > 0.8 ? 'wait' : '')); }
+    for (const c of t.clutches ?? []) { const t0 = c.t0 ?? Math.max(c.t, 1); rows.push(barHtml(`Ponte de ${speciesById(c.sp).fr} (${c.n} œufs)`, 1 - c.t / t0, `éclosion dans ${c.t < 1 ? '< 1' : Math.round(c.t)} h`)); }
+    return rows.length ? `<div class="card" style="margin-top:12px"><h3>Minuteries du bac</h3>${rows.join('')}</div>` : '';
+  }
   function render() {
     const t = tank(); const live = t.history.length >= 12;
     const lv = PARAMS.map((p) => ({ p, v: p.get(t), l: judge(p, p.get(t), t) }));
@@ -163,6 +176,7 @@ export function makeDashboard(tank: () => Tank, host: HTMLElement): Dashboard {
         <div class="card"><h3>À surveiller</h3>${alerts.map(([l, m]) => `<div class="al"><i style="background:${COLOR[l]}"></i><span>${m}</span></div>`).join('')}
           <h3 style="margin-top:16px">Bilan</h3><div class="kv"><span>Poissons malades</span><b>${sick}</b></div><div class="kv"><span>Salinité</span><b>${f(t.water.sal, 1)} ‰</b></div><div class="kv"><span>Plantes</span><b>${t.items.filter((i) => i.kind === 'plant').length}</b></div></div>
       </div>
+      ${timers(t)}
       <div class="foot"><span>Courbes : ${live ? 'historique du bac (10 min simulées par point)' : 'mesures en direct des dernières minutes'} · zone verte = plage idéale</span><span>Valeurs réelles de la simulation</span></div>`;
     el.querySelector('#dx')?.addEventListener('click', () => api.toggle(false));
   }
