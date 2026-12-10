@@ -142,7 +142,7 @@ export const SPECIES: SpeciesDef[] = [
   },
   {
     id: 'discus', fr: 'Discus', latin: 'Symphysodon aequifasciatus', water: 'fresh', family: 'Cichlidés', origin: 'Amazonie centrale',
-    lvl: 5, price: 70, adult: 17, juv: 7, life: 12, growDays: 500, ma: 0.045,
+    lvl: 5, price: 70, adult: 14, juv: 7, life: 12, growDays: 500, ma: 0.0805,   // 14 cm SL (Seriously Fish 140 mm ; FishBase 13,7 cm) ; ma recalé pour garder la masse adulte (≈ 221 g)
     temp: [26, 29, 30], ph: [5.5, 7.0], gh: [1, 8], o2min: 5, nh3: 0.012, no2: 0.15, no3: 25,
     herb: 0.1, eats: ['pellets', 'frozen', 'flakes'], mouth: 0.1, predator: false, zone: [0.5, 0.25], school: 5, aggr: 0.12, terr: 30,
     noct: 0, speed: 1.0, hide: 0.5, flow: 0.15, suscept: 0.85, hardy: 0.2, graze: 0, minL: 300,

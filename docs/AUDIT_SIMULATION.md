@@ -139,3 +139,9 @@ Sources consultées (boutiques et sites d'aquariophilie, aucune revue scientifiq
 - L'entretien automatique ramène l'alcalinité du récif vers 10 dKH par petites doses (déclenchement sous 9,5 dKH, 3 doses maximum par passage) : plage 8–12 dKH citée par les fiches du pseudochromis.
 - Résultat (30 jours, pas de 10 min, graines 7, 99, 4242) : pH moyen 8,05–8,06 (avant 7,98), alcalinité ≈ 9,3 dKH, aucun mort (avant 1 à 3 morts). Stress du chirurgien bleu 47–64, du pseudochromis 50–65 : encore élevé sur la graine 4242.
 - Non traité : la charge biologique du récif de démonstration (> 1 g/L) reste le deuxième facteur de stress.
+
+## 16. Longueur adulte du discus (10 déc. 2026)
+
+- Les sources citées par le jeu donnent 140 mm SL (Seriously Fish) et 13,7 cm SL (FishBase) ; le jeu avait 17 cm.
+- `adult` ramené à 14 cm ; le coefficient de masse `ma` est recalé de 0,045 à 0,0805 pour conserver la masse adulte du jeu (≈ 221 g), donc la charge biologique et les rations ne changent pas. La masse de 221 g n'est elle-même pas sourcée.
+- Tests : 85 sur 85. Les poissons de discus déjà présents dans un bac enregistré gardent leur longueur actuelle jusqu'à leur croissance ; je n'ai pas testé une sauvegarde existante.

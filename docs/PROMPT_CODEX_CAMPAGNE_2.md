@@ -34,7 +34,7 @@ Les identifiants ci-dessous sont ceux du code (`src/data/species.ts` pour le jeu
 ## Lot 2 — poissons du jeu (id → taille adulte du jeu)
 | id | Nom | Taxon | Adulte |
 |---|---|---|---:|
-| discus | Discus | *Symphysodon aequifasciatus* | 17 cm |
+| discus | Discus | *Symphysodon aequifasciatus* | 14 cm |
 | piranha | Piranha rouge | *Pygocentrus nattereri* | 35 cm |
 | oscar | Oscar | *Astronotus ocellatus* | 30 cm |
 | clown | Poisson-clown ocellaris | *Amphiprion ocellaris* | 8 cm |
@@ -59,7 +59,7 @@ Du jeu : `neocaridina` (crevette cerise), `neritina` (néritine), `lysmata` (cre
 ## Lot 7 — coraux (regroupements aquariophiles, pas des taxons stricts)
 `soft_sarcophyton` · `soft_xenia` · `zoa` (*Zoanthus*/*Palythoa*) · `lps_euphyllia` · `lps_goniopora` · `sps_montipora` · `sps_acropora` · `tubastraea`.
 
-Taxons du lot 2 confirmés dans `species.ts` et `knowledge.ts` (statut « provisoire », rien n'est encore validé). Longueur de corps du jeu pour discus, piranha et oscar : celle du tableau ; les fiches de la littérature citent 14 cm SL (discus) et 35 cm SL (piranha, oscar) : si l'écart de 17 cm pour le discus te paraît gênant visuellement, signale-le, ne le corrige pas toi-même.
+Taxons du lot 2 confirmés dans `species.ts` et `knowledge.ts` (statut « provisoire », rien n'est encore validé). Le discus a été ramené de 17 à 14 cm de corps (Seriously Fish : 140 mm SL ; FishBase : 13,7 cm SL), avec sa masse adulte conservée. Les longueurs de corps du tableau sont celles du jeu.
 
 # 5. Contrat technique (identique au lot 1, sauf mention contraire)
 
