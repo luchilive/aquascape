@@ -165,3 +165,17 @@ Mesure faite dans le navigateur intégré de l'app (fenêtre étroite 278×761, 
 - Les textures de matière réellement différentes dans la scène sont au nombre de 40 : les clones partagent bien leurs cartes.
 - **Essai (même jour)** : les maillages d'un même poisson partagent maintenant le premier squelette (`shareSkeleton` dans `glbfish.ts`, appliqué aussi aux plantes) : squelettes 310 → 46, textures GPU 655 → 127, appels inchangés (495), triangles inchangés. L'image reste correcte sur la capture (fenêtre étroite) ; je n'ai pas vérifié chaque espèce, ni la mesure du temps CPU, ni sur un PC.
 - Piste d'optimisation restante à demander à Codex : un seul maillage skinné par poisson (corps, nageoires et yeux fusionnés), ou à moi : partager le squelette entre les maillages d'un même poisson. Rien n'est modifié.
+
+### 17.bis Temps d'image mesuré (volet de prévisualisation Claude, pas un PC réel)
+
+Mesure faite le 2026-12-10 dans le navigateur intégré (1600×900, dpr 2, profil `eco`, bac de démonstration d'eau douce, 34 poissons GLB), volet visible.
+
+| Mesure | Résultat |
+|---|---|
+| Soumission CPU du rendu (`renderer.render`, 332 appels) | moyenne 2,6 ms, médiane 2,1 ms, p95 6 ms, max 6,8 ms |
+| Intervalle entre images, profil `eco` | médiane 25 ms, p95 37 ms |
+| Intervalle entre images, profil `std` | médiane 14 ms, p95 39 ms |
+| Intervalle entre images, profil `high` | médiane 33 ms, p95 35 ms |
+| Intervalle entre images, profil `ultra` | médiane 13 ms, p95 603 ms (arrêt à la bascule de profil, recompilation) |
+
+Limites : l'ordre des profils n'est pas monotone (std plus rapide que eco), donc le bruit de mesure est de l'ordre des écarts ; une première série prise volet masqué donnait ~33 ms (animation bridée par le navigateur), ce qui montre la sensibilité de la mesure. Seule conclusion retenue : le CPU de soumission (~2,6 ms) n'est pas le goulot ; le coût restant est côté GPU/remplissage ou synchronisation d'affichage. Aucune mesure sur un vrai PC ni en 4K : à faire sur la machine cible avant toute promesse de performance.
