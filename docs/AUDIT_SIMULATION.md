@@ -112,3 +112,13 @@ Mesure : récif de démonstration, 10 jours, pas de 10 min, part de chaque terme
 - La charge biologique dépasse 1 g/L : le récif de démonstration est trop peuplé selon la règle du jeu elle-même.
 - Une expérience (plages de pH élargies ou volume ramené à 800 L) a bien supprimé les morts, mais le stress des survivants restait à 55–65, près du seuil de dégâts (65).
 - Aucun paramètre modifié : le facteur 1,3 et les plages de pH n'ont pas de source dans le dépôt ; décision à prendre avec Lucas.
+
+## 13. CO₂ de l'eau salée : recalage sur sources (10 déc. 2026)
+
+- Solubilité du CO₂ (Weiss 1974, *Marine Chemistry* 2:203-215) : K₀ ≈ 0,028 mol/kg/atm à 35 ‰ et 25 °C (calcul à partir de l'équation de l'article, non relu dans une table). À 400–420 ppm d'air extérieur, cela donne ≈ 0,5 mg/L de CO₂ dissous.
+- Le code utilise 0,62 mg/L à 25 °C (`co2eq`) et une cible de ×1,3 en eau salée, soit 0,81 mg/L : cohérent avec de l'air intérieur à environ 650 ppm. Aucun changement du facteur.
+- pK₁ de l'eau de mer à 35 ‰ : le code donne 5,86 ; valeur usuelle ≈ 5,84–5,86. Cohérent.
+- La source biologique de CO₂ que j'avais ajoutée au récif (commit ff4547b, 0,2 × (60 + 18 · surface)) n'avait pas de source : supprimée en eau salée (conservée en eau douce).
+- Résultat (30 jours, pas de 10 min, 3 graines) : CO₂ 0,91–0,93 mg/L (avant 1,03–1,10), pH 7,98 (avant 7,91–7,94). Morts : 1 chirurgien bleu sur 3 graines (avant 4 morts sur 3 graines, dont pseudochromis et chirurgien jaune).
+- Un récif d'appartement à pH ≈ 8,0 est réaliste ; les plages de pH des fiches (8,0–8,4 ; 8,1–8,4) restent à confirmer avec Lucas, ainsi que le volume du chirurgien bleu (852 L pour 1 000 L).
+- Limite : la formule du pH utilise l'alcalinité totale comme HCO₃⁻ et ignore le borate et le carbonate ; l'écart réel est de l'ordre de −0,05 à −0,1 pH.
