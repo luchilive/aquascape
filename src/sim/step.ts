@@ -32,8 +32,7 @@ export function logTo(g: Game, lvl: 'info' | 'warn' | 'bad' | 'good', msg: strin
 interface Lamp { cx: number; half: number; par: number; level: number }
 const smooth = (a: number, b: number, v: number) => { const x = clamp((v - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); };
 /** Niveau d'une rampe selon la photopériode (heure réelle) avec aube/crépuscule de 40 min. */
-export function lampLevel(on: number, off: number, hour: number): number {
-  const r = 0.66;
+export function lampLevel(on: number, off: number, hour: number, r = 0.66): number {
   const inWin = (h: number) => on < off ? h >= on && h < off : h >= on || h < off;
   const d = (h: number, a: number) => { let x = h - a; if (x < -12) x += 24; if (x > 12) x -= 24; return x; };
   if (!inWin(hour)) { // aube / crépuscule
@@ -51,7 +50,7 @@ export function lamps(t: Tank, hour: number): Lamp[] {
   const out: Lamp[] = [];
   for (const { item, def, st } of derive(t).eq) {
     if (def.kind !== 'light' || !st.on || st.broken === 'dead' || (t.outage ?? 0) > 0) continue;
-    const lvl = lampLevel(st.on_h ?? 8, st.off_h ?? 20, hour) * (st.power ?? 1) * (1 - 0.25 * st.wear);
+    const lvl = lampLevel(st.on_h ?? 8, st.off_h ?? 20, hour, def.smart ? 1.5 : 0.66) * (st.power ?? 1) * (1 - 0.25 * st.wear);
     out.push({ cx: item.x, half: (def.len ?? 100) / 2, par: def.par ?? 50, level: lvl });
   }
   return out;

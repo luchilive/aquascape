@@ -2,6 +2,8 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { session } from './session';
 import { makeQuetes } from './quetes';
+import { lampColor } from '../sim/lamp';
+import { eqById } from '../data/equipment';
 import { activeTank, simulate, buyFish, save, exportFile, importFile, currentSaveKey, eraseSave } from '../sim/game';
 import { writeSave, snapshotBeforeImport, backups, readBackup } from '../core/store';
 import { envAt } from '../sim/game';
@@ -226,7 +228,7 @@ const IC: Record<string, string> = {
   set: '<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>', view: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
 };
 const dock = document.createElement('div'); dock.id = 'dock'; dock.className = 'panel';
-const DOCK: [string, string][] = [['dash', 'Tableau de bord'], ...(session.mode === 'partie' ? [['atl', 'Atelier'] as [string, string]] : []), ['net', 'Internet'], ...(session.mode === 'partie' ? [['jrn', 'Journal'] as [string, string], ['vac', 'Vacances'] as [string, string]] : []), ['shop', 'Boutique'], ['mis', 'Missions'], ['enc', 'Encyclopédie'], ['inv', 'Inventaire'], ['set', 'Réglages'], ['view', 'Vue']];
+const DOCK: [string, string][] = [['dash', 'Tableau de bord'], ...(session.mode === 'partie' ? [['atl', 'Atelier'] as [string, string]] : []), ['net', 'Internet'], ...(session.mode === 'partie' ? [['jrn', 'Journal'] as [string, string], ['vac', 'Vacances'] as [string, string]] : []), ['shop', 'Boutique'], ...(session.mode === 'partie' ? [['mis', 'Missions'] as [string, string]] : []), ['enc', 'Encyclopédie'], ['inv', 'Inventaire'], ['set', 'Réglages'], ['view', 'Vue']];
 for (const [id, lab] of DOCK) { const b = document.createElement('button'); b.dataset.d = id; b.innerHTML = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${IC[id]}</svg><span>${lab}</span>`; b.onclick = () => dockGo(id); dock.append(b); }
 $('ui').append(dock); bar.style.display = 'none';
 function dockGo(id: string) {
@@ -242,6 +244,12 @@ function dockGo(id: string) {
 function dockState() { for (const b of dock.querySelectorAll('button')) { const id = (b as HTMLElement).dataset.d!; const on = id === 'dash' ? dash.visible : id === 'shop' ? panels.open === 'shop' : id === 'mis' ? quetes.open : id === 'enc' ? panels.open === 'encyclo' : id === 'inv' ? panels.open === 'inventory' : id === 'atl' ? atelier.open : id === 'net' ? net.open : id === 'set' ? screens.settingsOpen : bar.style.display !== 'none'; b.classList.toggle('on', on); } }
 setInterval(dockState, 300);
 function setMode(i: number) { modeIdx = (i + MODES.length) % MODES.length; post.setMode(MODES[modeIdx]); btnState(); persist(); }
+/** Couleur de la rampe haut de gamme allumée du bac (selon l'heure locale), sinon null (lumière classique). */
+function lampTint(t: typeof tank): string | null {
+  const d = new Date(); const hr = d.getHours() + d.getMinutes() / 60;
+  for (const it of t.items) { if (it.kind !== 'equip') continue; const def = eqById(it.def); if (def.kind === 'light' && def.smart && it.eq?.on && it.eq.broken !== 'dead' && !(t.outage ?? 0)) return lampColor(hr, def.spectrum === 'marine'); }
+  return null;
+}
 function btnState() { for (const b of bar.querySelectorAll('button')) { const bb = b as HTMLButtonElement; const g2 = bb.dataset.g, id = bb.dataset.id; bb.classList.toggle('on', (g2 === 'mode' && id === MODES[modeIdx].id) || (g2 === 'qual' && id === prof.id) || (g2 === 'cam' && id === camMode) || (g2 === 'amb' && ((id === 'clock' && clockDay) || (id === 'auto' && autoDay) || (!autoDay && !clockDay && ((id === 'day' && dayTarget === 1) || (id === 'night' && dayTarget === 0)))))); } }
 function setAmb(id: Settings['amb']) { autoDay = id === 'auto'; clockDay = id === 'clock'; if (id === 'day') dayTarget = 1; if (id === 'night') dayTarget = 0; btnState(); persist(); }
 let idleMs = S0.idle * 1000; let clockAlways = S0.clock; let showInfo = S0.info;
@@ -306,7 +314,7 @@ function loop(now: number) {
   if (steps || ++slow % 60 === 0) { syncItems(); syncFish(); if (studio || allStudio.length) for (const e of fishMap.values()) e.inst.group.visible = false; }
   if (clockDay) { const d0 = new Date(); const hr = d0.getHours() + d0.getMinutes() / 60; const sm = (a: number, b: number, x: number) => clamp((x - a) / (b - a), 0, 1); dayTarget = sm(6, 8.5, hr) * (1 - sm(19, 21.5, hr)); }
   else if (autoDay) { const h = (T / 60) % 1; dayTarget = clamp(0.5 + 0.9 * Math.sin(h * Math.PI * 2 - Math.PI / 2) * -1, 0, 1) ; }
-  day = lerp(day, dayTarget, 1 - Math.exp(-dt * 0.9)); world.setDay(day); post.day = day; post.exposure = 0.95 + 0.25 * (1 - day) * 0 + 0.1 * day;
+  day = lerp(day, dayTarget, 1 - Math.exp(-dt * 0.9)); world.setDay(day); { const sm = lampTint(tank); world.setTint(sm, day); } post.day = day; post.exposure = 0.95 + 0.25 * (1 - day) * 0 + 0.1 * day;
   world.setWet(tank.filled); world.setWaterY(tank.filled ? waterHeight(tank) : 0); world.update(T, dt); updateFish(dt, T); updateDecor(dt); { const gs = studio as GlbFish | null; if (gs && gs.tick) gs.tick(dt, { state: 'cruise', spd: 0.35, dist: 60, sick: 0 }); } updateCamera(dt, T);
   const mp = world.motes.material as THREE.ShaderMaterial; const px = renderer.domElement.height / 1080; (mp.uniforms.uPx as { value: number }).value = px * (post.mode.px === 1 ? 1 : 1 / Math.max(1, post.mode.px * 0.9) * 1.6);
   (world.bubbles.material as THREE.ShaderMaterial).uniforms.uPx.value = (mp.uniforms.uPx as { value: number }).value;

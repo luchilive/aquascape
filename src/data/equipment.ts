@@ -10,6 +10,7 @@ export interface EqDef {
   flow?: number;                                    // L/h
   media?: { L: number; sa: number; label: string }; // filtres
   heat?: number;                                    // W thermiques (chauffage) / retiré (refroidisseur)
+  smart?: boolean; // éclairage haut de gamme : spectre programmable (couleur selon l'heure) et rampes d'aube/crépuscule
   par?: number; spectrum?: 'fresh' | 'marine' | 'plant'; len?: number; // éclairage
   sump?: number;                                    // volume d'eau ajouté (L)
   cap?: number;                                     // capacité consommable (g, L)
@@ -41,6 +42,8 @@ export const EQUIPMENT: EqDef[] = [
   // Éclairage
   { id: 'led_fresh100', kind: 'light', fr: 'Rampe LED eau douce 100 cm', water: 'fresh', lvl: 1, price: 150, w: 100, h: 4, d: 8, watts: 70, place: 'top', vmin: 60, vmax: 5000, par: 55, spectrum: 'fresh', len: 100, mtbf: 30000, desc: 'Rampe LED blanche chaude. Éclairage modéré pour plantes d’ombre et de mi-lumière.' },
   { id: 'led_plant100', kind: 'light', fr: 'Rampe LED plantes 100 cm', water: 'fresh', lvl: 2, price: 260, w: 100, h: 4, d: 8, watts: 110, place: 'top', vmin: 60, vmax: 5000, par: 105, spectrum: 'plant', len: 100, mtbf: 30000, desc: 'Spectre croissance pour plantes exigeantes (avec CO₂). Intensité forte, risque d’algues si les nutriments sont déséquilibrés.' },
+  { id: 'led_smart100', kind: 'light', fr: 'Rampe LED haut de gamme 100 cm — spectre horaire', water: 'fresh', lvl: 3, price: 640, w: 100, h: 4, d: 8, watts: 95, place: 'top', vmin: 60, vmax: 5000, par: 100, spectrum: 'plant', smart: true, len: 100, mtbf: 40000, desc: 'Éclairage programmable : la couleur suit l’heure (aube ambrée, midi blanc froid, couchant orangé, nuit bleu lune) et l’intensité monte et descend en douceur. Même puissance qu’une rampe plantes ; le gain est le confort visuel et un rythme jour/nuit progressif.' },
+  { id: 'led_smart_marine100', kind: 'light', fr: 'Rampe LED marine haut de gamme 100 cm — spectre horaire', water: 'salt', lvl: 3, price: 790, w: 100, h: 4, d: 8, watts: 130, place: 'top', vmin: 60, vmax: 5000, par: 90, spectrum: 'marine', smart: true, len: 100, mtbf: 40000, desc: 'Rampe récif programmable : bleus profonds à l’aube et au couchant, blanc-bleu à midi, clair de lune la nuit, avec montée et descente progressives.' },
   { id: 'led_marine100', kind: 'light', fr: 'Rampe LED marine 100 cm', water: 'salt', lvl: 1, price: 290, w: 100, h: 4, d: 8, watts: 120, place: 'top', vmin: 60, vmax: 5000, par: 90, spectrum: 'marine', len: 100, mtbf: 30000, desc: 'Rampe bleu/blanc pour récifs. Forte intensité, spectre favorable aux macro-algues.' },
   // Écumeur, osmolateur, distributeur, CO2, UV, sondes, osmoseur
   { id: 'skimmer', kind: 'skimmer', fr: 'Écumeur interne', water: 'salt', lvl: 1, price: 320, w: 24, h: 52, d: 24, watts: 28, place: 'cabinet', vmin: 400, vmax: 1500, skim: 1500, mtbf: 15000, desc: 'Extrait les matières organiques dissoutes avant leur minéralisation et oxygène l’eau. Indispensable en eau de mer fortement peuplée.' },

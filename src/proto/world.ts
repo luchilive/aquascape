@@ -6,7 +6,7 @@ import { rng } from './util';
 
 export interface World {
   scene: THREE.Scene; root: THREE.Group; key: THREE.DirectionalLight; hemi: THREE.HemisphereLight; surface: THREE.Mesh; rays: THREE.Mesh[]; motes: THREE.Points; bubbles: THREE.Points;
-  bar: THREE.Mesh; back: THREE.Mesh; setDay(k: number): void; update(t: number, dt: number): void; setWaterY(y: number): void; setWet(on: boolean): void; dims: { L: number; H: number; D: number };
+  bar: THREE.Mesh; back: THREE.Mesh; setDay(k: number): void; setTint(hex: string | null, k: number): void; update(t: number, dt: number): void; setWaterY(y: number): void; setWet(on: boolean): void; dims: { L: number; H: number; D: number };
 }
 
 const FOGCOMMON = /* glsl */`
@@ -112,6 +112,8 @@ export function buildWorld(renderer: THREE.WebGLRenderer, L: number, H: number, 
     // Bac vide : ni fond bleu, ni surface, ni rayons, ni particules, ni voile d'eau (la scène montre le verre et le meuble secs).
     setWet(on) { wet = on; back.visible = surface.visible = on; for (const r of rays) r.visible = on; motes.visible = bubbles.visible = on; if (!on) U.uFogDen.value = 0; },
     setWaterY(y) { U.uWaterY.value = y; surface.position.y = y; },
+    /** Teinte d'une rampe haut de gamme (couleur selon l'heure) ; `null` = lumière classique inchangée. À appeler après setDay. */
+    setTint(hex, k) { fill.color.set('#7fbfd0'); hemi.color.set('#bfeaf0'); barMat.emissive.set('#fff2dd'); if (!hex) return; const c = new THREE.Color(hex); key.color.lerp(c, 0.85); barMat.emissive.copy(c); fill.color.lerp(c, 0.35); hemi.color.lerp(c, 0.25); void k; },
     setDay(k: number) {
       key.intensity = 0.35 + 3.0 * k; key.color.set('#8fb2ff').lerp(new THREE.Color('#fff1dc'), Math.pow(k, 0.6)); hemi.intensity = 0.12 + 0.6 * k; fill.intensity = 0.08 + 0.45 * k;
       scene.environmentIntensity = 0.10 + 0.28 * k; U.uCaustic.value = 0.05 + 0.95 * k; (barMat.emissiveIntensity) = 0.15 + 2.85 * k;
