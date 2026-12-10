@@ -83,3 +83,7 @@ Livraison Codex vérifiée (SHA256SUMS : 0 écart) : discus, piranha, oscar, clo
 - Contrôle technique avant validation : les 9 espèces s'affichent en studio (`?studio=<id>&glb`) avec leurs textures (discus, piranha, oscar, chromis, gramma, pseudochromis, chirurgien jaune ; clown et chirurgien bleu vus avant).
 - Non mesuré : nage en bac, performance avec beaucoup de GLB, masque de variation ORM-alpha, ancrages anatomiques.
 - Retouches à renvoyer à Codex plus tard : membranes non transparentes, dents/rayons simplifiés, motifs trop réguliers, couleurs un peu pâles (piranha, chromis).
+
+## Sol : message clarifié (2026-12-10)
+- Bac rempli sans sol : le message explique qu'il faut vider le bac (onglet Eau) avant de poser un sol.
+- Le rechargement de la scène après un changement de sol est voulu (reconstruction du monde 3D).
