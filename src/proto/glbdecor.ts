@@ -1,0 +1,55 @@
+import * as THREE from 'three';
+import * as SkeletonUtils from 'three/examples/jsm/utils/SkeletonUtils.js';
+import { glbLoader } from './glbfish';
+import { patch } from './shading';
+
+/** Plantes et décors GLB (lot 1 de Codex), avec repli procédural tant qu'ils ne sont pas chargés. 1 unité = 1 cm. */
+const base = import.meta.env.BASE_URL || '/';
+const PLANT_FILE: Record<string, string> = {
+  vallisneria: 'plant_vallisneria-spiralis', crypto: 'plant_cryptocoryne-wendtii', sword: 'plant_echinodorus-grisebachii',
+  anubias: 'plant_anubias-barteri-nana', javafern: 'plant_microsorum-pteropus',
+};
+const STAGES = ['young', 'mature', 'dense'] as const;
+const PROP_FILE: Record<string, string> = { seiryu: 'rock_seiryu_0', mopani: 'wood_mopani_0' };
+
+interface Tpl { scene: THREE.Group; clip?: THREE.AnimationClip; }
+const tpl = new Map<string, Tpl>();
+const pending = new Set<string>();
+const mixers: THREE.AnimationMixer[] = [];
+
+function load(key: string, path: string) {
+  const l = glbLoader(); if (!l || tpl.has(key) || pending.has(key)) return;
+  pending.add(key);
+  l.load(base + path, (g) => { tpl.set(key, { scene: g.scene, clip: g.animations[0] }); pending.delete(key); }, undefined, (e) => { console.warn('GLB décor indisponible, repli procédural :', key, e); pending.delete(key); });
+}
+/** Précharge tout ce que le bac utilise (appel idempotent). */
+export function preloadDecor(plants: string[], props: { def: string; size: number }[]) {
+  for (const id of new Set(plants)) { const f = PLANT_FILE[id]; if (f) for (const st of STAGES) load(`${id}:${st}`, `models/${id}/${f}_${st}_lod0.glb`); }
+  for (const p of props) { const f = PROP_FILE[p.def]; if (f) load(`${p.def}:${p.size}`, `models/${p.def}/${f}_${p.size + 1}_lod0.glb`); }
+}
+const finish = (root: THREE.Object3D) => {
+  const cache = new Map<THREE.Material, THREE.Material>();
+  root.traverse((o) => {
+    const m = o as THREE.Mesh; if (!m.isMesh) return; m.frustumCulled = false; m.castShadow = true; m.receiveShadow = true;
+    const src = m.material as THREE.MeshStandardMaterial; let c = cache.get(src) as THREE.MeshStandardMaterial | undefined;
+    if (!c) { c = src.clone(); patch(c); cache.set(src, c); } m.material = c;
+  });
+};
+/** Plante GLB au stade correspondant à sa hauteur ; null tant que les fichiers ne sont pas là. */
+export function makeGLBPlant(id: string, startH: number, maxH: number, H: number, seed: number): THREE.Object3D | null {
+  if (!PLANT_FILE[id]) return null;
+  const f = (H - startH) / Math.max(1, maxH - startH); const st = f < 0.33 ? 'young' : f < 0.75 ? 'mature' : 'dense';
+  const t = tpl.get(`${id}:${st}`); if (!t) return null;
+  const hSt = st === 'young' ? startH : st === 'dense' ? maxH : (startH + maxH) / 2;
+  const root = SkeletonUtils.clone(t.scene); finish(root);
+  const grp = new THREE.Group(); grp.add(root);
+  const k = Math.min(1.3, Math.max(0.75, H / hSt)); grp.scale.setScalar(k * (0.94 + ((seed * 7.3) % 1) * 0.12));
+  if (t.clip) { const mx = new THREE.AnimationMixer(root); const a = mx.clipAction(t.clip); a.time = (seed * 3.7) % t.clip.duration; a.play(); mixers.push(mx); }
+  return grp;
+}
+/** Roche / racine GLB (forme 0, taille 0-2 du jeu = 1-3 du fichier). */
+export function makeGLBProp(def: string, size: number): THREE.Object3D | null {
+  const t = tpl.get(`${def}:${size}`); if (!t) return null;
+  const root = SkeletonUtils.clone(t.scene); finish(root); const grp = new THREE.Group(); grp.add(root); return grp;
+}
+export const updateDecor = (dt: number) => { for (const m of mixers) m.update(dt); };

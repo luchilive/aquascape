@@ -14,6 +14,7 @@ export const GLB_FILES: Record<string, { adultCm: number; file: (lod: number) =>
   cory: { adultCm: 7, file: (l) => `models/cory/fish_corydoras-aeneus_lod${l}.glb` },
   'guppy-m': { adultCm: 5, file: (l) => `models/guppy-m/fish_poecilia-reticulata-m_lod${l}.glb` },
   'guppy-f': { adultCm: 5, file: (l) => `models/guppy-f/fish_poecilia-reticulata-f_lod${l}.glb` },
+  ancistrus: { adultCm: 12, file: (l) => `models/ancistrus/fish_ancistrus-cirrhosus_lod${l}.glb` },
   angel: { adultCm: 12, file: (l) => `models/angel/fish_pterophyllum-scalare_lod${l}.glb` },
 };
 /** Clé de modèle : le guppy a un GLB par sexe. */
@@ -40,6 +41,7 @@ export function loadGLB(id: string, lod: number): Promise<void> {
   }, undefined, (e) => { console.warn('GLB indisponible, repli procédural :', k, e); res(); }));
   pending.set(k, p); return p;
 }
+export const glbLoader = () => loader;
 export const hasGLB = (id: string) => tpl.has(id + ':0');
 
 export interface GlbFish extends FishInstance { tick(dt: number, o: { state: string; spd: number; dist: number; sick: number }): void; }

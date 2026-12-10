@@ -11,6 +11,7 @@ import { buildWorld } from './world';
 import { buildSubstrate, buildRock, buildWood, buildPlant } from './scape';
 import { makeFish, type FishInstance } from './fish3d';
 import { initGLB, loadGLB, makeGLBFish, GLB_FILES, glbKey, type GlbFish } from './glbfish';
+import { preloadDecor, makeGLBPlant, makeGLBProp, updateDecor } from './glbdecor';
 import { Post, MODES } from './post';
 import { U } from './shading';
 import { clamp, lerp } from './util';
@@ -42,10 +43,20 @@ const place = (m: THREE.Object3D, it: { x: number; y: number; z: number; rot: nu
   m.position.set(it.x - L / 2, yBase, -Dp / 2 + it.z * Dp); m.rotation.y = it.rot; if (it.flip) m.scale.x = -1; world.root.add(m); scapeObjs.push(m);
 };
 const floorY = (x: number, z: number) => { let best = 0; const p = sub.geometry.attributes.position; const NX = 220, NZ = 100; const ix = clamp(Math.round((x / L + 0.5) * NX), 0, NX), iz = clamp(Math.round((z / Dp + 0.5) * NZ), 0, NZ); best = p.getY(iz * (NX + 1) + ix); return best; };
+const useGLB = qp.get('glb') !== '0' && (S0 as { models?: string }).models !== 'proc';
 const itemMap = new Map<string, THREE.Object3D>();
 // Objets du bac → décor 3D. Rappelé chaque seconde : un achat (plante, roche, bois) apparaît en direct.
+const glbDecor = new Map<string, THREE.Object3D>();   // uid → version GLB déjà posée (le procédural est remplacé quand elle arrive)
 function syncItems() {
+  if (useGLB) preloadDecor(tank.items.filter((i) => i.kind === 'plant').map((i) => i.def), tank.items.filter((i) => i.kind === 'rock' || i.kind === 'wood').map((i) => ({ def: i.def, size: i.size })));
   for (const it of tank.items) {
+    if (glbDecor.has(it.uid)) continue;
+    if (useGLB && (it.kind === 'plant' || it.kind === 'rock' || it.kind === 'wood')) {
+      let g3: THREE.Object3D | null = null; let yb = 0; const wx = it.x - L / 2, wz = -Dp / 2 + it.z * Dp;
+      if (it.kind === 'plant') { const d = PLANTS.find((p) => p.id === it.def); if (d) { g3 = makeGLBPlant(d.id, d.startH, d.maxH, Math.max(d.startH, d.maxH * (it.bio ?? 0.7) * 0.9), it.seed); yb = floorY(wx, wz) - 0.3; } }
+      else { g3 = makeGLBProp(it.def, it.size); yb = floorY(wx, wz) + (it.kind === 'rock' ? -0.8 : 0.2); }
+      if (g3) { const old = itemMap.get(it.uid); if (old) { world.root.remove(old); scapeObjs.splice(scapeObjs.indexOf(old), 1); itemMap.delete(it.uid); } place(g3, it, yb); itemMap.set(it.uid, g3); glbDecor.set(it.uid, g3); continue; }
+    }
     if (itemMap.has(it.uid)) continue;
     const wx = it.x - L / 2, wz = -Dp / 2 + it.z * Dp; let m: THREE.Object3D | null = null; let yb = 0;
     if (it.kind === 'rock') { m = buildRock(it); yb = floorY(wx, wz) - 1.2; }
@@ -57,7 +68,6 @@ function syncItems() {
 syncItems();
 
 // ── Poissons : un individu simulé = un poisson affiché ──
-const useGLB = qp.get('glb') !== '0' && (S0 as { models?: string }).models !== 'proc';
 const fishMap = new Map<number, { inst: FishInstance; f: Fish; q: THREE.Quaternion; sw: number }>();
 function syncFish() {
   const seen = new Set<number>();
@@ -236,7 +246,7 @@ function loop(now: number) {
   if (clockDay) { const d0 = new Date(); const hr = d0.getHours() + d0.getMinutes() / 60; const sm = (a: number, b: number, x: number) => clamp((x - a) / (b - a), 0, 1); dayTarget = sm(6, 8.5, hr) * (1 - sm(19, 21.5, hr)); }
   else if (autoDay) { const h = (T / 60) % 1; dayTarget = clamp(0.5 + 0.9 * Math.sin(h * Math.PI * 2 - Math.PI / 2) * -1, 0, 1) ; }
   day = lerp(day, dayTarget, 1 - Math.exp(-dt * 0.9)); world.setDay(day); post.day = day; post.exposure = 0.95 + 0.25 * (1 - day) * 0 + 0.1 * day;
-  world.setWaterY(waterHeight(tank)); world.update(T, dt); updateFish(dt, T); { const gs = studio as GlbFish | null; if (gs && gs.tick) gs.tick(dt, { state: 'cruise', spd: 0.35, dist: 60, sick: 0 }); } updateCamera(dt, T);
+  world.setWaterY(waterHeight(tank)); world.update(T, dt); updateFish(dt, T); updateDecor(dt); { const gs = studio as GlbFish | null; if (gs && gs.tick) gs.tick(dt, { state: 'cruise', spd: 0.35, dist: 60, sick: 0 }); } updateCamera(dt, T);
   const mp = world.motes.material as THREE.ShaderMaterial; const px = renderer.domElement.height / 1080; (mp.uniforms.uPx as { value: number }).value = px * (post.mode.px === 1 ? 1 : 1 / Math.max(1, post.mode.px * 0.9) * 1.6);
   (world.bubbles.material as THREE.ShaderMaterial).uniforms.uPx.value = (mp.uniforms.uPx as { value: number }).value;
   post.render(scene, camera, T);
