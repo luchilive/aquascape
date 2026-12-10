@@ -6,6 +6,7 @@ import { sellFish } from '../sim/game';
 import { cancelOrder, catalogue, placeOrder, quote, SHIPPING, supplierById } from '../sim/commerce';
 import { SPECIES } from '../data/species';
 import { purchaseAdvice } from './guide';
+import { infoHtml, INFO_CSS } from './info';
 import { SPECIES_META } from '../data/knowledge';
 
 export type SiteState = 'ouvert' | 'prevu';
@@ -39,7 +40,7 @@ export function makeInternet(getG: () => Game, getTank: () => Tank, host: HTMLEl
   .net .site{border-radius:18px;padding:18px 22px;border:1px solid var(--tn)}.net .site h2{color:var(--tn)}.net .tag.cat{border-color:var(--tn)}
   .net .tbl{width:100%;border-collapse:collapse;font-size:13px}.net .tbl td,.net .tbl th{padding:5px 8px;border-bottom:1px solid rgba(230,214,170,.14);text-align:left;vertical-align:top}
   .net .home{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}.net .home .it{cursor:pointer}.net .badge{font-size:11px;padding:2px 9px;border-radius:999px;border:1px solid rgba(230,214,170,.35)}`;
-  document.head.append(st);
+  st.textContent += INFO_CSS; document.head.append(st); const infoOpen = new Set<string>();
   let page = 'home'; let sel = 'neon'; let msg = ''; let good = true;
 
   function wiki(): string {
@@ -74,8 +75,9 @@ export function makeInternet(getG: () => Game, getTank: () => Tank, host: HTMLEl
     const tabs = tabs0.filter(([id]) => id === 'cmd' || cat.some((o) => o.kind === KIND_OF[id]));
     const offers = (kind: string) => cat.filter((o) => o.kind === kind && (!o.water || o.water === t.waterType));
     const card = (o: typeof cat[0]) => { const s = o.kind === 'fish' ? SPECIES.find((x) => x.id === o.defId) : undefined; const n = cart.get(o.id) ?? 0; const dflt = Math.max(1, s && s.school >= 4 ? s.school : 1);
-      return `<div class="it"><div class="nm">${o.name}${o.promo ? ` <span class="badge" style="color:#9fdc8a">−${Math.round(o.promo * 100)} %</span>` : ''}</div>${s ? `<div class="ds">${s.latin} · adulte ${s.adult} cm${s.school >= 4 ? ` · banc ≥ ${s.school}` : ''}</div>` : `<div class="ds">${o.unit}</div>`}
+      return `<div class="it"><div class="nm">${o.name}<button class="ib${infoOpen.has(o.id) ? ' on' : ''}" data-info="${o.id}" title="Informations sur ce produit" aria-label="Informations">i</button>${o.promo ? ` <span class="badge" style="color:#9fdc8a">−${Math.round(o.promo * 100)} %</span>` : ''}</div>${s ? `<div class="ds">${s.latin} · adulte ${s.adult} cm${s.school >= 4 ? ` · banc ≥ ${s.school}` : ''}</div>` : `<div class="ds">${o.unit}</div>`}
         <div class="tags"><span class="tag">${o.stock > 0 ? `${o.stock} en stock` : 'rupture'}</span>${o.lvl > 1 ? `<span class="tag">niveau ${o.lvl}</span>` : ''}${o.arrival ? '<span class="tag ok">arrivage du jour</span>' : ''}</div>
+        ${infoOpen.has(o.id) ? infoHtml(o.kind, o.defId) : ''}
         ${s && g.settings.assist ? purchaseAdvice(g, t, s.id, n || dflt).map((a) => `<div class="ds" style="color:#f0d08a">⚠ ${a}</div>`).join('') : ''}
         <div class="buy"><span class="pr">${o.promo ? `<s style="opacity:.55">${eur(o.base)}</s> ` : ''}${eur(o.price)}</span>${o.stock > 0 ? `<input type="number" min="1" max="${Math.min(50, o.stock)}" value="${n || dflt}" data-cq="${o.id}" style="width:56px"><button class="btn" data-add="${o.id}">${n ? 'Mettre à jour' : 'Au panier'}</button>` : ''}</div></div>`; };
     const orders = [...(g.orders ?? [])].reverse();
@@ -107,6 +109,7 @@ export function makeInternet(getG: () => Game, getTank: () => Tank, host: HTMLEl
     el.querySelectorAll<HTMLElement>('[data-ws]').forEach((b) => b.onclick = () => { sel = b.dataset.ws!; render(); });
     el.querySelectorAll<HTMLElement>('[data-sl]').forEach((b) => b.onclick = () => { const r = sellFish(getG(), getTank(), +b.dataset.sl!); msg = r.msg; good = r.ok; if (r.ok) onChange(); render(); });
     el.querySelectorAll<HTMLElement>('[data-tab]').forEach((b) => b.onclick = () => { tab = b.dataset.tab as Tab; msg = ''; render(); });
+    el.querySelectorAll<HTMLElement>('[data-info]').forEach((b) => b.onclick = () => { const k = b.dataset.info!; if (infoOpen.has(k)) infoOpen.delete(k); else infoOpen.add(k); const sc = el.scrollTop; render(); el.scrollTop = sc; });
     el.querySelectorAll<HTMLElement>('[data-add]').forEach((b) => b.onclick = () => { const id = b.dataset.add!; const inp = el.querySelector(`[data-cq="${id}"]`) as HTMLInputElement; cart.set(id, Math.min(50, Math.max(1, Math.round(+inp.value || 1)))); msg = ''; render(); });
     el.querySelectorAll<HTMLElement>('[data-rm]').forEach((b) => b.onclick = () => { cart.delete(b.dataset.rm!); render(); });
     const cx = el.querySelector('#cx') as HTMLInputElement | null; if (cx) cx.onchange = () => { express = cx.checked; render(); };

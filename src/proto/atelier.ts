@@ -3,6 +3,7 @@
 import { gaugeHtml, barHtml } from '../core/gauge';
 import type { Game, Tank } from '../core/types';
 import { addEquipment, repairEquip, serviceEquip, drainTank, fillTank, installSubstrate, topUp, toggleEquip, testWater, waterChange, buyStock, removeItem, PARAMS } from '../sim/game';
+import { infoHtml, INFO_CSS } from './info';
 import { CONSUMABLES, EQUIPMENT, FOODS, eqById } from '../data/equipment';
 import { SUBSTRATES } from '../data/materials';
 import { guideSteps } from './guide';
@@ -14,7 +15,8 @@ type Tab = 'guide' | 'colis' | 'sol' | 'mat' | 'sav' | 'eau' | 'cons';
 export interface Atelier { toggle(show?: boolean): void; close(): void; readonly open: boolean }
 
 export function makeAtelier(getG: () => Game, getTank: () => Tank, host: HTMLElement, onOpen: () => void, onChange: () => void, onRebuild: () => void): Atelier {
-  const el = document.createElement('div'); el.className = 'pe'; host.append(el);
+  const el = document.createElement('div'); el.className = 'pe'; host.append(el); const infoOpen = new Set<string>();
+  if (!document.getElementById('info-css')) { const s = document.createElement('style'); s.id = 'info-css'; s.textContent = INFO_CSS; document.head.append(s); }
   let tab: Tab = getG().settings.assist ? 'guide' : 'sol'; let msg = ''; let good = true; let depth = 5; let cond = true; let temp = 25; let wcPct = 25;
   const say = (r: { ok: boolean; msg: string }) => { msg = r.msg; good = r.ok; onChange(); render(); };
 
@@ -55,7 +57,7 @@ export function makeAtelier(getG: () => Game, getTank: () => Tank, host: HTMLEle
         ${sl('on_h', 'Allumage', 0, 23.5, 0.5, st.on_h ?? 8, hh(st.on_h ?? 8))}${sl('off_h', 'Extinction', 0, 23.5, 0.5, st.off_h ?? 20, hh(st.off_h ?? 20))}${sl('power', 'Intensité', 0.2, 1, 0.05, st.power ?? 1, `${Math.round((st.power ?? 1) * 100)} %`)}
         ${d.smart ? `${sl('ramp', 'Aube et crépuscule', 0.25, 3, 0.25, st.ramp ?? 1.5, `${(st.ramp ?? 1.5).toLocaleString('fr-FR')} h`)}${sl('tone', 'Teinte', -1, 1, 0.1, st.tone ?? 0, (st.tone ?? 0) < -0.05 ? 'plus chaude' : (st.tone ?? 0) > 0.05 ? 'plus froide' : 'neutre')}` : '<span class="ds">Lumière blanche fixe. Une rampe haut de gamme permet de régler aube, crépuscule et teinte.</span>'}</div>
         <div class="ds">Plus l'éclairage est long ou intense, plus les plantes et les algues en profitent. Ces réglages changent la simulation.</div></div>`; }).join('')}
-      <div class="grid">${EQUIPMENT.filter((e) => e.water === 'both' || e.water === t.waterType).map((e) => `<div class="it"><div class="nm">${e.fr}</div><div class="tags"><span class="tag">${e.watts} W</span><span class="tag">${e.kind}</span></div><div class="buy"><span class="pr">${eur(e.price)}</span><button class="btn" data-eq="${e.id}">Installer</button></div></div>`).join('')}</div>`;
+      <div class="grid">${EQUIPMENT.filter((e) => e.water === 'both' || e.water === t.waterType).map((e) => `<div class="it"><div class="nm">${e.fr}<button class="ib${infoOpen.has(e.id) ? ' on' : ''}" data-info="${e.id}" title="Informations sur ce produit" aria-label="Informations">i</button></div>${infoOpen.has(e.id) ? infoHtml('equip', e.id) : ''}<div class="tags"><span class="tag">${e.watts} W</span><span class="tag">${e.kind}</span></div><div class="buy"><span class="pr">${eur(e.price)}</span><button class="btn" data-eq="${e.id}">Installer</button></div></div>`).join('')}</div>`;
     } else if (tab === 'eau') {
       const tests = Object.entries(PARAMS).filter(([, p]) => !p.water || p.water === t.waterType);
       body = `<div class="sub">${t.filled ? `Bac rempli : ${w.L.toFixed(0)} L, ${w.temp.toFixed(1)} °C.` : 'Bac vide.'}</div>
@@ -87,6 +89,7 @@ export function makeAtelier(getG: () => Game, getTank: () => Tank, host: HTMLEle
     el.querySelectorAll<HTMLElement>('[data-dp]').forEach((b) => b.onclick = () => say(installFromDepot(g, t, +b.dataset.dp!)));
     el.querySelectorAll<HTMLElement>('[data-eq]').forEach((b) => b.onclick = () => say(addEquipment(g, t, b.dataset.eq!)));
     el.querySelectorAll<HTMLInputElement>('[data-lp]').forEach((r) => { const upd = () => { const it = t.items.find((x) => x.uid === r.dataset.lp); if (!it?.eq) return; const k = r.dataset.k as 'on_h' | 'off_h' | 'power' | 'ramp' | 'tone'; it.eq[k] = +r.value; const o = r.parentElement?.querySelector('output'); if (o) o.textContent = k === 'power' ? `${Math.round(+r.value * 100)} %` : k === 'ramp' ? `${(+r.value).toLocaleString('fr-FR')} h` : k === 'tone' ? (+r.value < -0.05 ? 'plus chaude' : +r.value > 0.05 ? 'plus froide' : 'neutre') : `${Math.floor(+r.value)} h ${+r.value % 1 ? '30' : '00'}`; }; r.oninput = upd; r.onchange = () => { upd(); onChange(); }; });
+    el.querySelectorAll<HTMLElement>('[data-info]').forEach((b) => b.onclick = () => { const k = b.dataset.info!; if (infoOpen.has(k)) infoOpen.delete(k); else infoOpen.add(k); const sc = el.scrollTop; render(); el.scrollTop = sc; });
     el.querySelectorAll<HTMLElement>('[data-tg]').forEach((b) => b.onclick = () => { toggleEquip(t, b.dataset.tg!); onChange(); render(); });
     el.querySelectorAll<HTMLElement>('[data-rm]').forEach((b) => b.onclick = () => say(removeItem(g, t, b.dataset.rm!)));
     el.querySelectorAll<HTMLElement>('[data-bs]').forEach((b) => b.onclick = () => say(buyStock(g, b.dataset.bs!)));
