@@ -38,6 +38,9 @@ export const CORAL_STAGES = ['young', 'mature', 'dense'] as const;
 /** Budgets de triangles et de poids, par catégorie : [LOD0, LOD1, LOD2]. Valeurs proposées, à confirmer par Codex. */
 export const BUDGETS = {
   invertSmall: { tris: [3000, 1200, 400], maxBytes: 400_000 },     // crevette, escargot, bernard-l'ermite
+  // Crevette pilote (Neocaridina, validée par Lucas le 2026-12-10) : exceptions acceptées pour CE modèle (LOD2 ≤ 1052 tri., 3 GLB autonomes ≤ 1,2 Mo, 2 matériaux : cuticule MASK + membranes BLEND).
+  // Ne change pas les enveloppes générales ci-dessus ; une prochaine crevette doit viser invertSmall.
+  invertShrimpPilot: { tris: [8000, 3000, 1052], maxBytes: 1_200_000, maxMaterials: 2 },
   invertMedium: { tris: [8000, 3000, 1000], maxBytes: 400_000 },   // oursin, bénitier, anémone
   coralFrag: { tris: [6000, 2500, 800], maxBytes: 500_000 },       // bouture ou petite colonie
   coralColony: { tris: [12000, 5000, 1500], maxBytes: 600_000 },
@@ -56,7 +59,8 @@ export function validateAsset(a: AssetEntry): string[] {
   if (a.triangles.length !== 3) bad.push('3 niveaux de détail attendus');
   else a.triangles.forEach((n, i) => { if (n > B.tris[i]) bad.push(`LOD${i} : ${n} triangles pour un budget de ${B.tris[i]}`); });
   if (a.sizeBytes > B.maxBytes) bad.push(`poids ${a.sizeBytes} o > ${B.maxBytes} o`);
-  if (a.materials > 1) bad.push('un seul matériau attendu (maillage fusionné)');
+  const maxMat = (B as { maxMaterials?: number }).maxMaterials ?? 1;
+  if (a.materials > maxMat) bad.push(maxMat === 1 ? 'un seul matériau attendu (maillage fusionné)' : `${maxMat} matériaux au plus`);
   if (a.unitIsCm !== true) bad.push('1 unité = 1 cm requis');
   if (a.category === 'invert') {
     const need = INVERT_CLIPS[a.kind as MobileKind];

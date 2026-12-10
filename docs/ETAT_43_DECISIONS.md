@@ -166,3 +166,11 @@ Livraison Codex vérifiée (SHA256SUMS : 0 écart) : discus, piranha, oscar, clo
 - Décision de Lucas : le mode mobile est laissé de côté ; il sera traité plus tard, avec la maquette Canva.
 - Diagnostic fait en émulation 375×812, aucun code modifié : dock de 11 boutons coupé des deux côtés (Tableau de bord, Atelier, Réglages, Vue hors écran) ; panneaux qui s'empilent (Missions ouvert au démarrage, Échap sans effet) ; en-tête tronqué ; aide décrivant souris/clavier ; aucun geste tactile dans la scène 3D.
 - Non testé : gestes tactiles, toucher d'un poisson, performance sur téléphone réel, tablette.
+
+## Pilote Neocaridina : validé et intégré (2026-12-10)
+- Lucas a validé le pilote et le contrat proposé (« Valide tout, on verra plus tard » : retouches artistiques possibles ultérieurement). Mon avis consigné : silhouette bonne, texture en gros plan peu convaincante (bruit de pixels), yeux en billes lisses, pattes en bâtons ; acceptable à distance d'aquarium, pas au niveau « cinq poissons magnifiques » en gros plan.
+- Livraison vérifiée : empreintes SHA256 OK, poids des 3 GLB conformes (1 167 439 o), patch appliqué sur `proto-3d` sans conflit.
+- Intégré : `public/models/neocaridina/` ; `GLB_FILES.neocaridina` (`invert: true`) ; chemin invertébré dans `glbfish.ts` (clips walk/swim/idle_antennae/feed/flick_escape/molt/dead, flick et molt en LoopOnce + clamp, `forceSinglePass` sur les membranes BLEND, pas de variation de teinte) ; affichage : pieds posés sur le sol (`floorAt`), cap seul (pas de tangage ni de retournement) ; validateur : budget `invertShrimpPilot` (exception du pilote, 2 matériaux, 1,2 Mo, LOD2 1052) sans toucher aux enveloppes générales.
+- Correspondance moteur → clip : mort → dead ; début de fuite → flick_escape (0,75 s) puis swim ; broutage lent → feed ; déplacement → walk ; repos → idle_antennae. `molt` n'est jamais déclenché (le moteur n'a pas de mue).
+- Vérifié : tests (validation du manifeste réel, poids), chargement en jeu (12 crevettes, 55 os, modèle invertébré), pieds au sol (écart 0 à 2,6 cm selon la position simulée), orientation à plat.
+- Non vérifié : qualité visuelle en gros plan dans le bac, animations en mouvement réel (marche, détente) à l'œil, performance avec beaucoup de crevettes (60 max par bac), mue/œufs/mâle (absents), rendu 3 → 2 appels couleur mesuré.

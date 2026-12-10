@@ -7,7 +7,7 @@ import { patch } from './shading';
 import type { FishInstance } from './fish3d';
 
 /** Modèles GLB produits par Codex (1 unité = 1 cm, +Y haut, +Z avant), avec repli procédural tant qu'ils ne sont pas chargés. */
-export const GLB_FILES: Record<string, { adultCm: number; file: (lod: number) => string }> = {
+export const GLB_FILES: Record<string, { adultCm: number; file: (lod: number) => string; invert?: boolean }> = {
   neon: { adultCm: 3.5, file: (l) => `models/neon/fish_paracheirodon-innesi_lod${l}.glb` },
   cardinal: { adultCm: 4.5, file: (l) => `models/cardinal/fish_paracheirodon-axelrodi_lod${l}.glb` },
   rasbora: { adultCm: 4.5, file: (l) => `models/rasbora/fish_trigonostigma-heteromorpha_lod${l}.glb` },
@@ -25,6 +25,8 @@ export const GLB_FILES: Record<string, { adultCm: number; file: (lod: number) =>
   gramma: { adultCm: 8, file: (l) => `models/gramma/fish_gramma-loreto_lod${l}.glb` },
   pseudo: { adultCm: 7, file: (l) => `models/pseudo/fish_pseudochromis-fridmani_lod${l}.glb` },
   yellowtang: { adultCm: 20, file: (l) => `models/yellowtang/fish_zebrasoma-flavescens_lod${l}.glb` },
+  // Invertébré (squelette propre de 55 os, clips walk/swim/idle_antennae/feed/flick_escape/molt/dead ; origine = contact avec le support) — pilote validé par Lucas le 2026-12-10 :
+  neocaridina: { adultCm: 3, invert: true, file: (l) => `models/neocaridina/invert_neocaridina_lod${l}.glb` },
   bluetang: { adultCm: 30, file: (l) => `models/bluetang/fish_paracanthurus-hepatus_lod${l}.glb` },
 };
 /** Clé de modèle : le guppy a un GLB par sexe. */
@@ -72,6 +74,8 @@ export function shareSkeleton(root: THREE.Object3D) {
 }
 
 export interface GlbFish extends FishInstance {
+  /** Invertébré posé sur un support (le jeu ne le tangue ni ne le retourne) : l'affichage décale sa position et ne garde que le cap. */
+  invert?: boolean;
   tick(dt: number, o: { state: string; spd: number; dist: number; sick: number }): void;
   /** Position monde d'une ancre anatomique du modèle (os `joint_<nom>` : mouth, fin_dorsal…) ; null si absente. */
   anchor(name: string, out: THREE.Vector3): THREE.Vector3 | null;
@@ -83,7 +87,8 @@ export function makeGLBFish(id: string, seed: number): GlbFish | null {
   const holder = new THREE.Group(); holder.rotation.y = Math.PI / 2; holder.scale.setScalar(1 / def.adultCm); group.add(holder);   // +Z (glTF) → +X (jeu), 1 cm → échelle unitaire
   const mats: THREE.MeshStandardMaterial[] = [];
   // cible de clic invisible (le raycast ignore la visibilité du matériau, pas les squelettes animés)
-  const pick = new THREE.Mesh(new THREE.BoxGeometry(1, 0.3, 0.3), new THREE.MeshBasicMaterial({ visible: false })); group.add(pick);
+  const inv = !!def.invert;
+  const pick = new THREE.Mesh(inv ? new THREE.BoxGeometry(1, 0.55, 0.5) : new THREE.BoxGeometry(1, 0.3, 0.3), new THREE.MeshBasicMaterial({ visible: false })); if (inv) pick.position.y = 0.2; group.add(pick);
   const cur = { lod: -1, mixer: null as THREE.AnimationMixer | null, root: null as THREE.Object3D | null, clip: '', actions: new Map<string, THREE.AnimationAction>() };
   const matCache = new Map<THREE.Material, THREE.MeshStandardMaterial>();
   // variation individuelle (masque ORM-alpha du modèle) : amplitude = paramètre de conception, propre à chaque poisson via sa graine
@@ -97,11 +102,12 @@ export function makeGLBFish(id: string, seed: number): GlbFish | null {
     root.traverse((o) => {
       const m = o as THREE.Mesh; if (!m.isMesh) return; m.frustumCulled = false; m.castShadow = lod === 0;
       const src = m.material as THREE.MeshStandardMaterial;
-      let c = matCache.get(src); if (!c) { c = src.clone(); c.userData.fishU = { uVarHue: varU.hue, uVarVal: varU.val }; patch(c, { caustics: true, fogScale: 0.35, variation: true }); matCache.set(src, c); mats.push(c); }
+      let c = matCache.get(src); if (!c) { c = src.clone(); c.userData.fishU = { uVarHue: varU.hue, uVarVal: varU.val }; if (inv && c.transparent) c.forceSinglePass = true;   // contrat du pilote : membranes BLEND en un seul passage (3 → 2 appels couleur)
+      patch(c, { caustics: true, fogScale: 0.35, variation: !inv }); matCache.set(src, c); mats.push(c); }
       m.material = c;
     });
     cur.root = root; cur.lod = lod; cur.mixer = new THREE.AnimationMixer(root); cur.actions.clear();
-    for (const [n, a] of t.clips) { const ac = cur.mixer.clipAction(a); ac.enabled = true; cur.actions.set(n, ac); }
+    for (const [n, a] of t.clips) { const ac = cur.mixer.clipAction(a); ac.enabled = true; if (n === 'flick_escape' || n === 'molt') { ac.setLoop(THREE.LoopOnce, 1); ac.clampWhenFinished = true; } cur.actions.set(n, ac); }
     cur.clip = ''; if (prev) { play(prev, prevT); }
   };
   const play = (name: string, t0?: number) => {
@@ -111,13 +117,21 @@ export function makeGLBFish(id: string, seed: number): GlbFish | null {
     if (old && old !== next) old.crossFadeTo(next, 0.35, false);
     cur.clip = name;
   };
-  setLod(0); play('swim_slow', (seed * 2) % 2);
+  setLod(0); play(inv ? 'idle_antennae' : 'swim_slow', (seed * 2) % 2);
+  let fleeT = 0, lastState = '';
   const inst: GlbFish = {
     anchor(name, out) { const b = cur.root?.getObjectByName('joint_' + name); if (!b) return null; group.updateWorldMatrix(true, false); return b.getWorldPosition(out); },
-    group, body: pick, fins: pick, mats, u: { uL: { value: 1 }, uSwim: { value: 0 }, uPhase: { value: 0 }, uOmega: { value: 0 } },
+    invert: inv, group, body: pick, fins: pick, mats, u: { uL: { value: 1 }, uSwim: { value: 0 }, uPhase: { value: 0 }, uOmega: { value: 0 } },
     tick(dt, o) {
-      const want = o.dist > 170 ? 2 : o.dist > 80 ? 1 : 0; if (tpl.has(id + ':' + want)) setLod(want); else if (want && !tpl.has(id + ':' + want)) void loadGLB(id, want);
-      const clip = o.state === 'dead' ? 'dead' : o.sick > 0.55 ? 'sick' : o.state === 'forage' && o.spd < 0.25 ? 'eat' : o.spd < 0.12 ? 'idle_hover' : o.spd > 0.55 ? 'swim_fast' : 'swim_slow';
+      const k = inv ? 0.5 : 1; const want = o.dist > 170 * k ? 2 : o.dist > 80 * k ? 1 : 0; if (tpl.has(id + ':' + want)) setLod(want); else if (want && !tpl.has(id + ':' + want)) void loadGLB(id, want);
+      let clip: string;
+      if (inv) {   // crevette : marche au fond, nage quand elle fuit vite, détente à chaque début de fuite, antennes au repos, brosses en broutant
+        if (o.state === 'flee' && lastState !== 'flee') fleeT = 0.75; fleeT = Math.max(0, fleeT - dt); lastState = o.state;
+        clip = o.state === 'dead' ? 'dead' : fleeT > 0 ? 'flick_escape' : o.state === 'flee' ? 'swim' : o.state === 'forage' && o.spd < 0.25 ? 'feed' : o.spd > 0.12 ? 'walk' : 'idle_antennae';
+        play(clip); const ts = clip === 'walk' || clip === 'swim' ? 0.6 + o.spd * 1.2 : 1; for (const a of cur.actions.values()) a.timeScale = ts;
+        cur.mixer?.update(dt); const gi = 1 - o.sick * 0.35; for (const m of mats) m.color.setScalar(gi); return;
+      }
+      clip = o.state === 'dead' ? 'dead' : o.sick > 0.55 ? 'sick' : o.state === 'forage' && o.spd < 0.25 ? 'eat' : o.spd < 0.12 ? 'idle_hover' : o.spd > 0.55 ? 'swim_fast' : 'swim_slow';
       play(clip); if (cur.clip !== 'dead') for (const a of cur.actions.values()) a.timeScale = 0.7 + o.spd * 1.1; 
       cur.mixer?.update(dt);
       const g = 1 - o.sick * 0.35; for (const m of mats) m.color.setScalar(g);

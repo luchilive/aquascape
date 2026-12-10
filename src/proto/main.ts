@@ -17,6 +17,7 @@ import { PLANTS } from '../data/materials';
 import { buildWorld } from './world';
 import { buildSubstrate, buildRock, buildWood, buildPlant } from './scape';
 import { makeFish, type FishInstance } from './fish3d';
+import { floorAt } from '../sim/tank';
 import { initGLB, loadGLB, makeGLBFish, GLB_FILES, glbKey, type GlbFish } from './glbfish';
 import { preloadDecor, makeGLBPlant, makeGLBProp, updateDecor } from './glbdecor';
 import { Post, MODES } from './post';
@@ -113,8 +114,9 @@ function updateFish(dt: number, t: number) {
     const f = e.f, grp = e.inst.group; const dead = f.state === 'dead';
     const wx = f.x - L / 2, wy = f.y, wz = -Dp / 2 + f.z * Dp;
     const vx = f.vx, vy = f.vy, vz = f.vz * Dp; const sp = Math.hypot(vx, vy, vz);
-    grp.position.set(wx, dead ? Math.min(waterY - 1.5, wy + 0.0) : wy, wz); grp.scale.setScalar(Math.max(0.5, f.len));
-    if (dead) { tmpQ.setFromEuler(tmpE.set(Math.PI, 0.4, 0.1)); } else {
+    const isInv = !!(e.inst as GlbFish).invert;   // invertébré : posé sur son support (pieds à l'origine du modèle), cap seul
+    grp.position.set(wx, isInv ? floorAt(tank, f.z) + Math.max(0, wy - floorAt(tank, f.z) - 1.5) : dead ? Math.min(waterY - 1.5, wy + 0.0) : wy, wz); grp.scale.setScalar(Math.max(0.5, f.len));
+    if (isInv) { if (sp >= 0.2 && !dead) tmpQ.setFromEuler(tmpE.set(0, Math.atan2(-vz, vx), 0)); else tmpQ.copy(e.q); } else if (dead) { tmpQ.setFromEuler(tmpE.set(Math.PI, 0.4, 0.1)); } else {
       const yaw = Math.atan2(-vz, vx); const pitch = Math.atan2(vy, Math.hypot(vx, vz)) * 0.6; const roll = clamp(-(vz * 0.02), -0.3, 0.3);
       tmpQ.setFromEuler(tmpE.set(roll, yaw, pitch, 'YZX'));
       if (sp < 0.2) { /* conserve l'orientation */ tmpQ.copy(e.q); }

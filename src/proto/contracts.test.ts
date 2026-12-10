@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { readFileSync, statSync } from 'node:fs';
 import { clampCoralVisual, validateAsset, INVERT_CLIPS, BUDGETS } from './contracts';
 
 describe('contrats invertébrés et coraux', () => {
@@ -19,4 +20,12 @@ describe('contrats invertébrés et coraux', () => {
     expect(p).toMatch(/couleur de sommet G/); expect(p).toMatch(/stade manquant : mature/); expect(p).toMatch(/bouturage/); expect(p).toMatch(/emprise/); expect(p).toMatch(/squelettiques/);
   });
   it('les budgets de colonie sont plus larges que ceux des boutures', () => { expect(BUDGETS.coralColony.tris[0]).toBeGreaterThan(BUDGETS.coralFrag.tris[0]); });
+  it('le pilote Neocaridina livré respecte le contrat (budget d\'exception du pilote) et les fichiers ont bien les poids annoncés', () => {
+    const dir = 'public/models/neocaridina/'; const m = JSON.parse(readFileSync(dir + 'manifest.json', 'utf8'));
+    const sizes = m.lods.map((l: { file: string }) => statSync(dir + l.file).size);
+    expect(sizes).toEqual(m.lods.map((l: { bytes: number }) => l.bytes));
+    const entry = { id: m.id, category: 'invert' as const, kind: m.kind, budget: 'invertShrimpPilot' as const, triangles: m.lods.map((l: { triangles: number }) => l.triangles), sizeBytes: sizes.reduce((a: number, b: number) => a + b, 0), materials: m.lods[0].materials, clips: Object.keys(m.clips), unitIsCm: m.units === 'centimetres' };
+    expect(validateAsset(entry)).toEqual([]);
+    expect(validateAsset({ ...entry, budget: 'invertSmall' }).length).toBeGreaterThan(0);   // hors exception, ce serait refusé
+  });
 });
