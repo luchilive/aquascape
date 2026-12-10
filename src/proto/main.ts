@@ -19,6 +19,7 @@ import { makeDashboard } from './dashboard';
 import { makePanels } from './panels';
 import { makeAtelier } from './atelier';
 import { makeInternet } from './internet';
+import { viewer, startPrimary, startViewer } from './screen2';
 import { makeScreens, loadSettings, saveSettings, type Settings } from './screens';
 import type { Fish } from '../core/types';
 
@@ -106,8 +107,8 @@ function updateFish(dt: number, t: number) {
 // ── Caméra ──
 const camera = new THREE.PerspectiveCamera(30, 1, 5, 4000);
 const controls = new OrbitControls(camera, canvas); controls.enableDamping = true; controls.dampingFactor = 0.06; controls.target.set(0, H * 0.46, 0); controls.maxPolarAngle = Math.PI * 0.62; controls.minDistance = 8; controls.maxDistance = 600; controls.enabled = false;
-let camMode: 'fixe' | 'libre' | 'suivi' | 'immersif' | 'cine' = (qp.get('cam') as typeof camMode) || (S0.cam as typeof camMode) || 'fixe'; let followId = -1;
-function fitDist() { const vf = camera.fov * Math.PI / 180; const hf = 2 * Math.atan(Math.tan(vf / 2) * camera.aspect); return Math.max((H * 1.3) / 2 / Math.tan(vf / 2), (L * 1.08) / 2 / Math.tan(hf / 2)) ; }
+let camMode: 'fixe' | 'libre' | 'suivi' | 'immersif' | 'cine' | 'bureau' = (qp.get('cam') as typeof camMode) || (S0.cam as typeof camMode) || 'fixe'; let followId = -1;
+function fitDist(mh = 1.3, ml = 1.08) { const vf = camera.fov * Math.PI / 180; const hf = 2 * Math.atan(Math.tan(vf / 2) * camera.aspect); return Math.max((H * mh) / 2 / Math.tan(vf / 2), (L * ml) / 2 / Math.tan(hf / 2)) ; }
 function setCam(m: typeof camMode) { camMode = m; controls.enabled = m === 'libre'; if (m === 'libre') { controls.update(); } btnState(); if (!wall) persist(); }
 const fixedPos = () => new THREE.Vector3(0, H * 0.55, Dp / 2 + fitDist());
 camera.position.copy(fixedPos()); camera.lookAt(0, H * 0.46, 0);
@@ -115,6 +116,7 @@ function updateCamera(dt: number, t: number) {
   if (allStudio.length) { camera.position.set(0, H * 0.5, 100); camera.lookAt(0, H * 0.5, 0); return; }
   if (studio) { const a = qp.has('ang') ? +qp.get('ang')! : 0.0; const dd = +(qp.get('dist') ?? 55); camera.position.set(Math.sin(a) * dd, H * 0.5 + 6 * dd / 55, Math.cos(a) * dd); camera.lookAt(0, H * 0.5, 0); return; }
   if (camMode === 'fixe') { const p = fixedPos(); camera.position.lerp(p, 1 - Math.exp(-dt * 3)); camera.lookAt(0, H * 0.44, 0); }
+  else if (camMode === 'bureau') { const p = new THREE.Vector3(0, H * 0.5, Dp / 2 + fitDist(1.04, 1.02)); camera.position.lerp(p, 1 - Math.exp(-dt * 3)); camera.lookAt(0, H * 0.5, 0); }   // vue frontale serrée : le bac remplit l'écran
   else if (camMode === 'libre') controls.update();
   else if (camMode === 'suivi') {
     const e = fishMap.get(followId) ?? [...fishMap.values()][0]; if (e) { followId = e.f.id; const p = e.inst.group.position; const dir = tmpV.set(1, 0, 0).applyQuaternion(e.inst.group.quaternion); const want = new THREE.Vector3(p.x - dir.x * 22 + 6, p.y + 7, Math.min(Dp / 2 - 4, p.z + 24)); camera.position.lerp(want, 1 - Math.exp(-dt * 1.6)); const la = p.clone().add(dir.multiplyScalar(8)); controls.target.lerp(la, 1 - Math.exp(-dt * 3)); camera.lookAt(controls.target); }
@@ -155,10 +157,11 @@ const bar = $('bar');
 const group = (label: string, items: [string, string][], cb: (id: string) => void, cls: string) => { const d = document.createElement('div'); d.className = 'grp'; d.innerHTML = `<small>${label}</small>`; const r = document.createElement('div'); r.className = 'row'; for (const [id, lab] of items) { const b = document.createElement('button'); b.textContent = lab; b.dataset.id = id; b.dataset.g = cls; b.onclick = () => cb(id); r.append(b); } d.append(r); bar.append(d); };
 const dash = makeDashboard(() => tank, document.getElementById('ui') as HTMLElement);
 let screens: ReturnType<typeof makeScreens>;
-const persistGame = () => { if (session.mode === 'partie') save(g); };
+const persistGame = () => { if (session.mode === 'partie' && !viewer) save(g); };
 const panels = makePanels(() => g, () => tank, document.getElementById('ui') as HTMLElement, () => { dash.toggle(false); screens?.closeSettings(); atelier.close(); net.close(); });
 const atelier = makeAtelier(() => g, () => tank, document.getElementById('ui') as HTMLElement, () => { dash.toggle(false); screens?.closeSettings(); panels.closeAll(); net.close(); }, persistGame, () => { persistGame(); setTimeout(() => location.reload(), 350); });
 const net = makeInternet(() => g, () => tank, document.getElementById('ui') as HTMLElement, () => { dash.toggle(false); screens?.closeSettings(); panels.closeAll(); atelier.close(); }, persistGame);
+if (session.mode === 'partie') { if (viewer) startViewer(g, tank, (s) => { const n = $('v2'); n.textContent = s === 'ok' ? '' : s === 'attente' ? 'Second écran : en attente de la fenêtre principale…' : 'Second écran : cette partie n’affiche pas le même aquarium. Rechargez cette fenêtre.'; n.style.display = s === 'ok' ? 'none' : 'block'; }); else startPrimary(() => g); }
 // Sauvegarde automatique de la vraie partie : toutes les 20 s, à chaque achat, quand l'onglet se masque et à la fermeture.
 if (session.mode === 'partie') { setInterval(persistGame, 20000); addEventListener('beforeunload', persistGame); document.addEventListener('visibilitychange', () => { if (document.hidden) persistGame(); }); }
 if (qp.has('shop')) setTimeout(() => panels.shop(true), 500); if (qp.has('missions')) setTimeout(() => panels.missions(true), 500); if (qp.has('enc')) setTimeout(() => { panels.encyclo(true); }, 500); if (qp.has('inv')) setTimeout(() => panels.inventory(true), 500);
@@ -177,9 +180,9 @@ if (!quietStart && !homeSeen) setTimeout(() => screens.home(true), 900);
 if (qp.has('settings')) setTimeout(() => screens.settings(true), 500);
 group('Rendu', MODES.map((m, i) => [m.id, `${i + 1} · ${m.label}`]), (id) => setMode(MODES.findIndex((m) => m.id === id)), 'mode');
 group('Ambiance', [['day', 'Jour'], ['night', 'Nuit'], ['auto', 'Cycle'], ['clock', 'Heure réelle']], (id) => setAmb(id as Settings['amb']), 'amb');
-group('Caméra', [['fixe', 'Fixe'], ['libre', 'Libre'], ['suivi', 'Suivi'], ['immersif', 'Immersion'], ['cine', 'Ciné']], (id) => setCam(id as typeof camMode), 'cam');
+group('Caméra', [['fixe', 'Fixe'], ['libre', 'Libre'], ['suivi', 'Suivi'], ['immersif', 'Immersion'], ['cine', 'Ciné'], ['bureau', 'Bureau']], (id) => setCam(id as typeof camMode), 'cam');
 group('Qualité', PROFILES.map((q) => [q.id, q.label]), (id) => applyProfile(id), 'qual');
-group('Affichage', [['wall', 'Fond d’écran'], ['fs', 'Plein écran'], ['hide', 'Masquer']], (id) => { if (id === 'wall') toggleWall(); else if (id === 'fs') toggleFS(); else toggleUI(); }, 'disp');
+group('Affichage', [['wall', 'Fond d’écran'], ['desk', 'Bureau'], ['fs', 'Plein écran'], ['hide', 'Masquer']], (id) => { if (id === 'desk') { if (wall) setCam(camMode === 'bureau' ? 'cine' : 'bureau'); else toggleWall(true, true); } else if (id === 'wall') toggleWall(); else if (id === 'fs') toggleFS(); else toggleUI(); }, 'disp');
 // ── Dock de navigation (direction E) : les écrans ; les contrôles de vue sont derrière « Vue » ──
 const IC: Record<string, string> = {
   net: '<circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c3 3 3 13 0 16M12 4c-3 3-3 13 0 16"/>',
@@ -193,6 +196,7 @@ const DOCK: [string, string][] = [['dash', 'Tableau de bord'], ...(session.mode 
 for (const [id, lab] of DOCK) { const b = document.createElement('button'); b.dataset.d = id; b.innerHTML = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${IC[id]}</svg><span>${lab}</span>`; b.onclick = () => dockGo(id); dock.append(b); }
 $('ui').append(dock); bar.style.display = 'none';
 function dockGo(id: string) {
+  if (viewer) return;   // le second écran n'affiche que : aucune action locale
   if (id !== 'atl') atelier.close();
   if (id !== 'net') net.close();
   if (id === 'net') { panels.closeAll(); screens.closeSettings(); dash.toggle(false); net.toggle(); } else if (id === 'atl') atelier.toggle(); else if (id === 'dash') { panels.closeAll(); screens.closeSettings(); dash.toggle(); } else if (id === 'shop') panels.shop(); else if (id === 'mis') panels.missions(); else if (id === 'enc') panels.encyclo();
@@ -211,17 +215,18 @@ function toggleFS() { if (document.fullscreenElement) document.exitFullscreen();
 // Fond d'écran : interface cachée, plein écran, caméra ciné, lumière suivant l'heure réelle, horloge discrète.
 // Un mouvement de souris révèle l'interface 4 s ; W ou Échap pour quitter.
 let wallPrev = { c: false, a: false }; let wall = false; let idleT: ReturnType<typeof setTimeout> | undefined;
-function wallIdle() { if (!wall) return; $('ui').classList.remove('hide'); document.body.style.cursor = ''; clearTimeout(idleT); idleT = setTimeout(() => { if (wall) { $('ui').classList.add('hide'); document.body.style.cursor = 'none'; } }, idleMs); }
-function toggleWall(on?: boolean) {
+function wallIdle() { if (!wall || viewer) return; $('ui').classList.remove('hide'); document.body.style.cursor = ''; clearTimeout(idleT); idleT = setTimeout(() => { if (wall) { $('ui').classList.add('hide'); document.body.style.cursor = 'none'; } }, idleMs); }
+function toggleWall(on?: boolean, desk = false) {
   const was = wall; wall = on ?? !wall; if (wall && !was) { wallPrev = { c: clockDay, a: autoDay }; clockDay = true; autoDay = false; } else if (!wall && was) { clockDay = wallPrev.c; autoDay = wallPrev.a; } applyVis();
-  if (wall) { dash.toggle(false); setCam('cine'); $('ui').classList.add('hide'); document.body.style.cursor = 'none'; if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => undefined); }
+  if (wall) { dash.toggle(false); setCam(desk ? 'bureau' : 'cine'); $('ui').classList.add('hide'); document.body.style.cursor = 'none'; if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => undefined); }
   else { $('ui').classList.remove('hide'); document.body.style.cursor = ''; clearTimeout(idleT); setCam('fixe'); if (document.fullscreenElement) document.exitFullscreen(); }
   btnState();
 }
 addEventListener('mousemove', wallIdle);
 if (qp.has('wall')) setTimeout(() => toggleWall(true), 400);
+if (qp.has('bureau') || viewer) setTimeout(() => toggleWall(true, true), 400);   // mode bureau : vue frontale, interface cachée, lumière à l'heure réelle
 function toggleUI() { $('ui').classList.toggle('hide'); $('clock').style.display = $('ui').classList.contains('hide') ? 'block' : 'none'; }
-addEventListener('keydown', (e) => { if ((e.target as HTMLElement).tagName === 'INPUT') return; const k = e.key.toLowerCase(); if (k === 'b') { dockGo('dash'); return; } if (k === 's') { dockGo('shop'); return; } if (k === 'm') { dockGo('mis'); return; } if (k === 'e') { dockGo('enc'); return; } if (k === 'r') { dockGo('set'); return; } if (k === 'i') { dockGo('inv'); return; } if (k === 'v') { dockGo('view'); return; } if (k >= '1' && k <= '4') setMode(+k - 1); else if (k === 'd') { autoDay = false; dayTarget = dayTarget > 0.5 ? 0 : 1; btnState(); } else if (k === 'c') { const o = ['fixe', 'libre', 'suivi', 'immersif', 'cine'] as const; setCam(o[(o.indexOf(camMode) + 1) % o.length]); } else if (k === 'f') toggleFS(); else if (k === 'h') toggleUI(); else if (k === 'w') toggleWall(); else if (k === 'escape' && wall) toggleWall(false); else if (k === 'q') { applyProfile(PROFILES[(PROFILES.indexOf(prof) + 1) % PROFILES.length].id); } else if (k === 'a') { autoDay = !autoDay; btnState(); } });
+addEventListener('keydown', (e) => { if ((e.target as HTMLElement).tagName === 'INPUT') return; const k = e.key.toLowerCase(); if (k === 'b') { dockGo('dash'); return; } if (k === 's') { dockGo('shop'); return; } if (k === 'm') { dockGo('mis'); return; } if (k === 'e') { dockGo('enc'); return; } if (k === 'r') { dockGo('set'); return; } if (k === 'i') { dockGo('inv'); return; } if (k === 'v') { dockGo('view'); return; } if (k >= '1' && k <= '4') setMode(+k - 1); else if (k === 'd') { autoDay = false; dayTarget = dayTarget > 0.5 ? 0 : 1; btnState(); } else if (k === 'c') { const o = ['fixe', 'libre', 'suivi', 'immersif', 'cine', 'bureau'] as const; setCam(o[(o.indexOf(camMode) + 1) % o.length]); } else if (k === 'f') toggleFS(); else if (k === 'h') toggleUI(); else if (k === 'w') toggleWall(); else if (k === 'escape' && wall) toggleWall(false); else if (k === 'q') { applyProfile(PROFILES[(PROFILES.indexOf(prof) + 1) % PROFILES.length].id); } else if (k === 'a') { autoDay = !autoDay; btnState(); } });
 // clic poisson → fiche
 const ray = new THREE.Raycaster(); const ptr = new THREE.Vector2();
 canvas.addEventListener('click', (ev) => {
@@ -248,12 +253,14 @@ if (studioSp && studioSp !== 'all') { const sp = speciesById(studioSp); studio =
 if (studio && useGLB) void loadGLB(glbKey(studioSp!, qp.get('sex') ?? undefined), 0).then(() => { const g = makeGLBFish(glbKey(studioSp!, qp.get('sex') ?? undefined), 0.3); if (!g) return; const old = studio!; g.group.scale.copy(old.group.scale); g.group.position.copy(old.group.position); world.root.remove(old.group); world.root.add(g.group); studio = g; });
 // ── Boucle ──
 let last = performance.now(), acc = 0, T = 0, fps = 60, frames = 0, fpsAcc = 0; const info = $('info'); let slow = 0;
+// La démonstration crée ses poissons « versés » à la surface : sans échauffement, ils mettent ~1 min à rejoindre leur zone de vie (corydoras au sol, néons à mi-hauteur).
+if (session.mode === 'demo' && !studio && !allStudio.length) { const e0 = envAt(Date.now(), true); for (let i = 0; i < 90; i++) stepMovement(g, tank, 1, e0); }
 syncFish(); btnState(); if (studio || allStudio.length) for (const e of fishMap.values()) e.inst.group.visible = false;
 function loop(now: number) {
   if (now - last < 1000 / prof.fps - 2) { requestAnimationFrame(loop); return; }
   const dt = Math.min(0.1, (now - last) / 1000); last = now; T += dt; fpsAcc += dt; frames++;
   acc += dt; if (acc > 3) acc = 3; let steps = 0;
-  while (acc >= 1) { acc -= 1; simulate(g, 1, Date.now() - 1000, true); steps++; if (steps === 1) { dash.update(); panels.tick(); } }
+  while (acc >= 1) { acc -= 1; if (!viewer) simulate(g, 1, Date.now() - 1000, true); steps++; if (steps === 1) { dash.update(); panels.tick(); } }
   const env = envAt(Date.now(), true); stepMovement(g, tank, dt, env);
   if (steps || ++slow % 60 === 0) { syncItems(); syncFish(); if (studio || allStudio.length) for (const e of fishMap.values()) e.inst.group.visible = false; }
   if (clockDay) { const d0 = new Date(); const hr = d0.getHours() + d0.getMinutes() / 60; const sm = (a: number, b: number, x: number) => clamp((x - a) / (b - a), 0, 1); dayTarget = sm(6, 8.5, hr) * (1 - sm(19, 21.5, hr)); }
