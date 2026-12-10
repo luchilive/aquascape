@@ -94,3 +94,21 @@ Mesures sur 3 graines aléatoires, 40 jours simulés, entretien automatique.
 **Résultat** (rattrapage 30 jours, 3 graines) : plus aucun effondrement (ammoniac ≤ 0,02 mg/L sur 2 graines, pic 3,7 sur la 3e), mais le pseudochromis et le chirurgien bleu meurent encore (graines 99 et 4242 : jours 8 à 22 ; graine 7 : jour 29 avec 4 autres), vraisemblablement pH 7,9 pour une plage 8,1–8,4 et volume 852 L pour 1 000 L. Eau douce : aucune mort sauf néons de vieillesse.
 
 **Reste ouvert** : pH structurellement bas du récif, volume du chirurgien bleu, remplacement automatique des néons morts de vieillesse.
+
+## 12. Pertes résiduelles du récif : diagnostic (10 déc. 2026)
+
+Mesure : récif de démonstration, 10 jours, pas de 10 min, part de chaque terme dans le stress cible (`fish.ts`), graine 7.
+
+| Espèce | pH hors plage | charge > 1 g/L | autres |
+|---|---|---|---|
+| Demoiselle, clown | 48–51 % | ≈ 25 % | reste réparti |
+| Pseudochromis | 60 % | 21 % | refuge 8 % |
+| Chirurgien jaune | 62 % | 22 % | nitrites 9 % |
+| Chirurgien bleu | 57 % | 20 % | nitrites 8 %, volume 7 % |
+
+- Le pH est le premier facteur de stress de **toutes** les espèces du récif. Il vaut ≈ 7,9 (alcalinité 7,8 dKH, CO₂ 1,1 mg/L) pour des plages de 8,0–8,4 (8,1–8,4 pour le pseudochromis et les chirurgiens).
+- À l'équilibre fixé par le code (`co2eq × 1,3` en eau salée, valeur antérieure aux correctifs) le CO₂ serait de 0,81 mg/L, soit un pH ≈ 8,04. La respiration et la source biologique de CO₂ le poussent à 1,1 mg/L, donc 7,9.
+- Le volume (852 L pour 1 000 L requis) pèse 7 % du stress du chirurgien bleu : secondaire.
+- La charge biologique dépasse 1 g/L : le récif de démonstration est trop peuplé selon la règle du jeu elle-même.
+- Une expérience (plages de pH élargies ou volume ramené à 800 L) a bien supprimé les morts, mais le stress des survivants restait à 55–65, près du seuil de dégâts (65).
+- Aucun paramètre modifié : le facteur 1,3 et les plages de pH n'ont pas de source dans le dépôt ; décision à prendre avec Lucas.
