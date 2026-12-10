@@ -1,6 +1,6 @@
 # Échelles de temps du jeu (10 déc. 2026)
 
-Source de vérité : `TIME_SCALES` dans `src/core/types.ts`. Quatre notions distinctes ne doivent pas être confondues.
+Source de vérité : `TIME_SCALES` dans `src/core/types.ts`. Plusieurs notions distinctes ne doivent pas être confondues.
 
 | Notion | Définition | Où |
 |---|---|---|
@@ -23,7 +23,7 @@ Source de vérité : `TIME_SCALES` dans `src/core/types.ts`. Quatre notions dist
 
 - **Évaporation, chauffage** suivent `phys` : en hybride, l'eau s'évapore 6× plus vite qu'en réel (en réel, c'est le rythme physique voulu).
 - **Faim** suit `metab` (×2 en hybride) alors que la **croissance et le vieillissement** suivent `bio` (×6) : un poisson grandit et vieillit 3× plus vite par rapport à sa faim. C'est un choix de jouabilité, pas une mesure biologique.
-- **Absence** : en `fast` et `hybrid` (`bio` > 10 seulement pour `fast`), le rattrapage hors ligne est plafonné à 7 jours (`MAX_OFFLINE_S`) ; en `real` et `hybrid` il n'y a pas de plafond d'absence. Aucune pénalité n'est ajoutée : un bac négligé se dégrade parce que la simulation le calcule (voir `AUDIT_SIMULATION.md` §18).
+- **Absence** : seule l'échelle `fast` (`bio` > 10) plafonne le rattrapage hors ligne à 7 jours (`MAX_OFFLINE_S`) ; `real` et `hybrid` n'ont pas de plafond d'absence. Aucune pénalité n'est ajoutée : un bac négligé se dégrade parce que la simulation le calcule (voir `AUDIT_SIMULATION.md` §18).
 - **Reproductibilité** : un test à l'échelle rapide de « 30 jours » représente ≈ 5 ans biologiques.
 
 ## À valider avec Lucas
