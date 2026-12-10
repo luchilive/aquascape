@@ -1,6 +1,7 @@
 import { ACCEL, type Game, type Tank } from '../core/types';
 import { clamp, rr } from '../core/util';
 import { foodById } from '../data/equipment';
+import { MEDS, medsOf, syncMeds } from '../data/meds';
 import { plantById, hardById, substrateById } from '../data/materials';
 import { speciesById } from '../data/species';
 import { calcPH, caco3Exchange, co2eq, gh as ghOf, nh3ppm, no3ppm, no2ppm, o2sat, phFactor, q10, tempFactor, TAP } from './chem';
@@ -230,7 +231,7 @@ export function stepTank(g: Game, t: Tank, dt: number, env: Env): void {
   const K = SA * 20 + D.liveRock * 20 * 0.9;
   const fT = tempFactor(w.temp), fPH = phFactor(w.ph), fO = w.o2 / (w.o2 + 1.2);
   const fS = clamp(1 - Math.abs(w.sal - 17) * 0 , 0, 1);
-  let chlK = Math.exp(-1.6 * w.chlorine * hb); let medK = b.med > 0.05 && b.medKind ? Math.exp(-0.06 * b.med * hb) : 1;
+  let chlK = Math.exp(-1.6 * w.chlorine * hb); let medK = 1; { const m = medsOf(b); let imp = 0; for (const k in m) imp += m[k] * (MEDS[k]?.gene_filtre ?? 1); if (imp > 0.05) medK = Math.exp(-0.06 * imp * hb); }
   b.aob *= chlK * medK; b.nob *= chlK * medK;
   const stepBact = (B: number, S: number, growth: number, Ks: number) => {
     const mu = growth * fT * fPH * fO * fS * S / (S + 0.35);
@@ -322,7 +323,7 @@ export function stepTank(g: Game, t: Tank, dt: number, env: Env): void {
   w.o2 -= b.algaeW * 0.02 * hp * (lightOn ? 0 : 1); // respiration nocturne des algues en suspension
 
   // ───────── Médicaments, pathogènes
-  b.med = Math.max(0, b.med - 0.006 * hb); if (b.med < 0.01) b.medKind = '';
+  { const m = (b.meds = medsOf(b)); for (const k in m) m[k] = Math.max(0, m[k] - 0.006 * hb); syncMeds(b); }
   b.pathogens = Math.max(0, b.pathogens - (0.012 + uvK * 0.6) * hm);
   const nonFree = !t.fish.some((f) => f.state !== 'dead');
   if (nonFree) b.pathogens = Math.max(0, b.pathogens - 0.05 * hm);
@@ -336,7 +337,7 @@ export function stepTank(g: Game, t: Tank, dt: number, env: Env): void {
   pv.T = w.temp; pv.ph = w.ph; pv.sal = w.sal; prevMap.set(t, pv);
   const C: ChemSnap = {
     T: w.temp, ph: w.ph, gh: ghOf(w), sal: w.sal, o2: w.o2, co2: w.co2, nh3: nh3ppm(w.tan, w.temp, w.ph), no2N: w.no2, no3ppm: no3ppm(w.no3), chlorine: w.chlorine,
-    dT: pv.dT, dpH: pv.dpH, dSal: pv.dSal, V, loadG, med: b.med, medKind: b.medKind, cover: D.cover, lit: ambientLit(t, env.hour),
+    dT: pv.dT, dpH: pv.dpH, dSal: pv.dSal, V, loadG, med: b.med, medKind: b.medKind, meds: medsOf(b), cover: D.cover, lit: ambientLit(t, env.hour),
   };
   const R = stepFishLife(g, t, dt, hm, hb, hp, C, env.online);
   w.tan += R.tanN / V; w.po4 += R.po4 / V; b.detW += R.detW; w.o2 -= R.o2 / V; w.co2 += R.co2 / V;

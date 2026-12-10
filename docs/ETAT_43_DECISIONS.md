@@ -14,7 +14,7 @@ Source : `AquaScape_Master_Prompt_V3.0.pdf` (31 décisions + 12 propositions = 4
 | 8 | Comportements individuels | Partiel | Individus simulés avec traits et état. **Manque** : hiérarchie, mémoire, relations : à vérifier. |
 | 9 | Reproduction et génétique | Partiel | Vivipares et pontes (corydoras) simulés ; vente des nés au bac. **Manque** : hérédité, lignées, incubation buccale, etc. |
 | 10 | Croissance végétale | Partiel | Biomasse des plantes dans le moteur. **Manque** : stades 3D, carences visibles : à vérifier. |
-| 11 | Maladies et traitements | Partiel | Points blancs, cryptocaryon, infection bactérienne ; médicaments. **Manque** : bibliothèque complète ; les médicaments détruisent encore tous les invertébrés (point 4 des corrections prioritaires, non traité). |
+| 11 | Maladies et traitements | Partiel | Points blancs, cryptocaryon, infection bactérienne ; médicaments. Médicaments par substance (`src/data/meds.ts`, tests `meds.test.ts`) : un antibactérien à dose faible n'élimine plus les crevettes (8/8 vivantes contre 0/8 avec l'antiparasitaire) ; valeurs = paramètres de conception sans source. **Manque** : bibliothèque de maladies complète, autres substances, sensibilité par groupe d'invertébrés (`docs/RECHERCHES_MEDICAMENTS.md`). |
 | 12 | Marin et récifal | Partiel | Salinité, Ca, Mg, écumeur, ATO, récif de démonstration. **Manque** : coraux, anémones, microfaune. |
 | 13 | Aquascaping libre | Absent (proto) | Pas d'éditeur 3D dans le proto. |
 | 14 | Courants | À vérifier | Pompes comme équipement ; pas de champ de courant vérifié. |
@@ -41,7 +41,7 @@ Source : `AquaScape_Master_Prompt_V3.0.pdf` (31 décisions + 12 propositions = 4
 1. Échelles de temps : documentées (`ECHELLES_DE_TEMPS.md`) — **fait côté documentation**, valeurs à valider.
 2. Ancistrus : survit avec entretien dans mes essais ; graine défavorable non retestée — **partiel**.
 3. Sol nutritif acidifiant : comportement attendu sans tampon ; correction non faite — **non traité**.
-4. Médicaments toxiques pour tous les invertébrés — **non traité**.
+4. Médicaments toxiques pour tous les invertébrés — **partiel** : toxicité par substance et suivi par substance ; coefficients non sourcés, deux produits seulement.
 5. Sauvegarde du proto 3D : sauvegarde auto avec copies de secours pour la partie de zéro — **partiel** (pas d'export/import, pas de migration testée).
 6. Commencement de partie dans le proto — **partiel** (voir décision 1).
 7. Données scientifiques confirmées — **non traité** (toutes les fiches restent « à vérifier »).

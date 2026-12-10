@@ -1,6 +1,7 @@
 import type { Clutch, Fish, Game, Tank } from '../core/types';
 import { clamp, gauss, outside, rr, pick } from '../core/util';
 import { speciesById, type SpeciesDef } from '../data/species';
+import { MEDS } from '../data/meds';
 import { derive, floorAt, waterHeight } from './tank';
 import { q10, nh3ppm } from './chem';
 
@@ -15,7 +16,7 @@ export const fullness = (f: Fish, s?: SpeciesDef) => f.gut / Math.max(0.01, gutC
 
 export interface ChemSnap {
   T: number; ph: number; gh: number; sal: number; o2: number; co2: number; nh3: number; no2N: number; no3ppm: number; chlorine: number;
-  dT: number; dpH: number; dSal: number; V: number; loadG: number; med: number; medKind: string; cover: number; lit: number;
+  dT: number; dpH: number; dSal: number; V: number; loadG: number; med: number; medKind: string; meds: Record<string, number>; cover: number; lit: number;
 }
 
 export function makeFish(g: Game, t: Tank, spId: string, o: { len?: number; ageH?: number; at?: { x: number; y: number; z: number }; carrier?: boolean } = {}): Fish {
@@ -151,9 +152,9 @@ export function stepFishLife(g: Game, t: Tank, dtReal: number, hm: number, hb: n
       }
     } else {
       const d = f.disease; const bact = d.id === 'finrot';
-      const matched = C.med > 0.08 && ((bact && C.medKind === 'med_bact') || (!bact && C.medKind === 'med_ich'));
+      const cm = C.meds[bact ? 'med_bact' : 'med_ich'] ?? 0; const matched = cm > 0.08;
       d.sev += (0.05 + 0.05 * f.stress / 100) * hm * (bact ? 0.8 : 1);
-      if (matched) d.sev -= 0.35 * C.med * hm;
+      if (matched) d.sev -= 0.35 * cm * (MEDS[bact ? 'med_bact' : 'med_ich'].efficacite) * hm;
       if (f.stress < 22 && d.sev < 0.35) d.sev -= 0.012 * hm;
       d.sev = clamp(d.sev, 0, 1);
       if (d.sev <= 0) { f.disease = null; f.carrier = false; }
@@ -167,7 +168,7 @@ export function stepFishLife(g: Game, t: Tank, dtReal: number, hm: number, hb: n
     const lifeH = s.life * 8760;
     const old = f.ageH / lifeH;
     if (Math.random() < 1 - Math.exp(-hb * Math.exp(12 * (old - 1)) / (0.06 * lifeH))) { hurt(200, 'vieillesse'); }
-    if (s.invert && C.med > 0.03) { hurt(400 * C.med, 'traitement médicamenteux'); }
+    if (s.invert) for (const k in C.meds) { const tox = MEDS[k]?.toxInvertebres ?? 1; if (C.meds[k] > 0.03 && tox > 0) hurt(400 * C.meds[k] * tox, `traitement (${MEDS[k]?.fr.toLowerCase() ?? k})`); }
     // Cumul des dégâts par source sur la vie du poisson : la cause affichée est la source qui a le plus contribué à sa mort.
     if (dmg > 0) { const acc = f.dmgBy ?? (f.dmgBy = {}); for (const k in by) acc[k] = (acc[k] ?? 0) + by[k] * hm; }
     cause = Object.entries(f.dmgBy ?? by).sort((a, b) => b[1] - a[1])[0]?.[0] ?? '';

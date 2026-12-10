@@ -44,7 +44,8 @@ export interface TankBio {
   detW: number; detS: number;   // détritus en suspension / au fond (mg)
   pathogens: number;            // charge pathogène (0..1+)
   pathKind: string;
-  med: number; medKind: string; // concentration de traitement
+  med: number; medKind: string; // concentration totale de traitement et substance dominante (dérivées de `meds`)
+  meds?: Record<string, number>; // concentration par substance (produit du catalogue)
 }
 
 export interface EquipState {

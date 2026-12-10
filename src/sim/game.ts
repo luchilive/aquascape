@@ -1,6 +1,7 @@
 import { ACCEL, type Fish, type Game, type PlacedItem, type Tank, type WaterType } from '../core/types';
 import { clamp, eur, fmt, gauss, rr, uid } from '../core/util';
 import { CONSUMABLES, consById, eqById, FOODS, foodById, TANK_MODELS } from '../data/equipment';
+import { medsOf, syncMeds } from '../data/meds';
 import { hardById, PLANTS, plantById, substrateById, SUBSTRATES } from '../data/materials';
 import { SPECIES, speciesById } from '../data/species';
 import { freshWater, mixInto, TAP, SEA, calcPH, gh as ghOf, nh3ppm, no3ppm, no2ppm, nh4ppm, o2sat } from './chem';
@@ -354,7 +355,7 @@ export function waterChange(g: Game, t: Tank, o: WCOpts): Res {
   const hasRO = D.eq.some((e) => e.def.kind === 'ro');
   // retrait
   const keep = 1 - o.pct / 100; w.L -= out;
-  t.bio.detW *= keep; t.bio.detS *= 1 - Math.min(0.5, o.pct / 100 * 0.5); w.tannin *= 1; t.bio.med *= keep;
+  t.bio.detW *= keep; t.bio.detS *= 1 - Math.min(0.5, o.pct / 100 * 0.5); w.tannin *= 1; { const m = medsOf(t.bio); for (const k in m) m[k] *= keep; t.bio.meds = m; syncMeds(t.bio); }
   // apport
   if (t.waterType === 'salt') {
     g.stock.saltL -= out;
@@ -430,7 +431,7 @@ export function dose(g: Game, t: Tank, id: string, n: number): Res {
     case 'fert': w.no3 += n * 0.15 / per100; w.po4 += n * 0.05 / per100; break;
     case 'nh4': w.tan += n * 250 / V; break;
     case 'bact': { const K = bacteriaCapacity(t); t.bio.aob = Math.min(K, t.bio.aob + K * 0.28 * n * (250 / V + 0.4)); t.bio.nob = Math.min(K, t.bio.nob + K * 0.22 * n * (250 / V + 0.4)); break; }
-    case 'med_ich': case 'med_bact': t.bio.med = Math.min(1.6, t.bio.med + n * 0.5 * 250 / V); t.bio.medKind = id; break;
+    case 'med_ich': case 'med_bact': { const m = (t.bio.meds = medsOf(t.bio)); m[id] = Math.min(1.6, (m[id] ?? 0) + n * 0.5 * 250 / V); syncMeds(t.bio); break; }
     default: return no('Produit non applicable.');
   }
   w.ph = calcPH(w); void D; void c;
