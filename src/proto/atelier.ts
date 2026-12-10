@@ -1,14 +1,15 @@
 // Atelier : construire et préparer le bac, pas à pas, avec les mêmes fonctions que le moteur (aucune règle propre à l'interface).
 // Sol, matériel, eau, consommables. Rien n'est bloqué par l'interface : un refus vient du moteur (budget, bac plein d'eau, etc.) et son message est affiché tel quel.
 import type { Game, Tank } from '../core/types';
-import { addEquipment, drainTank, fillTank, installSubstrate, topUp, toggleEquip, testWater, waterChange, buyStock, removeItem, PARAMS } from '../sim/game';
+import { addEquipment, repairEquip, serviceEquip, drainTank, fillTank, installSubstrate, topUp, toggleEquip, testWater, waterChange, buyStock, removeItem, PARAMS } from '../sim/game';
 import { CONSUMABLES, EQUIPMENT, FOODS, eqById } from '../data/equipment';
 import { SUBSTRATES } from '../data/materials';
 import { guideSteps } from './guide';
 import { installFromDepot } from '../sim/commerce';
+import { diagnostic, repairOptions, sendToSav, warrantyOf } from '../sim/service';
 
 const eur = (v: number) => v.toLocaleString('fr-FR', { maximumFractionDigits: v < 10 ? 2 : 0 }) + ' €';
-type Tab = 'guide' | 'colis' | 'sol' | 'mat' | 'eau' | 'cons';
+type Tab = 'guide' | 'colis' | 'sol' | 'mat' | 'sav' | 'eau' | 'cons';
 export interface Atelier { toggle(show?: boolean): void; close(): void; readonly open: boolean }
 
 export function makeAtelier(getG: () => Game, getTank: () => Tank, host: HTMLElement, onOpen: () => void, onChange: () => void, onRebuild: () => void): Atelier {
@@ -19,7 +20,7 @@ export function makeAtelier(getG: () => Game, getTank: () => Tank, host: HTMLEle
   function render() {
     const g = getG(), t = getTank(); const w = t.water;
     const nColis = (g.depot ?? []).reduce((n, d) => n + d.qty, 0);
-    const tabs: [Tab, string][] = [['guide', 'Guide'], ['colis', `Colis${nColis ? ` (${nColis})` : ''}`], ['sol', 'Sol'], ['mat', 'Matériel'], ['eau', 'Eau'], ['cons', 'Consommables']];
+    const tabs: [Tab, string][] = [['guide', 'Guide'], ['colis', `Colis${nColis ? ` (${nColis})` : ''}`], ['sol', 'Sol'], ['mat', 'Matériel'], ['sav', 'Appareils & SAV'], ['eau', 'Eau'], ['cons', 'Consommables']];
     let body = '';
     if (tab === 'guide') {
       const on = !!g.settings.assist; const steps = on ? guideSteps(g, t) : [];
@@ -30,12 +31,20 @@ export function makeAtelier(getG: () => Game, getTank: () => Tank, host: HTMLEle
     } else if (tab === 'colis') {
       const d = g.depot ?? [];
       body = `<div class="sub">Colis reçus (commandés sur Internet, déjà payés). Installez-les dans « ${t.name} » : le jeu applique les règles habituelles (type d'eau, substrat pour planter, un seul exemplaire de certains appareils). Un refus laisse le colis intact.</div>
-      ${d.length ? `<div class="grid">${d.map((x, i) => `<div class="it"><div class="nm">${x.name}</div><div class="tags"><span class="tag">${x.kind === 'equip' ? 'matériel' : x.kind === 'plant' ? 'plante' : 'décor'}</span><span class="tag">× ${x.qty}</span></div><div class="buy"><button class="btn" data-dp="${i}">Installer ici</button></div></div>`).join('')}</div>` : '<div class="tip">Aucun colis en attente. Commandez sur FishLand (Internet › Matériel, Plantes, Décor).</div>'}`;
+      ${d.length ? `<div class="grid">${d.map((x, i) => `<div class="it"><div class="nm">${x.name}</div><div class="tags"><span class="tag">${x.kind === 'equip' ? 'matériel' : x.kind === 'plant' ? 'plante' : x.kind === 'part' ? 'pièce de rechange' : 'décor'}</span><span class="tag">× ${x.qty}</span></div><div class="buy"><button class="btn" data-dp="${i}">${x.kind === 'part' ? 'Poser sur un appareil en panne' : 'Installer ici'}</button></div></div>`).join('')}</div>` : '<div class="tip">Aucun colis en attente. Commandez sur FishLand (Internet › Matériel, Plantes, Décor).</div>'}`;
     } else if (tab === 'sol') {
       const cur = t.substrate ? SUBSTRATES.find((s) => s.id === t.substrate!.def) : null;
       body = `<div class="sub">${cur ? `Sol actuel : ${cur.fr}, ${t.substrate!.depth} cm (${Math.round(t.substrate!.liters)} L).` : 'Aucun sol installé.'} ${t.filled ? 'Videz le bac avant de changer de sol.' : ''}</div>
       <div class="buy" style="margin-bottom:10px"><label>Épaisseur : <select id="dp">${[3, 5, 8, 10].map((d) => `<option${d === depth ? ' selected' : ''}>${d}</option>`).join('')}</select> cm</label></div>
       <div class="grid">${SUBSTRATES.filter((s) => s.water === 'both' || s.water === t.waterType).map((s) => `<div class="it"><div class="nm">${s.fr}</div><div class="ds">${s.desc}</div><div class="buy"><span class="pr">${s.price.toLocaleString('fr-FR')} €/L</span><button class="btn" data-sub="${s.id}">Installer</button></div></div>`).join('')}</div>`;
+    } else if (tab === 'sav') {
+      const eqs = t.items.filter((i) => i.kind === 'equip' && i.eq); const now = Date.now();
+      body = `<div class="sub">Garantie : ${365} jours de bac à partir de l'installation (paramètre de conception). Les appareils d'une ancienne partie n'ont pas de date : garantie inconnue. Un appareil en panne peut être réparé soi-même tout de suite, remis en état avec une pièce commandée (Internet › Pièces), ou renvoyé au fournisseur (gratuit sous garantie, payant sinon, 6 h réelles).</div>
+      ${eqs.length ? eqs.map((i) => { const d = eqById(i.def), st = i.eq!, w = warrantyOf(t, st), o = repairOptions(g, t, i); const tk = (g.tickets ?? []).find((x) => x.id === st.sav);
+        const wl = w.state === 'sous' ? `sous garantie (${w.daysLeft} j de bac restants)` : w.state === 'hors' ? 'hors garantie' : 'garantie inconnue';
+        return `<div class="it" style="margin-bottom:10px"><div class="nm">${d.fr} <small>${st.ref ?? 'sans référence'}</small></div><div class="tags"><span class="tag">usure ${Math.round(st.wear * 100)} %</span><span class="tag">${Math.round(st.hours)} h de service</span><span class="tag">${wl}</span></div>
+        <div class="ds">${diagnostic(st)}${tk ? ` Retour prévu dans ${Math.max(1, Math.round((tk.eta - now) / 60000))} min (temps réel).` : ''}</div>
+        <div class="buy" style="flex-wrap:wrap;gap:8px">${st.sav ? '' : st.broken ? `<button class="btn" data-fx="${i.uid}">Réparer soi-même (${eur(o.selfRepair)})</button>${o.partsInDepot ? `<button class="btn" data-pt="${i.def}">Poser la pièce du dépôt</button>` : `<span class="ds">Pièce : ${eur(o.part)} (Internet › Pièces)</span>`}<button class="btn" data-sv="${i.uid}">Renvoyer au SAV (${o.sav ? eur(o.sav) : 'gratuit'})</button>` : `<button class="btn" data-mt="${i.uid}">Entretenir</button>`}</div></div>`; }).join('') : '<div class="tip">Aucun appareil installé.</div>'}`;
     } else if (tab === 'mat') {
       const mine = t.items.filter((i) => i.kind === 'equip');
       body = `<div class="sub">Installé : ${mine.length ? mine.map((i) => `${eqById(i.def).fr} <button class="st" data-tg="${i.uid}" title="Marche/arrêt">${i.eq?.on ? '●' : '○'}</button> <button class="st" data-rm="${i.uid}" title="Retirer">×</button>`).join(' · ') : 'rien pour le moment.'}</div>
@@ -64,6 +73,10 @@ export function makeAtelier(getG: () => Game, getTank: () => Tank, host: HTMLEle
     const as = q<HTMLInputElement>('#as'); if (as) as.onchange = () => { g.settings.assist = as.checked; onChange(); render(); };
     const dp = q<HTMLSelectElement>('#dp'); if (dp) dp.onchange = () => { depth = +dp.value; };
     el.querySelectorAll<HTMLElement>('[data-sub]').forEach((b) => b.onclick = () => { const r = installSubstrate(g, t, b.dataset.sub!, depth, 0.5); say(r); if (r.ok) onRebuild(); });   // le sol est modelé une fois : on reconstruit la scène 3D
+    el.querySelectorAll<HTMLElement>('[data-fx]').forEach((b) => b.onclick = () => say(repairEquip(g, t, b.dataset.fx!)));
+    el.querySelectorAll<HTMLElement>('[data-mt]').forEach((b) => b.onclick = () => say(serviceEquip(g, t, b.dataset.mt!)));
+    el.querySelectorAll<HTMLElement>('[data-sv]').forEach((b) => b.onclick = () => say(sendToSav(g, t, b.dataset.sv!)));
+    el.querySelectorAll<HTMLElement>('[data-pt]').forEach((b) => b.onclick = () => { const k = (g.depot ?? []).findIndex((x) => x.kind === 'part' && x.defId === b.dataset.pt); say(installFromDepot(g, t, k)); });
     el.querySelectorAll<HTMLElement>('[data-dp]').forEach((b) => b.onclick = () => say(installFromDepot(g, t, +b.dataset.dp!)));
     el.querySelectorAll<HTMLElement>('[data-eq]').forEach((b) => b.onclick = () => say(addEquipment(g, t, b.dataset.eq!)));
     el.querySelectorAll<HTMLElement>('[data-tg]').forEach((b) => b.onclick = () => { toggleEquip(t, b.dataset.tg!); onChange(); render(); });

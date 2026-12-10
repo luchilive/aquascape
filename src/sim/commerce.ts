@@ -8,11 +8,12 @@ import { HARDSCAPE, PLANTS } from '../data/materials';
 import { SPECIES } from '../data/species';
 import { uid } from '../core/util';
 import { addEquipment, addHardscape, addPlant, buyFish, hasUnlocked, spend } from './game';
+import { PART_RATIO, repairWithPart } from './service';
 import { logTo } from './step';
 
 export const HOUR = 3_600_000;
 /** Heures RÉELLES de livraison par type de produit (le jeu court plus vite que le temps réel). */
-export const DELIVERY_H = { fish: 2, food: 1, consumable: 1, plant: 2, hard: 3, equip: 4 } as const;
+export const DELIVERY_H = { fish: 2, food: 1, consumable: 1, plant: 2, hard: 3, equip: 4, part: 3 } as const;
 export const SHIPPING = { fee: 4.9, freeOver: 60, expressFee: 6, expressFactor: 0.25, shipFraction: 0.25 } as const;
 export const SUPPLIER = 'fishland';
 
@@ -29,7 +30,7 @@ function market(g: Game, now: number) { const d = dayIndex(now); if (!g.market |
 export function catalogue(g: Game, now: number): Offer[] {
   const m = market(g, now); const day = dayIndex(now); const out: Offer[] = [];
   type Cfg = { rupt: number; min: number; span: number };
-  const FISH: Cfg = { rupt: 7, min: 3, span: 10 }, SMALL: Cfg = { rupt: 3, min: 12, span: 20 }, PLANT: Cfg = { rupt: 5, min: 6, span: 10 }, GEAR: Cfg = { rupt: 8, min: 2, span: 6 }, HARD: Cfg = { rupt: 8, min: 2, span: 5 };
+  const FISH: Cfg = { rupt: 7, min: 3, span: 10 }, SMALL: Cfg = { rupt: 3, min: 12, span: 20 }, PLANT: Cfg = { rupt: 5, min: 6, span: 10 }, GEAR: Cfg = { rupt: 8, min: 2, span: 6 }, HARD: Cfg = { rupt: 8, min: 2, span: 5 }, SMALLPARTS: Cfg = { rupt: 6, min: 3, span: 6 };
   const push = (id: string, kind: Offer['kind'], defId: string, name: string, base: number, unit: string, lvl: number, water: Offer['water'], cfg: Cfg, size?: number) => {
     const h = hash(`${day}|${id}`); const rupture = h % 100 < cfg.rupt;
     const stock0 = rupture ? 0 : cfg.min + ((h >>> 8) % cfg.span);
@@ -41,6 +42,7 @@ export function catalogue(g: Game, now: number): Offer[] {
   for (const f of FOODS) push(`food:${f.id}`, 'food', f.id, f.fr, f.price, `${f.pkg} g`, 1, undefined, SMALL);
   for (const c of CONSUMABLES) push(`cons:${c.id}`, 'consumable', c.id, c.fr, c.price, `${c.qty} ${c.unit}`, c.lvl, w(c.water), SMALL);
   for (const e of EQUIPMENT) push(`eq:${e.id}`, 'equip', e.id, e.fr, e.price, 'pièce', e.lvl, w(e.water), GEAR);
+  for (const e of EQUIPMENT) push(`part:${e.id}`, 'part', e.id, `Pièce de rechange — ${e.fr}`, r2(e.price * PART_RATIO), 'pièce', e.lvl, w(e.water), SMALLPARTS);
   for (const p of PLANTS) push(`plant:${p.id}`, 'plant', p.id, p.fr, p.price, 'plant', p.lvl, w(p.water), PLANT);
   for (const h of HARDSCAPE) h.sizes.forEach((sz, i) => push(`hard:${h.id}:${i}`, 'hard', h.id, `${h.fr} (${sz.label.toLowerCase()})`, sz.price, 'pièce', h.lvl, w(h.water), HARD, i));
   return out;
@@ -101,7 +103,7 @@ export function processOrders(g: Game, now: number) {
       if (l.kind === 'fish') {
         const r = t && t.filled ? buyFish(g, t, l.defId, l.qty, o.acclimate !== false, true) : { ok: false, msg: t ? `« ${t.name} » n’est pas rempli d’eau` : 'aquarium introuvable' };
         if (!r.ok) { const v = l.unit * l.qty; refund(g, v); returned += v; notes.push(`${l.qty} × ${l.name} renvoyé(s) au fournisseur et remboursé(s) (${r.msg.replace(/\.$/, '')})`); }
-      } else if (l.kind === 'equip' || l.kind === 'plant' || l.kind === 'hard') {
+      } else if (l.kind === 'equip' || l.kind === 'plant' || l.kind === 'hard' || l.kind === 'part') {
         const d = (g.depot = g.depot ?? []); const ex = d.find((x) => x.kind === l.kind && x.defId === l.defId && x.size === l.size);
         if (ex) ex.qty += l.qty; else d.push({ kind: l.kind, defId: l.defId, size: l.size, name: l.name, qty: l.qty });
       } else {
@@ -119,6 +121,7 @@ export function processOrders(g: Game, now: number) {
 /** Installe un colis du dépôt dans un bac, avec les règles normales du moteur (compatibilité, substrat, doublons). Un refus laisse le colis intact. */
 export function installFromDepot(g: Game, t: Tank, index: number): { ok: boolean; msg: string } {
   const it = g.depot?.[index]; if (!it || it.qty < 1) return { ok: false, msg: 'Colis introuvable.' };
+  if (it.kind === 'part') { const r = repairWithPart(g, t, it.defId); if (r.ok && --it.qty < 1) g.depot!.splice(index, 1); return r; }
   const r = it.kind === 'equip' ? addEquipment(g, t, it.defId, true) : it.kind === 'plant' ? addPlant(g, t, it.defId, true) : addHardscape(g, t, it.defId, it.size ?? 0, true);
   if (r.ok && --it.qty < 1) g.depot!.splice(index, 1);
   return r;

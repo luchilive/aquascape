@@ -8,6 +8,7 @@ import { freshWater, mixInto, TAP, SEA, calcPH, gh as ghOf, nh3ppm, no3ppm, no2p
 import { readSave, validateGame, writeSave } from '../core/store';
 import { checksum } from '../core/transfer';
 import { processOrders } from './commerce';
+import { processService } from './service';
 import { ALGAE_N_PER_M2, bacteriaCapacity, feedAbstract, logAct, logTo, stepTank, type Env } from './step';
 import { derive, floorAt, itemSize, markDirty, newEquipState, newTank, substrateLiters, waterHeight, innerDims, systemVolume } from './tank';
 import { makeFish, fishMass } from './fish';
@@ -95,7 +96,7 @@ export function simulate(g: Game, seconds: number, fromMs: number, online: boole
     done += dt;
   }
   // Revenu passif : seulement pour les anciennes parties (sans le réglage) ; les parties de zéro ne gagnent que ce qu'elles gagnent réellement (ventes, etc.)
-  processOrders(g, fromMs + el * 1000);
+  processOrders(g, fromMs + el * 1000); processService(g, fromMs + el * 1000);
   const inc = g.tanks.length && g.settings.passiveIncome !== false ? el / 3600 * INCOME_PER_HOUR : 0; earn(g, inc);
   const evs = g.log.slice(Math.max(0, logStart - 0)).map((e) => ({ lvl: e.lvl, msg: e.msg }));
   return { seconds: el, income: inc, power: g.ledger.power - p0, events: evs, deaths: g.tanks.reduce((s, t) => s + t.stats.deaths, 0) - d0 };
@@ -119,7 +120,7 @@ export function migrate(g: Game): Game {
   g.settings = Object.assign({ sound: false, volume: 0.5, pedagogic: false, quality: 'auto', tutorial: true }, g.settings ?? {}) as Game['settings'];
   g.stock = g.stock ?? { saltL: 0, saltReady: 0, saltSal: 35 };
   g.ledger = g.ledger ?? { spent: 0, earned: 0, power: 0 };
-  g.orders = g.orders ?? []; g.depot = g.depot ?? []; g.learned = g.learned ?? {}; g.seen = g.seen ?? []; g.ach = g.ach ?? []; g.log = g.log ?? [];
+  g.orders = g.orders ?? []; g.depot = g.depot ?? []; g.tickets = g.tickets ?? []; g.learned = g.learned ?? {}; g.seen = g.seen ?? []; g.ach = g.ach ?? []; g.log = g.log ?? [];
   for (const t of g.tanks) { t.food = t.food ?? []; t.history = t.history ?? []; t.tests = t.tests ?? {}; t.settings = t.settings ?? { tech: false }; t.clutches = t.clutches ?? []; t.notes = t.notes ?? []; markDirty(t); }
   if ((g.rev ?? 1) < 2) {   // discus : 17 → 14 cm de corps (sources 14,0 et 13,7 cm SL) ; même animal, même masse (ma recalé)
     for (const t of g.tanks) for (const f of t.fish) if (f.sp === 'discus') { f.len *= 14 / 17; f.lenMax *= 14 / 17; }
@@ -260,6 +261,7 @@ function addEquipment0(g: Game, t: Tank, id: string, prepaid = false): Res {
   const it: PlacedItem = { uid: uid('e'), kind: 'equip', def: id, size: 0, x, y, z: d.place === 'floor' ? 0.9 : 0.05, rot, flip: false, seed: Math.floor(Math.random() * 1e6), eq: newEquipState(d) };
   if (d.kind === 'filter') it.rot = 0;
   if (d.kind === 'feeder') { it.z = 0.5; }
+  it.eq!.boughtH = t.gameH; it.eq!.ref = `${d.id.toUpperCase()}-${it.seed.toString(36).toUpperCase().padStart(4, '0').slice(-4)}`;
   if (!prepaid) spend(g, d.price); t.items.push(it); markDirty(t); seen(g, 'eq:' + id);
   if (d.kind === 'heater' && !t.filled) logTo(g, 'info', 'Un chauffage ne doit être branché que dans l’eau : il restera inactif tant que le bac est à sec.', t);
   return ok(`${d.fr} installé.`);
@@ -306,6 +308,7 @@ export function toggleEquip(t: Tank, uidv: string) { const it = t.items.find((i)
 export function repairEquip(g: Game, t: Tank, uidv: string): Res {
   const it = t.items.find((i) => i.uid === uidv); if (!it?.eq) return no('Introuvable.');
   const d = eqById(it.def); const cost = d.price * 0.35;
+  if (it.eq.sav) return no('Cet appareil est chez le SAV : il reviendra à la date indiquée.');
   if (!it.eq.broken) return no('Rien à réparer.');
   if (!canAfford(g, cost)) return no(`Il manque ${eur(cost - g.money)}.`);
   spend(g, cost); it.eq.broken = null; it.eq.hours = 0; it.eq.wear = Math.min(it.eq.wear, 0.4); markDirty(t);
