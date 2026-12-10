@@ -36,6 +36,9 @@ const pending = new Map<string, Promise<void>>();
 let loader: GLTFLoader | null = null;
 const base = import.meta.env.BASE_URL || '/';
 
+/** ?vardebug : variation exagérée pour voir les zones couvertes par le masque. */
+const VAR_DEBUG = typeof location !== 'undefined' && new URLSearchParams(location.search).has('vardebug');
+
 export function initGLB(renderer: THREE.WebGLRenderer) {
   const ktx = new KTX2Loader().setTranscoderPath(base + 'basis/').detectSupport(renderer);
   loader = new GLTFLoader().setKTX2Loader(ktx).setMeshoptDecoder(MeshoptDecoder);
@@ -79,6 +82,9 @@ export function makeGLBFish(id: string, seed: number): GlbFish | null {
   const pick = new THREE.Mesh(new THREE.BoxGeometry(1, 0.3, 0.3), new THREE.MeshBasicMaterial({ visible: false })); group.add(pick);
   const cur = { lod: -1, mixer: null as THREE.AnimationMixer | null, root: null as THREE.Object3D | null, clip: '', actions: new Map<string, THREE.AnimationAction>() };
   const matCache = new Map<THREE.Material, THREE.MeshStandardMaterial>();
+  // variation individuelle (masque ORM-alpha du modèle) : amplitude = paramètre de conception, propre à chaque poisson via sa graine
+  const vh = (Math.sin(seed * 127.1 + 4.7) * 43758.5453) % 1, vv = (Math.sin(seed * 311.7 + 1.3) * 12543.371) % 1;
+  const varU = { hue: { value: VAR_DEBUG ? 2.2 : vh * 0.32 }, val: { value: VAR_DEBUG ? 1.0 : 1 + vv * 0.14 } };
   const setLod = (lod: number) => {
     const t = tpl.get(id + ':' + lod); if (!t || lod === cur.lod) return;
     const prev = cur.clip, prevT = cur.clip && cur.mixer ? cur.actions.get(cur.clip)?.time ?? 0 : 0;
@@ -87,7 +93,7 @@ export function makeGLBFish(id: string, seed: number): GlbFish | null {
     root.traverse((o) => {
       const m = o as THREE.Mesh; if (!m.isMesh) return; m.frustumCulled = false; m.castShadow = lod === 0;
       const src = m.material as THREE.MeshStandardMaterial;
-      let c = matCache.get(src); if (!c) { c = src.clone(); patch(c, { caustics: true, fogScale: 0.35 }); matCache.set(src, c); mats.push(c); }
+      let c = matCache.get(src); if (!c) { c = src.clone(); c.userData.fishU = { uVarHue: varU.hue, uVarVal: varU.val }; patch(c, { caustics: true, fogScale: 0.35, variation: true }); matCache.set(src, c); mats.push(c); }
       m.material = c;
     });
     cur.root = root; cur.lod = lod; cur.mixer = new THREE.AnimationMixer(root); cur.actions.clear();

@@ -19,7 +19,7 @@ float caustic(vec2 uv, float t){
   c /= 4.0; c = 1.17 - pow(c, 1.4); return pow(abs(c), 8.0);
 }`;
 
-export type Patch = { sway?: 'blade' | 'fish'; caustics?: boolean; extraVert?: string; fogScale?: number };
+export type Patch = { sway?: 'blade' | 'fish'; caustics?: boolean; extraVert?: string; fogScale?: number; variation?: boolean };
 
 /** Ajoute caustiques, atténuation par la profondeur et animation de sommets à un matériau PBR. */
 export function patch(mat: THREE.Material, o: Patch = {}) {
@@ -62,8 +62,23 @@ export function patch(mat: THREE.Material, o: Patch = {}) {
     sh.fragmentShader = sh.fragmentShader
       .replace('#include <common>', `#include <common>
         uniform float uTime; uniform float uCaustic; uniform float uWaterY; uniform vec3 uTint; uniform vec3 uTank; uniform float uFogDen; uniform vec3 uFogCol;
+        ${o.variation ? 'uniform float uVarHue; uniform float uVarVal;' : ''}
         varying vec3 vWP; varying vec3 vWN;
         ${CAUSTIC}`)
+      .replace('#include <map_fragment>', `#include <map_fragment>
+        ${o.variation ? `{
+          #ifdef USE_ROUGHNESSMAP
+          float vm = texture2D(roughnessMap, vRoughnessMapUv).a;
+          #else
+          float vm = 0.0;
+          #endif
+          // variation individuelle : rotation de teinte autour de l'axe des gris + léger changement de valeur, pondérés par le masque ORM-alpha
+          float ca = cos(uVarHue*vm), sa = sin(uVarHue*vm);
+          vec3 k = vec3(0.57735);
+          vec3 c0 = diffuseColor.rgb;
+          vec3 cr = c0*ca + cross(k, c0)*sa + k*dot(k, c0)*(1.0-ca);
+          diffuseColor.rgb = max(cr, vec3(0.0)) * mix(1.0, uVarVal, vm);
+        }` : ''}`)
       .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
         ${o.caustics === false ? '' : `{
           float depth = max(0.0, uWaterY - vWP.y);

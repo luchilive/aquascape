@@ -113,3 +113,11 @@ Livraison Codex vérifiée (SHA256SUMS : 0 écart) : discus, piranha, oscar, clo
   - 366 poissons : 46 i/s, 21,8 ms par image (au-delà du budget 60 i/s) ; mém. 601 géo, 823 tex, tas JS 287 Mo.
   - Coût ≈ 0,04–0,05 ms de calcul par poisson ; le seuil des 60 i/s se situe vers 200–250 poissons sur ce poste.
 - Limites : un seul poste, petite fenêtre (556×1522), GPU non identifié ; temps GPU non mesuré (seul le temps de calcul côté navigateur l'est) ; aucun test sur machine modeste, mobile ou grand écran ; poissons placés par le moteur sans comportement de banc particulier ; 366 poissons dépasse largement ce qu'un bac réel accepte.
+
+## Variation de couleur par individu — masque ORM-alpha (2026-12-10)
+- Les modèles GLB déclarent `variationMask` (texture ORM, canal alpha, plage 0–1). Il est maintenant lu dans le shader (`shading.ts`, option `variation`) : rotation de teinte autour de l'axe des gris et léger changement de valeur, pondérés par le masque, avec des valeurs propres à chaque poisson (graine).
+- Amplitude : teinte ±0,32 rad (≈ ±18°), valeur ×0,86 à ×1,14 — **paramètre de conception**, sans source biologique ; à ajuster par espèce après revue de Lucas.
+- Outil : `?vardebug` exagère la variation pour voir les zones couvertes (néon : bandes colorées touchées, dos argenté intact).
+- Vérifié : rendu studio du néon en mode debug ; banc mixte (néon, clown, discus, chromis) sans erreur console, variation discrète visible entre discus.
+- Non vérifié : effet sur chacune des 17 références ; le masque de chaque espèce n'a pas été inspecté une à une ; une rotation de teinte peut dénaturer une couleur d'identification (ex. bande bleue du néon) : à juger en bac.
+- Tests : les 170 passent quand le navigateur ne tourne pas en parallèle (délais dépassés sinon, sans lien avec le code).
