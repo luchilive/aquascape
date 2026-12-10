@@ -1,7 +1,8 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { session } from './session';
-import { activeTank, simulate, buyFish, save } from '../sim/game';
+import { activeTank, simulate, buyFish, save, exportFile, importFile, currentSaveKey } from '../sim/game';
+import { writeSave, snapshotBeforeImport, backups, readBackup } from '../core/store';
 import { envAt } from '../sim/game';
 import { stepMovement } from '../sim/behave';
 import { waterHeight, derive } from '../sim/tank';
@@ -157,7 +158,22 @@ const bar = $('bar');
 const group = (label: string, items: [string, string][], cb: (id: string) => void, cls: string) => { const d = document.createElement('div'); d.className = 'grp'; d.innerHTML = `<small>${label}</small>`; const r = document.createElement('div'); r.className = 'row'; for (const [id, lab] of items) { const b = document.createElement('button'); b.textContent = lab; b.dataset.id = id; b.dataset.g = cls; b.onclick = () => cb(id); r.append(b); } d.append(r); bar.append(d); };
 const dash = makeDashboard(() => tank, document.getElementById('ui') as HTMLElement);
 let screens: ReturnType<typeof makeScreens>;
-const persistGame = () => { if (session.mode === 'partie' && !viewer) save(g); };
+let replacing = false;   // import en cours : plus aucune sauvegarde automatique ne doit réécrire l'ancienne partie
+const persistGame = () => { if (session.mode === 'partie' && !viewer && !replacing) save(g); };
+function applySaveText(raw: string, what: string): string | null {
+  const r = importFile(raw); if (!r.ok) return r.error;
+  const nb = r.game.tanks.reduce((n, t) => n + t.fish.length, 0);
+  if (!confirm(`${what} : ${r.game.tanks.length} aquarium(s), ${nb} poissons, ${Math.round(r.game.money)} €${r.migrated ? ` (ancien format ${r.fromRev}, converti)` : ''}.\nRemplacer la partie actuelle ? Une copie de la partie actuelle est conservée (« Avant le dernier import »).`)) return 'Annulé : la partie actuelle est intacte.';
+  const key = currentSaveKey(); save(g); snapshotBeforeImport(key); replacing = true;
+  if (writeSave(key, JSON.stringify(r.game)) !== 'ok') { replacing = false; return 'Écriture impossible (stockage plein ou autre fenêtre ouverte) : la partie actuelle est intacte.'; }
+  location.reload(); return null;
+}
+const saveFiles = session.mode === 'partie' && !viewer ? {
+  exportFile: () => { save(g); const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([exportFile(g)], { type: 'application/json' })); a.download = `aquascape-${new Date().toISOString().slice(0, 10)}.json`; document.body.append(a); a.click(); a.remove(); },
+  importText: (text: string) => applySaveText(text, 'Fichier'),
+  backups: () => backups(currentSaveKey()).map((b) => ({ slot: b.slot, label: b.slot === 'preimport' ? 'Avant le dernier import' : b.slot === 'bak1' ? 'Secours récent' : 'Secours ancien' })),
+  restore: (slot: string) => { const raw = readBackup(currentSaveKey(), slot as 'bak1'); return raw ? applySaveText(raw, 'Copie de secours') : 'Copie de secours introuvable.'; },
+} : undefined;
 const panels = makePanels(() => g, () => tank, document.getElementById('ui') as HTMLElement, () => { dash.toggle(false); screens?.closeSettings(); atelier.close(); net.close(); });
 const atelier = makeAtelier(() => g, () => tank, document.getElementById('ui') as HTMLElement, () => { dash.toggle(false); screens?.closeSettings(); panels.closeAll(); net.close(); }, persistGame, () => { persistGame(); setTimeout(() => location.reload(), 350); });
 const net = makeInternet(() => g, () => tank, document.getElementById('ui') as HTMLElement, () => { dash.toggle(false); screens?.closeSettings(); panels.closeAll(); atelier.close(); }, persistGame);
@@ -173,6 +189,7 @@ screens = makeScreens({
   apply: (st) => { setMode(MODES.findIndex((m) => m.id === st.mode)); if (st.prof !== prof.id) applyProfile(st.prof); setAmb(st.amb); if (!wall) setCam(st.cam as typeof camMode); idleMs = st.idle * 1000; clockAlways = st.clock; showInfo = st.info; applyVis(); persist(); },
   summary: () => { const alive = tank.fish.filter((f) => f.state !== 'dead').length; const w = tank.water; const bad = w.no2 > 0.3 || w.tan > 0.3 || w.no3 > 80 || w.o2 < 4.5; const warn = w.no2 > 0.05 || w.tan > 0.05 || w.no3 > 40 || w.o2 < 6; return { name: tank.name, fish: alive, state: bad ? 'critique' : warn ? 'à surveiller' : 'bon' }; },
   go: { enter: () => undefined, wall: () => toggleWall(true), shop: () => panels.shop(true) },
+  files: saveFiles,
 });
 const quietStart = ['shop', 'enc', 'inv', 'missions', 'dash', 'wall', 'studio', 'cam', 'nohome'].some((k) => qp.has(k));
 let homeSeen = false; try { homeSeen = sessionStorage.getItem('aquascape.proto.home') === '1'; } catch { /* ignoré */ }

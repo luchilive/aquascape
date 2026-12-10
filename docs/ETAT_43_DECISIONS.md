@@ -51,3 +51,7 @@ Source : `AquaScape_Master_Prompt_V3.0.pdf` (31 décisions + 12 propositions = 4
 
 ## Écart à signaler
 Le Master Prompt demande de ne pas modifier massivement `proto-3d` pendant la contre-expertise de Codex (section 58) tout en autorisant les travaux déjà autorisés. Les ajouts de cette session sont des fichiers nouveaux (`session`, `start`, `atelier`, `internet`) plus des branchements dans `main.ts`, sans toucher la version principale.
+
+
+## Sauvegarde : export, import, migrations (10 déc. 2026)
+Fichier d'export enveloppé (`app`, `format`, `rev`, date, somme de contrôle) ; import refusant fichier tronqué, étranger, modifié ou issu d'une version plus récente, sans toucher à la partie en cours ; copie « Avant le dernier import » ; restauration des copies de secours ; révision de format 3 (concentrations de médicaments par substance). Interface dans les réglages du prototype. Testé : 6 tests (aller-retour, ancienne partie, idempotence, refus) et un essai réel de restauration dans le navigateur. Non testé : téléchargement et sélection d'un vrai fichier depuis le sélecteur, partie multi-aquariums très volumineuse.

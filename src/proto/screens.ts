@@ -13,6 +13,7 @@ export function makeScreens(o: {
   modes: Opt[]; profiles: Opt[];
   summary: () => { name: string; fish: number; state: string };
   go: { enter(): void; wall(): void; shop(): void };
+  files?: { exportFile(): void; importText(text: string): string | null; backups(): { slot: string; label: string }[]; restore(slot: string): string | null };
 }): Screens {
   const st = document.createElement('style');
   st.textContent = `
@@ -40,11 +41,16 @@ export function makeScreens(o: {
       ${grp('Fond d’écran : délai avant de masquer l’interface', 'idle', [{ id: '2', label: '2 s' }, { id: '4', label: '4 s' }, { id: '8', label: '8 s' }, { id: '15', label: '15 s' }])}
       ${grp('Affichage', 'clock', [{ id: 'false', label: 'Horloge au fond d’écran seulement' }, { id: 'true', label: 'Horloge toujours visible' }])}
       ${grp('Panneaux d’information (image/s, mémoire, aide)', 'info', [{ id: 'true', label: 'Afficher' }, { id: 'false', label: 'Masquer' }])}
+      ${o.files ? `<div class="sg"><h4>Sauvegarde de la partie</h4><div class="opts"><button class="op" data-a="exp"><b>Exporter</b><small>télécharge un fichier .json</small></button><button class="op" data-a="imp"><b>Importer</b><small>remplace la partie (copie de secours gardée)</small></button>${o.files.backups().map((b) => `<button class="op" data-a="bak" data-v="${b.slot}"><b>${b.label}</b><small>restaurer</small></button>`).join('')}</div><div id="savemsg" class="sub" style="margin-top:8px"></div><div class="sub">Le navigateur n’est pas une sauvegarde sûre : exportez de temps en temps.</div></div>` : ''}
       <div class="foot">Raccourcis : 1-4 rendu · Q qualité · D jour/nuit · C caméra · W fond d’écran · B tableau de bord · S boutique · M missions · E encyclopédie · I inventaire · H masquer · F plein écran</div>`;
   }
   setEl.addEventListener('click', (e) => {
     const b = (e.target as HTMLElement).closest('[data-k],[data-a]') as HTMLElement | null; if (!b) return;
     if (b.dataset.a === 'close') { api.settings(false); return; }
+    const say = (m: string) => { const n = setEl.querySelector('#savemsg') as HTMLElement | null; if (n) n.textContent = m; };
+    if (b.dataset.a === 'exp' && o.files) { o.files.exportFile(); say('Fichier exporté.'); return; }
+    if (b.dataset.a === 'imp' && o.files) { const f = document.createElement('input'); f.type = 'file'; f.accept = 'application/json,.json'; f.onchange = async () => { const file = f.files?.[0]; if (!file) return; const err = o.files!.importText(await file.text()); if (err) say(err); }; f.click(); return; }
+    if (b.dataset.a === 'bak' && o.files) { const err = o.files.restore(b.dataset.v!); if (err) say(err); return; }
     const k = b.dataset.k as keyof Settings, v = b.dataset.v!; const sc = setEl.scrollTop;
     (s as unknown as Record<string, unknown>)[k] = k === 'idle' ? +v : k === 'clock' || k === 'info' ? v === 'true' : v;
     saveSettings(s); o.apply(s); renderSet(); setEl.scrollTop = sc;

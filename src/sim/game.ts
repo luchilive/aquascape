@@ -6,6 +6,7 @@ import { hardById, PLANTS, plantById, substrateById, SUBSTRATES } from '../data/
 import { SPECIES, speciesById } from '../data/species';
 import { freshWater, mixInto, TAP, SEA, calcPH, gh as ghOf, nh3ppm, no3ppm, no2ppm, nh4ppm, o2sat } from './chem';
 import { readSave, validateGame, writeSave } from '../core/store';
+import { checksum } from '../core/transfer';
 import { ALGAE_N_PER_M2, bacteriaCapacity, feedAbstract, logTo, stepTank, type Env } from './step';
 import { derive, floorAt, itemSize, markDirty, newEquipState, newTank, substrateLiters, waterHeight, innerDims, systemVolume } from './tank';
 import { makeFish, fishMass } from './fish';
@@ -24,7 +25,7 @@ export const START_DIMS = { l: 160, h: 85, d: 75, glass: 12 };
 export function newGame(waterType: WaterType, tankName: string): Game {
   const t = newTank(tankName || 'Mon aquarium', waterType, { ...START_DIMS }, 'start1000');
   const g: Game = {
-    v: 1, rev: 2, created: Date.now(), lastSeen: Date.now(), money: 3500, xp: 0, tanks: [t], active: t.id,
+    v: 1, rev: SAVE_REV, created: Date.now(), lastSeen: Date.now(), money: 3500, xp: 0, tanks: [t], active: t.id,
     inv: { flakes: 100, micro: 50, conditioner: 20, rg_ph: 15, rg_nh: 15, rg_no2: 15, rg_no3: 15, rg_gh: 15, rg_kh: 15, ...(waterType === 'salt' ? { rg_sal: 1, rg_ca: 8, rg_mg: 8, salt: 0 } : {}) },
     ach: [], seen: [], learned: {}, settings: { sound: false, volume: 0.5, pedagogic: false, quality: 'auto', tutorial: true },
     stock: { saltL: 0, saltReady: 0, saltSal: 35 }, log: [], nid: 1, ledger: { spent: 0, earned: 0, power: 0 }, tutorialDone: false,
@@ -42,7 +43,7 @@ export const CAPITAL_STANDARD = 4000;
 export function newGameEmpty(o: { capital?: number; unlockAll?: boolean } = {}): Game {
   const cap = Number.isFinite(o.capital) ? Math.min(1_000_000, Math.max(0, Math.round(o.capital as number))) : CAPITAL_STANDARD;
   const g: Game = {
-    v: 1, rev: 2, created: Date.now(), lastSeen: Date.now(), money: cap, xp: 0, tanks: [], active: '', emptyStart: true, inv: {},
+    v: 1, rev: SAVE_REV, created: Date.now(), lastSeen: Date.now(), money: cap, xp: 0, tanks: [], active: '', emptyStart: true, inv: {},
     ach: [], seen: [], learned: {}, settings: { unlockAll: o.unlockAll ?? true, passiveIncome: false, sound: false, volume: 0.5, pedagogic: false, quality: 'auto', tutorial: true },
     stock: { saltL: 0, saltReady: 0, saltSal: 35 }, log: [], nid: 1, ledger: { spent: 0, earned: 0, power: 0 }, tutorialDone: false,
   };
@@ -122,10 +123,40 @@ export function migrate(g: Game): Game {
     for (const t of g.tanks) for (const f of t.fish) if (f.sp === 'discus') { f.len *= 14 / 17; f.lenMax *= 14 / 17; }
     g.rev = 2;
   }
+  if ((g.rev ?? 1) < 3) {   // v3 : concentrations par substance (médicaments) et mode assisté ; une ancienne concentration unique devient une entrée de `meds`
+    for (const t of g.tanks) if (t.bio) { t.bio.meds = medsOf(t.bio); syncMeds(t.bio); }
+    g.rev = 3;
+  }
   g.v = 1; return g;
 }
 export const currentSaveKey = () => saveKey;
 export function exportSave(g: Game): string { return JSON.stringify(g); }
+
+/** Révision actuelle du format de partie. À incrémenter avec une étape de `migrate` à chaque changement de format. */
+export const SAVE_REV = 3;
+/** Fichier d'export : enveloppe identifiable, révision, date et somme de contrôle (détecte un fichier tronqué ou modifié à la main). */
+export function exportFile(g: Game, now = Date.now()): string {
+  const game = JSON.stringify(g);
+  return JSON.stringify({ app: 'aquascape', format: 1, rev: g.rev ?? 1, exportedAt: new Date(now).toISOString(), checksum: checksum(game), game: JSON.parse(game) });
+}
+export type ImportResult = { ok: true; game: Game; fromRev: number; migrated: boolean } | { ok: false; error: string };
+/** Lit un fichier d'export (enveloppe) ou une ancienne partie brute ; refuse tout ce qui n'est pas sûr, sans jamais modifier la partie en cours. */
+export function importFile(raw: string): ImportResult {
+  let o: unknown; try { o = JSON.parse(raw); } catch { return { ok: false, error: 'Ce fichier n’est pas un JSON lisible (fichier tronqué ou autre format).' }; }
+  if (!o || typeof o !== 'object') return { ok: false, error: 'Contenu inattendu.' };
+  const env = o as { app?: string; format?: number; checksum?: string; game?: unknown };
+  let game: unknown = o;
+  if (env.app !== undefined || env.game !== undefined) {
+    if (env.app !== 'aquascape') return { ok: false, error: 'Ce fichier ne vient pas d’AquaScape.' };
+    if (env.format !== 1) return { ok: false, error: 'Format de fichier inconnu (version plus récente d’AquaScape ?).' };
+    if (checksum(JSON.stringify(env.game)) !== env.checksum) return { ok: false, error: 'La somme de contrôle ne correspond pas : fichier modifié ou corrompu.' };
+    game = env.game;
+  }
+  const fromRev = (game as { rev?: number }).rev ?? 1;
+  if (fromRev > SAVE_REV) return { ok: false, error: `Cette sauvegarde vient d’une version plus récente d’AquaScape (format ${fromRev}, celui-ci gère jusqu’à ${SAVE_REV}).` };
+  const bad = validateGame(game); if (bad) return { ok: false, error: `Sauvegarde invalide : ${bad}.` };
+  return { ok: true, game: migrate(game as Game), fromRev, migrated: fromRev < SAVE_REV };
+}
 export function importSave(raw: string): Game | null {
   try { const g = JSON.parse(raw) as Game; if (validateGame(g)) return null; return migrate(g); } catch { return null; }
 }
