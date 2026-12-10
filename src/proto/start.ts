@@ -28,7 +28,7 @@ st.textContent = `
 `;
 document.head.append(st);
 const root = document.createElement('div'); root.id = 'start'; document.body.append(root);
-let water: WaterType = 'fresh'; let chosen = 'std120'; let name = 'Mon premier aquarium'; let ack = !session.overwrites;
+let assist = true; let water: WaterType = 'fresh'; let chosen = 'std120'; let name = 'Mon premier aquarium'; let ack = !session.overwrites;
 // Budgets proposés par le Master Prompt V3.0 (décision 1) ; ils restent à équilibrer sur les référentiels V2/V3 ; « Personnalisé » = le champ libre.
 const BUDGETS: [string, number][] = [['Difficile', 1200], ['Économique', 2500], ['Normal', 4000], ['Confortable', 6000], ['Passionné', 10000], ['Créatif', 1e9]];
 const untouched = () => g.ledger.spent === 0;
@@ -43,6 +43,9 @@ function render() {
   <div class="card"><h2>Capital</h2><div class="row"><span class="mono" id="cap">${money >= 1e9 ? 'illimité' : eur(money)}</span>
     ${untouched() ? `<label>Modifier : <input type="number" id="capIn" min="0" max="1000000" step="100" value="${Math.round(money)}"></label>${BUDGETS.map(([n, v]) => `<button class="sec" data-bd="${v}">${n} · ${v >= 1e9 ? 'illimité' : eur(v)}</button>`).join(' ')}` : ''}
   </div></div>
+  <div class="card"><h2>Mode de construction</h2><div class="row"><label><input type="radio" name="as" value="1"${assist ? ' checked' : ''}> Construction assistée : un guide vous accompagne pas à pas (conseils, jamais d'interdiction)</label>
+    <label><input type="radio" name="as" value="0"${assist ? '' : ' checked'}> Construction libre : aucune aide affichée</label></div>
+    <div class="warn" style="margin:8px 0 0">Les deux modes donnent accès à tout. Le niveau d'assistance est indépendant du budget et se change à tout moment dans l'Atelier.</div></div>
   <div class="card"><h2>Eau et aquarium</h2>
     <div class="row" style="margin-bottom:12px"><label>Type d'eau :
       <select id="wt"><option value="fresh"${water === 'fresh' ? ' selected' : ''}>Eau douce</option><option value="salt"${water === 'salt' ? ' selected' : ''}>Eau de mer</option></select></label>
@@ -56,11 +59,13 @@ function render() {
   const buy = box.querySelector('#buy') as HTMLButtonElement; buy.disabled = m.price > money || !ack;
   (box.querySelector('#ack') as HTMLInputElement | null)?.addEventListener('change', (e) => { ack = (e.target as HTMLInputElement).checked; buy.disabled = m.price > money || !ack; });
   box.querySelectorAll<HTMLElement>('[data-m]').forEach((el) => el.onclick = () => { chosen = el.dataset.m!; render(); });
+  box.querySelectorAll<HTMLInputElement>('input[name=as]').forEach((r) => r.onchange = () => { assist = r.value === '1'; });
   (box.querySelector('#wt') as HTMLSelectElement).onchange = (e) => { water = (e.target as HTMLSelectElement).value as WaterType; };
   (box.querySelector('#nm') as HTMLInputElement).oninput = (e) => { name = (e.target as HTMLInputElement).value; };
   const capIn = box.querySelector('#capIn') as HTMLInputElement | null;
   if (capIn) { capIn.onchange = () => { const v = Math.min(1_000_000, Math.max(0, Math.round(+capIn.value || 0))); g.money = v; render(); }; box.querySelectorAll<HTMLElement>('[data-bd]').forEach((b) => b.onclick = () => { g.money = +b.dataset.bd!; render(); }); }
   buy.onclick = () => {
+    g.settings.assist = assist;
     const r = buyTank(g, { model: chosen, name: name.trim() || 'Mon aquarium', waterType: water });
     const msg = box.querySelector('#msg') as HTMLElement; msg.textContent = r.msg;
     if (!r.ok) return;

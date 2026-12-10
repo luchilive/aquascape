@@ -4,21 +4,28 @@ import type { Game, Tank } from '../core/types';
 import { addEquipment, drainTank, fillTank, installSubstrate, topUp, toggleEquip, testWater, waterChange, buyStock, removeItem, PARAMS } from '../sim/game';
 import { CONSUMABLES, EQUIPMENT, FOODS, eqById } from '../data/equipment';
 import { SUBSTRATES } from '../data/materials';
+import { guideSteps } from './guide';
 
 const eur = (v: number) => v.toLocaleString('fr-FR', { maximumFractionDigits: v < 10 ? 2 : 0 }) + ' €';
-type Tab = 'sol' | 'mat' | 'eau' | 'cons';
+type Tab = 'guide' | 'sol' | 'mat' | 'eau' | 'cons';
 export interface Atelier { toggle(show?: boolean): void; close(): void; readonly open: boolean }
 
 export function makeAtelier(getG: () => Game, getTank: () => Tank, host: HTMLElement, onOpen: () => void, onChange: () => void, onRebuild: () => void): Atelier {
   const el = document.createElement('div'); el.className = 'pe'; host.append(el);
-  let tab: Tab = 'sol'; let msg = ''; let good = true; let depth = 5; let cond = true; let temp = 25; let wcPct = 25;
+  let tab: Tab = getG().settings.assist ? 'guide' : 'sol'; let msg = ''; let good = true; let depth = 5; let cond = true; let temp = 25; let wcPct = 25;
   const say = (r: { ok: boolean; msg: string }) => { msg = r.msg; good = r.ok; onChange(); render(); };
 
   function render() {
     const g = getG(), t = getTank(); const w = t.water;
-    const tabs: [Tab, string][] = [['sol', 'Sol'], ['mat', 'Matériel'], ['eau', 'Eau'], ['cons', 'Consommables']];
+    const tabs: [Tab, string][] = [['guide', 'Guide'], ['sol', 'Sol'], ['mat', 'Matériel'], ['eau', 'Eau'], ['cons', 'Consommables']];
     let body = '';
-    if (tab === 'sol') {
+    if (tab === 'guide') {
+      const on = !!g.settings.assist; const steps = on ? guideSteps(g, t) : [];
+      const lab = { fait: '✓ fait', a_faire: 'à faire', conseil: 'conseillé' } as const; const where: Record<string, string> = { sol: 'Sol', mat: 'Matériel', eau: 'Eau', cons: 'Consommables', boutique: 'Boutique', internet: 'Internet › FishLand', aucun: '' };
+      body = `<div class="buy"><label><input type="checkbox" id="as"${on ? ' checked' : ''}> Afficher l'assistance</label></div>
+        ${on ? `<div class="sub">Le guide ne connaît que ce que vous avez fait ou mesuré. Il ne bloque jamais : vous pouvez sauter n'importe quelle étape et en vivre les conséquences.</div>
+        <div class="grid">${steps.map((s) => `<div class="it" style="${s.etat === 'fait' ? 'opacity:.62' : ''}"><div class="nm">${s.titre}</div><div class="tags"><span class="tag ${s.etat === 'fait' ? 'ok' : s.etat === 'a_faire' ? 'warn' : ''}">${lab[s.etat]}</span>${where[s.ou] ? `<span class="tag">${where[s.ou]}</span>` : ''}</div><div class="ds">${s.pourquoi}</div></div>`).join('')}</div>` : '<div class="sub">Assistance désactivée : aucun conseil ne s\'affichera. Vous pouvez la réactiver à tout moment.</div>'}`;
+    } else if (tab === 'sol') {
       const cur = t.substrate ? SUBSTRATES.find((s) => s.id === t.substrate!.def) : null;
       body = `<div class="sub">${cur ? `Sol actuel : ${cur.fr}, ${t.substrate!.depth} cm (${Math.round(t.substrate!.liters)} L).` : 'Aucun sol installé.'} ${t.filled ? 'Videz le bac avant de changer de sol.' : ''}</div>
       <div class="buy" style="margin-bottom:10px"><label>Épaisseur : <select id="dp">${[3, 5, 8, 10].map((d) => `<option${d === depth ? ' selected' : ''}>${d}</option>`).join('')}</select> cm</label></div>
@@ -48,6 +55,7 @@ export function makeAtelier(getG: () => Game, getTank: () => Tank, host: HTMLEle
     const q = <T extends HTMLElement>(s: string) => el.querySelector(s) as T | null;
     (q('#atx') as HTMLElement).onclick = () => toggle(false);
     el.querySelectorAll<HTMLElement>('[data-tab]').forEach((b) => b.onclick = () => { tab = b.dataset.tab as Tab; msg = ''; render(); });
+    const as = q<HTMLInputElement>('#as'); if (as) as.onchange = () => { g.settings.assist = as.checked; onChange(); render(); };
     const dp = q<HTMLSelectElement>('#dp'); if (dp) dp.onchange = () => { depth = +dp.value; };
     el.querySelectorAll<HTMLElement>('[data-sub]').forEach((b) => b.onclick = () => { const r = installSubstrate(g, t, b.dataset.sub!, depth, 0.5); say(r); if (r.ok) onRebuild(); });   // le sol est modelé une fois : on reconstruit la scène 3D
     el.querySelectorAll<HTMLElement>('[data-eq]').forEach((b) => b.onclick = () => say(addEquipment(g, t, b.dataset.eq!)));
