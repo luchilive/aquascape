@@ -1,6 +1,6 @@
 import { ACCEL, type Game, type Tank, type WaterType } from '../core/types';
 import { addEquipment, addHardscape, addPlant, buyFish, fillTank, installSubstrate, newGame, activeTank, simulate, waterChange, siphon, cleanGlass, removeDead, trimPlants, repairEquip, serviceEquip, refillAto, topUp, dose } from './game';
-import { bacteriaCapacity } from './step';
+import { bacteriaCapacity, actor, AUTO_PREFIX } from './step';
 import { gh as ghOf } from './chem';
 import { derive } from './tank';
 import { trueValue } from './game';
@@ -43,6 +43,15 @@ export function buildShowTank(water: WaterType): Game {
 
 /** Entretien automatique : le bac reste beau et vivant sans intervention. */
 export function autopilot(g: Game, free = true, nowMs = Date.now()) {
+  const was = actor.auto; actor.auto = true; const inv0 = { ...g.inv };
+  try { autopilot0(g, free, nowMs); } finally { actor.auto = was; }
+  if (!free) { // dans la partie du joueur, les réserves complétées sans achat sont dites explicitement (une fois par heure au plus)
+    const added = Object.keys(g.inv).filter((k) => (g.inv[k] ?? 0) > (inv0[k] ?? 0) + 1e-9);
+    const last = [...g.log].reverse().find((e) => e.act === 'autoreserves');
+    if (added.length && (!last || nowMs - last.t > 3_600_000)) g.log.push({ t: nowMs, lvl: 'info', msg: AUTO_PREFIX + 'les réserves (produits et aliments) sont complétées automatiquement, sans achat.', act: 'autoreserves', n: 1 });
+  }
+}
+function autopilot0(g: Game, free: boolean, nowMs: number) {
   if (free) g.money = Math.max(g.money, 1e6); // bac de démonstration : budget illimité ; sinon l'entretien coûte de l'argent comme en jeu
   g.inv.conditioner = 999; g.inv.flakes = Math.max(g.inv.flakes ?? 0, 500); g.inv.micro = Math.max(g.inv.micro ?? 0, 300); g.inv.wafer = Math.max(g.inv.wafer ?? 0, 300); g.inv.frozen = Math.max(g.inv.frozen ?? 0, 300); g.inv.pellets = Math.max(g.inv.pellets ?? 0, 300); g.inv.nori = Math.max(g.inv.nori ?? 0, 100);
   for (const t of g.tanks) {

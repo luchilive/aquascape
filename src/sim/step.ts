@@ -14,7 +14,11 @@ export const FEATURES = { outages: true };
 export const ELEC_PRICE = 0.25 * 4;   // €/kWh de jeu (le temps réel est facturé avec un facteur de jeu)
 
 /** Action du joueur : inscrite au journal du bac ; une même action répétée en moins de 5 min est regroupée (« ×3 ») pour ne pas noyer les alertes. */
-export function logAct(g: Game, msg: string, t: Tank, ts = Date.now()) {
+/** Qui agit : le joueur, ou l'autopilote du mode fond d'écran. Les gestes de l'autopilote sont journalisés comme tels, jamais comme des gestes du joueur. */
+export const actor = { auto: false };
+export const AUTO_PREFIX = 'Mode fond d’écran : ';
+export function logAct(g: Game, msg0: string, t: Tank, ts = Date.now()) {
+  const msg = actor.auto ? AUTO_PREFIX + msg0.charAt(0).toLowerCase() + msg0.slice(1) : msg0;
   const last = g.log[g.log.length - 1];
   if (last && last.act === msg && last.tank === t.id && ts - last.t < 300_000) { last.n = (last.n ?? 1) + 1; last.t = ts; last.msg = `${msg} (×${last.n})`; return; }
   g.log.push({ t: ts, lvl: 'info', msg, tank: t.id, act: msg, n: 1 });
