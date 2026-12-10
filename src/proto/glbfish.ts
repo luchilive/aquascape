@@ -77,7 +77,7 @@ export function makeGLBFish(id: string, seed: number): GlbFish | null {
     root.traverse((o) => {
       const m = o as THREE.Mesh; if (!m.isMesh) return; m.frustumCulled = false; m.castShadow = lod === 0;
       const src = m.material as THREE.MeshStandardMaterial;
-      let c = matCache.get(src); if (!c) { c = src.clone(); patch(c, { caustics: true }); matCache.set(src, c); mats.push(c); }
+      let c = matCache.get(src); if (!c) { c = src.clone(); patch(c, { caustics: true, fogScale: 0.35 }); matCache.set(src, c); mats.push(c); }
       m.material = c;
     });
     cur.root = root; cur.lod = lod; cur.mixer = new THREE.AnimationMixer(root); cur.actions.clear();

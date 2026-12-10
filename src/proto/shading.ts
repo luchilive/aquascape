@@ -19,7 +19,7 @@ float caustic(vec2 uv, float t){
   c /= 4.0; c = 1.17 - pow(c, 1.4); return pow(abs(c), 8.0);
 }`;
 
-export type Patch = { sway?: 'blade' | 'fish'; caustics?: boolean; extraVert?: string };
+export type Patch = { sway?: 'blade' | 'fish'; caustics?: boolean; extraVert?: string; fogScale?: number };
 
 /** Ajoute caustiques, atténuation par la profondeur et animation de sommets à un matériau PBR. */
 export function patch(mat: THREE.Material, o: Patch = {}) {
@@ -76,11 +76,11 @@ export function patch(mat: THREE.Material, o: Patch = {}) {
         {
           float fr = clamp((uTank.z*0.5 - vWP.z)/max(0.001, cameraPosition.z - vWP.z), 0.0, 1.0);
           float wd = length(vWP - cameraPosition)*fr;
-          float fogF = 1.0 - exp(-wd*uFogDen);
+          float fogF = 1.0 - exp(-wd*uFogDen*${(o.fogScale ?? 1).toFixed(3)});
           gl_FragColor.rgb = mix(gl_FragColor.rgb, uFogCol, clamp(fogF,0.0,0.92));
         }`);
     (mat as THREE.Material & { userData: { shader?: unknown } }).userData.shader = sh;
   };
-  mat.customProgramCacheKey = () => `${o.sway ?? 'n'}-${o.caustics === false ? 0 : 1}`;
+  mat.customProgramCacheKey = () => `${o.sway ?? 'n'}-${o.caustics === false ? 0 : 1}-${o.fogScale ?? 1}`;
   return mat;
 }

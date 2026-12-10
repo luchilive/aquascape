@@ -103,7 +103,7 @@ function updateFish(dt: number, t: number) {
 const camera = new THREE.PerspectiveCamera(30, 1, 5, 4000);
 const controls = new OrbitControls(camera, canvas); controls.enableDamping = true; controls.dampingFactor = 0.06; controls.target.set(0, H * 0.46, 0); controls.maxPolarAngle = Math.PI * 0.62; controls.minDistance = 8; controls.maxDistance = 600; controls.enabled = false;
 let camMode: 'fixe' | 'libre' | 'suivi' | 'immersif' | 'cine' = (qp.get('cam') as typeof camMode) || (S0.cam as typeof camMode) || 'fixe'; let followId = -1;
-function fitDist() { const vf = camera.fov * Math.PI / 180; const hf = 2 * Math.atan(Math.tan(vf / 2) * camera.aspect); return Math.max((H * 1.55) / 2 / Math.tan(vf / 2), (L * 1.18) / 2 / Math.tan(hf / 2)) ; }
+function fitDist() { const vf = camera.fov * Math.PI / 180; const hf = 2 * Math.atan(Math.tan(vf / 2) * camera.aspect); return Math.max((H * 1.3) / 2 / Math.tan(vf / 2), (L * 1.08) / 2 / Math.tan(hf / 2)) ; }
 function setCam(m: typeof camMode) { camMode = m; controls.enabled = m === 'libre'; if (m === 'libre') { controls.update(); } btnState(); if (!wall) persist(); }
 const fixedPos = () => new THREE.Vector3(0, H * 0.55, Dp / 2 + fitDist());
 camera.position.copy(fixedPos()); camera.lookAt(0, H * 0.46, 0);
