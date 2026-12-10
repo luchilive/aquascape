@@ -7,7 +7,7 @@ import { speciesById } from './data/species';
 import { TankView, type Mode } from './render/view';
 import { fishMass, fullness } from './sim/fish';
 import { stepMovement } from './sim/behave';
-import { activeTank, buyStock, checkProgress, envAt, feedParticles, level, LEVELS, load, newGame, removeDead, rotateItem, removeItem, save, sellFish, simulate, tickCleanDays, moveItem, useSaveKey, type Report } from './sim/game';
+import { activeTank, buyStock, checkProgress, envAt, feedParticles, level, LEVELS, load, newGame, removeDead, rotateItem, removeItem, save, sellFish, simulate, tickCleanDays, moveItem, useSaveKey, eraseSave, type Report } from './sim/game';
 import { autopilot, buildShowTank, simulateWithCare } from './sim/preset';
 import { derive } from './sim/tank';
 import { ambientLit } from './sim/step';
@@ -63,7 +63,9 @@ const assetQA = import.meta.env.DEV && qp.has('assets');
 const WALL = qp.has('wallpaper');
 if (WALL && !assetQA) useSaveKey('aquascape.wall.v1');
 let wallOn = WALL;
-let saved = assetQA ? null : load();
+// Secours : ouvrir la page avec ?effacer efface la partie à 100 % puis recharge la page sans ce paramètre (premier choix eau douce / eau de mer).
+if (qp.has('effacer')) { eraseSave(); const u = new URL(location.href); u.searchParams.delete('effacer'); location.replace(u.toString()); }
+let saved = assetQA || qp.has('effacer') ? null : load();
 const go = $<HTMLButtonElement>('splash-go'); const hint = $('splash-hint');
 const assetsReady = preloadAtlases();
 Promise.all([assetsReady, new Promise(resolve => setTimeout(resolve, 2200))]).then(async () => {
