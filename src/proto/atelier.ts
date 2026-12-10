@@ -5,9 +5,10 @@ import { addEquipment, drainTank, fillTank, installSubstrate, topUp, toggleEquip
 import { CONSUMABLES, EQUIPMENT, FOODS, eqById } from '../data/equipment';
 import { SUBSTRATES } from '../data/materials';
 import { guideSteps } from './guide';
+import { installFromDepot } from '../sim/commerce';
 
 const eur = (v: number) => v.toLocaleString('fr-FR', { maximumFractionDigits: v < 10 ? 2 : 0 }) + ' €';
-type Tab = 'guide' | 'sol' | 'mat' | 'eau' | 'cons';
+type Tab = 'guide' | 'colis' | 'sol' | 'mat' | 'eau' | 'cons';
 export interface Atelier { toggle(show?: boolean): void; close(): void; readonly open: boolean }
 
 export function makeAtelier(getG: () => Game, getTank: () => Tank, host: HTMLElement, onOpen: () => void, onChange: () => void, onRebuild: () => void): Atelier {
@@ -17,7 +18,8 @@ export function makeAtelier(getG: () => Game, getTank: () => Tank, host: HTMLEle
 
   function render() {
     const g = getG(), t = getTank(); const w = t.water;
-    const tabs: [Tab, string][] = [['guide', 'Guide'], ['sol', 'Sol'], ['mat', 'Matériel'], ['eau', 'Eau'], ['cons', 'Consommables']];
+    const nColis = (g.depot ?? []).reduce((n, d) => n + d.qty, 0);
+    const tabs: [Tab, string][] = [['guide', 'Guide'], ['colis', `Colis${nColis ? ` (${nColis})` : ''}`], ['sol', 'Sol'], ['mat', 'Matériel'], ['eau', 'Eau'], ['cons', 'Consommables']];
     let body = '';
     if (tab === 'guide') {
       const on = !!g.settings.assist; const steps = on ? guideSteps(g, t) : [];
@@ -25,6 +27,10 @@ export function makeAtelier(getG: () => Game, getTank: () => Tank, host: HTMLEle
       body = `<div class="buy"><label><input type="checkbox" id="as"${on ? ' checked' : ''}> Afficher l'assistance</label></div>
         ${on ? `<div class="sub">Le guide ne connaît que ce que vous avez fait ou mesuré. Il ne bloque jamais : vous pouvez sauter n'importe quelle étape et en vivre les conséquences.</div>
         <div class="grid">${steps.map((s) => `<div class="it" style="${s.etat === 'fait' ? 'opacity:.62' : ''}"><div class="nm">${s.titre}</div><div class="tags"><span class="tag ${s.etat === 'fait' ? 'ok' : s.etat === 'a_faire' ? 'warn' : ''}">${lab[s.etat]}</span>${where[s.ou] ? `<span class="tag">${where[s.ou]}</span>` : ''}</div><div class="ds">${s.pourquoi}</div></div>`).join('')}</div>` : '<div class="sub">Assistance désactivée : aucun conseil ne s\'affichera. Vous pouvez la réactiver à tout moment.</div>'}`;
+    } else if (tab === 'colis') {
+      const d = g.depot ?? [];
+      body = `<div class="sub">Colis reçus (commandés sur Internet, déjà payés). Installez-les dans « ${t.name} » : le jeu applique les règles habituelles (type d'eau, substrat pour planter, un seul exemplaire de certains appareils). Un refus laisse le colis intact.</div>
+      ${d.length ? `<div class="grid">${d.map((x, i) => `<div class="it"><div class="nm">${x.name}</div><div class="tags"><span class="tag">${x.kind === 'equip' ? 'matériel' : x.kind === 'plant' ? 'plante' : 'décor'}</span><span class="tag">× ${x.qty}</span></div><div class="buy"><button class="btn" data-dp="${i}">Installer ici</button></div></div>`).join('')}</div>` : '<div class="tip">Aucun colis en attente. Commandez sur FishLand (Internet › Matériel, Plantes, Décor).</div>'}`;
     } else if (tab === 'sol') {
       const cur = t.substrate ? SUBSTRATES.find((s) => s.id === t.substrate!.def) : null;
       body = `<div class="sub">${cur ? `Sol actuel : ${cur.fr}, ${t.substrate!.depth} cm (${Math.round(t.substrate!.liters)} L).` : 'Aucun sol installé.'} ${t.filled ? 'Videz le bac avant de changer de sol.' : ''}</div>
@@ -58,6 +64,7 @@ export function makeAtelier(getG: () => Game, getTank: () => Tank, host: HTMLEle
     const as = q<HTMLInputElement>('#as'); if (as) as.onchange = () => { g.settings.assist = as.checked; onChange(); render(); };
     const dp = q<HTMLSelectElement>('#dp'); if (dp) dp.onchange = () => { depth = +dp.value; };
     el.querySelectorAll<HTMLElement>('[data-sub]').forEach((b) => b.onclick = () => { const r = installSubstrate(g, t, b.dataset.sub!, depth, 0.5); say(r); if (r.ok) onRebuild(); });   // le sol est modelé une fois : on reconstruit la scène 3D
+    el.querySelectorAll<HTMLElement>('[data-dp]').forEach((b) => b.onclick = () => say(installFromDepot(g, t, +b.dataset.dp!)));
     el.querySelectorAll<HTMLElement>('[data-eq]').forEach((b) => b.onclick = () => say(addEquipment(g, t, b.dataset.eq!)));
     el.querySelectorAll<HTMLElement>('[data-tg]').forEach((b) => b.onclick = () => { toggleEquip(t, b.dataset.tg!); onChange(); render(); });
     el.querySelectorAll<HTMLElement>('[data-rm]').forEach((b) => b.onclick = () => say(removeItem(g, t, b.dataset.rm!)));

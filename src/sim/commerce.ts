@@ -3,19 +3,20 @@
 // ⚠ Les délais, frais, stocks et promotions ci-dessous sont des PARAMÈTRES DE CONCEPTION, pas des observations du marché réel : à équilibrer.
 //   Stocks et promotions sont tirés d'une graine par jour (identiques pour tous les sites et rechargements d'une même journée).
 import type { Game, Order, OrderLine, Tank } from '../core/types';
-import { CONSUMABLES, FOODS } from '../data/equipment';
+import { CONSUMABLES, EQUIPMENT, FOODS } from '../data/equipment';
+import { HARDSCAPE, PLANTS } from '../data/materials';
 import { SPECIES } from '../data/species';
 import { uid } from '../core/util';
-import { buyFish, hasUnlocked, spend } from './game';
+import { addEquipment, addHardscape, addPlant, buyFish, hasUnlocked, spend } from './game';
 import { logTo } from './step';
 
 export const HOUR = 3_600_000;
 /** Heures RÉELLES de livraison par type de produit (le jeu court plus vite que le temps réel). */
-export const DELIVERY_H = { fish: 2, food: 1, consumable: 1 } as const;
+export const DELIVERY_H = { fish: 2, food: 1, consumable: 1, plant: 2, hard: 3, equip: 4 } as const;
 export const SHIPPING = { fee: 4.9, freeOver: 60, expressFee: 6, expressFactor: 0.25, shipFraction: 0.25 } as const;
 export const SUPPLIER = 'fishland';
 
-export interface Offer { id: string; kind: OrderLine['kind']; defId: string; name: string; base: number; price: number; promo: number; stock: number; unit: string; water?: 'fresh' | 'salt'; lvl: number }
+export interface Offer { id: string; kind: OrderLine['kind']; defId: string; name: string; base: number; price: number; promo: number; stock: number; unit: string; water?: 'fresh' | 'salt'; lvl: number; size?: number }
 
 const DAYMS = 86_400_000;
 export const dayIndex = (now: number) => Math.floor(now / DAYMS);
@@ -27,15 +28,21 @@ function market(g: Game, now: number) { const d = dayIndex(now); if (!g.market |
 /** Catalogue du jour (même pour tous les sites). `now` fixe la journée, donc stocks et promotions. */
 export function catalogue(g: Game, now: number): Offer[] {
   const m = market(g, now); const day = dayIndex(now); const out: Offer[] = [];
-  const push = (id: string, kind: Offer['kind'], defId: string, name: string, base: number, unit: string, lvl: number, water: Offer['water'], big: boolean) => {
-    const h = hash(`${day}|${id}`); const rupture = h % 100 < (big ? 7 : 3);
-    const stock0 = rupture ? 0 : (big ? 3 + ((h >>> 8) % 10) : 12 + ((h >>> 8) % 20));
+  type Cfg = { rupt: number; min: number; span: number };
+  const FISH: Cfg = { rupt: 7, min: 3, span: 10 }, SMALL: Cfg = { rupt: 3, min: 12, span: 20 }, PLANT: Cfg = { rupt: 5, min: 6, span: 10 }, GEAR: Cfg = { rupt: 8, min: 2, span: 6 }, HARD: Cfg = { rupt: 8, min: 2, span: 5 };
+  const push = (id: string, kind: Offer['kind'], defId: string, name: string, base: number, unit: string, lvl: number, water: Offer['water'], cfg: Cfg, size?: number) => {
+    const h = hash(`${day}|${id}`); const rupture = h % 100 < cfg.rupt;
+    const stock0 = rupture ? 0 : cfg.min + ((h >>> 8) % cfg.span);
     const h2 = hash(`promo|${day}|${id}`); const promo = h2 % 100 < 12 ? (10 + ((h2 >>> 8) % 16)) / 100 : 0;
-    out.push({ id, kind, defId, name, base, price: r2(base * (1 - promo)), promo, stock: Math.max(0, stock0 - (m.sold[id] ?? 0)), unit, water, lvl });
+    out.push({ id, kind, defId, name, base, price: r2(base * (1 - promo)), promo, stock: Math.max(0, stock0 - (m.sold[id] ?? 0)), unit, water, lvl, size });
   };
-  for (const s of SPECIES) push(`fish:${s.id}`, 'fish', s.id, s.fr, s.price, 'poisson', s.lvl, s.water, true);
-  for (const f of FOODS) push(`food:${f.id}`, 'food', f.id, f.fr, f.price, `${f.pkg} g`, 1, undefined, false);
-  for (const c of CONSUMABLES) push(`cons:${c.id}`, 'consumable', c.id, c.fr, c.price, `${c.qty} ${c.unit}`, c.lvl, c.water as Offer['water'], false);
+  const w = (x: string | undefined): Offer['water'] => (x === 'fresh' || x === 'salt' ? x : undefined);
+  for (const s of SPECIES) push(`fish:${s.id}`, 'fish', s.id, s.fr, s.price, 'poisson', s.lvl, s.water, FISH);
+  for (const f of FOODS) push(`food:${f.id}`, 'food', f.id, f.fr, f.price, `${f.pkg} g`, 1, undefined, SMALL);
+  for (const c of CONSUMABLES) push(`cons:${c.id}`, 'consumable', c.id, c.fr, c.price, `${c.qty} ${c.unit}`, c.lvl, w(c.water), SMALL);
+  for (const e of EQUIPMENT) push(`eq:${e.id}`, 'equip', e.id, e.fr, e.price, 'pièce', e.lvl, w(e.water), GEAR);
+  for (const p of PLANTS) push(`plant:${p.id}`, 'plant', p.id, p.fr, p.price, 'plant', p.lvl, w(p.water), PLANT);
+  for (const h of HARDSCAPE) h.sizes.forEach((sz, i) => push(`hard:${h.id}:${i}`, 'hard', h.id, `${h.fr} (${sz.label.toLowerCase()})`, sz.price, 'pièce', h.lvl, w(h.water), HARD, i));
   return out;
 }
 
@@ -55,7 +62,7 @@ export function quote(g: Game, now: number, req: { lines: { offerId: string; qty
       if (!req.tank) return bad('Choisissez l’aquarium de livraison.');
       if (o.water && o.water !== req.tank.waterType) return bad(`${o.name} ne vit pas en eau ${req.tank.waterType === 'salt' ? 'de mer' : 'douce'} : « ${req.tank.name} » n’est pas adapté.`);
     }
-    goods += o.price * l.qty; hours = Math.max(hours, DELIVERY_H[o.kind]); lines.push({ offerId: o.id, kind: o.kind, defId: o.defId, name: o.name, qty: l.qty, unit: o.price });
+    goods += o.price * l.qty; hours = Math.max(hours, DELIVERY_H[o.kind]); lines.push({ offerId: o.id, kind: o.kind, defId: o.defId, name: o.name, qty: l.qty, unit: o.price, size: o.size });
   }
   goods = r2(goods); const express = !!req.express;
   const shipping = r2((goods >= SHIPPING.freeOver ? 0 : SHIPPING.fee) + (express ? SHIPPING.expressFee : 0));
@@ -94,6 +101,9 @@ export function processOrders(g: Game, now: number) {
       if (l.kind === 'fish') {
         const r = t && t.filled ? buyFish(g, t, l.defId, l.qty, o.acclimate !== false, true) : { ok: false, msg: t ? `« ${t.name} » n’est pas rempli d’eau` : 'aquarium introuvable' };
         if (!r.ok) { const v = l.unit * l.qty; refund(g, v); returned += v; notes.push(`${l.qty} × ${l.name} renvoyé(s) au fournisseur et remboursé(s) (${r.msg.replace(/\.$/, '')})`); }
+      } else if (l.kind === 'equip' || l.kind === 'plant' || l.kind === 'hard') {
+        const d = (g.depot = g.depot ?? []); const ex = d.find((x) => x.kind === l.kind && x.defId === l.defId && x.size === l.size);
+        if (ex) ex.qty += l.qty; else d.push({ kind: l.kind, defId: l.defId, size: l.size, name: l.name, qty: l.qty });
       } else {
         const f = FOODS.find((x) => x.id === l.defId); const c = CONSUMABLES.find((x) => x.id === l.defId); const per = f ? f.pkg : c ? c.qty : 0;
         g.inv[l.defId] = (g.inv[l.defId] ?? 0) + per * l.qty;
@@ -104,4 +114,12 @@ export function processOrders(g: Game, now: number) {
   }
   const fin = g.orders.filter((o) => o.status === 'livree' || o.status === 'annulee' || o.status === 'retournee');
   if (fin.length > 40) { const drop = new Set(fin.slice(0, fin.length - 40).map((o) => o.id)); g.orders = g.orders.filter((o) => !drop.has(o.id)); }
+}
+
+/** Installe un colis du dépôt dans un bac, avec les règles normales du moteur (compatibilité, substrat, doublons). Un refus laisse le colis intact. */
+export function installFromDepot(g: Game, t: Tank, index: number): { ok: boolean; msg: string } {
+  const it = g.depot?.[index]; if (!it || it.qty < 1) return { ok: false, msg: 'Colis introuvable.' };
+  const r = it.kind === 'equip' ? addEquipment(g, t, it.defId, true) : it.kind === 'plant' ? addPlant(g, t, it.defId, true) : addHardscape(g, t, it.defId, it.size ?? 0, true);
+  if (r.ok && --it.qty < 1) g.depot!.splice(index, 1);
+  return r;
 }

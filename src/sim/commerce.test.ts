@@ -71,3 +71,34 @@ describe('commandes et livraisons', () => {
     const r = importFile(exportFile(g)); expect(r.ok && r.game.orders!.length).toBe(1);
   });
 });
+
+import { installFromDepot } from './commerce';
+describe('matériel, plantes et décor par commande', () => {
+  const offer = (g: Game, kind: string, f: (o: ReturnType<typeof catalogue>[0]) => boolean = () => true) => catalogue(g, T0).find((o) => o.kind === kind && o.stock >= 2 && o.lvl <= 99 && f(o))!;
+  it('le catalogue propose matériel, plantes et décor (une offre par taille) aux prix des données du jeu', () => {
+    const { g } = setup(); const c = catalogue(g, T0);
+    expect(c.filter((o) => o.kind === 'equip').length).toBeGreaterThan(10); expect(c.filter((o) => o.kind === 'plant').length).toBeGreaterThan(5);
+    const sizes = c.filter((o) => o.kind === 'hard' && o.defId === 'dragon'); expect(sizes.map((o) => o.size)).toEqual([0, 1, 2]); expect(sizes[0].base).toBe(8);
+  });
+  it('commande → colis au dépôt (sans bac) → installation sans second paiement', () => {
+    const { g, t } = setup(); g.money = 5000;
+    const eq = offer(g, 'equip', (o) => o.defId === 'heater300' || o.water !== 'salt'); const pl = offer(g, 'plant', (o) => o.water === 'fresh'); const hd = offer(g, 'hard', (o) => o.water !== 'salt' && o.size === 0);
+    const r = placeOrder(g, T0, { lines: [{ offerId: eq.id, qty: 1 }, { offerId: pl.id, qty: 2 }, { offerId: hd.id, qty: 1 }] }); expect(r.ok).toBe(true);
+    const n0 = t.items.length; expect(g.depot ?? []).toHaveLength(0);
+    simulate(g, 5 * 3600, T0, false); expect(g.orders![0].status).toBe('livree'); expect(g.depot).toHaveLength(3); expect(t.items.length).toBe(n0);
+    const money = g.money; const spent = g.ledger.spent;
+    for (let i = g.depot!.length - 1; i >= 0; i--) { const d = g.depot![i]; const k = d.qty; for (let j = 0; j < k; j++) expect(installFromDepot(g, t, i).ok || d.kind === 'equip').toBe(true); }
+    expect(g.money).toBe(money); expect(g.ledger.spent).toBe(spent); expect(t.items.length).toBeGreaterThan(n0);
+  });
+  it('un refus d’installation (mauvaise eau, doublon) laisse le colis intact', () => {
+    const { g, t } = setup(); g.money = 5000; const e = catalogue(g, T0).find((o) => o.kind === 'equip' && o.defId === 'ato' && o.stock >= 2) ?? catalogue(g, T0).find((o) => o.kind === 'equip' && o.stock >= 2)!;
+    placeOrder(g, T0, { lines: [{ offerId: e.id, qty: 2 }] }); simulate(g, 6 * 3600, T0, false); expect(g.depot![0].qty).toBe(2);
+    expect(installFromDepot(g, t, 0).ok).toBe(true); expect(g.depot![0]?.qty ?? 0).toBe(1);
+    const second = installFromDepot(g, t, 0); if (!second.ok) expect(g.depot![0].qty).toBe(1); else expect(g.depot?.[0]?.qty ?? 0).toBe(0);
+    expect(installFromDepot(g, t, 9).ok).toBe(false);
+  });
+  it('le dépôt survit à l’export/import', () => {
+    const { g } = setup(); g.money = 5000; const e = offer(g, 'plant', (o) => o.water === 'fresh'); placeOrder(g, T0, { lines: [{ offerId: e.id, qty: 1 }] }); simulate(g, 6 * 3600, T0, false);
+    const r = importFile(exportFile(g)); expect(r.ok && r.game.depot!.length).toBe(1);
+  });
+});

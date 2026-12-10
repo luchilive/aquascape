@@ -131,7 +131,9 @@ export interface HistPoint { t: number; temp: number; ph: number; tan: number; n
 export interface JournalNote { id: string; t: number; text: string; tag: 'observation' | 'action' | 'question' | 'idee'; edited?: boolean; ctx?: { fish: number; wcH: number | null; filled: boolean; tests: Record<string, { v: number; ageH: number }> } }
 /** `act` : l'entrée est une action du joueur (clé de regroupement) ; `n` : nombre de répétitions regroupées. */
 /** Commande passée sur le catalogue commun : payée à la commande, livrée plus tard (temps réel), traitée même hors ligne. */
-export interface OrderLine { offerId: string; kind: 'fish' | 'food' | 'consumable'; defId: string; name: string; qty: number; unit: number }
+export interface OrderLine { offerId: string; kind: 'fish' | 'food' | 'consumable' | 'equip' | 'plant' | 'hard'; defId: string; name: string; qty: number; unit: number; size?: number }
+/** Colis reçus, pas encore installés (matériel, plantes, décor) : payés à la commande, installés par le joueur dans le bac de son choix. */
+export interface DepotItem { kind: 'equip' | 'plant' | 'hard'; defId: string; size?: number; name: string; qty: number }
 export interface Order { id: string; supplier: string; tank?: string; acclimate?: boolean; lines: OrderLine[]; goods: number; shipping: number; express: boolean; placed: number; shipAt: number; eta: number; status: 'commandee' | 'expediee' | 'livree' | 'annulee' | 'retournee'; note?: string }
 export interface LogEntry { t: number; lvl: 'info' | 'warn' | 'bad' | 'good'; msg: string; tank?: string; act?: string; n?: number }
 
@@ -141,7 +143,7 @@ export interface Game {
   rev?: number;
   created: number; lastSeen: number;
   /** Commandes du catalogue commun (voir sim/commerce.ts) et ventes du jour par offre (stocks). */
-  orders?: Order[]; market?: { day: number; sold: Record<string, number> };
+  orders?: Order[]; depot?: DepotItem[]; market?: { day: number; sold: Record<string, number> };
   money: number; xp: number;
   tanks: Tank[]; active: string;
   /** Partie commencée sans aquarium (n'a jamais acheté de bac). Seule une telle partie peut être sauvegardée sans bac. */
