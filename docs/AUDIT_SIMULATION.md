@@ -122,3 +122,11 @@ Mesure : récif de démonstration, 10 jours, pas de 10 min, part de chaque terme
 - Résultat (30 jours, pas de 10 min, 3 graines) : CO₂ 0,91–0,93 mg/L (avant 1,03–1,10), pH 7,98 (avant 7,91–7,94). Morts : 1 chirurgien bleu sur 3 graines (avant 4 morts sur 3 graines, dont pseudochromis et chirurgien jaune).
 - Un récif d'appartement à pH ≈ 8,0 est réaliste ; les plages de pH des fiches (8,0–8,4 ; 8,1–8,4) restent à confirmer avec Lucas, ainsi que le volume du chirurgien bleu (852 L pour 1 000 L).
 - Limite : la formule du pH utilise l'alcalinité totale comme HCO₃⁻ et ignore le borate et le carbonate ; l'écart réel est de l'ordre de −0,05 à −0,1 pH.
+
+## 14. Tolérances du chirurgien bleu et du pseudochromis (10 déc. 2026)
+
+Sources consultées (boutiques et sites d'aquariophilie, aucune revue scientifique ; plages conseillées, pas seuils de tolérance) :
+- pH : 8,1–8,4 pour les deux espèces dans la majorité des fiches ; extrêmes 8,0–8,5 (chirurgien bleu) et 7,7–8,5 (pseudochromis). FishBase ne donne pas de pH.
+- Volume du chirurgien bleu : 180 gallons (≈ 680 L) le plus cité (Quality Marine, LiveAquaria) ; 75 à 150 gallons ailleurs. Pseudochromis : 30 gallons (≈ 115 L).
+- Changement appliqué : `bluetang.minL` 1 000 → 680 L. Plages de pH inchangées.
+- Test (30 jours, 3 graines, pas de 10 min) : graines 7 et 99, aucun mort ; graine 4242, pseudochromis, chirurgien bleu et chirurgien jaune morts aux jours 14–16 (24 poissons, population de demoiselles plus dense). Le stress du chirurgien bleu reste à 56–58 : le volume n'était pas la cause principale.

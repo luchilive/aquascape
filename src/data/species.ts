@@ -248,7 +248,7 @@ export const SPECIES: SpeciesDef[] = [
     lvl: 4, price: 75, adult: 30, juv: 8, life: 13, growDays: 900, ma: 0.04,
     temp: [24, 26, 28], ph: [8.1, 8.4], sal: [33, 36], o2min: 5.5, nh3: 0.015, no2: 0.08, no3: 15,
     herb: 0.7, eats: ['nori', 'wafer', 'flakes', 'frozen'], mouth: 0, predator: false, zone: [0.45, 0.35], school: 1, aggr: 0.3, terr: 40,
-    noct: 0, speed: 2.4, hide: 0.5, flow: 0.7, suscept: 0.85, hardy: 0.35, graze: 0.8, minL: 1000,
+    noct: 0, speed: 2.4, hide: 0.5, flow: 0.7, suscept: 0.85, hardy: 0.35, graze: 0.8, minL: 680,
     repro: { type: 'none', matDays: 1500, implemented: false },
     look: { hgt: 0.58, belly: 0.5, head: 0.6, back: 0.5, tail: { type: 'lyre', len: 0.22, span: 0.4, c: '#f6d41c' }, dors: { a: 0.28, b: 0.9, h: 0.22, sail: true }, anal: { a: 0.45, b: 0.9, h: 0.2 },
       cols: { top: '#1b62d8', mid: '#2f84f0', low: '#4fa4f4', fin: 'rgba(40,120,235,0.8)', eye: '#101420' },
