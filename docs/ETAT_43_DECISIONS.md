@@ -23,7 +23,7 @@ Source : `AquaScape_Master_Prompt_V3.0.pdf` (31 décisions + 12 propositions = 4
 | 17 | Journal du bac | Partiel (étendu) | Notes du joueur (4 types, modifiables), frise mêlée aux événements du moteur, filtres, recherche, courbe annotée, export texte, notes conservées à l'export/import. Actions du joueur inscrites automatiquement (regroupées ×n). **Manque** : photos, rappel programmé, actions de déplacement d'un poisson ou de marche/arrêt d'un appareil. |
 | 18 | Assistant aquariophile | Absent | Seuls des conseils statiques. |
 | 19 | Ambiance sonore | À vérifier | Réglage son présent ; sons non contrôlés. |
-| 20 | Mode vacances | Absent | — |
+| 20 | Mode vacances | Partiel | Panneau « Vacances » (vraies parties) : durée au choix, constats (distributeur, osmolateur, équipements usés ou en panne, entretien, absence d'onduleur dans le jeu), gestes d'avant-départ (remplir distributeur et osmolateur, ration), prévision par 3 simulations du moteur sur copies (non garantie). Aucune protection automatique. **Manque** : onduleur dans le catalogue, programmation d'éclairage depuis ce panneau, tuteur d'absence, validation des coefficients (famine, évaporation, coupures). |
 | 21 | Photo, vidéo, timelapse | Absent | Seulement l'outil de capture de développement. |
 | 22 | Marché de l'occasion | Absent | LeBonFish = page d'attente. |
 | 23 | Bourse aquariophile | Absent | — |
