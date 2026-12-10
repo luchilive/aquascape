@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { buildShowTank } from '../sim/preset';
-import { activeTank, simulate } from '../sim/game';
+import { activeTank, simulate, buyFish } from '../sim/game';
 import { envAt } from '../sim/game';
 import { stepMovement } from '../sim/behave';
 import { waterHeight, derive } from '../sim/tank';
@@ -29,6 +29,8 @@ renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadow
 
 // ── Simulation réelle (même moteur que le jeu) ──
 const g = buildShowTank('fresh'); const tank = activeTank(g); const D0 = derive(tank);
+// ?guppys=N : ajoute N guppys (mâles et femelles) au bac de démonstration, pour juger les deux modèles GLB. Hors démo par défaut : le guppy supporte mal l'eau douce acide de ce bac.
+const nGuppy = Math.min(24, Math.max(0, +(qp.get('guppys') ?? 0) || 0)); if (nGuppy > 0) buyFish(g, tank, 'guppy', nGuppy, true);
 const L = D0.innerL, Dp = D0.innerD, H = D0.innerH; const waterY = waterHeight(tank);
 const world = buildWorld(renderer, L, H, Dp, waterY);
 initGLB(renderer);
