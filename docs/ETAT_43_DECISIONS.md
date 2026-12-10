@@ -92,3 +92,9 @@ Livraison Codex vérifiée (SHA256SUMS : 0 écart) : discus, piranha, oscar, clo
 - Constat (test navigateur) : « Aucune perte » et « Nitrates maîtrisés » étaient réclamables sans aucun poisson (XP + € gratuits).
 - Correction : « Aucune perte » exige d'avoir hébergé au moins un poisson ; « Nitrates maîtrisés » exige des poissons présents.
 - Vérifié : « Réclamer » crédite XP et € une seule fois, le bouton disparaît.
+
+## Vérifications navigateur (2026-12-10)
+- Barre de chargement : présente (300 px, animée), visible environ 1,5 s avant la disparition de l'écran de chargement.
+- Plein cadre (touche C) : vitre masquée, caméra rapprochée ; rendu non jugé sur bac vide sans eau.
+- « Effacer ma partie » : bouton et confirmation présents dans le code ; non cliqué (suppression irréversible de la sauvegarde locale).
+- Jauge de mélange d'eau salée : n'existe que dans l'interface pixel (`src/ui/water.ts`) ; la 3D n'affiche qu'un message texte. À ajouter.
