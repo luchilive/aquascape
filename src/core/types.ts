@@ -135,9 +135,11 @@ export interface HistPoint { t: number; temp: number; ph: number; tan: number; n
 export interface JournalNote { id: string; t: number; text: string; tag: 'observation' | 'action' | 'question' | 'idee'; edited?: boolean; ctx?: { fish: number; wcH: number | null; filled: boolean; tests: Record<string, { v: number; ageH: number }> } }
 /** `act` : l'entrée est une action du joueur (clé de regroupement) ; `n` : nombre de répétitions regroupées. */
 /** Commande passée sur le catalogue commun : payée à la commande, livrée plus tard (temps réel), traitée même hors ligne. */
-export interface OrderLine { offerId: string; kind: 'fish' | 'food' | 'consumable' | 'equip' | 'plant' | 'hard' | 'part'; defId: string; name: string; qty: number; unit: number; size?: number }
+/** Annonce d'occasion (LeBonFish). `seller/rating/sales/claim` sont ce que voit le joueur ; le reste est l'état RÉEL, caché jusqu'à l'usage. */
+export interface UsedInfo { seller: string; rating: number; sales: number; claim: string; wear?: number; hours?: number; defect?: 'dead' | 'stuck'; carrier?: boolean; lenFrac?: number }
+export interface OrderLine { offerId: string; kind: 'fish' | 'food' | 'consumable' | 'equip' | 'plant' | 'hard' | 'part'; defId: string; name: string; qty: number; unit: number; size?: number; used?: UsedInfo }
 /** Colis reçus, pas encore installés (matériel, plantes, décor) : payés à la commande, installés par le joueur dans le bac de son choix. */
-export interface DepotItem { kind: 'equip' | 'plant' | 'hard' | 'part'; defId: string; size?: number; name: string; qty: number }
+export interface DepotItem { kind: 'equip' | 'plant' | 'hard' | 'part'; defId: string; size?: number; name: string; qty: number; used?: UsedInfo }
 export interface Order { id: string; supplier: string; tank?: string; acclimate?: boolean; lines: OrderLine[]; goods: number; shipping: number; express: boolean; placed: number; shipAt: number; eta: number; status: 'commandee' | 'expediee' | 'livree' | 'annulee' | 'retournee'; note?: string }
 /** Dossier SAV : retour d'un appareil en panne au fournisseur (gratuit sous garantie), avec délai réel. */
 export interface Ticket { id: string; tank: string; uid: string; defId: string; name: string; warranty: boolean; cost: number; placed: number; eta: number; status: 'en_cours' | 'termine' | 'annule'; note?: string }

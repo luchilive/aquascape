@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { newGameEmpty, buyTank, installSubstrate, buyStock, fillTank, activeTank, simulate, exportFile, importFile } from './game';
-import { cancelOrder, catalogue, DELIVERY_H, HOUR, placeOrder, quote, SHIPPING } from './commerce';
+import { cancelOrder, catalogue, DELIVERY_H, HOUR, placeOrder, quote, SHIPPING, sellerReliability } from './commerce';
 import type { Game } from '../core/types';
 
 const T0 = 1_800_000_000_000;
@@ -130,7 +130,7 @@ describe('deuxième fournisseur : PlantFish', () => {
     const arr = catalogue(g, t, 'plantfish').filter((o) => o.kind === 'plant'); expect(arr.every((o) => o.arrival && o.stock > 0)).toBe(true);
     const normal = catalogue(g, t + 86_400_000, 'plantfish').filter((o) => o.kind === 'plant'); expect(normal.every((o) => !o.arrival)).toBe(true);
     const avg = (l: typeof arr) => l.reduce((s, o) => s + o.stock, 0) / l.length; expect(avg(arr)).toBeGreaterThan(avg(normal));
-    expect(SUPPLIERS.map((s) => s.id)).toEqual(["fishland", "plantfish", "reefland"]);
+    expect(SUPPLIERS.map((s) => s.id)).toEqual(["fishland", "plantfish", "reefland", "lebonfish"]);
   });
 });
 
@@ -153,5 +153,49 @@ describe('troisième fournisseur : ReefLand', () => {
     const { g } = setup(); const o = catalogue(g, T0, 'reefland').find((x) => x.kind === 'consumable' && x.stock >= 1)!;
     expect(quote(g, T0, { lines: [{ offerId: o.id, qty: 1 }], supplier: 'reefland' }).ok).toBe(true);
     expect(quote(g, T0, { lines: [{ offerId: o.id, qty: 1 }] }).ok).toBe(false);
+  });
+});
+
+describe('occasion : LeBonFish', () => {
+  const DAY = 86_400_000;
+  const scan = (g: Game, days: number) => { const out: ReturnType<typeof catalogue> = []; for (let d = 0; d < days; d++) out.push(...catalogue(g, T0 + d * DAY, 'lebonfish')); return out; };
+  it('annonces du jour : déterministes, une pièce chacune, moins chères que le neuf, jamais de plantes ni de décor', () => {
+    const { g } = setup(); const a = catalogue(g, T0, 'lebonfish'); expect(JSON.stringify(a)).toBe(JSON.stringify(catalogue(g, T0 + 3 * HOUR, 'lebonfish')));
+    expect(a.length).toBeGreaterThan(2); expect(a.every((o) => o.supplier === 'lebonfish' && o.id.startsWith('lb:') && o.stock === 1 && !!o.used)).toBe(true);
+    expect(a.every((o) => o.kind === 'fish' || o.kind === 'equip')).toBe(true); expect(a.every((o) => o.price < o.base)).toBe(true);
+    expect(JSON.stringify(catalogue(g, T0 + DAY, 'lebonfish'))).not.toBe(JSON.stringify(a));
+  });
+  it('les vendeurs peu fiables ont plus de pannes cachées et minimisent l’usure ; les sérieux disent vrai (sur 200 jours)', () => {
+    const { g } = setup(); const eq = scan(g, 200).filter((o) => o.kind === 'equip' && o.used!.wear != null);
+    const lo = eq.filter((o) => sellerReliability(o.used!.seller) < 0.3), hi = eq.filter((o) => sellerReliability(o.used!.seller) > 0.6);
+    expect(lo.length).toBeGreaterThan(20); expect(hi.length).toBeGreaterThan(20);
+    const rate = (l: typeof eq) => l.filter((o) => o.used!.defect).length / l.length; expect(rate(lo)).toBeGreaterThan(rate(hi));
+    const said = (o: (typeof eq)[0]) => Number(/≈ (\d+) %/.exec(o.used!.claim)?.[1]) / 100;
+    const gap = (l: typeof eq) => l.reduce((s, o) => s + (o.used!.wear! - said(o)), 0) / l.length;
+    expect(gap(lo)).toBeGreaterThan(0.1); expect(Math.abs(gap(hi))).toBeLessThan(0.06);
+  });
+  it('la note ne dit pas tout : elle monte avec la fiabilité sans la révéler exactement', () => {
+    const { g } = setup(); const l = scan(g, 120); const bySeller = new Map(l.map((o) => [o.used!.seller, o.used!.rating]));
+    const pts = [...bySeller].map(([n, r]) => [sellerReliability(n), r]); const lo = pts.filter((p) => p[0] < 0.3), hi = pts.filter((p) => p[0] > 0.7);
+    const avg = (a: number[][]) => a.reduce((s, p) => s + p[1], 0) / a.length; expect(avg(hi)).toBeGreaterThan(avg(lo)); expect(pts.every((p) => p[1] >= 2.4 && p[1] <= 5)).toBe(true);
+  });
+  it('un appareil acheté en panne arrive en panne, avec l’usure réelle ; un poisson porteur arrive porteur', () => {
+    const { g, t } = setup(); g.money = 1e6;
+    let dayEq = -1, dayFish = -1; for (let d = 0; d < 400 && (dayEq < 0 || dayFish < 0); d++) { const c = catalogue(g, T0 + d * DAY, 'lebonfish');
+      if (dayEq < 0 && c.some((o) => o.kind === 'equip' && o.used!.defect && o.water !== 'salt')) dayEq = d; if (dayFish < 0 && c.some((o) => o.kind === 'fish' && o.used!.carrier && o.water !== 'salt')) dayFish = d; }
+    expect(dayEq).toBeGreaterThanOrEqual(0); expect(dayFish).toBeGreaterThanOrEqual(0);
+    const now = T0 + dayEq * DAY; const e = catalogue(g, now, 'lebonfish').find((o) => o.kind === 'equip' && o.used!.defect && o.water !== 'salt')!;
+    const r = placeOrder(g, now, { lines: [{ offerId: e.id, qty: 1 }], tank: t, supplier: 'lebonfish' }); expect(r.ok).toBe(true);
+    simulate(g, 24 * 3600, now, false); expect(g.depot!.some((x) => x.used?.defect)).toBe(true);
+    const idx = g.depot!.findIndex((x) => x.defId === e.defId && x.used); const ins = installFromDepot(g, t, idx); expect(ins.ok).toBe(true);
+    const item = t.items.find((i) => i.kind === 'equip' && i.def === e.defId)!; expect(item.eq!.broken).toBe(e.used!.defect); expect(item.eq!.wear).toBeCloseTo(e.used!.wear!, 5);
+    const nowF = T0 + dayFish * DAY; const f = catalogue(g, nowF, 'lebonfish').find((o) => o.kind === 'fish' && o.used!.carrier && o.water !== 'salt')!; const n0 = t.fish.length;
+    expect(placeOrder(g, nowF, { lines: [{ offerId: f.id, qty: 1 }], tank: t, supplier: 'lebonfish' }).ok).toBe(true); simulate(g, 24 * 3600, nowF, false);
+    expect(t.fish.length).toBeGreaterThan(n0); expect(t.fish[t.fish.length - 1].carrier).toBe(true);
+  });
+  it('une pièce d’occasion ne se vend qu’une fois', () => {
+    const { g, t } = setup(); const o = catalogue(g, T0, 'lebonfish').find((x) => x.kind === 'equip' && x.water !== 'salt')!; g.money = 1e6;
+    expect(placeOrder(g, T0, { lines: [{ offerId: o.id, qty: 1 }], tank: t, supplier: 'lebonfish' }).ok).toBe(true);
+    expect(placeOrder(g, T0, { lines: [{ offerId: o.id, qty: 1 }], tank: t, supplier: 'lebonfish' }).ok).toBe(false);
   });
 });

@@ -152,3 +152,12 @@ Livraison Codex vérifiée (SHA256SUMS : 0 écart) : discus, piranha, oscar, clo
 - Vérifié : 3 tests ajoutés (assortiment, prix/port/délai, séparation des catalogues) ; navigateur (bac converti temporairement en eau de mer, sauvegarde restaurée) : 7 poissons, 20 consommables, 13 matériels, commande de sel passée (2,09 € + 7,90 € de port, 3 h, budget −10 €).
 - Non vérifié : livraison et déballage d'une commande ReefLand de bout en bout ; achat de poissons marins dans un bac marin rempli ; jour d'arrivage du samedi en navigateur.
 - **Manque** : coraux (dépend du moteur et des modèles), occasion (LeBonFish), réputation.
+
+## Occasion : LeBonFish (2026-12-10)
+- Quatrième fournisseur du catalogue central (`lb:`), sans seconde économie : même `g.money`, mêmes commandes, même dépôt. Annonces du jour (déterministes), une pièce chacune, poissons adultes et matériel, vendu en l'état, sans retour. Port 5,50 €, +8 h de délai.
+- Le joueur voit : vendeur (pseudonyme fictif), note moyenne, nombre de ventes, texte d'annonce. Il ne voit pas : l'usure réelle, la panne, le portage de maladie.
+- Fiabilité du vendeur = paramètre de conception caché (tiré de son nom). Vendeur peu fiable : plus de pannes cachées, usure minimisée, maladie tue ; vendeur sérieux : dit vrai et avoue parfois la panne (prix cassé). La note est corrélée à la fiabilité sans la révéler.
+- À la livraison : l'appareil garde son usure/heures/panne réelles à l'installation (`DepotItem.used`) ; le poisson porteur arrive porteur (`buyFish` option `used`).
+- Vérifié : 5 tests (déterminisme, une pièce, fiabilité vs pannes/minimisation, note, panne et portage transmis) ; affichage navigateur d'une annonce.
+- Non vérifié : achat et livraison en navigateur ; équilibrage des prix ; lisibilité pour le joueur ; réputation de l'acheteur (absente).
+- Tous les chiffres sont des paramètres de conception, sans source.

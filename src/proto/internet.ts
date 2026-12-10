@@ -15,7 +15,7 @@ export interface Site { id: string; nom: string; url: string; accroche: string; 
 export const SITES: Site[] = [
   { id: 'wikifish', nom: 'WikiFish', url: 'wikifish.fict/accueil', accroche: 'L’encyclopédie libre des aquariophiles', etat: 'ouvert', teinte: '#9ec5d9', fond: '#0f1b22', note: 'Fiches du référentiel, avec la nature de chaque donnée.' },
   { id: 'fishland', nom: 'FishLand', url: 'fishland.fict/poissons', accroche: 'Animalerie en ligne — livraison sous quelques heures', etat: 'ouvert', teinte: '#f0b45a', fond: '#241a0e', note: 'Achat d’animaux dans l’aquarium actif (mêmes prix et règles que la Boutique).' },
-  { id: 'lebonfish', nom: 'LeBonFish', url: 'lebonfish.fict/annonces', accroche: 'Petites annonces entre aquariophiles', etat: 'prevu', teinte: '#d98a6a', fond: '#211410', note: 'Occasion, cessions, ventes d’alevins : nécessite un marché simulé (prix, vendeurs, défauts), pas encore construit.' },
+  { id: 'lebonfish', nom: 'LeBonFish', url: 'lebonfish.fict/annonces', accroche: 'Petites annonces entre aquariophiles', etat: 'ouvert', teinte: '#d98a6a', fond: '#211410', note: 'Occasion entre particuliers : annonces du jour, une pièce chacune, vendu en l’état et sans retour. L’état réel (usure, panne, maladie) n’est connu qu’à l’usage ; la note du vendeur et son texte sont les seuls indices.' },
   { id: 'reefland', nom: 'ReefLand', url: 'reefland.fict', accroche: 'Eau de mer — poissons, sel, écumeur, éclairage récif', etat: 'ouvert', teinte: '#e87fa0', fond: '#1e1018', note: 'Troisième fournisseur : spécialiste de l’eau de mer (poissons marins un peu moins chers, port élevé, délai plus long, arrivage le samedi). Aucun corail : ils n’existent pas encore dans le jeu.' },
   { id: 'plantfish', nom: 'PlantFish', url: 'plantfish.fict', accroche: 'Plantes, décor, éclairage — le spécialiste de l’aquascaping', etat: 'ouvert', teinte: '#8fd18f', fond: '#0f1f12', note: 'Second fournisseur : assortiment spécialisé, prix plus bas sur son métier, port plus élevé, un jour d’arrivage par semaine.' },
   { id: 'fishforum', nom: 'FishForum', url: 'fishforum.fict', accroche: 'Conseils de la communauté', etat: 'prevu', teinte: '#c4b0e8', fond: '#17142b', note: 'Contenu éditorial à écrire ; les conseils devront rester étiquetés « avis ».' },
@@ -64,6 +64,8 @@ export function makeInternet(getG: () => Game, getTank: () => Tank, host: HTMLEl
   let tab: Tab = 'poissons'; const cart = new Map<string, number>(); let express = false; let acclimate = true;
   const STAT: Record<string, string> = { commandee: 'commandée', expediee: 'expédiée', livree: 'livrée', annulee: 'annulée', retournee: 'renvoyée' };
   const dur = (ms: number) => ms <= 0 ? 'imminente' : ms < 3_600_000 ? `${Math.max(1, Math.round(ms / 60000))} min` : `${(ms / 3_600_000).toFixed(1)} h`;
+  const stars = (r: number) => '★'.repeat(Math.round(r)) + '☆'.repeat(5 - Math.round(r));
+  const usedHtml = (u: NonNullable<ReturnType<typeof catalogue>[0]['used']>) => `<div class="ds" style="border-left:2px solid #d98a6a;padding-left:8px;margin:6px 0"><b>${esc(u.seller)}</b> · <span title="Note moyenne des acheteurs">${stars(u.rating)} ${u.rating.toFixed(1).replace('.', ',')}</span> · ${u.sales} vente${u.sales > 1 ? 's' : ''}<br><i>« ${esc(u.claim)} »</i></div>`;
   function land(supId: string): string {
     const sup = supplierById(supId); const t = getTank(); const g = getG(); const now = Date.now();
     const cat = catalogue(g, now, sup.id); const byId = new Map(cat.map((o) => [o.id, o]));
@@ -78,6 +80,7 @@ export function makeInternet(getG: () => Game, getTank: () => Tank, host: HTMLEl
       return `<div class="it"><div class="nm">${o.name}<button class="ib${infoOpen.has(o.id) ? ' on' : ''}" data-info="${o.id}" title="Informations sur ce produit" aria-label="Informations">i</button>${o.promo ? ` <span class="badge" style="color:#9fdc8a">−${Math.round(o.promo * 100)} %</span>` : ''}</div>${s ? `<div class="ds">${s.latin} · adulte ${s.adult} cm${s.school >= 4 ? ` · banc ≥ ${s.school}` : ''}</div>` : `<div class="ds">${o.unit}</div>`}
         <div class="tags"><span class="tag">${o.stock > 0 ? `${o.stock} en stock` : 'rupture'}</span>${o.lvl > 1 ? `<span class="tag">niveau ${o.lvl}</span>` : ''}${o.arrival ? '<span class="tag ok">arrivage du jour</span>' : ''}</div>
         ${infoOpen.has(o.id) ? infoHtml(o.kind, o.defId) : ''}
+        ${o.used ? usedHtml(o.used) : ''}
         ${s && g.settings.assist ? purchaseAdvice(g, t, s.id, n || dflt).map((a) => `<div class="ds" style="color:#f0d08a">⚠ ${a}</div>`).join('') : ''}
         <div class="buy"><span class="pr">${o.promo ? `<s style="opacity:.55">${eur(o.base)}</s> ` : ''}${eur(o.price)}</span>${o.stock > 0 ? `<input type="number" min="1" max="${Math.min(50, o.stock)}" value="${n || dflt}" data-cq="${o.id}" style="width:56px"><button class="btn" data-add="${o.id}">${n ? 'Mettre à jour' : 'Au panier'}</button>` : ''}</div></div>`; };
     const orders = [...(g.orders ?? [])].reverse();

@@ -556,7 +556,7 @@ export function testWater(g: Game, t: Tank, p: string): Res & { v?: number } {
 
 // ───────── Poissons
 export function acclimTemp(): number { return 24; }
-function buyFish0(g: Game, t: Tank, spId: string, n: number, acclimate: boolean, prepaid = false): Res {
+function buyFish0(g: Game, t: Tank, spId: string, n: number, acclimate: boolean, prepaid = false, used?: { carrier?: boolean; lenFrac?: number }): Res {
   const s = speciesById(spId);
   if (!hasUnlocked(g, s.lvl)) return no(`Débloqué au niveau ${s.lvl}.`);
   if (s.water !== t.waterType) return no(`${s.fr} vit en eau ${s.water === 'salt' ? 'de mer' : 'douce'} — ${t.name} est en eau ${t.waterType === 'salt' ? 'de mer' : 'douce'}. (Le jeu ne l’interdit pas… mais les poissons ne survivraient pas : mettez un autre bac en eau adaptée.)`);
@@ -567,7 +567,7 @@ function buyFish0(g: Game, t: Tank, spId: string, n: number, acclimate: boolean,
   const shock = Math.abs(w.temp - 24) * 4 + Math.abs(w.ph - 7.4) * 18 + Math.abs(w.sal - (s.water === 'salt' ? 35 : 0.3)) * 1.5;
   const carrierP = (s.suscept > 0.7 ? 0.22 : 0.09) * (t.quarantine ? 1 : 1);
   for (let i = 0; i < n; i++) {
-    const f = makeFish(g, t, spId, { carrier: Math.random() < carrierP });
+    const f = makeFish(g, t, spId, { carrier: used?.carrier ?? Math.random() < carrierP, ...(used?.lenFrac ? { len: s.adult * used.lenFrac } : {}) });
     f.stress = 28 + shock * (acclimate ? 0.22 : 1);
     f.y = s.invert ? floorAt(t, f.z) + 1.5 : waterHeight(t) - 4; f.state = 'cruise';   // les invertébrés sont posés au fond
     if (s.invert) f.home.y = f.y;

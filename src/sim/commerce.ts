@@ -2,7 +2,7 @@
 // (buyFish pour les animaux). Les sites fictifs ne sont que des vitrines de ce module (règle d'architecture du Master Prompt V3.0, §55).
 // ⚠ Les délais, frais, stocks et promotions ci-dessous sont des PARAMÈTRES DE CONCEPTION, pas des observations du marché réel : à équilibrer.
 //   Stocks et promotions sont tirés d'une graine par jour (identiques pour tous les sites et rechargements d'une même journée).
-import type { Game, Order, OrderLine, Tank } from '../core/types';
+import type { Game, Order, OrderLine, Tank, UsedInfo } from '../core/types';
 import { CONSUMABLES, EQUIPMENT, FOODS } from '../data/equipment';
 import { HARDSCAPE, PLANTS } from '../data/materials';
 import { SPECIES } from '../data/species';
@@ -26,10 +26,12 @@ export const SUPPLIERS: Supplier[] = [
   { id: 'plantfish', name: 'PlantFish', kinds: ['plant', 'hard', 'equip', 'consumable'], eqKinds: ['light', 'co2'], consGroups: ['engrais'], price: { plant: 0.9, hard: 0.95, equip: 1, consumable: 0.95 }, fee: 6.9, freeOver: 45, extraH: 1, arrivalDow: 2, arrivalKinds: ['plant'], prefix: 'pf:' },
   // ReefLand : spécialiste de l'eau de mer (poissons, sel, tests, écumeur, éclairage récif…). Pas de coraux : ils n'existent pas encore dans le jeu.
   { id: 'reefland', name: 'ReefLand', kinds: ['fish', 'food', 'consumable', 'equip'], waters: ['salt'], eqKinds: ['skimmer', 'light', 'chiller', 'pump', 'probe', 'ato', 'ro', 'uv'], price: { fish: 0.92, consumable: 0.95, food: 1.05, equip: 1.03 }, fee: 7.9, freeOver: 90, extraH: 2, arrivalDow: 5, arrivalKinds: ['fish'], prefix: 'rl:' },
+  // LeBonFish : petites annonces entre particuliers (occasion). Annonces du jour, une seule pièce chacune, vendu en l'état, sans retour.
+  { id: 'lebonfish', name: 'LeBonFish', kinds: ['fish', 'equip'], price: {}, fee: 5.5, freeOver: 1e9, extraH: 8, arrivalDow: -1, arrivalKinds: [], prefix: 'lb:' },
 ];
 export const supplierById = (id: string) => SUPPLIERS.find((s) => s.id === id) ?? SUPPLIERS[0];
 
-export interface Offer { id: string; kind: OrderLine['kind']; defId: string; name: string; base: number; price: number; promo: number; stock: number; unit: string; water?: 'fresh' | 'salt'; lvl: number; size?: number; supplier: string; arrival?: boolean }
+export interface Offer { id: string; kind: OrderLine['kind']; defId: string; name: string; base: number; price: number; promo: number; stock: number; unit: string; water?: 'fresh' | 'salt'; lvl: number; size?: number; supplier: string; arrival?: boolean; used?: UsedInfo }
 
 const DAYMS = 86_400_000;
 export const dayIndex = (now: number) => Math.floor(now / DAYMS);
@@ -40,7 +42,7 @@ function market(g: Game, now: number) { const d = dayIndex(now); if (!g.market |
 
 /** Catalogue du jour (même pour tous les sites). `now` fixe la journée, donc stocks et promotions. */
 export function catalogue(g: Game, now: number, supplierId: string = SUPPLIER): Offer[] {
-  const sup = supplierById(supplierId); const m = market(g, now); const day = dayIndex(now); const out: Offer[] = []; const arrivalDay = day % 7 === sup.arrivalDow;
+  const sup = supplierById(supplierId); if (sup.id === 'lebonfish') return usedListings(g, now); const m = market(g, now); const day = dayIndex(now); const out: Offer[] = []; const arrivalDay = day % 7 === sup.arrivalDow;
   type Cfg = { rupt: number; min: number; span: number };
   const FISH: Cfg = { rupt: 7, min: 3, span: 10 }, SMALL: Cfg = { rupt: 3, min: 12, span: 20 }, PLANT: Cfg = { rupt: 5, min: 6, span: 10 }, GEAR: Cfg = { rupt: 8, min: 2, span: 6 }, HARD: Cfg = { rupt: 8, min: 2, span: 5 }, SMALLPARTS: Cfg = { rupt: 6, min: 3, span: 6 };
   const push = (rawId: string, kind: Offer['kind'], defId: string, name: string, base0: number, unit: string, lvl: number, water: Offer['water'], cfg0: Cfg, size?: number) => {
@@ -65,6 +67,42 @@ export function catalogue(g: Game, now: number, supplierId: string = SUPPLIER): 
   return out;
 }
 
+
+// ───────── Occasion (LeBonFish)
+/** Vendeurs fictifs (pseudonymes inventés). Leur fiabilité est fixe (tirée de leur nom) : c'est un PARAMÈTRE DE CONCEPTION, jamais affichée telle quelle — le joueur ne voit que la note et le texte de l'annonce. */
+const SELLERS = ['Marc_Récif', 'Aqua_Léa', 'Pierre83', 'Nano_Jo', 'Mme Garrigue', 'Tonton Cichlidé', 'Sam_Plantes', 'Karine & les killis', 'DiscusFan75', 'Le_Vieux_Bac', 'Yann Marin', 'Lucie_Guppy', 'Dr Écumeur', 'Zébulon'];
+export const sellerReliability = (name: string) => (hash('seller|' + name) % 1000) / 1000;
+const u01 = (key: string) => (hash(key) % 10000) / 10000;
+
+function usedListings(g: Game, now: number): Offer[] {
+  const m = market(g, now); const day = dayIndex(now); const out: Offer[] = [];
+  const mk = (rawId: string, kind: 'fish' | 'equip', defId: string, name: string, base: number, price: number, unit: string, lvl: number, water: Offer['water'], used: UsedInfo) => {
+    const id = 'lb:' + rawId; out.push({ id, kind, defId, name, base: r2(base), price: r2(Math.max(0.5, price)), promo: 0, stock: Math.max(0, 1 - (m.sold[id] ?? 0)), unit, water, lvl, supplier: 'lebonfish', used });
+  };
+  const seller = (key: string) => { const name = SELLERS[hash('who|' + key) % SELLERS.length]; const r = sellerReliability(name); const sales = 3 + (hash('n|' + name) % 70);
+    const rating = Math.min(5, Math.max(2.4, 2.6 + 2.4 * r + (u01('rt|' + name) - 0.5) * 0.7)); return { name, r, sales, rating: Math.round(rating * 10) / 10 }; };
+  for (const e of EQUIPMENT) {
+    const key = `${day}|eq|${e.id}`; if (u01('has|' + key) > 0.2 || e.price < 20) continue;
+    const sl = seller(key); const wear = 0.08 + 0.72 * u01('wear|' + key); const hours = Math.round(wear * 9000 * (0.7 + 0.6 * u01('h|' + key)));
+    const pDefect = Math.min(0.6, 0.03 + 0.5 * (1 - sl.r) * (0.3 + wear)); const defect = u01('def|' + key) < pDefect ? (u01('dk|' + key) < 0.6 ? 'dead' as const : 'stuck' as const) : undefined;
+    // ce que dit l'annonce : un vendeur sérieux dit vrai (et avoue la panne) ; un vendeur peu fiable minimise l'usure et ne parle pas de la panne
+    const says = sl.r > 0.6 ? wear + (u01('s1|' + key) - 0.5) * 0.1 : sl.r > 0.3 ? wear - u01('s2|' + key) * 0.15 : wear - 0.1 - u01('s3|' + key) * 0.25;
+    const avowed = defect && sl.r > 0.6 && u01('av|' + key) < 0.7;
+    const pct = Math.round(Math.max(0, Math.min(1, says)) * 100);
+    const claim = avowed ? `En panne, vendu pour pièces. Usure réelle ≈ ${Math.round(wear * 100)} %.` : `Fonctionne très bien, usure estimée ≈ ${pct} % (${Math.round(hours / 24 / 30)} mois d'usage). Vendu en l'état.`;
+    const price = avowed ? e.price * 0.15 : e.price * (1 - wear * 0.85) * 0.85 * (0.9 + 0.2 * u01('pr|' + key));
+    mk(`eq:${e.id}:${day}`, 'equip', e.id, `${e.fr} (occasion)`, e.price, price, 'pièce', e.lvl, e.water === 'both' ? undefined : e.water, { seller: sl.name, rating: sl.rating, sales: sl.sales, claim, wear, hours, defect });
+  }
+  for (const sp of SPECIES) {
+    if (sp.invert) continue; const key = `${day}|fish|${sp.id}`; if (u01('has|' + key) > 0.18) continue;
+    const sl = seller(key); const lenFrac = 0.72 + 0.28 * u01('len|' + key); const pCar = Math.min(0.55, 0.08 + 0.4 * (1 - sl.r));
+    const carrier = u01('car|' + key) < pCar; const knows = carrier && sl.r > 0.6 && u01('kn|' + key) < 0.5;
+    const claim = `${sp.fr} adulte, ≈ ${(sp.adult * lenFrac).toFixed(1)} cm, ${knows ? 'soigné récemment pour une maladie (points blancs), maintenant rétabli' : sl.r > 0.3 ? 'en bonne santé, aucun souci connu' : 'quarantaine faite, aucun souci'}. Cession pour manque de place. Vendu en l'état.`;
+    mk(`fish:${sp.id}:${day}`, 'fish', sp.id, `${sp.fr} adulte (occasion)`, sp.price, sp.price * 0.7 * (0.85 + 0.3 * u01('pf|' + key)), 'poisson', sp.lvl, sp.water, { seller: sl.name, rating: sl.rating, sales: sl.sales, claim, carrier, lenFrac });
+  }
+  return out;
+}
+
 export interface Quote { ok: boolean; msg: string; goods: number; shipping: number; total: number; hours: number; lines: OrderLine[] }
 export function quote(g: Game, now: number, req: { lines: { offerId: string; qty: number }[]; tank?: Tank; express?: boolean; supplier?: string }): Quote {
   const bad = (msg: string): Quote => ({ ok: false, msg, goods: 0, shipping: 0, total: 0, hours: 0, lines: [] });
@@ -81,7 +119,7 @@ export function quote(g: Game, now: number, req: { lines: { offerId: string; qty
       if (!req.tank) return bad('Choisissez l’aquarium de livraison.');
       if (o.water && o.water !== req.tank.waterType) return bad(`${o.name} ne vit pas en eau ${req.tank.waterType === 'salt' ? 'de mer' : 'douce'} : « ${req.tank.name} » n’est pas adapté.`);
     }
-    goods += o.price * l.qty; hours = Math.max(hours, DELIVERY_H[o.kind]); lines.push({ offerId: o.id, kind: o.kind, defId: o.defId, name: o.name, qty: l.qty, unit: o.price, size: o.size });
+    goods += o.price * l.qty; hours = Math.max(hours, DELIVERY_H[o.kind]); lines.push({ offerId: o.id, kind: o.kind, defId: o.defId, name: o.name, qty: l.qty, unit: o.price, size: o.size, ...(o.used ? { used: o.used } : {}) });
   }
   goods = r2(goods); const express = !!req.express;
   const shipping = r2((goods >= sup.freeOver ? 0 : sup.fee) + (express ? SHIPPING.expressFee : 0));
@@ -118,11 +156,11 @@ export function processOrders(g: Game, now: number) {
     const t = g.tanks.find((x) => x.id === o.tank); const notes: string[] = []; let returned = 0;
     for (const l of o.lines) {
       if (l.kind === 'fish') {
-        const r = t && t.filled ? buyFish(g, t, l.defId, l.qty, o.acclimate !== false, true) : { ok: false, msg: t ? `« ${t.name} » n’est pas rempli d’eau` : 'aquarium introuvable' };
+        const r = t && t.filled ? buyFish(g, t, l.defId, l.qty, o.acclimate !== false, true, l.used ? { carrier: l.used.carrier, lenFrac: l.used.lenFrac } : undefined) : { ok: false, msg: t ? `« ${t.name} » n’est pas rempli d’eau` : 'aquarium introuvable' };
         if (!r.ok) { const v = l.unit * l.qty; refund(g, v); returned += v; notes.push(`${l.qty} × ${l.name} renvoyé(s) au fournisseur et remboursé(s) (${r.msg.replace(/\.$/, '')})`); }
       } else if (l.kind === 'equip' || l.kind === 'plant' || l.kind === 'hard' || l.kind === 'part') {
-        const d = (g.depot = g.depot ?? []); const ex = d.find((x) => x.kind === l.kind && x.defId === l.defId && x.size === l.size);
-        if (ex) ex.qty += l.qty; else d.push({ kind: l.kind, defId: l.defId, size: l.size, name: l.name, qty: l.qty });
+        const d = (g.depot = g.depot ?? []); const ex = l.used ? undefined : d.find((x) => !x.used && x.kind === l.kind && x.defId === l.defId && x.size === l.size);
+        if (ex) ex.qty += l.qty; else d.push({ kind: l.kind, defId: l.defId, size: l.size, name: l.name, qty: l.qty, ...(l.used ? { used: l.used } : {}) });
       } else {
         const f = FOODS.find((x) => x.id === l.defId); const c = CONSUMABLES.find((x) => x.id === l.defId); const per = f ? f.pkg : c ? c.qty : 0;
         g.inv[l.defId] = (g.inv[l.defId] ?? 0) + per * l.qty;
@@ -140,6 +178,7 @@ export function installFromDepot(g: Game, t: Tank, index: number): { ok: boolean
   const it = g.depot?.[index]; if (!it || it.qty < 1) return { ok: false, msg: 'Colis introuvable.' };
   if (it.kind === 'part') { const r = repairWithPart(g, t, it.defId); if (r.ok && --it.qty < 1) g.depot!.splice(index, 1); return r; }
   const r = it.kind === 'equip' ? addEquipment(g, t, it.defId, true) : it.kind === 'plant' ? addPlant(g, t, it.defId, true) : addHardscape(g, t, it.defId, it.size ?? 0, true);
+  if (r.ok && it.used && it.kind === 'equip') { const added = [...t.items].reverse().find((i) => i.kind === 'equip' && i.def === it.defId && i.eq); if (added?.eq) { added.eq.wear = it.used.wear ?? added.eq.wear; added.eq.hours = it.used.hours ?? added.eq.hours; if (it.used.defect) { added.eq.broken = it.used.defect; added.eq.on = false; } } }
   if (r.ok && --it.qty < 1) g.depot!.splice(index, 1);
   return r;
 }
