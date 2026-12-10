@@ -128,6 +128,8 @@ export interface LogEntry { t: number; lvl: 'info' | 'warn' | 'bad' | 'good'; ms
 
 export interface Game {
   v: number;
+  /** Révision des données de référence : 2 = discus ramené à 14 cm (une sauvegarde sans ce champ est en révision 1). */
+  rev?: number;
   created: number; lastSeen: number;
   money: number; xp: number;
   tanks: Tank[]; active: string;

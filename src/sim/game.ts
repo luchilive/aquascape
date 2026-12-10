@@ -23,7 +23,7 @@ export const START_DIMS = { l: 160, h: 85, d: 75, glass: 12 };
 export function newGame(waterType: WaterType, tankName: string): Game {
   const t = newTank(tankName || 'Mon aquarium', waterType, { ...START_DIMS }, 'start1000');
   const g: Game = {
-    v: 1, created: Date.now(), lastSeen: Date.now(), money: 3500, xp: 0, tanks: [t], active: t.id,
+    v: 1, rev: 2, created: Date.now(), lastSeen: Date.now(), money: 3500, xp: 0, tanks: [t], active: t.id,
     inv: { flakes: 100, micro: 50, conditioner: 20, rg_ph: 15, rg_nh: 15, rg_no2: 15, rg_no3: 15, rg_gh: 15, rg_kh: 15, ...(waterType === 'salt' ? { rg_sal: 1, rg_ca: 8, rg_mg: 8, salt: 0 } : {}) },
     ach: [], seen: [], learned: {}, settings: { sound: false, volume: 0.5, pedagogic: false, quality: 'auto', tutorial: true },
     stock: { saltL: 0, saltReady: 0, saltSal: 35 }, log: [], nid: 1, ledger: { spent: 0, earned: 0, power: 0 }, tutorialDone: false,
@@ -100,6 +100,10 @@ export function migrate(g: Game): Game {
   g.ledger = g.ledger ?? { spent: 0, earned: 0, power: 0 };
   g.learned = g.learned ?? {}; g.seen = g.seen ?? []; g.ach = g.ach ?? []; g.log = g.log ?? [];
   for (const t of g.tanks) { t.food = t.food ?? []; t.history = t.history ?? []; t.tests = t.tests ?? {}; t.settings = t.settings ?? { tech: false }; t.clutches = t.clutches ?? []; markDirty(t); }
+  if ((g.rev ?? 1) < 2) {   // discus : 17 → 14 cm de corps (sources 14,0 et 13,7 cm SL) ; même animal, même masse (ma recalé)
+    for (const t of g.tanks) for (const f of t.fish) if (f.sp === 'discus') { f.len *= 14 / 17; f.lenMax *= 14 / 17; }
+    g.rev = 2;
+  }
   g.v = 1; return g;
 }
 export const currentSaveKey = () => saveKey;

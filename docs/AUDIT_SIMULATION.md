@@ -144,4 +144,5 @@ Sources consultées (boutiques et sites d'aquariophilie, aucune revue scientifiq
 
 - Les sources citées par le jeu donnent 140 mm SL (Seriously Fish) et 13,7 cm SL (FishBase) ; le jeu avait 17 cm.
 - `adult` ramené à 14 cm ; le coefficient de masse `ma` est recalé de 0,045 à 0,0805 pour conserver la masse adulte du jeu (≈ 221 g), donc la charge biologique et les rations ne changent pas. La masse de 221 g n'est elle-même pas sourcée.
-- Tests : 85 sur 85. Les poissons de discus déjà présents dans un bac enregistré gardent leur longueur actuelle jusqu'à leur croissance ; je n'ai pas testé une sauvegarde existante.
+- Test d'une sauvegarde existante : sans précaution, un discus adulte de 17 cm enregistré aurait pesé 0,0805 × 17³ ≈ 395 g au lieu de 221 g (+79 % de charge biologique) avec le nouveau coefficient.
+- Correctif : champ `rev` dans la sauvegarde (absent = révision 1) ; `migrate` ramène la longueur et la longueur maximale des discus de 17 à 14 cm (×14/17), une seule fois, puis passe `rev` à 2. Masse conservée (≈ 221 g). Nouveau test `migrate.test.ts` ; 86 tests sur 86.
