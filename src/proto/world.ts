@@ -6,7 +6,7 @@ import { rng } from './util';
 
 export interface World {
   scene: THREE.Scene; root: THREE.Group; key: THREE.DirectionalLight; hemi: THREE.HemisphereLight; surface: THREE.Mesh; rays: THREE.Mesh[]; motes: THREE.Points; bubbles: THREE.Points;
-  bar: THREE.Mesh; back: THREE.Mesh; setDay(k: number): void; update(t: number, dt: number): void; setWaterY(y: number): void; dims: { L: number; H: number; D: number };
+  bar: THREE.Mesh; back: THREE.Mesh; setDay(k: number): void; update(t: number, dt: number): void; setWaterY(y: number): void; setWet(on: boolean): void; dims: { L: number; H: number; D: number };
 }
 
 const FOGCOMMON = /* glsl */`
@@ -107,12 +107,15 @@ export function buildWorld(renderer: THREE.WebGLRenderer, L: number, H: number, 
   const stone = new THREE.Mesh(new THREE.CylinderGeometry(1.3, 1.6, 1.2, 14), new THREE.MeshStandardMaterial({ color: '#5b5f63', roughness: 0.9 })); stone.position.set(L * 0.42, 3.4, -D * 0.15); root.add(stone);
 
   const dayCol = new THREE.Color('#0f6f7c'), nightCol = new THREE.Color('#031624');
+  let wet = true;
   const world: World = { scene, root, key, hemi, surface, rays, motes, bubbles, bar, back, dims: { L, H, D },
+    // Bac vide : ni fond bleu, ni surface, ni rayons, ni particules, ni voile d'eau (la scène montre le verre et le meuble secs).
+    setWet(on) { wet = on; back.visible = surface.visible = on; for (const r of rays) r.visible = on; motes.visible = bubbles.visible = on; if (!on) U.uFogDen.value = 0; },
     setWaterY(y) { U.uWaterY.value = y; surface.position.y = y; },
     setDay(k: number) {
       key.intensity = 0.35 + 3.0 * k; key.color.set('#8fb2ff').lerp(new THREE.Color('#fff1dc'), Math.pow(k, 0.6)); hemi.intensity = 0.12 + 0.6 * k; fill.intensity = 0.08 + 0.45 * k;
       scene.environmentIntensity = 0.10 + 0.28 * k; U.uCaustic.value = 0.05 + 0.95 * k; (barMat.emissiveIntensity) = 0.15 + 2.85 * k;
-      U.uFogCol.value.copy(nightCol).lerp(dayCol, k); U.uFogDen.value = 0.0075 - 0.0035 * k;
+      U.uFogCol.value.copy(nightCol).lerp(dayCol, k); U.uFogDen.value = wet ? 0.0075 - 0.0035 * k : 0;
       (rayMat.uniforms.uInt as { value: number }).value = 0.12 + 0.88 * k; (backMat.uniforms.uDay as { value: number }).value = k; (surfMat.uniforms.uDay as { value: number }).value = k;
       (moteMat.uniforms.uInt as { value: number }).value = 0.35 + 0.65 * k;
     },

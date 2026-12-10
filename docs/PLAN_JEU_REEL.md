@@ -20,6 +20,11 @@ Branche `proto-3d`. Réponse à la demande « Poursuite du développement et sta
 
 **Pas encore fait** : l'interface 3D de nouvelle partie (assistant, achat du bac, rechargement de la scène quand le bac change), la sauvegarde automatique dans le prototype, Internet fictif. Ils font l'objet des lots ci-dessous.
 
+### Lot A (premier jet, 10 déc.) — nouvelle partie en 3D : `proto3d.html?partie=nouvelle`
+Fichiers : `src/proto/session.ts` (choix démo / partie, rattrapage hors ligne), `entry.ts`, `start.ts` (capital, eau, choix et achat du premier bac), `atelier.ts` (sol, matériel, eau, consommables, tests d'eau), `world.ts` (état « bac vide »), `main.ts` (sauvegarde auto, bouton Atelier). Le jeu normal (sans `?partie`) reste la démonstration, inchangé.
+Vérifié dans le navigateur intégré : écran de départ, achat d'un bac de 250 L (3 480 € restants), reconstruction par rechargement, bac sec (verre et meuble, sans eau), sol installé (reconstruction), filtre + chauffage + LED, consommables, remplissage (262 L, 25 °C), sauvegarde automatique avec copies de secours, reprise après rechargement (état identique).
+**Limites connues** : le matériel (filtre, chauffage, LED) est acheté et simulé mais **n'a aucun modèle 3D** dans la scène ; pas de test automatisé de l'interface ; le temps hybride (×6) est le réglage des nouvelles parties, non validé en bac peuplé ; l'assistant guidé (« construction assistée ») n'existe pas encore : seul le mode libre l'est ; les plantes, roches et poissons s'achètent par la Boutique existante ; les missions pédagogiques ne sont pas branchées à la partie de zéro.
+
 ## 3. Constats de simulation (mesurés, 1 jour réel = 1 jour d'aquarium, sans autopilote)
 Joueur scripté : bac 250 L, sable, filtre externe, chauffage 300 W, LED, 3 vallisnéries, eau du robinet.
 1. **Néons dans un bac neuf, nourris chaque jour, jamais de changement d'eau** : stress chronique dès le jour 1 (pH 7,95 du robinet, hors plage 5,5–7,5 de l'espèce), pertes entre les jours 16 et 24, toutes de « stress chronique ». Ammoniac et nitrites restent à ~0 (ration de 10 mg par poisson et bactéries amorcées par le remplissage). Conséquence cohérente, pas un cas de résistance artificielle.

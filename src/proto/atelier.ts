@@ -1,0 +1,67 @@
+// Atelier : construire et préparer le bac, pas à pas, avec les mêmes fonctions que le moteur (aucune règle propre à l'interface).
+// Sol, matériel, eau, consommables. Rien n'est bloqué par l'interface : un refus vient du moteur (budget, bac plein d'eau, etc.) et son message est affiché tel quel.
+import type { Game, Tank } from '../core/types';
+import { addEquipment, drainTank, fillTank, installSubstrate, topUp, toggleEquip, testWater, waterChange, buyStock, removeItem, PARAMS } from '../sim/game';
+import { CONSUMABLES, EQUIPMENT, FOODS, eqById } from '../data/equipment';
+import { SUBSTRATES } from '../data/materials';
+
+const eur = (v: number) => v.toLocaleString('fr-FR', { maximumFractionDigits: v < 10 ? 2 : 0 }) + ' €';
+type Tab = 'sol' | 'mat' | 'eau' | 'cons';
+export interface Atelier { toggle(show?: boolean): void; close(): void; readonly open: boolean }
+
+export function makeAtelier(getG: () => Game, getTank: () => Tank, host: HTMLElement, onOpen: () => void, onChange: () => void, onRebuild: () => void): Atelier {
+  const el = document.createElement('div'); el.className = 'pe'; host.append(el);
+  let tab: Tab = 'sol'; let msg = ''; let good = true; let depth = 5; let cond = true; let temp = 25; let wcPct = 25;
+  const say = (r: { ok: boolean; msg: string }) => { msg = r.msg; good = r.ok; onChange(); render(); };
+
+  function render() {
+    const g = getG(), t = getTank(); const w = t.water;
+    const tabs: [Tab, string][] = [['sol', 'Sol'], ['mat', 'Matériel'], ['eau', 'Eau'], ['cons', 'Consommables']];
+    let body = '';
+    if (tab === 'sol') {
+      const cur = t.substrate ? SUBSTRATES.find((s) => s.id === t.substrate!.def) : null;
+      body = `<div class="sub">${cur ? `Sol actuel : ${cur.fr}, ${t.substrate!.depth} cm (${Math.round(t.substrate!.liters)} L).` : 'Aucun sol installé.'} ${t.filled ? 'Videz le bac avant de changer de sol.' : ''}</div>
+      <div class="buy" style="margin-bottom:10px"><label>Épaisseur : <select id="dp">${[3, 5, 8, 10].map((d) => `<option${d === depth ? ' selected' : ''}>${d}</option>`).join('')}</select> cm</label></div>
+      <div class="grid">${SUBSTRATES.filter((s) => s.water === 'both' || s.water === t.waterType).map((s) => `<div class="it"><div class="nm">${s.fr}</div><div class="ds">${s.desc}</div><div class="buy"><span class="pr">${s.price.toLocaleString('fr-FR')} €/L</span><button class="btn" data-sub="${s.id}">Installer</button></div></div>`).join('')}</div>`;
+    } else if (tab === 'mat') {
+      const mine = t.items.filter((i) => i.kind === 'equip');
+      body = `<div class="sub">Installé : ${mine.length ? mine.map((i) => `${eqById(i.def).fr} <button class="st" data-tg="${i.uid}" title="Marche/arrêt">${i.eq?.on ? '●' : '○'}</button> <button class="st" data-rm="${i.uid}" title="Retirer">×</button>`).join(' · ') : 'rien pour le moment.'}</div>
+      <div class="grid">${EQUIPMENT.filter((e) => e.water === 'both' || e.water === t.waterType).map((e) => `<div class="it"><div class="nm">${e.fr}</div><div class="tags"><span class="tag">${e.watts} W</span><span class="tag">${e.kind}</span></div><div class="buy"><span class="pr">${eur(e.price)}</span><button class="btn" data-eq="${e.id}">Installer</button></div></div>`).join('')}</div>`;
+    } else if (tab === 'eau') {
+      const tests = Object.entries(PARAMS).filter(([, p]) => !p.water || p.water === t.waterType);
+      body = `<div class="sub">${t.filled ? `Bac rempli : ${w.L.toFixed(0)} L, ${w.temp.toFixed(1)} °C.` : 'Bac vide.'}</div>
+      <div class="buy" style="flex-wrap:wrap;gap:14px"><label><input type="checkbox" id="cd"${cond ? ' checked' : ''}> Conditionneur (stock : ${Math.floor(g.inv.conditioner ?? 0)})</label>
+        <label>Température : <input type="number" id="tp" min="5" max="35" step="0.5" value="${temp}" style="width:70px"> °C</label>
+        <button class="btn" id="fill">Remplir</button><button class="btn" id="drain">Vider</button></div>
+      <div class="buy" style="margin-top:12px;flex-wrap:wrap;gap:14px"><label>Changement : <select id="wc">${[10, 25, 40, 50].map((p) => `<option${p === wcPct ? ' selected' : ''}>${p}</option>`).join('')}</select> %</label><button class="btn" id="wcb">Changer l'eau</button><button class="btn" id="top">Appoint (évaporation)</button></div>
+      <div class="sub" style="margin-top:16px">Tests (réactifs consommés) — chaque kit a son incertitude.</div>
+      <div class="tags">${tests.map(([k, p]) => `<button class="btn" data-ts="${k}">${p.fr}</button>`).join(' ')}</div>
+      <div class="foot">${Object.entries(t.tests).map(([k, v]) => `${PARAMS[k]?.fr ?? k} : ${(v as { v: number }).v.toFixed(PARAMS[k]?.dec ?? 1)} ${PARAMS[k]?.unit ?? ''}`).join(' · ') || 'Aucun test effectué.'}</div>`;
+    } else {
+      const f = FOODS.map((x) => ({ id: x.id, fr: x.fr, price: x.price, qty: `${x.pkg} g`, desc: x.desc ?? '' }));
+      const c = CONSUMABLES.filter((x) => !x.water || x.water === t.waterType).map((x) => ({ id: x.id, fr: x.fr, price: x.price, qty: `${x.qty} ${x.unit}`, desc: x.desc }));
+      body = `<div class="grid">${[...f, ...c].map((x) => `<div class="it"><div class="nm">${x.fr}</div><div class="ds">${x.desc}</div><div class="tags"><span class="tag">${x.qty}</span><span class="tag">stock ${Math.floor((g.inv[x.id] ?? 0) * 10) / 10}</span></div><div class="buy"><span class="pr">${eur(x.price)}</span><button class="btn" data-bs="${x.id}">Acheter</button></div></div>`).join('')}</div>`;
+    }
+    el.innerHTML = `<div class="head"><div><h2>Atelier</h2><div class="sub">${t.name} · ${eur(g.money)} disponibles</div></div><button class="x" id="atx">Fermer</button></div>
+      <div class="tabs">${tabs.map(([id, lab]) => `<button class="tab${id === tab ? ' on' : ''}" data-tab="${id}">${lab}</button>`).join('')}</div>${body}
+      <div class="foot" style="color:${good ? '#9fbf7a' : '#e58f6e'};min-height:18px">${msg}</div>`;
+    const q = <T extends HTMLElement>(s: string) => el.querySelector(s) as T | null;
+    (q('#atx') as HTMLElement).onclick = () => toggle(false);
+    el.querySelectorAll<HTMLElement>('[data-tab]').forEach((b) => b.onclick = () => { tab = b.dataset.tab as Tab; msg = ''; render(); });
+    const dp = q<HTMLSelectElement>('#dp'); if (dp) dp.onchange = () => { depth = +dp.value; };
+    el.querySelectorAll<HTMLElement>('[data-sub]').forEach((b) => b.onclick = () => { const r = installSubstrate(g, t, b.dataset.sub!, depth, 0.5); say(r); if (r.ok) onRebuild(); });   // le sol est modelé une fois : on reconstruit la scène 3D
+    el.querySelectorAll<HTMLElement>('[data-eq]').forEach((b) => b.onclick = () => say(addEquipment(g, t, b.dataset.eq!)));
+    el.querySelectorAll<HTMLElement>('[data-tg]').forEach((b) => b.onclick = () => { toggleEquip(t, b.dataset.tg!); onChange(); render(); });
+    el.querySelectorAll<HTMLElement>('[data-rm]').forEach((b) => b.onclick = () => say(removeItem(g, t, b.dataset.rm!)));
+    el.querySelectorAll<HTMLElement>('[data-bs]').forEach((b) => b.onclick = () => say(buyStock(g, b.dataset.bs!)));
+    el.querySelectorAll<HTMLElement>('[data-ts]').forEach((b) => b.onclick = () => { const r = testWater(g, t, b.dataset.ts!); say({ ok: r.ok, msg: r.ok ? `${PARAMS[b.dataset.ts!].fr} : ${r.v!.toFixed(PARAMS[b.dataset.ts!].dec)} ${PARAMS[b.dataset.ts!].unit}` : r.msg }); });
+    const cd = q<HTMLInputElement>('#cd'); if (cd) cd.onchange = () => { cond = cd.checked; };
+    const tp = q<HTMLInputElement>('#tp'); if (tp) tp.onchange = () => { temp = Math.min(35, Math.max(5, +tp.value || 25)); };
+    const wc = q<HTMLSelectElement>('#wc'); if (wc) wc.onchange = () => { wcPct = +wc.value; };
+    const bt = (id: string, f: () => { ok: boolean; msg: string }) => { const b = q(id); if (b) b.onclick = () => say(f()); };
+    bt('#fill', () => fillTank(g, t, { conditioner: cond, temp, roPct: 0 })); bt('#drain', () => drainTank(g, t));
+    bt('#wcb', () => waterChange(g, t, { pct: wcPct, conditioner: cond, temp: w.temp, roPct: 0 })); bt('#top', () => topUp(g, t));
+  }
+  function toggle(show?: boolean) { const on = show ?? !el.classList.contains('on'); if (on) { onOpen(); msg = ''; render(); } el.classList.toggle('on', on); }
+  return { toggle, close: () => el.classList.remove('on'), get open() { return el.classList.contains('on'); } };
+}

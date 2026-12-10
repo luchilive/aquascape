@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
-import { buildShowTank } from '../sim/preset';
-import { activeTank, simulate, buyFish } from '../sim/game';
+import { session } from './session';
+import { activeTank, simulate, buyFish, save } from '../sim/game';
 import { envAt } from '../sim/game';
 import { stepMovement } from '../sim/behave';
 import { waterHeight, derive } from '../sim/tank';
@@ -17,6 +17,7 @@ import { U } from './shading';
 import { clamp, lerp } from './util';
 import { makeDashboard } from './dashboard';
 import { makePanels } from './panels';
+import { makeAtelier } from './atelier';
 import { makeScreens, loadSettings, saveSettings, type Settings } from './screens';
 import type { Fish } from '../core/types';
 
@@ -28,7 +29,7 @@ renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadow
 
 
 // ── Simulation réelle (même moteur que le jeu) ──
-const g = buildShowTank('fresh'); const tank = activeTank(g); const D0 = derive(tank);
+const g = session.g; const tank = activeTank(g); const D0 = derive(tank);
 // ?guppys=N : ajoute N guppys (mâles et femelles) au bac de démonstration, pour juger les deux modèles GLB. Hors démo par défaut : le guppy supporte mal l'eau douce acide de ce bac.
 const nGuppy = Math.min(24, Math.max(0, +(qp.get('guppys') ?? 0) || 0)); if (nGuppy > 0) buyFish(g, tank, 'guppy', nGuppy, true);
 const L = D0.innerL, Dp = D0.innerD, H = D0.innerH; const waterY = waterHeight(tank);
@@ -40,7 +41,7 @@ const scene = world.scene;
 // Décor depuis les objets réellement placés dans le bac
 const rocks = tank.items.filter((i) => i.kind === 'rock' || i.kind === 'wood');
 const sub = buildSubstrate(tank, L, Dp, rocks); world.root.add(sub);
-const scapeObjs: THREE.Object3D[] = [sub];
+const scapeObjs: THREE.Object3D[] = [sub]; sub.visible = !!tank.substrate;   // sans sol installé : le fond reste nu
 const place = (m: THREE.Object3D, it: { x: number; y: number; z: number; rot: number; flip: boolean }, yBase: number) => {
   m.position.set(it.x - L / 2, yBase, -Dp / 2 + it.z * Dp); m.rotation.y = it.rot; if (it.flip) m.scale.x = -1; m.visible = !qp.has('studio'); world.root.add(m); scapeObjs.push(m);
 };
@@ -153,7 +154,11 @@ const bar = $('bar');
 const group = (label: string, items: [string, string][], cb: (id: string) => void, cls: string) => { const d = document.createElement('div'); d.className = 'grp'; d.innerHTML = `<small>${label}</small>`; const r = document.createElement('div'); r.className = 'row'; for (const [id, lab] of items) { const b = document.createElement('button'); b.textContent = lab; b.dataset.id = id; b.dataset.g = cls; b.onclick = () => cb(id); r.append(b); } d.append(r); bar.append(d); };
 const dash = makeDashboard(() => tank, document.getElementById('ui') as HTMLElement);
 let screens: ReturnType<typeof makeScreens>;
-const panels = makePanels(() => g, () => tank, document.getElementById('ui') as HTMLElement, () => { dash.toggle(false); screens?.closeSettings(); });
+const persistGame = () => { if (session.mode === 'partie') save(g); };
+const panels = makePanels(() => g, () => tank, document.getElementById('ui') as HTMLElement, () => { dash.toggle(false); screens?.closeSettings(); atelier.close(); });
+const atelier = makeAtelier(() => g, () => tank, document.getElementById('ui') as HTMLElement, () => { dash.toggle(false); screens?.closeSettings(); panels.closeAll(); }, persistGame, () => { persistGame(); setTimeout(() => location.reload(), 350); });
+// Sauvegarde automatique de la vraie partie : toutes les 20 s, à chaque achat, quand l'onglet se masque et à la fermeture.
+if (session.mode === 'partie') { setInterval(persistGame, 20000); addEventListener('beforeunload', persistGame); document.addEventListener('visibilitychange', () => { if (document.hidden) persistGame(); }); }
 if (qp.has('shop')) setTimeout(() => panels.shop(true), 500); if (qp.has('missions')) setTimeout(() => panels.missions(true), 500); if (qp.has('enc')) setTimeout(() => { panels.encyclo(true); }, 500); if (qp.has('inv')) setTimeout(() => panels.inventory(true), 500);
 if (qp.has('dash')) setTimeout(() => dash.toggle(true), 500);
 screens = makeScreens({
@@ -175,20 +180,22 @@ group('Qualité', PROFILES.map((q) => [q.id, q.label]), (id) => applyProfile(id)
 group('Affichage', [['wall', 'Fond d’écran'], ['fs', 'Plein écran'], ['hide', 'Masquer']], (id) => { if (id === 'wall') toggleWall(); else if (id === 'fs') toggleFS(); else toggleUI(); }, 'disp');
 // ── Dock de navigation (direction E) : les écrans ; les contrôles de vue sont derrière « Vue » ──
 const IC: Record<string, string> = {
+  atl: '<path d="M14.5 4.5l5 5L9 20H4v-5z"/><path d="M12 7l5 5"/>',
   dash: '<path d="M4 19V9M10 19V4M16 19v-7M22 19H2"/>', shop: '<path d="M5 8h14l-1 12H6zM9 8a3 3 0 016 0"/>', mis: '<path d="M6 21V4M6 5h11l-2 4 2 4H6"/>',
   enc: '<path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 19a2 2 0 012-2h13"/>', inv: '<path d="M3 8l9-5 9 5v9l-9 5-9-5zM3 8l9 5 9-5M12 13v9"/>',
   set: '<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>', view: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
 };
 const dock = document.createElement('div'); dock.id = 'dock'; dock.className = 'panel';
-const DOCK: [string, string][] = [['dash', 'Tableau de bord'], ['shop', 'Boutique'], ['mis', 'Missions'], ['enc', 'Encyclopédie'], ['inv', 'Inventaire'], ['set', 'Réglages'], ['view', 'Vue']];
+const DOCK: [string, string][] = [['dash', 'Tableau de bord'], ...(session.mode === 'partie' ? [['atl', 'Atelier'] as [string, string]] : []), ['shop', 'Boutique'], ['mis', 'Missions'], ['enc', 'Encyclopédie'], ['inv', 'Inventaire'], ['set', 'Réglages'], ['view', 'Vue']];
 for (const [id, lab] of DOCK) { const b = document.createElement('button'); b.dataset.d = id; b.innerHTML = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${IC[id]}</svg><span>${lab}</span>`; b.onclick = () => dockGo(id); dock.append(b); }
 $('ui').append(dock); bar.style.display = 'none';
 function dockGo(id: string) {
-  if (id === 'dash') { panels.closeAll(); screens.closeSettings(); dash.toggle(); } else if (id === 'shop') panels.shop(); else if (id === 'mis') panels.missions(); else if (id === 'enc') panels.encyclo();
+  if (id !== 'atl') atelier.close();
+  if (id === 'atl') atelier.toggle(); else if (id === 'dash') { panels.closeAll(); screens.closeSettings(); dash.toggle(); } else if (id === 'shop') panels.shop(); else if (id === 'mis') panels.missions(); else if (id === 'enc') panels.encyclo();
   else if (id === 'inv') panels.inventory(); else if (id === 'set') screens.settings(); else { bar.style.display = bar.style.display === 'none' ? 'flex' : 'none'; }
   dockState();
 }
-function dockState() { for (const b of dock.querySelectorAll('button')) { const id = (b as HTMLElement).dataset.d!; const on = id === 'dash' ? dash.visible : id === 'shop' ? panels.open === 'shop' : id === 'mis' ? panels.open === 'missions' : id === 'enc' ? panels.open === 'encyclo' : id === 'inv' ? panels.open === 'inventory' : id === 'set' ? screens.settingsOpen : bar.style.display !== 'none'; b.classList.toggle('on', on); } }
+function dockState() { for (const b of dock.querySelectorAll('button')) { const id = (b as HTMLElement).dataset.d!; const on = id === 'dash' ? dash.visible : id === 'shop' ? panels.open === 'shop' : id === 'mis' ? panels.open === 'missions' : id === 'enc' ? panels.open === 'encyclo' : id === 'inv' ? panels.open === 'inventory' : id === 'atl' ? atelier.open : id === 'set' ? screens.settingsOpen : bar.style.display !== 'none'; b.classList.toggle('on', on); } }
 setInterval(dockState, 300);
 function setMode(i: number) { modeIdx = (i + MODES.length) % MODES.length; post.setMode(MODES[modeIdx]); btnState(); persist(); }
 function btnState() { for (const b of bar.querySelectorAll('button')) { const bb = b as HTMLButtonElement; const g2 = bb.dataset.g, id = bb.dataset.id; bb.classList.toggle('on', (g2 === 'mode' && id === MODES[modeIdx].id) || (g2 === 'qual' && id === prof.id) || (g2 === 'cam' && id === camMode) || (g2 === 'amb' && ((id === 'clock' && clockDay) || (id === 'auto' && autoDay) || (!autoDay && !clockDay && ((id === 'day' && dayTarget === 1) || (id === 'night' && dayTarget === 0)))))); } }
@@ -248,7 +255,7 @@ function loop(now: number) {
   if (clockDay) { const d0 = new Date(); const hr = d0.getHours() + d0.getMinutes() / 60; const sm = (a: number, b: number, x: number) => clamp((x - a) / (b - a), 0, 1); dayTarget = sm(6, 8.5, hr) * (1 - sm(19, 21.5, hr)); }
   else if (autoDay) { const h = (T / 60) % 1; dayTarget = clamp(0.5 + 0.9 * Math.sin(h * Math.PI * 2 - Math.PI / 2) * -1, 0, 1) ; }
   day = lerp(day, dayTarget, 1 - Math.exp(-dt * 0.9)); world.setDay(day); post.day = day; post.exposure = 0.95 + 0.25 * (1 - day) * 0 + 0.1 * day;
-  world.setWaterY(waterHeight(tank)); world.update(T, dt); updateFish(dt, T); updateDecor(dt); { const gs = studio as GlbFish | null; if (gs && gs.tick) gs.tick(dt, { state: 'cruise', spd: 0.35, dist: 60, sick: 0 }); } updateCamera(dt, T);
+  world.setWet(tank.filled); world.setWaterY(tank.filled ? waterHeight(tank) : 0); world.update(T, dt); updateFish(dt, T); updateDecor(dt); { const gs = studio as GlbFish | null; if (gs && gs.tick) gs.tick(dt, { state: 'cruise', spd: 0.35, dist: 60, sick: 0 }); } updateCamera(dt, T);
   const mp = world.motes.material as THREE.ShaderMaterial; const px = renderer.domElement.height / 1080; (mp.uniforms.uPx as { value: number }).value = px * (post.mode.px === 1 ? 1 : 1 / Math.max(1, post.mode.px * 0.9) * 1.6);
   (world.bubbles.material as THREE.ShaderMaterial).uniforms.uPx.value = (mp.uniforms.uPx as { value: number }).value;
   post.render(scene, camera, T);

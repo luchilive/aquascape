@@ -1,0 +1,69 @@
+// Écran de départ d'une partie de zéro : capital, mode, achat du premier aquarium. Aucune scène 3D ici :
+// une fois le bac acheté, la partie est sauvegardée et la page se recharge, ce qui reconstruit toute la scène 3D aux dimensions du bac.
+import { session } from './session';
+import { buyTank, save } from '../sim/game';
+import { TANK_MODELS } from '../data/equipment';
+import type { WaterType } from '../core/types';
+
+const g = session.g;
+const eur = (v: number) => v.toLocaleString('fr-FR', { maximumFractionDigits: 0 }) + ' €';
+document.getElementById('load')?.remove();
+const st = document.createElement('style');
+st.textContent = `
+#start{position:fixed;inset:0;overflow:auto;display:flex;justify-content:center;padding:40px 20px;background:radial-gradient(circle at 50% 30%,#1a2620,#05080a 72%);font-family:Georgia,"Iowan Old Style","Palatino Linotype",serif;color:#f3ecdd}
+#start .box{width:min(1040px,100%)}#start h1{font-weight:400;font-style:italic;font-size:46px;color:#fff6df;margin:0}
+#start .lead{font-style:italic;color:#cdbf9b;margin:6px 0 22px;font-size:15px;max-width:720px;line-height:1.5}
+#start .card{padding:18px 22px;border-radius:20px;background:rgba(20,18,12,.55);border:1px solid rgba(230,214,170,.25);margin-bottom:16px}
+#start h2{font-weight:400;font-style:italic;font-size:22px;color:#fff6df;margin:0 0 10px}
+#start label{font-style:italic;color:#e8dcc0;font-size:14px}#start input[type=number],#start input[type=text],#start select{font:inherit;color:#fff6df;background:rgba(20,18,12,.7);border:1px solid rgba(230,214,170,.35);border-radius:10px;padding:7px 12px;margin-left:8px}
+#start .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+#start .it{padding:14px;border-radius:16px;background:rgba(20,18,12,.5);border:1px solid rgba(230,214,170,.24);display:flex;flex-direction:column;gap:6px}
+#start .it.sel{border-color:#d9c58a;background:rgba(217,197,138,.12)}
+#start .nm{font-size:18px;font-style:italic;color:#fff6df}#start .ds{font-size:12.5px;color:#cdbf9b;flex:1}
+#start .mono{font-family:ui-monospace,Menlo,monospace;font-size:13px;color:#e8dcc0}
+#start button{font:inherit;font-style:italic;font-size:14px;color:#2a2210;background:#d9c58a;border:0;border-radius:999px;padding:8px 20px;cursor:pointer}#start button:disabled{opacity:.4;cursor:not-allowed}
+#start button.sec{background:transparent;color:#e8dcc0;border:1px solid rgba(230,214,170,.35)}
+#start .msg{margin-top:10px;font-style:italic;min-height:20px;color:#e58f6e}#start .warn{color:#f0d08a;font-style:italic;font-size:13px;margin-bottom:8px}
+#start .row{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+`;
+document.head.append(st);
+const root = document.createElement('div'); root.id = 'start'; document.body.append(root);
+let water: WaterType = 'fresh'; let chosen = 'std120'; let name = 'Mon premier aquarium'; let ack = !session.overwrites;
+const untouched = () => g.ledger.spent === 0;
+
+function render() {
+  const money = g.money;
+  root.innerHTML = '';
+  const box = document.createElement('div'); box.className = 'box'; root.append(box);
+  box.innerHTML = `<h1>Nouvelle partie</h1>
+  <p class="lead">Vous partez de zéro : ni aquarium, ni matériel, ni poisson. Chaque achat, chaque oubli et chaque erreur auront des conséquences calculées par la simulation. Vous pouvez suivre les bonnes pratiques ou faire autrement.</p>
+  ${session.overwrites ? `<div class="card"><div class="warn">Une partie existe déjà dans ce navigateur. En commençant, vous la remplacez (une copie de secours est conservée sous « aquascape.partie.v1.avantNouvelle »).</div><label><input type="checkbox" id="ack"> J'ai compris, remplacer la partie existante</label></div>` : ''}
+  <div class="card"><h2>Capital</h2><div class="row"><span class="mono" id="cap">${eur(money)}</span>
+    ${untouched() ? `<label>Modifier : <input type="number" id="capIn" min="0" max="1000000" step="100" value="${Math.round(money)}"></label><button class="sec" id="capStd">4 000 € (standard)</button>` : ''}
+  </div></div>
+  <div class="card"><h2>Eau et aquarium</h2>
+    <div class="row" style="margin-bottom:12px"><label>Type d'eau :
+      <select id="wt"><option value="fresh"${water === 'fresh' ? ' selected' : ''}>Eau douce</option><option value="salt"${water === 'salt' ? ' selected' : ''}>Eau de mer</option></select></label>
+      <label>Nom : <input type="text" id="nm" maxlength="40" value="${name.replace(/"/g, '&quot;')}"></label></div>
+    <div class="grid">${TANK_MODELS.map((m) => { const vol = m.l * m.h * m.d / 1000; return `<div class="it${m.id === chosen ? ' sel' : ''}" data-m="${m.id}"><div class="nm">${m.fr}</div><div class="mono">${m.l}×${m.d}×${m.h} cm · ${Math.round(vol)} L bruts</div><div class="ds">${m.desc}</div><div class="mono">${eur(m.price)}${m.price > money ? ' · trop cher' : ''}</div></div>`; }).join('')}</div>
+    <div class="row" style="margin-top:14px"><button id="buy">Acheter ce premier aquarium</button><span class="mono" id="left"></span></div>
+    <div class="msg" id="msg"></div></div>
+  <p class="lead">Ensuite, dans l'« Atelier », vous choisirez le sol, le matériel, le décor, vous préparerez l'eau, ferez cycler le bac et introduirez les animaux quand vous le déciderez.</p>`;
+  const m = TANK_MODELS.find((x) => x.id === chosen)!;
+  const left = box.querySelector('#left') as HTMLElement; left.textContent = `Il vous restera ${eur(money - m.price)}`;
+  const buy = box.querySelector('#buy') as HTMLButtonElement; buy.disabled = m.price > money || !ack;
+  (box.querySelector('#ack') as HTMLInputElement | null)?.addEventListener('change', (e) => { ack = (e.target as HTMLInputElement).checked; buy.disabled = m.price > money || !ack; });
+  box.querySelectorAll<HTMLElement>('[data-m]').forEach((el) => el.onclick = () => { chosen = el.dataset.m!; render(); });
+  (box.querySelector('#wt') as HTMLSelectElement).onchange = (e) => { water = (e.target as HTMLSelectElement).value as WaterType; };
+  (box.querySelector('#nm') as HTMLInputElement).oninput = (e) => { name = (e.target as HTMLInputElement).value; };
+  const capIn = box.querySelector('#capIn') as HTMLInputElement | null;
+  if (capIn) { capIn.onchange = () => { const v = Math.min(1_000_000, Math.max(0, Math.round(+capIn.value || 0))); g.money = v; render(); }; (box.querySelector('#capStd') as HTMLElement).onclick = () => { g.money = 4000; render(); }; }
+  buy.onclick = () => {
+    const r = buyTank(g, { model: chosen, name: name.trim() || 'Mon aquarium', waterType: water });
+    const msg = box.querySelector('#msg') as HTMLElement; msg.textContent = r.msg;
+    if (!r.ok) return;
+    if (!save(g)) { msg.textContent = 'Achat effectué, mais la sauvegarde a échoué : le stockage du navigateur est peut-être plein.'; return; }
+    const p = new URLSearchParams(location.search); p.set('partie', 'reprise'); p.delete('capital'); location.search = p.toString();   // rechargement = reconstruction de la scène 3D
+  };
+}
+render();
