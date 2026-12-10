@@ -9,7 +9,10 @@ import { buildShowTank } from '../sim/preset';
 
 export const PARTIE_KEY = 'aquascape.partie.v1';
 const qp = new URLSearchParams(location.search);
-const mode = qp.get('partie');
+// Sur le domaine, sans paramètre : c'est la VRAIE partie (reprise, ou départ avec le choix eau douce / eau de mer). La démonstration reste accessible avec ?demo
+// (et pour les outils de développement : ?studio, ?nohome, ?ecran2).
+const isDemo = ['demo', 'studio', 'nohome', 'ecran2', 'glb'].some((k) => qp.has(k));
+const mode = qp.get('partie') ?? (isDemo ? null : 'reprise');
 
 export interface Session { g: Game; mode: 'demo' | 'partie'; needsTank: boolean; overwrites: boolean; resumedAfterS: number }
 

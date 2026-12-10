@@ -13,7 +13,7 @@ export function makeScreens(o: {
   modes: Opt[]; profiles: Opt[];
   summary: () => { name: string; fish: number; state: string };
   go: { enter(): void; wall(): void; shop(): void };
-  files?: { exportFile(): void; importText(text: string): string | null; backups(): { slot: string; label: string }[]; restore(slot: string): string | null };
+  files?: { exportFile(): void; importText(text: string): string | null; backups(): { slot: string; label: string }[]; restore(slot: string): string | null; erase(): void };
 }): Screens {
   const st = document.createElement('style');
   st.textContent = `
@@ -37,11 +37,11 @@ export function makeScreens(o: {
     setEl.innerHTML = `<div class="head"><div><h2>Réglages</h2><div class="sub">Enregistrés sur cet appareil · appliqués immédiatement</div></div><button class="x" data-a="close">Fermer · R</button></div>
       ${grp('Rendu', 'mode', o.modes)}${grp('Qualité graphique', 'prof', o.profiles)}
       ${grp('Lumière', 'amb', [{ id: 'day', label: 'Jour', sub: 'lumière fixe' }, { id: 'night', label: 'Nuit', sub: 'ambiance nocturne' }, { id: 'auto', label: 'Cycle rapide', sub: 'une journée par minute (démo)' }, { id: 'clock', label: 'Heure réelle', sub: 'suit l’heure de ton PC' }])}
-      ${grp('Caméra', 'cam', [{ id: 'fixe', label: 'Fixe' }, { id: 'libre', label: 'Libre' }, { id: 'suivi', label: 'Suivi', sub: 'un poisson' }, { id: 'immersif', label: 'Immersion' }, { id: 'cine', label: 'Cinéma', sub: 'mouvements lents' }, { id: 'bureau', label: 'Bureau', sub: 'vue frontale serrée' }])}
+      ${grp('Caméra', 'cam', [{ id: 'fixe', label: 'Fixe' }, { id: 'libre', label: 'Libre' }, { id: 'suivi', label: 'Suivi', sub: 'un poisson' }, { id: 'immersif', label: 'Immersion' }, { id: 'cine', label: 'Cinéma', sub: 'mouvements lents' }, { id: 'bureau', label: 'Bureau', sub: 'vue frontale serrée' }, { id: 'plein', label: 'Plein cadre', sub: 'l’écran est le bac' }])}
       ${grp('Fond d’écran : délai avant de masquer l’interface', 'idle', [{ id: '2', label: '2 s' }, { id: '4', label: '4 s' }, { id: '8', label: '8 s' }, { id: '15', label: '15 s' }])}
       ${grp('Affichage', 'clock', [{ id: 'false', label: 'Horloge au fond d’écran seulement' }, { id: 'true', label: 'Horloge toujours visible' }])}
       ${grp('Panneaux d’information (image/s, mémoire, aide)', 'info', [{ id: 'true', label: 'Afficher' }, { id: 'false', label: 'Masquer' }])}
-      ${o.files ? `<div class="sg"><h4>Sauvegarde de la partie</h4><div class="opts"><button class="op" data-a="exp"><b>Exporter</b><small>télécharge un fichier .json</small></button><button class="op" data-a="imp"><b>Importer</b><small>remplace la partie (copie de secours gardée)</small></button>${o.files.backups().map((b) => `<button class="op" data-a="bak" data-v="${b.slot}"><b>${b.label}</b><small>restaurer</small></button>`).join('')}</div><div id="savemsg" class="sub" style="margin-top:8px"></div><div class="sub">Le navigateur n’est pas une sauvegarde sûre : exportez de temps en temps.</div></div>` : ''}
+      ${o.files ? `<div class="sg"><h4>Sauvegarde de la partie</h4><div class="opts"><button class="op" data-a="exp"><b>Exporter</b><small>télécharge un fichier .json</small></button><button class="op" data-a="imp"><b>Importer</b><small>remplace la partie (copie de secours gardée)</small></button>${o.files.backups().map((b) => `<button class="op" data-a="bak" data-v="${b.slot}"><b>${b.label}</b><small>restaurer</small></button>`).join('')}<button class="op" data-a="era"><b>Effacer ma partie</b><small>supprime tout et repart de zéro</small></button></div><div id="savemsg" class="sub" style="margin-top:8px"></div><div class="sub">Le navigateur n’est pas une sauvegarde sûre : exportez de temps en temps.</div></div>` : ''}
       <div class="foot">Raccourcis : 1-4 rendu · Q qualité · D jour/nuit · C caméra · W fond d’écran · B tableau de bord · S boutique · M missions · E encyclopédie · I inventaire · H masquer · F plein écran</div>`;
   }
   setEl.addEventListener('click', (e) => {
@@ -50,6 +50,7 @@ export function makeScreens(o: {
     const say = (m: string) => { const n = setEl.querySelector('#savemsg') as HTMLElement | null; if (n) n.textContent = m; };
     if (b.dataset.a === 'exp' && o.files) { o.files.exportFile(); say('Fichier exporté.'); return; }
     if (b.dataset.a === 'imp' && o.files) { const f = document.createElement('input'); f.type = 'file'; f.accept = 'application/json,.json'; f.onchange = async () => { const file = f.files?.[0]; if (!file) return; const err = o.files!.importText(await file.text()); if (err) say(err); }; f.click(); return; }
+    if (b.dataset.a === 'era' && o.files) { if (confirm('Effacer définitivement cette partie, ses copies de secours comprises, et repartir de zéro (choix eau douce / eau de mer) ?\n\nAucun retour en arrière possible : exportez d’abord si vous voulez la garder.')) o.files.erase(); return; }
     if (b.dataset.a === 'bak' && o.files) { const err = o.files.restore(b.dataset.v!); if (err) say(err); return; }
     const k = b.dataset.k as keyof Settings, v = b.dataset.v!; const sc = setEl.scrollTop;
     (s as unknown as Record<string, unknown>)[k] = k === 'idle' ? +v : k === 'clock' || k === 'info' ? v === 'true' : v;
