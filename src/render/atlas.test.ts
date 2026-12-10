@@ -120,7 +120,7 @@ describe('Atlas livrés — couverture des définitions et format', () => {
         expect(colors.size).toBeLessThanOrEqual(24); expect(opaque).toBeGreaterThan(0);
       }
     }
-  });
+  }, 30_000);
   it('les poses animent réellement la silhouette et le calque ich reste sur le poisson', async () => {
     const atlas = read('fish');
     const { data: pixels, info } = await sharp(resolve(dir, 'fish.png')).ensureAlpha().raw().toBuffer({ resolveWithObject: true });

@@ -133,13 +133,15 @@ export interface Game {
   created: number; lastSeen: number;
   money: number; xp: number;
   tanks: Tank[]; active: string;
+  /** Partie commencée sans aquarium (n'a jamais acheté de bac). Seule une telle partie peut être sauvegardée sans bac. */
+  emptyStart?: boolean;
   inv: Record<string, number>;   // consommables
   ach: string[];                 // succès
   seen: string[];                // fiches découvertes
   learned: Record<string, number>;
   /** Biais persistant de chaque appareil de test (tirage unique par partie) : erreur systématique, pas de bruit à chaque lecture. */
   calib?: Record<string, number>;
-  settings: { sound: boolean; volume: number; pedagogic: boolean; quality: 'auto' | 'high' | 'low'; tutorial: boolean; wallAuto?: boolean; wallClock?: boolean; wallFps?: number; wallProfile?: string; timeScale?: string; wallAdapt?: boolean };
+  settings: { unlockAll?: boolean; sound: boolean; volume: number; pedagogic: boolean; quality: 'auto' | 'high' | 'low'; tutorial: boolean; wallAuto?: boolean; wallClock?: boolean; wallFps?: number; wallProfile?: string; timeScale?: string; wallAdapt?: boolean };
   stock: { saltL: number; saltReady: number; saltSal: number };  // eau de mer préparée
   log: LogEntry[];
   nid: number;

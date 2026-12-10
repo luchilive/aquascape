@@ -32,7 +32,22 @@ export function newGame(waterType: WaterType, tankName: string): Game {
   return g;
 }
 
-export const activeTank = (g: Game): Tank => g.tanks.find((t) => t.id === g.active) ?? g.tanks[0];
+export const activeTankOpt = (g: Game): Tank | undefined => g.tanks.find((t) => t.id === g.active) ?? g.tanks[0];
+export const activeTank = (g: Game): Tank => { const t = activeTankOpt(g); if (!t) throw new Error('Aucun aquarium : la partie commence sans bac, achetez-en un d’abord.'); return t; };
+
+export const CAPITAL_STANDARD = 4000;
+/** Nouvelle partie « de zéro » : aucun aquarium, aucun matériel, aucun stock ; seulement un capital (4 000 € par défaut).
+ *  Les consommables, le matériel et le premier bac s'achètent ensuite. `unlockAll` : pas de déverrouillage par niveau. */
+export function newGameEmpty(o: { capital?: number; unlockAll?: boolean } = {}): Game {
+  const cap = Number.isFinite(o.capital) ? Math.min(1_000_000, Math.max(0, Math.round(o.capital as number))) : CAPITAL_STANDARD;
+  const g: Game = {
+    v: 1, rev: 2, created: Date.now(), lastSeen: Date.now(), money: cap, xp: 0, tanks: [], active: '', emptyStart: true, inv: {},
+    ach: [], seen: [], learned: {}, settings: { unlockAll: o.unlockAll ?? true, sound: false, volume: 0.5, pedagogic: false, quality: 'auto', tutorial: true },
+    stock: { saltL: 0, saltReady: 0, saltSal: 35 }, log: [], nid: 1, ledger: { spent: 0, earned: 0, power: 0 }, tutorialDone: false,
+  };
+  logTo(g, 'info', `Nouvelle partie : ${cap.toLocaleString('fr-FR')} € de capital, ni aquarium ni matériel. À vous de construire.`);
+  return g;
+}
 export function canAfford(g: Game, p: number) { return g.money >= p; }
 export function spend(g: Game, p: number) { g.money -= p; g.ledger.spent += p; }
 export function earn(g: Game, p: number) { g.money += p; g.ledger.earned += p; }
@@ -42,7 +57,8 @@ export function awardXP(g: Game, n: number, why?: string) {
   const after = level(g);
   if (after > before) logTo(g, 'good', `Niveau ${after} atteint ! De nouveaux éléments sont disponibles dans la boutique.`);
 }
-export const hasUnlocked = (g: Game, lvl: number) => level(g) >= lvl;
+/** Partie libre (`settings.unlockAll`) : tout le catalogue est accessible dès le départ, le joueur n'est bloqué que par son budget. */
+export const hasUnlocked = (g: Game, lvl: number) => !!g.settings.unlockAll || level(g) >= lvl;
 
 export type Res = { ok: boolean; msg: string };
 const ok = (msg = ''): Res => ({ ok: true, msg });
@@ -75,7 +91,7 @@ export function simulate(g: Game, seconds: number, fromMs: number, online: boole
     for (const t of g.tanks) stepTank(g, t, dt, env);
     done += dt;
   }
-  const inc = el / 3600 * INCOME_PER_HOUR; earn(g, inc);
+  const inc = g.tanks.length ? el / 3600 * INCOME_PER_HOUR : 0; earn(g, inc);   // sans aquarium, aucun revenu passif
   const evs = g.log.slice(Math.max(0, logStart - 0)).map((e) => ({ lvl: e.lvl, msg: e.msg }));
   return { seconds: el, income: inc, power: g.ledger.power - p0, events: evs, deaths: g.tanks.reduce((s, t) => s + t.stats.deaths, 0) - d0 };
 }

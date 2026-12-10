@@ -40,7 +40,9 @@ const finite = (x: unknown) => typeof x === 'number' && Number.isFinite(x);
 export function validateGame(g: unknown): string | null {
   const o = g as Record<string, unknown>;
   if (!o || typeof o !== 'object') return 'pas un objet';
-  if (!Array.isArray(o.tanks) || o.tanks.length === 0 || o.tanks.length > 64) return 'aquariums absents ou trop nombreux';
+  if (!Array.isArray(o.tanks) || o.tanks.length > 64) return 'aquariums absents ou trop nombreux';
+  // Sans aquarium : valide seulement pour une partie « de zéro » qui n'a encore rien dépensé (sinon les bacs ont disparu : sauvegarde corrompue).
+  if (o.tanks.length === 0 && (o.emptyStart !== true || (o.ledger as { spent?: number } | undefined)?.spent !== 0 || !o.ledger || typeof o.ledger !== 'object' || !Array.isArray(o.log) || !o.inv || typeof o.inv !== 'object' || !o.settings)) return 'aquariums absents';
   if (!finite(o.money) || !finite(o.lastSeen) || !finite(o.created)) return 'argent ou dates invalides';
   for (const t of o.tanks as Record<string, unknown>[]) {
     const w = t?.water as Record<string, unknown> | undefined;
