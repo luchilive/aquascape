@@ -103,3 +103,13 @@ Livraison Codex vérifiée (SHA256SUMS : 0 écart) : discus, piranha, oscar, clo
 - Atelier › Eau, bac d'eau salée : carte « Eau de mer artificielle » (quantité 50–1200 L, salinité 30–38 ‰, sel nécessaire, stock de sel), bouton Préparer et jauge « Mélange et brassage » qui se rafraîchit seule. Même moteur que l'interface pixel (`prepareSaltwater`, `saltReady`) ; aucune règle modifiée.
 - Vérifié en navigateur (bac converti en eau salée temporairement, sauvegarde restaurée ensuite) : refus sans sel avec le message du moteur ; achat de sel ; préparation de 50 L (1,7 kg consommés) ; jauge qui décompte (28 s → 25 s).
 - Non vérifié : fin du mélange (« prête ») puis remplissage d'un bac salé par ce circuit.
+
+## Performance GLB (2026-12-10)
+- Outil : `?demo&fish=espèce:n,…` peuple le bac de démonstration (jusqu'à 200 par espèce) ; réservé aux mesures et à la revue des modèles.
+- Méthode : profil Haute (60 i/s), panneau navigateur du poste de Lucas au premier plan et focus, temps de calcul mesuré en chronométrant la boucle de rendu (images réellement dessinées), 6 à 8 s par mesure. Les mesures prises pendant que la page était en arrière-plan (bridée à ~2,5 images/s) ont été écartées.
+- Résultats (modèles GLB, 9 espèces du lot 2 et espèces précédentes mélangées) :
+  - 34 poissons : ≈ 40 i/s mesurés au passage, 3,7 ms de calcul par image.
+  - 155 poissons : 60 i/s tenus, 8 ms par image (budget 16,7 ms) ; mém. 340 géo, 389 tex.
+  - 366 poissons : 46 i/s, 21,8 ms par image (au-delà du budget 60 i/s) ; mém. 601 géo, 823 tex, tas JS 287 Mo.
+  - Coût ≈ 0,04–0,05 ms de calcul par poisson ; le seuil des 60 i/s se situe vers 200–250 poissons sur ce poste.
+- Limites : un seul poste, petite fenêtre (556×1522), GPU non identifié ; temps GPU non mesuré (seul le temps de calcul côté navigateur l'est) ; aucun test sur machine modeste, mobile ou grand écran ; poissons placés par le moteur sans comportement de banc particulier ; 366 poissons dépasse largement ce qu'un bac réel accepte.

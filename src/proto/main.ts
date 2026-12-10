@@ -40,6 +40,8 @@ renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadow
 const g = session.g; const tank = activeTank(g); const D0 = derive(tank);
 // ?guppys=N : ajoute N guppys (mâles et femelles) au bac de démonstration, pour juger les deux modèles GLB. Hors démo par défaut : le guppy supporte mal l'eau douce acide de ce bac.
 const nGuppy = Math.min(24, Math.max(0, +(qp.get('guppys') ?? 0) || 0)); if (nGuppy > 0) buyFish(g, tank, 'guppy', nGuppy, true);
+// ?fish=neon:30,discus:4 : peuple le bac de démonstration (mesures de performance, revue des modèles). Outil de test, sans effet sur une partie normale.
+for (const part of (qp.get('fish') ?? '').split(',')) { const [sp, n] = part.split(':'); if (sp && +n > 0) buyFish(g, tank, sp, Math.min(200, +n), true); }
 const L = D0.innerL, Dp = D0.innerD, H = D0.innerH; const waterY = waterHeight(tank);
 const world = buildWorld(renderer, L, H, Dp, waterY);
 initGLB(renderer);
