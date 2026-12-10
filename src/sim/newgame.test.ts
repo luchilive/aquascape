@@ -94,3 +94,18 @@ describe('conséquences réelles, sans autopilote ni protection artificielle (te
     expect(Number.isFinite(t.water.no3)).toBe(true);
   }, 120_000);
 });
+
+describe('cause de mort', () => {
+  it('attribue la mort à la source qui a infligé le plus de dégâts, pas à un épisode isolé', async () => {
+    const { buildShowTank } = await import('./preset');
+    const { simulate } = await import('./game');
+    const g = buildShowTank('fresh'); const t = g.tanks[0];
+    // Un poisson cumule beaucoup de stress chronique puis subit un bref manque d'oxygène : la cause doit rester le stress.
+    const f = t.fish.find((x) => x.state !== 'dead')!;
+    f.dmgBy = { 'stress chronique (pH)': 40, asphyxie: 1 };
+    f.stress = 95; f.health = 0.5; t.water.o2 = 1.0;
+    simulate(g, 600, Date.now(), false);
+    const dead = t.fish.filter((x) => x.state === 'dead' && x.cause);
+    for (const d of dead) if (d.id === f.id) expect(d.cause).toMatch(/^stress chronique/);
+  }, 30_000);
+});

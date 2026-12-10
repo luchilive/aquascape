@@ -106,37 +106,40 @@ export function stepFishLife(g: Game, t: Tank, dtReal: number, hm: number, hb: n
     f.ageH += hb;
     // — stress cible
     let sT = 0, dmg = 0, cause = '';
+    // Cause de mort = la source qui a infligé le plus de dégâts ce pas (et non la dernière ou la première posée).
+    const by: Record<string, number> = {}; const hurt = (d: number, c: string) => { dmg += d; by[c] = (by[c] ?? 0) + d; };
     const tr = 1 - 0.12 * (f.traits.bold - 1);
-    const addS = (v: number) => { sT += v; };
-    addS(rangeStress(C.T, s.temp[0], s.temp[2]));
-    addS(rangeStress(C.ph, s.ph[0], s.ph[1], 0.5));
-    if (s.water === 'fresh') { addS(rangeStress(C.gh, s.gh![0], s.gh![1]) * 0.8); if (C.sal > 3) addS(Math.min(60, C.sal * 3)); }
-    else addS(rangeStress(C.sal, s.sal![0], s.sal![1]) * 1.2);
-    if (C.o2 < s.o2min) { addS(30 * (1 - C.o2 / s.o2min)); if (C.o2 < s.o2min * 0.5) { const d = (1 - C.o2 / (s.o2min * 0.5)) * 6; dmg += d; cause = 'asphyxie'; } }
-    const rN = C.nh3 / s.nh3; if (rN > 0.3) { addS(20 * Math.min(3, rN)); if (rN > 1) { const d = Math.min(8, (rN - 1) * 2.5); dmg += d; cause = 'intoxication à l’ammoniac'; } }
-    const rI = C.no2N / s.no2; if (rI > 0.3) { addS(18 * Math.min(3, rI)); if (rI > 1) { const d = Math.min(6, (rI - 1) * 1.8); dmg += d; cause = cause || 'intoxication aux nitrites'; } }
-    const rV = C.no3ppm / s.no3; if (rV > 0.5) addS(18 * Math.min(2.5, rV - 0.5));
-    if (s.water === 'fresh' && C.co2 > 30) { addS((C.co2 - 30) * 1.3); if (C.co2 > 75) { dmg += (C.co2 - 75) * 0.25; cause = 'excès de CO₂'; } }
-    if (C.chlorine > 0.02) { dmg += C.chlorine * 30; cause = cause || 'chlore'; addS(30 * C.chlorine); }
+    const sBy: Record<string, number> = {};
+    const addS = (v: number, why = 'autres facteurs') => { sT += v; sBy[why] = (sBy[why] ?? 0) + v; };
+    addS(rangeStress(C.T, s.temp[0], s.temp[2]), 'température');
+    addS(rangeStress(C.ph, s.ph[0], s.ph[1], 0.5), 'pH');
+    if (s.water === 'fresh') { addS(rangeStress(C.gh, s.gh![0], s.gh![1]) * 0.8, 'dureté'); if (C.sal > 3) addS(Math.min(60, C.sal * 3), 'salinité'); }
+    else addS(rangeStress(C.sal, s.sal![0], s.sal![1]) * 1.2, 'salinité');
+    if (C.o2 < s.o2min) { addS(30 * (1 - C.o2 / s.o2min), 'oxygène'); if (C.o2 < s.o2min * 0.5) { const d = (1 - C.o2 / (s.o2min * 0.5)) * 6; hurt(d, 'asphyxie'); } }
+    const rN = C.nh3 / s.nh3; if (rN > 0.3) { addS(20 * Math.min(3, rN), 'ammoniac'); if (rN > 1) { const d = Math.min(8, (rN - 1) * 2.5); hurt(d, 'intoxication à l’ammoniac'); } }
+    const rI = C.no2N / s.no2; if (rI > 0.3) { addS(18 * Math.min(3, rI), 'nitrites'); if (rI > 1) { const d = Math.min(6, (rI - 1) * 1.8); hurt(d, 'intoxication aux nitrites'); } }
+    const rV = C.no3ppm / s.no3; if (rV > 0.5) addS(18 * Math.min(2.5, rV - 0.5), 'nitrates');
+    if (s.water === 'fresh' && C.co2 > 30) { addS((C.co2 - 30) * 1.3, 'CO₂'); if (C.co2 > 75) { hurt((C.co2 - 75) * 0.25, 'excès de CO₂'); } }
+    if (C.chlorine > 0.02) { hurt(C.chlorine * 30, 'chlore'); addS(30 * C.chlorine); }
     if (C.med > 0.3 && s.hardy < 0.45) { addS(8 * C.med); }
     const load = C.loadG / Math.max(1, C.V);
-    if (load > 1.0) addS(Math.min(35, (load - 1.0) * 28));
-    if (C.V < s.minL) addS(Math.min(25, 22 * (1 - C.V / s.minL)));
+    if (load > 1.0) addS(Math.min(35, (load - 1.0) * 28), 'surpopulation');
+    if (C.V < s.minL) addS(Math.min(25, 22 * (1 - C.V / s.minL)), 'volume insuffisant');
     const nCon = counts[f.sp] ?? 1;
-    if (s.school > 1 && nCon < s.school) addS(15 * (1 - nCon / s.school) * tr);
-    if (D.cover < s.hide * 0.5) addS((s.hide * 0.5 - D.cover) * 26);
+    if (s.school > 1 && nCon < s.school) addS(15 * (1 - nCon / s.school) * tr, 'banc trop petit');
+    if (D.cover < s.hide * 0.5) addS((s.hide * 0.5 - D.cover) * 26, 'manque de cachettes');
     if (maxPredMouth >= f.len && !(s.predator && s.mouth * f.len > 0 && f.len >= maxPredMouth / Math.max(0.01, s.mouth))) addS(16 * (1 - 0.6 * clamp(D.cover, 0, 1)) * tr);
-    if (f.reserve < 0.3) addS(22 * (0.3 - f.reserve) / 0.3);
+    if (f.reserve < 0.3) addS(22 * (0.3 - f.reserve) / 0.3, 'faim');
     addS(18 * Math.max(0, Math.abs(C.dT) - 0.7) + 30 * Math.max(0, Math.abs(C.dpH) - 0.14) + 5 * Math.max(0, Math.abs(C.dSal) - 0.5));
-    addS(f.harass ?? 0);
+    addS(f.harass ?? 0, 'harcèlement');
     if (s.noct > 0.7 && C.lit > 0.8 && D.cover < 0.25) addS(8);
-    if (f.disease) addS(14 * f.disease.sev);
+    if (f.disease) addS(14 * f.disease.sev, 'maladie');
     sT = Math.min(100, sT * (0.9 + 0.2 * tr));
     f.stress += (sT - f.stress) * (1 - Math.exp(-hm * 0.35));
     f.harass = (f.harass ?? 0) * Math.exp(-hm * 0.6);
     // — santé
-    if (f.reserve < 0.12) { dmg += (0.12 - f.reserve) * 8; cause = cause || 'famine'; }
-    if (f.stress > 65) { dmg += (f.stress - 65) * 0.045; cause = cause || 'stress chronique'; }
+    if (f.reserve < 0.12) { hurt((0.12 - f.reserve) * 8, 'famine'); }
+    if (f.stress > 65) { hurt((f.stress - 65) * 0.045, `stress chronique (${Object.entries(sBy).sort((a, b) => b[1] - a[1])[0]?.[0] ?? 'indéterminé'})`); }
     // — maladies
     const path = t.bio.pathogens;
     if (!f.disease) {
@@ -155,7 +158,7 @@ export function stepFishLife(g: Game, t: Tank, dtReal: number, hm: number, hb: n
       d.sev = clamp(d.sev, 0, 1);
       if (d.sev <= 0) { f.disease = null; f.carrier = false; }
       else {
-        if (d.sev > 0.4) { dmg += (d.sev - 0.3) * 2.6; cause = cause || (bact ? 'infection bactérienne' : 'points blancs'); }
+        if (d.sev > 0.4) { hurt((d.sev - 0.3) * 2.6, bact ? 'infection bactérienne' : 'points blancs'); }
         if (!bact) t.bio.pathogens = clamp(t.bio.pathogens + 0.02 * d.sev * hm, 0, 1);
       }
     }
@@ -163,8 +166,11 @@ export function stepFishLife(g: Game, t: Tank, dtReal: number, hm: number, hb: n
     // — soin / sénescence
     const lifeH = s.life * 8760;
     const old = f.ageH / lifeH;
-    if (Math.random() < 1 - Math.exp(-hb * Math.exp(12 * (old - 1)) / (0.06 * lifeH))) { dmg += 200; cause = 'vieillesse'; }
-    if (s.invert && C.med > 0.03) { dmg += 400 * C.med; cause = cause || 'traitement médicamenteux'; }
+    if (Math.random() < 1 - Math.exp(-hb * Math.exp(12 * (old - 1)) / (0.06 * lifeH))) { hurt(200, 'vieillesse'); }
+    if (s.invert && C.med > 0.03) { hurt(400 * C.med, 'traitement médicamenteux'); }
+    // Cumul des dégâts par source sur la vie du poisson : la cause affichée est la source qui a le plus contribué à sa mort.
+    if (dmg > 0) { const acc = f.dmgBy ?? (f.dmgBy = {}); for (const k in by) acc[k] = (acc[k] ?? 0) + by[k] * hm; }
+    cause = Object.entries(f.dmgBy ?? by).sort((a, b) => b[1] - a[1])[0]?.[0] ?? '';
     f.health -= dmg * hm;
     if (dmg < 0.02 && f.stress < 38 && f.reserve > 0.35 && !f.disease) f.health = Math.min(100, f.health + 0.4 * hm * (1 + (1 - f.health / 100)));
     if (f.health <= 0) { f.state = 'dead'; f.cause = cause || 'cause inconnue'; f.deadH = 0; R.deaths.push(f); continue; }

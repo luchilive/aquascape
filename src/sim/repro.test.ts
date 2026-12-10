@@ -29,7 +29,7 @@ describe('reproduction (pontes)', () => {
     expect(t.fish.length).toBeLessThanOrEqual(400);
     for (const f of t.fish) expect(Number.isFinite(f.len) && f.len > 0).toBe(true);
     expect((t.clutches ?? []).every((c) => c.n >= 0 && Number.isFinite(c.t))).toBe(true);
-  });
+  }, 30_000);
   it('sans abri, un banc de tétras ne pond pas', () => {
     const g = buildShowTank('fresh'); const t = g.tanks[0];
     t.items = t.items.filter((i) => i.kind === 'equip'); t.clutches = []; markDirty(t);

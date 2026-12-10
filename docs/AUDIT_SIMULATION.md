@@ -179,3 +179,21 @@ Mesure faite le 2026-12-10 dans le navigateur intégré (1600×900, dpr 2, profi
 | Intervalle entre images, profil `ultra` | médiane 13 ms, p95 603 ms (arrêt à la bascule de profil, recompilation) |
 
 Limites : l'ordre des profils n'est pas monotone (std plus rapide que eco), donc le bruit de mesure est de l'ordre des écarts ; une première série prise volet masqué donnait ~33 ms (animation bridée par le navigateur), ce qui montre la sensibilité de la mesure. Seule conclusion retenue : le CPU de soumission (~2,6 ms) n'est pas le goulot ; le coût restant est côté GPU/remplissage ou synchronisation d'affichage. Aucune mesure sur un vrai PC ni en 4K : à faire sur la machine cible avant toute promesse de performance.
+
+## 18. Étiquettes de mortalité et abandon 15 jours (10 déc. 2026, lot C)
+
+**Étiquettes (changement d'affichage, aucune résistance modifiée)** : la cause de mort n'est plus « la première posée dans le pas » mais la source qui a infligé le plus de dégâts sur la vie du poisson (`dmgBy`). Le stress chronique indique sa source dominante : `stress chronique (salinité)`, `(pH)`, `(faim)`, etc. Corrige l'ambiguïté « asphyxie » du chirurgien jaune : un bref manque d'oxygène ne masque plus un stress de fond.
+
+**Abandon de 15 jours, démo, sans aucun soin (bacs de démonstration, une graine)** :
+
+| Échelle | Eau douce | Récif |
+|---|---|---|
+| hybride ×6 | 34 → 3 vivants (famine : le distributeur se vide) | 15 → 0 au jour 4 |
+| réelle 1:1 | 34 → 26 (famine) | 15 → 0 au jour 10 (nitrites + stress) |
+| avec entretien automatique (hybride et réelle) | 34 → 34–36, pH ≈ 7,0 | non testé ici |
+
+Le récif sans soin : l'évaporation n'étant pas compensée (volume 817 → 731 L en 3 jours en hybride), la salinité monte de 35 à 40 ‰ puis les poissons meurent de stress. Cela se calcule naturellement, sans pénalité d'absence. Avant ce changement l'étiquette aurait pu dire « stress chronique » sans la cause ; elle dit désormais la source dominante. **À valider** : le rythme d'évaporation (≈ 4 % du volume par jour simulé en hybride) et l'absence d'ATO fonctionnel dans la démo n'ont pas été comparés à des mesures réelles.
+
+**Ancistrus / sol nutritif** : avec entretien automatique, les ancistrus survivent et se reproduisent (2 à 6 vivants sur 3 graines, échelle rapide), pH ≈ 7,3. Sans soin, le sol nutritif acidifie (pH 5,4–5,7 en 15 jours), ce qui est attendu pour un sol sans tampon, pas un défaut corrigé. Non revérifié : la graine défavorable (2 sur 3 morts de faim) dans la configuration d'origine.
+
+Attention de lecture : à l'échelle rapide (×60), « 30 jours » de test = ≈ 5 ans biologiques ; les morts de « vieillesse » de ces essais sont attendues.

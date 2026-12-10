@@ -89,7 +89,7 @@ export interface Fish {
   cause?: string;
   quarantineH?: number;
   name?: string;
-  win?: boolean; harass?: number; carrier?: boolean; cd?: number; deadH?: number; mate?: number; lenMax: number; fed?: number; bred?: boolean;
+  win?: boolean; harass?: number; carrier?: boolean; cd?: number; deadH?: number; mate?: number; lenMax: number; fed?: number; bred?: boolean; dmgBy?: Record<string, number>;
 }
 
 export interface Food { id: number; kind: string; x: number; y: number; z: number; vy: number; mass: number; age: number; landed: boolean; }
