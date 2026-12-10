@@ -112,6 +112,10 @@ export function eraseSave(): number {
   for (const k of keys) if (k === saveKey || k.startsWith(saveKey + '.')) { localStorage.removeItem(k); n++; }
   return n;
 }
+// Une autre fenêtre du même jeu vient d'effacer la partie : on cesse d'écrire (sinon l'enregistrement automatique la recréerait) et on recharge.
+if (typeof addEventListener === 'function' && typeof window !== 'undefined') addEventListener('storage', (e) => {
+  if (e.key === saveKey && e.newValue === null && !erased) { erased = true; try { location.reload(); } catch { /* hors navigateur */ } }
+});
 export function save(g: Game): boolean {
   if (erased) return false;
   try { g.lastSeen = Date.now(); return writeSave(saveKey, JSON.stringify(g)) === 'ok'; } catch { return false; }
