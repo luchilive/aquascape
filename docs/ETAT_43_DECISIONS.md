@@ -77,3 +77,9 @@ Pente du sol en 3D (10 déc.) : Atelier › Sol propose en plus de l'épaisseur 
 
 ## Campagne 2 / lot 2 — 9 modèles GLB intégrés (10 déc. 2026)
 Livraison Codex vérifiée (SHA256SUMS : 0 écart) : discus, piranha, oscar, clown, chromis, gramma, pseudo, yellowtang, bluetang (27 GLB + 9 manifestes, 2,95 Mo, < 400 ko par espèce, 19 os, 8 clips). Intégrés dans `GLB_FILES` avec les tailles adultes de `SPECIES` (identiques aux manifestes) ; repli procédural conservé. Vérifié : 27 fichiers servis et valides (en-tête glTF), rendu en studio du clown et du chirurgien bleu. **Non fait** : validation artistique de Lucas pour les 9 espèces (en attente), masque de variation ORM-alpha par individu, ancres anatomiques, test de performance PC. Limites déclarées par Codex : membranes non transmissives, dents/rayons simplifiés, motifs parfois trop réguliers, nage non validée quantitativement.
+
+## Lot 2 Codex — validé par Lucas (2026-12-10)
+- Décision : Lucas valide le lot 2 (9 espèces GLB) tel quel ; les améliorations viendront plus tard.
+- Contrôle technique avant validation : les 9 espèces s'affichent en studio (`?studio=<id>&glb`) avec leurs textures (discus, piranha, oscar, chromis, gramma, pseudochromis, chirurgien jaune ; clown et chirurgien bleu vus avant).
+- Non mesuré : nage en bac, performance avec beaucoup de GLB, masque de variation ORM-alpha, ancrages anatomiques.
+- Retouches à renvoyer à Codex plus tard : membranes non transparentes, dents/rayons simplifiés, motifs trop réguliers, couleurs un peu pâles (piranha, chromis).
