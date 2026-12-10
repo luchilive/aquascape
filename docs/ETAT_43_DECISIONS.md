@@ -161,3 +161,8 @@ Livraison Codex vérifiée (SHA256SUMS : 0 écart) : discus, piranha, oscar, clo
 - Vérifié : 5 tests (déterminisme, une pièce, fiabilité vs pannes/minimisation, note, panne et portage transmis) ; affichage navigateur d'une annonce.
 - Non vérifié : achat et livraison en navigateur ; équilibrage des prix ; lisibilité pour le joueur ; réputation de l'acheteur (absente).
 - Tous les chiffres sont des paramètres de conception, sans source.
+
+## Mobile : reporté (2026-12-10)
+- Décision de Lucas : le mode mobile est laissé de côté ; il sera traité plus tard, avec la maquette Canva.
+- Diagnostic fait en émulation 375×812, aucun code modifié : dock de 11 boutons coupé des deux côtés (Tableau de bord, Atelier, Réglages, Vue hors écran) ; panneaux qui s'empilent (Missions ouvert au démarrage, Échap sans effet) ; en-tête tronqué ; aide décrivant souris/clavier ; aucun geste tactile dans la scène 3D.
+- Non testé : gestes tactiles, toucher d'un poisson, performance sur téléphone réel, tablette.
