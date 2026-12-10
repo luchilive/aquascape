@@ -16,6 +16,16 @@ export const GLB_FILES: Record<string, { adultCm: number; file: (lod: number) =>
   'guppy-f': { adultCm: 5, file: (l) => `models/guppy-f/fish_poecilia-reticulata-f_lod${l}.glb` },
   ancistrus: { adultCm: 12, file: (l) => `models/ancistrus/fish_ancistrus-cirrhosus_lod${l}.glb` },
   angel: { adultCm: 12, file: (l) => `models/angel/fish_pterophyllum-scalare_lod${l}.glb` },
+  // Campagne 2 / lot 2 (artistiquement non validés par Lucas) :
+  discus: { adultCm: 14, file: (l) => `models/discus/fish_symphysodon-aequifasciatus_lod${l}.glb` },
+  piranha: { adultCm: 35, file: (l) => `models/piranha/fish_pygocentrus-nattereri_lod${l}.glb` },
+  oscar: { adultCm: 30, file: (l) => `models/oscar/fish_astronotus-ocellatus_lod${l}.glb` },
+  clown: { adultCm: 8, file: (l) => `models/clown/fish_amphiprion-ocellaris_lod${l}.glb` },
+  chromis: { adultCm: 8, file: (l) => `models/chromis/fish_chromis-viridis_lod${l}.glb` },
+  gramma: { adultCm: 8, file: (l) => `models/gramma/fish_gramma-loreto_lod${l}.glb` },
+  pseudo: { adultCm: 7, file: (l) => `models/pseudo/fish_pseudochromis-fridmani_lod${l}.glb` },
+  yellowtang: { adultCm: 20, file: (l) => `models/yellowtang/fish_zebrasoma-flavescens_lod${l}.glb` },
+  bluetang: { adultCm: 30, file: (l) => `models/bluetang/fish_paracanthurus-hepatus_lod${l}.glb` },
 };
 /** Clé de modèle : le guppy a un GLB par sexe. */
 export const glbKey = (sp: string, sex?: string) => (sp === 'guppy' ? 'guppy-' + (sex === 'f' ? 'f' : 'm') : sp);
