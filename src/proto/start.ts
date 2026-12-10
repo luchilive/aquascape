@@ -66,10 +66,13 @@ function render() {
   if (capIn) { capIn.onchange = () => { const v = Math.min(1_000_000, Math.max(0, Math.round(+capIn.value || 0))); g.money = v; render(); }; box.querySelectorAll<HTMLElement>('[data-bd]').forEach((b) => b.onclick = () => { g.money = +b.dataset.bd!; render(); }); }
   buy.onclick = () => {
     g.settings.assist = assist;
-    const r = buyTank(g, { model: chosen, name: name.trim() || 'Mon aquarium', waterType: water });
-    const msg = box.querySelector('#msg') as HTMLElement; msg.textContent = r.msg;
-    if (!r.ok) return;
-    if (!save(g)) { msg.textContent = 'Achat effectué, mais la sauvegarde a échoué : le stockage du navigateur est peut-être plein.'; return; }
+    const msg = box.querySelector('#msg') as HTMLElement;
+    if (g.tanks.length === 0) {
+      const r = buyTank(g, { model: chosen, name: name.trim() || 'Mon aquarium', waterType: water });
+      msg.textContent = r.msg; if (!r.ok) return;
+    }
+    // L'achat est fait : un nouvel appui ne rachète pas de bac, il réessaie seulement la sauvegarde.
+    if (!save(g)) { msg.textContent = 'Achat effectué, mais la sauvegarde a échoué. Causes possibles : la partie est ouverte dans un autre onglet (fermez-le), ou le stockage du navigateur est plein. Appuyez de nouveau pour réessayer la sauvegarde.'; buy.textContent = 'Réessayer la sauvegarde'; return; }
     const p = new URLSearchParams(location.search); p.set('partie', 'reprise'); p.delete('capital'); location.search = p.toString();   // rechargement = reconstruction de la scène 3D
   };
 }

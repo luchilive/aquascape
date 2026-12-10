@@ -1,6 +1,7 @@
 // Boutique et missions — direction E (Rivière + Atelier), branchées sur la vraie simulation.
 // Les achats appellent les mêmes fonctions que le jeu (buyFish, addPlant, addHardscape) :
 // un poisson ou une plante achetés apparaissent aussitôt dans la scène 3D.
+import { lessons } from './lessons';
 import type { Game, Tank } from '../core/types';
 import { SPECIES, type SpeciesDef } from '../data/species';
 import { HARDSCAPE, PLANTS } from '../data/materials';
@@ -138,7 +139,8 @@ export function makePanels(getG: () => Game, getTank: () => Tank, host: HTMLElem
   // Récompenses PROPOSÉES (à ajuster) : l'XP fait monter de niveau, l'argent est un bonus modeste.
   const REW: Record<string, [number, number]> = { cycle: [60, 50], banc: [40, 30], stable: [80, 60], propre: [50, 40], naissance: [70, 50], commu: [40, 30], jardin: [30, 25], pertes: [60, 40], pop: [100, 80], nitrates: [20, 10] };
   function renderMis() {
-    const g = getG(), t = getTank(); const list = (() => {
+    const g = getG(), t = getTank(); const lessonList = g.emptyStart ? lessons(g, t).map((l) => ({ ...l, t: l.t, d: `${l.d} <i>Vous apprendrez : ${l.apprend}</i>` })) : [];
+    const list = [...lessonList, ...(() => {
       const alive = t.fish.filter((x) => x.state !== 'dead'); const neon = alive.filter((x) => x.sp === 'neon' && x.health > 80).length;
       const plants = t.items.filter((i) => i.kind === 'plant').length; const sp = new Set(alive.map((x) => x.sp)).size;
       return [
@@ -153,7 +155,7 @@ export function makePanels(getG: () => Game, getTank: () => Tank, host: HTMLElem
         { id: 'pop', xp: REW.pop[0], eur: REW.pop[1], t: 'Grande population', d: 'Atteindre 60 poissons simultanés.', v: t.stats.maxPop, goal: 60 },
         { id: 'nitrates', xp: REW.nitrates[0], eur: REW.nitrates[1], t: 'Nitrates maîtrisés', d: 'Nitrates sous 10 mg/L en ce moment.', v: t.water.no3 < 10 ? 1 : 0, goal: 1 },
       ] as M[];
-    })();
+    })()];
     const lv = level(g), lo = LEVELS[lv - 1] ?? 0, hi = LEVELS[lv] ?? lo; const pct = hi > lo ? Math.min(100, (g.xp - lo) / (hi - lo) * 100) : 100;
     const done = list.filter((m) => m.v >= m.goal).length;
     misEl.innerHTML = `<div class="head"><div><h2>Missions</h2><div class="sub">${done} accomplies sur ${list.length} · ${t.name}</div></div><button class="x" data-a="close">Fermer · M</button></div>
