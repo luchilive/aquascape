@@ -15,7 +15,7 @@ Source : `AquaScape_Master_Prompt_V3.0.pdf` (31 décisions + 12 propositions = 4
 | 9 | Reproduction et génétique | Partiel | Vivipares et pontes (corydoras) simulés ; vente des nés au bac. **Manque** : hérédité, lignées, incubation buccale, etc. |
 | 10 | Croissance végétale | Partiel | Biomasse des plantes dans le moteur. **Manque** : stades 3D, carences visibles : à vérifier. |
 | 11 | Maladies et traitements | Partiel | Points blancs, cryptocaryon, infection bactérienne ; médicaments. Médicaments par substance (`src/data/meds.ts`, tests `meds.test.ts`) : un antibactérien à dose faible n'élimine plus les crevettes (8/8 vivantes contre 0/8 avec l'antiparasitaire) ; valeurs = paramètres de conception sans source. **Manque** : bibliothèque de maladies complète, autres substances, sensibilité par groupe d'invertébrés (`docs/RECHERCHES_MEDICAMENTS.md`). |
-| 12 | Marin et récifal | Partiel | Salinité, Ca, Mg, écumeur, ATO, récif de démonstration. **Manque** : coraux, anémones, microfaune. |
+| 12 | Marin et récifal | Partiel | Salinité, Ca, Mg, écumeur, ATO, récif de démonstration. Contrat 3D invertébrés et coraux écrit (`CONTRAT_INVERTEBRES_CORAUX.md`, `contracts.ts` + validateur testé) : proposition non validée. **Manque** : simulation des coraux (aucune), modèles 3D, anémones, microfaune. |
 | 13 | Aquascaping libre | Absent (proto) | Pas d'éditeur 3D dans le proto. |
 | 14 | Courants | À vérifier | Pompes comme équipement ; pas de champ de courant vérifié. |
 | 15 | Événements et imprévus | Partiel | Pannes d'équipement et coupures observées dans les journaux. **Manque** : canicules, fuites, configuration par mode. |
@@ -45,7 +45,7 @@ Source : `AquaScape_Master_Prompt_V3.0.pdf` (31 décisions + 12 propositions = 4
 5. Sauvegarde du proto 3D : sauvegarde auto avec copies de secours pour la partie de zéro — **partiel** (pas d'export/import, pas de migration testée).
 6. Commencement de partie dans le proto — **partiel** (voir décision 1).
 7. Données scientifiques confirmées — **non traité** (toutes les fiches restent « à vérifier »).
-8. Coraux — **absent**.
+8. Coraux — **contrat 3D proposé** ; simulation et modèles absents.
 9. Coût graphique par poisson — **non traité** ici ; protocole de test écrit (`PROTOCOLE_PERFORMANCE.md`).
 10. Profilage prolongé sur le PC final — **à faire par Lucas**.
 
