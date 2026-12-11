@@ -28,6 +28,7 @@ import { clamp, lerp } from './util';
 import { makeDashboard } from './dashboard';
 import { makePanels } from './panels';
 import { makeAtelier } from './atelier';
+import { makeEntretien } from './entretien';
 import { makeInternet } from './internet';
 import { viewer, startPrimary, startViewer } from './screen2';
 import { makeJournal } from './journal';
@@ -197,6 +198,7 @@ const dash = makeDashboard(() => tank, document.getElementById('ui') as HTMLElem
 let screens: ReturnType<typeof makeScreens>;
 const journal = makeJournal(() => g, () => tank, document.getElementById('ui') as HTMLElement, () => { dash.toggle(false); screens?.closeSettings(); panels.closeAll(); net.close(); atelier.close(); }, () => persistGame());
 const vacances = makeVacances(() => g, () => tank, document.getElementById('ui') as HTMLElement, () => { dash.toggle(false); screens?.closeSettings(); panels.closeAll(); net.close(); atelier.close(); journal.close(); }, () => persistGame());
+const entretien = makeEntretien(() => g, () => tank, document.getElementById('ui') as HTMLElement, () => { dash.toggle(false); screens?.closeSettings(); panels.closeAll(); net.close(); atelier.close(); journal.close(); vacances.close(); }, () => persistGame());
 let replacing = false;   // import en cours : plus aucune sauvegarde automatique ne doit réécrire l'ancienne partie
 const persistGame = () => { if (session.mode === 'partie' && !viewer && !replacing) save(g); };
 const effets = makeEffets(world.root, () => (tank.filled ? waterHeight(tank) : 0));
@@ -248,13 +250,14 @@ const IC: Record<string, string> = {
   net: '<circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c3 3 3 13 0 16M12 4c-3 3-3 13 0 16"/>',
   vac: '<path d="M3 20h18M6 20V10l6-5 6 5v10M10 20v-5h4v5"/>',
   jrn: '<path d="M6 3h11a2 2 0 012 2v14a2 2 0 01-2 2H6zM6 3v18M10 8h6M10 12h6"/>',
+  ent: '<path d="M12 3c3 4 6 7 6 11a6 6 0 01-12 0c0-4 3-7 6-11zM9 15a3 3 0 003 3"/>',
   atl: '<path d="M14.5 4.5l5 5L9 20H4v-5z"/><path d="M12 7l5 5"/>',
   dash: '<path d="M4 19V9M10 19V4M16 19v-7M22 19H2"/>', shop: '<path d="M5 8h14l-1 12H6zM9 8a3 3 0 016 0"/>', mis: '<path d="M6 21V4M6 5h11l-2 4 2 4H6"/>',
   enc: '<path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 19a2 2 0 012-2h13"/>', inv: '<path d="M3 8l9-5 9 5v9l-9 5-9-5zM3 8l9 5 9-5M12 13v9"/>',
   set: '<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>', view: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
 };
 const dock = document.createElement('div'); dock.id = 'dock'; dock.className = 'panel';
-const DOCK: [string, string][] = [['dash', 'Tableau de bord'], ...(session.mode === 'partie' ? [['atl', 'Atelier'] as [string, string]] : []), ['net', 'Internet'], ...(session.mode === 'partie' ? [['jrn', 'Journal'] as [string, string], ['vac', 'Vacances'] as [string, string]] : []), ['shop', 'Boutique'], ...(session.mode === 'partie' ? [['mis', 'Missions'] as [string, string]] : []), ['enc', 'Encyclopédie'], ['inv', 'Inventaire'], ['set', 'Réglages'], ['view', 'Vue']];
+const DOCK: [string, string][] = [['dash', 'Tableau de bord'], ...(session.mode === 'partie' ? [['atl', 'Atelier'] as [string, string]] : []), ['net', 'Internet'], ...(session.mode === 'partie' ? [['ent', 'Entretien'] as [string, string], ['jrn', 'Journal'] as [string, string], ['vac', 'Vacances'] as [string, string]] : []), ['shop', 'Boutique'], ...(session.mode === 'partie' ? [['mis', 'Missions'] as [string, string]] : []), ['enc', 'Encyclopédie'], ['inv', 'Inventaire'], ['set', 'Réglages'], ['view', 'Vue']];
 for (const [id, lab] of DOCK) { const b = document.createElement('button'); b.dataset.d = id; b.innerHTML = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${IC[id]}</svg><span>${lab}</span>`; b.onclick = () => dockGo(id); dock.append(b); }
 $('ui').append(dock); bar.style.display = 'none';
 function dockGo(id: string) {
@@ -263,11 +266,12 @@ function dockGo(id: string) {
   if (id !== 'net') net.close();
   if (id !== 'jrn') journal.close();
   if (id !== 'vac') vacances.close();
-  if (id === 'net') { panels.closeAll(); screens.closeSettings(); dash.toggle(false); net.toggle(); } else if (id === 'atl') atelier.toggle(); else if (id === 'vac') { panels.closeAll(); screens.closeSettings(); dash.toggle(false); vacances.toggle(); } else if (id === 'jrn') { panels.closeAll(); screens.closeSettings(); dash.toggle(false); journal.toggle(); } else if (id === 'dash') { panels.closeAll(); screens.closeSettings(); dash.toggle(); } else if (id === 'shop') panels.shop(); else if (id === 'mis') quetes.toggle(); else if (id === 'enc') panels.encyclo();
+  if (id !== 'ent') entretien.close();
+  if (id === 'net') { panels.closeAll(); screens.closeSettings(); dash.toggle(false); net.toggle(); } else if (id === 'atl') atelier.toggle(); else if (id === 'ent') { panels.closeAll(); screens.closeSettings(); dash.toggle(false); entretien.toggle(); } else if (id === 'vac') { panels.closeAll(); screens.closeSettings(); dash.toggle(false); vacances.toggle(); } else if (id === 'jrn') { panels.closeAll(); screens.closeSettings(); dash.toggle(false); journal.toggle(); } else if (id === 'dash') { panels.closeAll(); screens.closeSettings(); dash.toggle(); } else if (id === 'shop') panels.shop(); else if (id === 'mis') quetes.toggle(); else if (id === 'enc') panels.encyclo();
   else if (id === 'inv') panels.inventory(); else if (id === 'set') screens.settings(); else { bar.style.display = bar.style.display === 'none' ? 'flex' : 'none'; }
   dockState();
 }
-function dockState() { for (const b of dock.querySelectorAll('button')) { const id = (b as HTMLElement).dataset.d!; const on = id === 'dash' ? dash.visible : id === 'shop' ? panels.open === 'shop' : id === 'mis' ? quetes.open : id === 'enc' ? panels.open === 'encyclo' : id === 'inv' ? panels.open === 'inventory' : id === 'atl' ? atelier.open : id === 'net' ? net.open : id === 'set' ? screens.settingsOpen : bar.style.display !== 'none'; b.classList.toggle('on', on); } }
+function dockState() { for (const b of dock.querySelectorAll('button')) { const id = (b as HTMLElement).dataset.d!; const on = id === 'dash' ? dash.visible : id === 'shop' ? panels.open === 'shop' : id === 'mis' ? quetes.open : id === 'enc' ? panels.open === 'encyclo' : id === 'inv' ? panels.open === 'inventory' : id === 'atl' ? atelier.open : id === 'ent' ? entretien.open : id === 'net' ? net.open : id === 'set' ? screens.settingsOpen : bar.style.display !== 'none'; b.classList.toggle('on', on); } }
 setInterval(dockState, 300);
 function setMode(i: number) { modeIdx = (i + MODES.length) % MODES.length; post.setMode(MODES[modeIdx]); btnState(); persist(); }
 /** Couleur de la rampe haut de gamme allumée du bac (selon l'heure locale), sinon null (lumière classique). */
