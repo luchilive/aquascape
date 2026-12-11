@@ -22,8 +22,9 @@ export interface CoralDiag { thermal: number; light: number; flow: number; chem:
 export function coralDiag(c: Coral, d: CoralDef, e: CoralEnv): CoralDiag {
   const w = e.w, par = e.parAt(c.x, c.y), fl = e.flowAt(c.x, c.y);
   const k = d.hard; const thermal = harm(w.temp, d.temp, 3 * k);
-  const light = d.photo > 0 && par > d.light[1] ? clamp((par - d.light[1]) / (d.light[1] * 0.6), 0, 1) : 0;
-  const flow = 0.7 * (fl < d.flow[0] ? (d.flow[0] - fl) / d.flow[0] : fl > d.flow[1] ? (fl - d.flow[1]) / d.flow[1] : 0);
+  const light = d.photo > 0 && par > d.light[1] ? clamp((par - d.light[1]) / (d.light[1] * 0.6 * k), 0, 1) : 0;
+  // courant : le manque (eau stagnante, détritus, peu de nourriture apportée) pèse plus que l'excès, que les colonies supportent mieux
+  const flow = (fl < d.flow[0] ? 0.7 * (d.flow[0] - fl) / d.flow[0] : fl > d.flow[1] ? 0.45 * (fl - d.flow[1]) / d.flow[1] : 0) / k;
   const chem = Math.max(harm(w.sal, d.sal, 4 * k), harm(w.alk, d.alk, 4 * k), 0.6 * harm(w.ca, d.ca, 150 * k), 0.4 * harm(w.mg, d.mg, 400 * k));
   const nutrients = Math.max(w.no3 > d.no3max ? (w.no3 - d.no3max) / (d.no3max * 3 * k) : 0, w.po4 > d.po4max ? (w.po4 - d.po4max) / (d.po4max * 3 * k) : 0);
   const meds = clamp(e.medTox * 2, 0, 1);

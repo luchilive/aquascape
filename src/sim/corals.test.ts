@@ -103,4 +103,12 @@ describe('coraux : équilibrage', () => {
     const { g, t } = mk(); addCoral(g, t, 'acropora', true); const c = t.corals![0]; run(g, t, 3, () => { t.water.temp = 29; }); expect(c.bleach).toBeGreaterThan(0.3); expect(c.dead).toBeFalsy();
     run(g, t, 14, () => { t.water.temp = 25.5; }); expect(c.bleach).toBeLessThan(0.1);
   });
+  it('courant et lumière : le manque de courant pèse plus que son excès ; un éclairement légèrement excessif blanchit sans tuer vite ; un acropora ne supporte pas le courant faible', () => {
+    const { g, t } = mk(); addCoral(g, t, 'zoanthus', true); addCoral(g, t, 'acropora', true); const [zo, ac] = t.corals!; const d = (c: typeof zo, par: number, fl: number) => coralDiag(c, coralById(c.def), { w: t.water, V: 400, hb: 1, parAt: () => par, flowAt: () => fl, food: 0.3, medTox: 0 });
+    const zd = coralById('zoanthus'), ad = coralById('acropora');
+    expect(d(zo, 80, zd.flow[0] * 0.3).flow).toBeGreaterThan(d(zo, 80, zd.flow[1] * 1.7).flow);
+    expect(d(zo, zd.light[1] * 1.3, 4).light).toBeCloseTo(0.3 / (0.6 * 1.3), 3);
+    expect(d(ac, 140, ad.flow[0] * 0.2).flow).toBeGreaterThan(d(zo, 80, zd.flow[0] * 0.2).flow);
+    expect(d(zo, 80, 4).flow).toBe(0); expect(d(ac, 140, 6).light).toBe(0);
+  });
 });
