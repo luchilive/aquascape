@@ -1,8 +1,10 @@
 // Entretien courant du bac (direction E, même gabarit que les autres panneaux) : siphon, vitres, dépouilles, tailles, appoint, changement d'eau, retrait des Aiptasia.
 // Aucune nouvelle règle : chaque bouton appelle la même fonction du moteur que l'interface classique (src/ui/care.ts).
 import type { Game, Tank } from '../core/types';
-import { cleanGlass, removeAiptasia, removeDead, siphon, topUp, trimPlants, waterChange } from '../sim/game';
+import { CONSUMABLES } from '../data/equipment';
+import { cleanGlass, dose, removeAiptasia, removeDead, siphon, topUp, trimPlants, waterChange } from '../sim/game';
 import { fmt } from '../core/util';
+import { speciesById } from '../data/species';
 
 export interface Entretien { toggle(show?: boolean): void; close(): void; readonly open: boolean }
 const esc = (s: string) => s.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]!));
@@ -12,13 +14,15 @@ export function makeEntretien(getG: () => Game, getTank: () => Tank, host: HTMLE
   const st = document.createElement('style');
   st.textContent = `.ent .ac{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:6px 0 14px}.ent .a{text-align:left;font:inherit;color:#f3ecdd;background:rgba(20,18,12,.5);border:1px solid rgba(230,214,170,.24);border-radius:16px;padding:12px 16px;cursor:pointer}
 .ent .a:hover:not(:disabled){background:rgba(217,197,138,.14);border-color:rgba(217,197,138,.5)}.ent .a:disabled{opacity:.45;cursor:default}.ent .a b{display:block;font-style:italic;font-weight:400;font-size:16px;color:#fff6df}.ent .a small{font-size:12px;color:#cdbf9b}
-.ent .wc{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:6px 0}.ent select{font:inherit;color:#fff6df;background:rgba(20,18,12,.55);border:1px solid rgba(230,214,170,.3);border-radius:999px;padding:6px 14px}.ent h3{font-weight:400;font-style:italic;color:#fff6df;margin:14px 0 4px}`;
+.ent .wc{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:6px 0}.ent select{font:inherit;color:#fff6df;background:rgba(20,18,12,.55);border:1px solid rgba(230,214,170,.3);border-radius:999px;padding:6px 14px}.ent .dz{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid rgba(230,214,170,.12);font-size:13.5px}.ent .dz span{flex:1}.ent .dz small{color:#b9ad8a;font-family:ui-monospace,Menlo,monospace}.ent .dz .btn{padding:3px 14px}.ent h3{font-weight:400;font-style:italic;color:#fff6df;margin:14px 0 4px}`;
   document.head.append(st);
   let msg = ''; let pct = 25; let cond = true;
   function render() {
     const g = getG(), t = getTank(); const dead = t.fish.filter((f) => f.state === 'dead').length; const algae = Math.max(t.bio.algaeG, t.bio.diatom ?? 0);
     const aip = (t.bio.aiptasia ?? 0) >= 0.05;   // visible seulement une fois découvertes (même seuil que le message du journal)
     const L = t.water.L * pct / 100;
+    const dosable = CONSUMABLES.filter((c) => ['conditioner', 'khup', 'ghup', 'phdown', 'caup', 'fert', 'nh4', 'bact', 'med_ich', 'med_bact'].includes(c.id) && (!c.water || c.water === 'both' || c.water === t.waterType));
+    const hasInv = t.fish.some((f) => f.state !== 'dead' && speciesById(f.sp).invert);
     const A = (id: string, label: string, sub: string, dis = false) => `<button class="a" id="${id}"${dis ? ' disabled' : ''}><b>${label}</b><small>${esc(sub)}</small></button>`;
     el.innerHTML = `<div class="head"><div><h2>Entretien</h2><div class="sub">${esc(t.name)} · gestes courants</div></div><button class="x" id="ex">Fermer</button></div>
       <div class="ac">${A('esi', 'Siphonner le fond', `${fmt(t.bio.detS / 1000, 1)} g de détritus`, !t.filled)}${A('egl', 'Nettoyer les vitres', algae > 0.2 ? 'Dépôts visibles' : 'Plutôt propres', !t.filled)}
@@ -29,12 +33,16 @@ export function makeEntretien(getG: () => Game, getTank: () => Tank, host: HTMLE
         ${t.waterType === 'fresh' ? `<label><input type="checkbox" id="ec"${cond ? ' checked' : ''}> conditionneur</label>` : ''}
         <button class="btn" id="ew"${t.filled ? '' : ' disabled'}>Effectuer (${fmt(L, 0)} L)</button></div>
       <div class="sub">L’eau neuve est amenée à la température du bac. ${t.waterType === 'salt' ? `Eau de mer préparée en stock : ${fmt(g.stock.saltL, 0)} L.` : 'Pensez au conditionneur pour l’eau du robinet.'}</div>
+      <h3>Dosages et traitements</h3>
+      ${dosable.map((c) => `<div class="dz"><span><b>${esc(c.fr)}</b> <small>stock ${g.inv[c.id] ?? 0}</small></span>${[1, 3].map((n) => `<button class="btn" data-dz="${c.id}" data-n="${n}"${!t.filled || (g.inv[c.id] ?? 0) < n ? ' disabled' : ''}>+${n}</button>`).join('')}</div>`).join('')}
+      ${hasInv && dosable.some((c) => c.id.startsWith('med_')) ? '<div class="sub">Les traitements sont dangereux pour les invertébrés (crevettes, escargots, bernards-l’ermite) : un bac de soin est préférable.</div>' : ''}
       <div class="sub" style="color:#e8dcc0">${esc(msg)}</div>`;
     const q = <T extends HTMLElement>(s: string) => el.querySelector(s) as T | null;
     const say = (r: { ok: boolean; msg: string }) => { msg = r.msg; if (r.ok) onChange(); render(); };
     q('#ex')!.onclick = () => toggle(false);
     const bind = (id: string, fn: () => { ok: boolean; msg: string }) => { const b = q(id); if (b) b.onclick = () => say(fn()); };
     bind('#esi', () => siphon(g, t)); bind('#egl', () => cleanGlass(g, t)); bind('#ede', () => removeDead(g, t)); bind('#etr', () => trimPlants(g, t)); bind('#eto', () => topUp(g, t)); bind('#eai', () => removeAiptasia(g, t));
+    for (const b of Array.from(el.querySelectorAll('button[data-dz]')) as HTMLButtonElement[]) b.onclick = () => say(dose(g, t, b.dataset.dz!, +b.dataset.n!));
     (q('#ep') as HTMLSelectElement).onchange = (e) => { pct = +(e.target as HTMLSelectElement).value; render(); };
     const c = q('#ec') as HTMLInputElement | null; if (c) c.onchange = () => { cond = c.checked; };
     bind('#ew', () => waterChange(g, t, { pct, conditioner: cond && t.waterType === 'fresh', temp: Math.round(t.water.temp * 2) / 2, roPct: 0 }));
