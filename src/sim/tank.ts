@@ -17,6 +17,8 @@ export interface Derived {
   eq: EqRef[]; flow: FlowField; floorDf: number; floorDb: number;
   plantItems: PlacedItem[];
 }
+/** kg de roche vivante par litre d'eau au-delà duquel le gain sature (paramètre de conception, voir `derive`). */
+export const ROCK_SAT_KG_L = 0.24;
 const cache = new WeakMap<Tank, Derived>();
 const dirty = new WeakSet<Tank>();
 export const markDirty = (t: Tank) => { dirty.add(t); };
@@ -77,7 +79,7 @@ export function derive(t: Tank): Derived {
   dirty.delete(t);
   const inn = innerDims(t.dims);
   const innerLiters = inn.l * inn.d * inn.h / 1000;
-  let disp = 0, bioSA = 0, cover = 0, liveRock = 0, rockKg = 0, dissolveKg = 0, woodTannin = 0, soilL = 0, denitPot = 0;
+  let disp = 0, bioSA = 0, cover = 0, liveRock = 0, rockKg = 0, dissolveKg = 0, woodTannin = 0, soilL = 0, denitPot = 0, denitLive = 0;
   let filterSA = 0, sump = 0;
   const eq: EqRef[] = [];
   const plantItems: PlacedItem[] = [];
@@ -96,7 +98,7 @@ export function derive(t: Tank): Derived {
       const h = hardById(it.def); const s = h.sizes[it.size] ?? h.sizes[0];
       disp += s.mass / h.density; bioSA += s.mass * h.sa; rockKg += s.mass;
       cover += h.cover * (s.w * s.h) / (inn.l * inn.h) * 0.8;
-      if (h.live) { liveRock += s.mass * h.live; denitPot += s.mass * 0.12 * h.live; }
+      if (h.live) { liveRock += s.mass * h.live; denitLive += s.mass * 0.12 * h.live; }
       if (h.dissolve > 0) dissolveKg += s.mass * h.dissolve;
       if (h.tannin > 0) woodTannin += s.mass * h.tannin * (it.bio ?? 1);
     } else if (it.kind === 'plant') {
@@ -109,6 +111,9 @@ export function derive(t: Tank): Derived {
       if (def.place === 'wall' || def.place === 'floor') disp += (def.w * def.h * def.d) / 4000;
     }
   }
+  // Rendements décroissants de la roche vivante : au-delà de ≈ 0,24 kg par litre d'eau (haut de la règle empirique des aquariophiles, 2 lb/gal), chaque kilo de plus aide de moins
+  // (l'eau ne traverse plus l'intérieur des pierres, zones mortes). PARAMÈTRE DE CONCEPTION : la forme exponentielle saturante et le seuil sont de nous ; aucune donnée sourcée ne donne la courbe.
+  { const Lw = Math.max(10, innerLiters - disp), Ksat = ROCK_SAT_KG_L * Lw; const f = liveRock > 0 ? (Ksat * (1 - Math.exp(-liveRock / Ksat))) / liveRock : 1; liveRock *= f; denitPot += denitLive * f; }
   const wallArea = (2 * (inn.l + inn.d) * inn.h / 10000) + inn.l * inn.d / 10000;
   const glassSA = wallArea * 0.12;
   const area = inn.l * inn.d / 10000;

@@ -416,3 +416,4 @@ Livraison Codex vérifiée (SHA256SUMS : 0 écart) : discus, piranha, oscar, clo
 ### Roche par litre (eau de mer) — demande de Lucas, 11 déc. 2026
 - Ajout d'une étape-conseil « Poser de la roche » au guide, en mer seulement : fourchette ≈ 0,12 à 0,24 kg/L (1 à 2 lb/gal), « fait » dès 0,06 kg/L, mention explicite de règle empirique. Aucun nouvel effet moteur : la filtration/dénitrification suivent déjà la masse. Test ajouté (260 tests).
 - À décider avec Lucas : faut-il que le moteur sature l'effet de la roche (au-delà d'un certain kg/L), ou limite le nombre de roches posables ? Non fait : pas de donnée sourcée.
+- **Effet moteur ajouté (demande de Lucas)** : saturation de la roche vivante au-delà de 0,24 kg/L (paramètre de conception, voir COEFFICIENTS.md). Test `roche.test.ts`. Non vérifié en partie longue : l'effet sur le cycle de l'azote d'un bac très chargé.

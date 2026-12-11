@@ -114,3 +114,7 @@ Aucune valeur n'est sourcée ; ce sont des réglages de jeu. Les populations son
 ## Roche par litre en eau de mer (conseil de construction assistée, pas un effet moteur)
 - Règle empirique des aquariophiles marins : ≈ 1 à 2 livres de roche par gallon US, soit ≈ 0,12 à 0,24 kg/L ; décors aérés actuels : moins ; minimum cité ≈ 0,5 lb/gal ≈ 0,06 kg/L. Sources : forums et boutiques d'aquariophilie (reefbuilders.com, reef2reef.com, reefcentral.com), pas de données scientifiques ; conversion en kg/L faite par nous.
 - Utilisation : étape « Poser de la roche » du guide (conseil, jamais bloquant ; fait dès 0,06 kg/L). Le moteur n'applique aucun coefficient de plus : la dénitrification et la surface biologique dépendent déjà de la masse de roche posée (`denitPot`, `bioSA`).
+
+### Effet moteur : rendements décroissants de la roche vivante (paramètre de conception)
+- `liveRock` et la part « roche vivante » de `denitPot` (`src/sim/tank.ts`, `derive`) passent par une saturation exponentielle : `eff = K·(1 − exp(−live/K))` avec `K = 0,24 kg/L × litres d'eau nets` (`ROCK_SAT_KG_L`). Presque linéaire loin du seuil (1 kg de plus = presque 1 kg de plus d'effet), plafonnée à K.
+- **Origine du seuil** : haut de la règle empirique (2 lb/gal). **La forme de la courbe est de nous, sans donnée sourcée.** Ne touche pas à la roche morte ni à la surface bactérienne (`bioSA`).
