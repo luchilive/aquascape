@@ -174,3 +174,8 @@ Livraison Codex vérifiée (SHA256SUMS : 0 écart) : discus, piranha, oscar, clo
 - Correspondance moteur → clip : mort → dead ; début de fuite → flick_escape (0,75 s) puis swim ; broutage lent → feed ; déplacement → walk ; repos → idle_antennae. `molt` n'est jamais déclenché (le moteur n'a pas de mue).
 - Vérifié : tests (validation du manifeste réel, poids), chargement en jeu (12 crevettes, 55 os, modèle invertébré), pieds au sol (écart 0 à 2,6 cm selon la position simulée), orientation à plat.
 - Non vérifié : qualité visuelle en gros plan dans le bac, animations en mouvement réel (marche, détente) à l'œil, performance avec beaucoup de crevettes (60 max par bac), mue/œufs/mâle (absents), rendu 3 → 2 appels couleur mesuré.
+
+## Neocaridina : couleur corrigée (2026-12-11)
+- Constat (mode studio) : dans l'eau du jeu la crevette était délavée (saumon grisâtre) alors que les planches de Codex montrent un rouge vif. Cause : brouillard d'eau et éclairage.
+- Correction côté rendu, sans toucher au modèle : invertébrés avec `fogScale 0,1` et une saturation ×1,6 (nouvelle option `sat` de `patch()`). La clé de cache des programmes inclut maintenant `variation` et `sat`, pour éviter qu'un matériau en réutilise un autre.
+- Vérifié : captures studio avant/après (rouge franc après). Non vérifié : rendu dans un bac réel avec décor, autres lumières (nuit, cycle), pattes toujours pâles.

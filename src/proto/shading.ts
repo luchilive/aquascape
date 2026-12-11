@@ -19,7 +19,7 @@ float caustic(vec2 uv, float t){
   c /= 4.0; c = 1.17 - pow(c, 1.4); return pow(abs(c), 8.0);
 }`;
 
-export type Patch = { sway?: 'blade' | 'fish'; caustics?: boolean; extraVert?: string; fogScale?: number; variation?: boolean };
+export type Patch = { sway?: 'blade' | 'fish'; caustics?: boolean; extraVert?: string; fogScale?: number; variation?: boolean; sat?: number };
 
 /** Ajoute caustiques, atténuation par la profondeur et animation de sommets à un matériau PBR. */
 export function patch(mat: THREE.Material, o: Patch = {}) {
@@ -66,6 +66,7 @@ export function patch(mat: THREE.Material, o: Patch = {}) {
         varying vec3 vWP; varying vec3 vWN;
         ${CAUSTIC}`)
       .replace('#include <map_fragment>', `#include <map_fragment>
+        ${o.sat ? `diffuseColor.rgb = mix(vec3(dot(diffuseColor.rgb, vec3(0.299, 0.587, 0.114))), diffuseColor.rgb, ${o.sat.toFixed(3)});` : ''}
         ${o.variation ? `{
           #ifdef USE_ROUGHNESSMAP
           float vm = texture2D(roughnessMap, vRoughnessMapUv).a;
@@ -96,6 +97,6 @@ export function patch(mat: THREE.Material, o: Patch = {}) {
         }`);
     (mat as THREE.Material & { userData: { shader?: unknown } }).userData.shader = sh;
   };
-  mat.customProgramCacheKey = () => `${o.sway ?? 'n'}-${o.caustics === false ? 0 : 1}-${o.fogScale ?? 1}`;
+  mat.customProgramCacheKey = () => `${o.sway ?? 'n'}-${o.caustics === false ? 0 : 1}-${o.fogScale ?? 1}-${o.variation ? 1 : 0}-${o.sat ?? 1}`;
   return mat;
 }
