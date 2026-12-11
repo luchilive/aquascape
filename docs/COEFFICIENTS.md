@@ -78,3 +78,15 @@ Référentiel des incidents §14. Aucune valeur sourcée ; à ajuster ou à remp
 | Durée | 4 à 9 jours | |
 | `add` | +5 °C sur la température de la pièce | bac d'eau douce de démonstration : +≈ 3 °C d'eau, aucun mort (une seule mesure) |
 | Détermination | hachage de l'année : même résultat à chaque lecture | pas de double tirage au rattrapage hors ligne |
+
+## Cyanobactéries (`src/sim/step.ts`, `game.ts` : `siphon`) — paramètres de conception
+Référentiel des incidents §05. Relations **qualitatives** (déchets, lumière, eau peu brassée), aucune valeur sourcée.
+| Coefficient | Valeur | Rôle |
+|---|---|---|
+| Croissance | 0,003 × (PAR/70)^1,2 × détritus × stagnation × (1 − pop) par heure de biologie | |
+| Détritus | (détritus de sol par litre − 1,5) / 4, borné à 0..1 | aucun tapis sous 1,5 (unité du moteur) |
+| Stagnation | 0,3 + 0,7 × part d'eau à moins de 2 cm/s (`flow.stagnant`) | l'eau brassée en réduit la croissance, sans l'annuler |
+| Pertes | 0,0012 par heure de biologie | |
+| Stock d'azote | 20 % de celui des algues vertes, prélevé sur le détritus du sol (7 % N), rendu à la disparition | |
+| Siphonnage | −70 % du tapis | matière retirée du bac |
+Mesuré (10 graines par milieu, 6 mois de bac, soin automatique) : eau douce 0 ; mer pic ≤ 0,025, sous le seuil de découverte (0,05).

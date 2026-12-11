@@ -356,3 +356,9 @@ Livraison Codex vérifiée (SHA256SUMS : 0 écart) : discus, piranha, oscar, clo
 - **Honnêteté imposée par un test** : aucune source citée (liste vide), confiance « faible », vérification « non validé », chaque fréquence étiquetée `conception` ou `ND`. Les fichiers de code cités doivent exister.
 - Ce registre **décrit** le moteur, il ne le pilote pas : le modifier ne change aucun comportement. Il ne contient pas les ~45 incidents du référentiel non implémentés (leur liste reste dans `REFERENTIEL_INCIDENTS_EAU_DOUCE_MER.md`).
 - Vérifié : 3 tests (238 au total), build. Les formulations de signes/diagnostic décrivent ce que le jeu fait aujourd'hui, pas une vérité scientifique.
+
+### Cyanobactéries (décision « vasy » de Lucas, référentiel §05)
+- Nouvelle variable `bio.cyano` : tapis visqueux qui **ne naît que de causes identifiables** (détritus accumulés au sol, lumière, eau peu brassée) ; **aucun tirage aléatoire**. Siphonner en retire 70 %. Message d'information à 5 %, ligne neutre au tableau de bord au-dessus de 5 %. Ajouté au registre (18 incidents).
+- Bug trouvé et corrigé en cours de route : la remise à zéro « sous 0,002 » effaçait la croissance par petits pas, le tapis ne démarrait jamais ; elle ne s'applique plus qu'à une population qui décline.
+- Vérifié : bac entretenu → eau douce 0, mer ≤ 0,025 sur 10 graines et 6 mois (donc aucun incident ressenti, conforme à « un bac mature entretenu reste stable ») ; un bac sans siphonnage accumule des déchets ; test sans lumière, test siphon. 243 tests, build.
+- **Non vérifié / non fait** : rendu 3D ; lien avec nitrates bas ou phosphates (on ne l'a pas inventé) ; dinoflagellés, algues filamenteuses, Bryopsis ; effet sur les plantes (aucun) ; équilibrage sur une partie réelle ; le prototype 3D n'a pas de panneau d'entretien pour siphonner.

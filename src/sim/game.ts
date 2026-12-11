@@ -486,6 +486,7 @@ export function refillAto(g: Game, t: Tank): Res {
 export function siphon(g: Game, t: Tank): Res {
   if (!t.filled) return no('L’aquarium est vide.');
   const b = t.bio; const rem = b.detS * 0.88; b.detS -= rem;
+  b.cyano = (b.cyano ?? 0) * 0.3;   // le siphon emporte 70 % du tapis (matière retirée du bac, comme le détritus siphonné)
   const r = waterChange(g, t, { pct: 5, conditioner: (g.inv.conditioner ?? 0) >= 10, temp: t.water.temp, roPct: 0 });
   g.learned.siphon = (g.learned.siphon ?? 0) + 1; awardXP(g, 3);
   return ok(`Fond siphonné : ${fmt(rem / 1000, 1)} g de détritus retirés.${r.ok ? ' ' + r.msg : ''}`);

@@ -361,6 +361,18 @@ export function stepTank(g: Game, t: Tank, dt: number, env: Env): void {
   b.algaeW = clamp(b.algaeW + gW, 0, 1);
   w.o2 -= b.algaeW * 0.02 * hp * (lightOn ? 0 : 1); // respiration nocturne des algues en suspension
 
+  // Cyanobactéries (référentiel §05 : tapis visqueux) — PARAMÈTRES DE CONCEPTION, aucune donnée sourcée. Elles ne naissent pas de rien : il leur faut de la lumière,
+  // des détritus accumulés au sol (leur réserve d'azote vient de ce détritus) et des zones d'eau peu brassée. Un bac propre et bien brassé n'en développe pas.
+  //   croissance 0,003 × lumière × détritus (détritus de sol par litre au-dessus de 1,5, saturé à 5,5) × (0,3 + 0,7 × part d'eau stagnante) × (1 − pop) ; pertes 0,0012 par heure de biologie ;
+  //   stock d'azote = 20 % de celui des algues vertes, prélevé sur le détritus du sol (7 % d'azote) et rendu en détritus à la disparition.
+  { const c0 = b.cyano ?? 0, detL = b.detS / Math.max(1, V), detF = clamp((detL - 1.5) / 4, 0, 1), stagF = 0.3 + 0.7 * clamp(D.flow.stagnant, 0, 1);
+    const lightF = Math.pow(parMean / 70, 1.2);
+    let c1 = clamp(c0 + (0.003 * lightF * detF * stagF * (1 - c0) - 0.0012 * c0) * hb, 0, 1);
+    const cPool = 0.2 * algPool, detNeed = ((c1 - c0) * cPool) / 0.07;
+    if (c1 > c0) { const take = Math.min(detNeed, b.detS); c1 = c0 + (cPool > 0 ? take * 0.07 / cPool : 0); b.detS -= take; }
+    else if (c1 < c0) { b.detS += (c0 - c1) * cPool / 0.07; }
+    b.cyano = c1 < c0 && c1 < 0.002 ? 0 : c1;   // l'extinction ne remet à zéro qu'une population qui décline (sinon la croissance par petits pas serait effacée)
+    if (c0 < 0.05 && c1 >= 0.05) logTo(g, 'info', `Un voile visqueux se forme sur le sol de ${t.name}. Observez-le : il se développe là où les déchets s'accumulent et où l'eau circule peu.`, t, env.now); }
   // Aiptasia (passager clandestin marin, référentiel §11) : population logistique limitée par les nutriments ; elle s'éteint seule si l'eau est pauvre.
   // PARAMÈTRES DE CONCEPTION (aucune donnée sourcée) : croissance 0,0035 × nutriments × (1 − pop), mortalité 0,0012 par heure de biologie ; gêne des coraux
   // au-delà de 30 % de population (−0,0004 de tissu vivant par heure à 100 %).
