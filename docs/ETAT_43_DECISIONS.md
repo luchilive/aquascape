@@ -442,3 +442,8 @@ Livraison Codex vérifiée (SHA256SUMS : 0 écart) : discus, piranha, oscar, clo
 
 ### Coraux mous validés par Lucas le 11 déc. 2026 — boutique ouverte
 - « On valide » : Sarcophyton, Xenia et Zoanthus ajoutés à `CORAL_FLAGS.modeled` (boutique des coraux : 5 espèces modélisées). Réserves artistiques de Codex et limites listées plus haut inchangées (Xenia schématique, Zoanthus répétitif, découpe en morceaux non mesurée sur GPU). Mobile en paysage : abandonné par Lucas pour l'instant.
+
+### Référentiel d'incidents : vague de froid (§14), 11 déc. 2026
+- Ajout de la vague de froid, miroir de la canicule (déterministe par année, jamais en même temps qu'elle), avec messages de début et de fin au journal, avertissement dans le mode vacances, entrée `evenement.froid` au registre (18 incidents) et paramètres de conception dans `COEFFICIENTS.md`. Tests : `froid.test.ts` (déterminisme, saison, durée, fréquence, messages une seule fois chacun).
+- Non mesuré : effet réel sur la température d'un bac chauffé (chauffage suffisant ou non), sur les espèces tropicales, sur les coraux.
+- Restent au §14 : fuite de joint, fissure de vitre, rupture de bac, tuyau débranché, débordement de décantation, siphonnage involontaire, support inadapté, effondrement de pierres, poisson qui saute (aucun couvercle dans le jeu), produit ménager / aérosol, objet métallique immergé, animal mort caché. Chacun demande une décision de conception (voir proposition ci-dessous à Lucas).

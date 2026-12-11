@@ -8,7 +8,7 @@ import { eqById } from '../data/equipment';
 import { foodById } from '../data/equipment';
 import { derive } from './tank';
 import { logAct } from './step';
-import { heatwaveAt, simulate } from './game';
+import { coldwaveAt, heatwaveAt, simulate } from './game';
 
 export type Sev = 'ok' | 'info' | 'warn' | 'bad';
 export interface Finding { id: string; label: string; sev: Sev; detail: string }
@@ -60,6 +60,8 @@ export function checkup(g: Game, t: Tank, days: number, now = Date.now()): Findi
   // 4b. Canicule : les prévisions météo sont connues d'avance, le joueur peut donc être prévenu (événement déterministe par la date)
   { let heat = false; for (let d = 0; d <= days; d++) if (heatwaveAt(now + d * 86400000) > 0) heat = true;
     if (heat) add('canicule', 'Canicule prévue', 'warn', `Une canicule est annoncée pendant votre absence : la pièce sera plus chaude d'environ 5 °C. Sans ventilation ni refroidisseur, l'eau peut monter de plusieurs degrés ; vérifiez la température maximale supportée par vos poissons (ou coraux) et pensez à raccourcir l'éclairage.`); }
+  { let cold = false; for (let d = 0; d <= days; d++) if (coldwaveAt(now + d * 86400000) > 0) cold = true;
+    if (cold) add('froid', 'Vague de froid prévue', 'warn', `Une vague de froid est annoncée pendant votre absence : la pièce sera plus froide d'environ 5 °C. Vérifiez que le chauffage a la puissance suffisante et que sa consigne est réglée ; une coupure de courant serait alors plus risquée.`); }
   // 5. Électricité
   add('courant', 'Courant de secours', 'warn', `Le jeu ne propose aucun onduleur : en cas de coupure (≈ 1 par mois, de 15 min à ~3 h simulées), filtration, chauffage et éclairage s'arrêtent. Rien ne l'empêche.`);
   void derive;

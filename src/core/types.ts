@@ -138,6 +138,7 @@ export interface Tank {
   notes?: JournalNote[];
   /** Coupure de courant en cours : heures RÉELLES restantes (tout le matériel s'arrête). */
   outage?: number;
+  coldwave?: boolean;           // vague de froid en cours (messages de début et de fin)
   heatwave?: boolean;           // canicule en cours (sert aux messages de début et de fin)
   /** Coraux (eau de mer). Absent = aucun : les anciennes sauvegardes restent valides. */
   corals?: Coral[];

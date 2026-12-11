@@ -118,3 +118,6 @@ Aucune valeur n'est sourcée ; ce sont des réglages de jeu. Les populations son
 ### Effet moteur : rendements décroissants de la roche vivante (paramètre de conception)
 - `liveRock` et la part « roche vivante » de `denitPot` (`src/sim/tank.ts`, `derive`) passent par une saturation exponentielle : `eff = K·(1 − exp(−live/K))` avec `K = 0,24 kg/L × litres d'eau nets` (`ROCK_SAT_KG_L`). Presque linéaire loin du seuil (1 kg de plus = presque 1 kg de plus d'effet), plafonnée à K.
 - **Origine du seuil** : haut de la règle empirique (2 lb/gal). **La forme de la courbe est de nous, sans donnée sourcée.** Ne touche pas à la roche morte ni à la surface bactérienne (`bioSA`).
+
+## Vague de froid (référentiel des incidents §14) — paramètres de conception
+- `COLDWAVE` dans `src/sim/game.ts` : 25 % des hivers en ont une, début entre le jour 10 et le jour 70 de l'année, durée 3 à 7 jours, −5 °C sur la température de la pièce. Déterminée par l'année (hachage), donc identique à chaque lecture et sans double tirage au rattrapage hors ligne, comme la canicule. **Aucune donnée sourcée.**

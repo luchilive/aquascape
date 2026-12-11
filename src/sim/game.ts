@@ -84,14 +84,26 @@ export function heatwaveAt(ms: number): number {
   const doy = Math.floor((ms - new Date(y, 0, 1).getTime()) / 86400000) + 1;
   return doy >= start && doy < start + len ? HEATWAVE.add : 0;
 }
+/**
+ * Vague de froid (référentiel des incidents §14) : même principe que la canicule (hachage de l'ANNÉE, donc sans double tirage au rattrapage hors ligne).
+ * PARAMÈTRES DE CONCEPTION (aucune donnée sourcée) : 25 % des hivers en ont une, début entre le jour 10 et le jour 70 de l'année, durée 3 à 7 jours, −5 °C sur la température de la pièce.
+ */
+export const COLDWAVE = { yearP: 0.25, startMin: 10, startSpan: 60, minDays: 3, extraDays: 4, sub: 5 } as const;
+export function coldwaveAt(ms: number): number {
+  const d = new Date(ms); const y = d.getFullYear();
+  if (hash01(y * 7 + 4) >= COLDWAVE.yearP) return 0;
+  const start = COLDWAVE.startMin + Math.floor(hash01(y * 7 + 5) * COLDWAVE.startSpan), len = COLDWAVE.minDays + Math.floor(hash01(y * 7 + 6) * (COLDWAVE.extraDays + 1));
+  const doy = Math.floor((ms - new Date(y, 0, 1).getTime()) / 86400000) + 1;
+  return doy >= start && doy < start + len ? COLDWAVE.sub : 0;
+}
 export function envAt(ms: number, online: boolean): Env {
   const d = new Date(ms);
   const hour = d.getHours() + d.getMinutes() / 60 + d.getSeconds() / 3600;
   const doy = (d.getMonth() * 30.4 + d.getDate());
   const season = 2.2 * Math.sin(2 * Math.PI * (doy - 110) / 365);
   const room = 20.5 + season + 1.6 * Math.sin(2 * Math.PI * (hour - 15) / 24);
-  const heat = heatwaveAt(ms);
-  return { now: ms, hour, room: room + heat, online, heat };
+  const heat = heatwaveAt(ms), cold = coldwaveAt(ms);
+  return { now: ms, hour, room: room + heat - cold, online, heat, cold };
 }
 
 export interface Report { seconds: number; income: number; power: number; events: { lvl: string; msg: string }[]; deaths: number }

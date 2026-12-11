@@ -11,7 +11,7 @@ import { stepCorals, type CoralEnv } from './corals';
 import { flowAt } from './flow';
 import { stepFishLife, fishMass, gutCap, type ChemSnap } from './fish';
 
-export interface Env { now: number; hour: number; room: number; online: boolean; heat?: number }
+export interface Env { now: number; hour: number; room: number; online: boolean; heat?: number; cold?: number }
 /** Les tests de bilan (matière conservée) désactivent les coupures aléatoires. */
 export const FEATURES = { outages: true };
 export const ELEC_PRICE = 0.25 * 4;   // €/kWh de jeu (le temps réel est facturé avec un facteur de jeu)
@@ -108,6 +108,9 @@ export function stepTank(g: Game, t: Tank, dt: number, env: Env): void {
   // Canicule : message d'information au début et à la fin pour chaque bac (pas d'alerte permanente)
   if ((env.heat ?? 0) > 0 && !t.heatwave) { t.heatwave = true; logTo(g, 'warn', `Canicule : la pièce est plus chaude de ${env.heat} °C environ. Surveillez la température de ${t.name} (brassage, ventilation, éclairage plus court).`, t, env.now); }
   else if (!(env.heat ?? 0) && t.heatwave) { t.heatwave = false; logTo(g, 'info', `La canicule est terminée ; la température de ${t.name} va revenir à la normale.`, t, env.now); }
+  // Vague de froid : mêmes messages de début et de fin que la canicule
+  if ((env.cold ?? 0) > 0 && !t.coldwave) { t.coldwave = true; logTo(g, 'warn', `Vague de froid : la pièce est plus froide de ${env.cold} °C environ. Vérifiez que le chauffage de ${t.name} suffit (et que sa consigne est bien réglée).`, t, env.now); }
+  else if (!(env.cold ?? 0) && t.coldwave) { t.coldwave = false; logTo(g, 'info', `La vague de froid est terminée ; la température de ${t.name} va revenir à la normale.`, t, env.now); }
   const blackout = (t.outage ?? 0) > 0;
   if (blackout !== wasOut) { markDirty(t); if (wasOut) logTo(g, 'good', `Le courant est revenu dans ${t.name}.`, t, env.now); }
   // ───────── Équipements
