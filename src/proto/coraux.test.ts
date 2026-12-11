@@ -33,3 +33,13 @@ describe('coraux mous : branche soft du shader', () => {
     expect(a.customProgramCacheKey()).toContain('soft'); expect(b.customProgramCacheKey()).not.toBe(a.customProgramCacheKey());
   });
 });
+
+describe('découpe des colonies en morceaux (Zoanthus, Xenia)', () => {
+  it('splitGeometry conserve tous les triangles, les attributs et les coordonnées d’origine', async () => {
+    const THREE = await import('three'); const { splitGeometry } = await import('./corals3d');
+    const g = new THREE.PlaneGeometry(9, 9, 9, 9); g.rotateX(-Math.PI / 2); g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(g.getAttribute('position').count * 4).fill(0.5), 4));
+    const parts = splitGeometry(g, 3); expect(parts.length).toBe(9);
+    expect(parts.reduce((s, p) => s + p.geo.getIndex()!.count / 3, 0)).toBe(g.getIndex()!.count / 3);
+    for (const p of parts) { expect(p.geo.getAttribute('color').itemSize).toBe(4); expect(p.geo.getAttribute('uv')).toBeTruthy(); const b = new THREE.Box3().setFromBufferAttribute(p.geo.getAttribute('position') as import('three').BufferAttribute); expect(b.min.x).toBeGreaterThanOrEqual(-4.51); expect(b.max.x).toBeLessThanOrEqual(4.51); }
+  });
+});

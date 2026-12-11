@@ -90,13 +90,14 @@ function syncItems() {
 }
 syncItems();
 // Coraux : un corail du moteur = une colonie 3D, posée sur sa roche (coordonnées du moteur : x en cm, y en cm depuis le fond du bac, z en fraction de la profondeur).
+const rc = new THREE.Raycaster();
 const coralMap = new Map<string, { co: import('../core/types').Coral; v: CoralView }>();
 function syncCorals() {
   const list = tank.corals ?? []; if (useGLB) preloadCorals(list.map((c) => c.def));
   const seenC = new Set<string>();
   for (const co of list) {
     seenC.add(co.uid); let e = coralMap.get(co.uid);
-    if (!e) { const v = makeCoralView(co); if (!v) continue; v.group.position.set(co.x - L / 2, co.y, -Dp / 2 + co.z * Dp); world.root.add(v.group); e = { co, v }; coralMap.set(co.uid, e); }
+    if (!e) { const v = makeCoralView(co); if (!v) continue; v.group.position.set(co.x - L / 2, co.y, -Dp / 2 + co.z * Dp); world.root.add(v.group); v.setGround((x, z, yTop) => { const rock = itemMap.get(co.rock ?? ''); if (!rock) return null; rock.updateMatrixWorld(true); rc.set(new THREE.Vector3(x, yTop, z), new THREE.Vector3(0, -1, 0)); rc.far = 80; const h = rc.intersectObject(rock, true)[0]; return h ? h.point.y : null; }); e = { co, v }; coralMap.set(co.uid, e); }
     e.co = co;
   }
   for (const [id, e] of coralMap) if (!seenC.has(id)) { world.root.remove(e.v.group); coralMap.delete(id); }
