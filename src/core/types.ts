@@ -141,7 +141,7 @@ export interface UsedInfo { seller: string; rating: number; sales: number; claim
 export interface Listing { id: string; tank: string; fishId: number; sp: string; len: number; price: number; honest: boolean; placed: number; resolveAt: number; status: 'active' | 'vendue' | 'expiree' | 'annulee'; rating?: number; note?: string }
 /** Avis laissés par les acheteurs au joueur-vendeur. La note affichée est la moyenne des 20 derniers. */
 export interface RepEntry { t: number; stars: number; sp: string; note: string }
-export interface OrderLine { offerId: string; kind: 'fish' | 'food' | 'consumable' | 'equip' | 'plant' | 'hard' | 'part'; defId: string; name: string; qty: number; unit: number; size?: number; used?: UsedInfo }
+export interface OrderLine { offerId: string; kind: 'fish' | 'food' | 'consumable' | 'equip' | 'plant' | 'hard' | 'part' | 'substrate'; defId: string; name: string; qty: number; unit: number; size?: number; used?: UsedInfo }
 /** Colis reçus, pas encore installés (matériel, plantes, décor) : payés à la commande, installés par le joueur dans le bac de son choix. */
 export interface DepotItem { kind: 'equip' | 'plant' | 'hard' | 'part'; defId: string; size?: number; name: string; qty: number; used?: UsedInfo }
 export interface Order { id: string; supplier: string; tank?: string; acclimate?: boolean; lines: OrderLine[]; goods: number; shipping: number; express: boolean; placed: number; shipAt: number; eta: number; status: 'commandee' | 'expediee' | 'livree' | 'annulee' | 'retournee'; note?: string }

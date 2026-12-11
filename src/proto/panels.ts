@@ -3,7 +3,7 @@
 // un poisson ou une plante achetés apparaissent aussitôt dans la scène 3D.
 import type { Game, Tank } from '../core/types';
 import { SPECIES, type SpeciesDef } from '../data/species';
-import { HARDSCAPE, PLANTS } from '../data/materials';
+import { HARDSCAPE, PLANTS, SUBSTRATES } from '../data/materials';
 import { addHardscape, addPlant, buyFish, hasUnlocked, level, levelOf, LEVELS, toggleEquip, awardXP, earn } from '../sim/game';
 import { CATALOGUE, SPECIES_META } from '../data/knowledge';
 import { CONSUMABLES, FOODS, eqById } from '../data/equipment';
@@ -195,7 +195,7 @@ export function makePanels(getG: () => Game, getTank: () => Tank, host: HTMLElem
   // ── Inventaire ──
   function renderInv() {
     const g = getG(), t = getTank();
-    const names = new Map<string, { fr: string; unit: string }>(); for (const c of CONSUMABLES) names.set(c.id, { fr: c.fr, unit: c.unit }); for (const f of FOODS) names.set(f.id, { fr: f.fr, unit: 'g' });
+    const names = new Map<string, { fr: string; unit: string }>(); for (const c of CONSUMABLES) names.set(c.id, { fr: c.fr, unit: c.unit }); for (const f of FOODS) names.set(f.id, { fr: f.fr, unit: 'g' }); for (const sd of SUBSTRATES) names.set('sub:' + sd.id, { fr: `${sd.fr} (substrat)`, unit: 'L' });
     const stock = Object.entries(g.inv).filter(([, v]) => v > 0).map(([k, v]) => ({ k, fr: names.get(k)?.fr ?? k, unit: names.get(k)?.unit ?? '', v })).sort((a, b) => a.fr.localeCompare(b.fr));
     const eq = t.items.filter((i) => i.kind === 'equip' && i.eq);
     const decor = new Map<string, number>(); for (const i of t.items) if (i.kind !== 'equip') { const nm = i.kind === 'plant' ? PLANTS.find((p) => p.id === i.def)?.fr : HARDSCAPE.find((h2) => h2.id === i.def)?.fr; const k = nm ?? i.def; decor.set(k, (decor.get(k) ?? 0) + 1); }

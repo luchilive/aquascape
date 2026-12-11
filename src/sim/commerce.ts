@@ -4,7 +4,7 @@
 //   Stocks et promotions sont tirés d'une graine par jour (identiques pour tous les sites et rechargements d'une même journée).
 import type { Game, Order, OrderLine, Tank, UsedInfo } from '../core/types';
 import { CONSUMABLES, EQUIPMENT, FOODS } from '../data/equipment';
-import { HARDSCAPE, PLANTS } from '../data/materials';
+import { HARDSCAPE, PLANTS, SUBSTRATES } from '../data/materials';
 import { SPECIES } from '../data/species';
 import { uid } from '../core/util';
 import { addEquipment, addHardscape, addPlant, buyFish, hasUnlocked, spend } from './game';
@@ -13,19 +13,21 @@ import { logTo } from './step';
 
 export const HOUR = 3_600_000;
 /** Heures RÉELLES de livraison par type de produit (le jeu court plus vite que le temps réel). */
-export const DELIVERY_H = { fish: 2, food: 1, consumable: 1, plant: 2, hard: 3, equip: 4, part: 3 } as const;
+export const DELIVERY_H = { fish: 2, food: 1, consumable: 1, plant: 2, hard: 3, equip: 4, part: 3, substrate: 5 } as const;
+/** Substrat commandé : sacs de 10 L, 8 % moins cher que l'achat immédiat à l'installation (paramètres de conception). Le stock livré est consommé en premier à l'installation (g.inv['sub:<id>'], en litres). */
+export const SUB_BAG_L = 10; export const SUB_ORDER_FACTOR = 0.92; export const subKey = (id: string) => 'sub:' + id;
 export const SHIPPING = { fee: 4.9, freeOver: 60, expressFee: 6, expressFactor: 0.25, shipFraction: 0.25 } as const;
 export const SUPPLIER = 'fishland';
 
 /** Fournisseurs fictifs. Même catalogue de données, mais assortiment, prix, frais, délais et jour d'arrivage propres.
  *  ⚠ Tous ces chiffres sont des PARAMÈTRES DE CONCEPTION (pas des observations de marché) : leur but est de créer un vrai choix
  *  (le spécialiste est moins cher et mieux approvisionné sur son métier, mais plus lent et plus cher au port), à équilibrer. */
-export interface Supplier { id: string; name: string; kinds: OrderLine['kind'][]; waters?: ('fresh' | 'salt')[]; eqKinds?: string[]; consGroups?: string[]; price: Partial<Record<OrderLine['kind'], number>>; fee: number; freeOver: number; extraH: number; arrivalDow: number; arrivalKinds: OrderLine['kind'][]; prefix: string }
+export interface Supplier { id: string; name: string; kinds: OrderLine['kind'][]; waters?: ('fresh' | 'salt')[]; subIds?: string[]; eqKinds?: string[]; consGroups?: string[]; price: Partial<Record<OrderLine['kind'], number>>; fee: number; freeOver: number; extraH: number; arrivalDow: number; arrivalKinds: OrderLine['kind'][]; prefix: string }
 export const SUPPLIERS: Supplier[] = [
-  { id: 'fishland', name: 'FishLand', kinds: ['fish', 'food', 'consumable', 'equip', 'part', 'plant', 'hard'], price: {}, fee: 4.9, freeOver: 60, extraH: 0, arrivalDow: 4, arrivalKinds: ['fish'], prefix: '' },
-  { id: 'plantfish', name: 'PlantFish', kinds: ['plant', 'hard', 'equip', 'consumable'], eqKinds: ['light', 'co2'], consGroups: ['engrais'], price: { plant: 0.9, hard: 0.95, equip: 1, consumable: 0.95 }, fee: 6.9, freeOver: 45, extraH: 1, arrivalDow: 2, arrivalKinds: ['plant'], prefix: 'pf:' },
+  { id: 'fishland', name: 'FishLand', kinds: ['fish', 'food', 'consumable', 'equip', 'part', 'plant', 'hard', 'substrate'], price: {}, fee: 4.9, freeOver: 60, extraH: 0, arrivalDow: 4, arrivalKinds: ['fish'], prefix: '' },
+  { id: 'plantfish', name: 'PlantFish', kinds: ['plant', 'hard', 'equip', 'consumable', 'substrate'], subIds: ['quartz', 'gravel', 'aquasoil'], eqKinds: ['light', 'co2'], consGroups: ['engrais'], price: { plant: 0.9, hard: 0.95, equip: 1, consumable: 0.95, substrate: 0.95 }, fee: 6.9, freeOver: 45, extraH: 1, arrivalDow: 2, arrivalKinds: ['plant'], prefix: 'pf:' },
   // ReefLand : spécialiste de l'eau de mer (poissons, sel, tests, écumeur, éclairage récif…). Pas de coraux : ils n'existent pas encore dans le jeu.
-  { id: 'reefland', name: 'ReefLand', kinds: ['fish', 'food', 'consumable', 'equip'], waters: ['salt'], eqKinds: ['skimmer', 'light', 'chiller', 'pump', 'probe', 'ato', 'ro', 'uv'], price: { fish: 0.92, consumable: 0.95, food: 1.05, equip: 1.03 }, fee: 7.9, freeOver: 90, extraH: 2, arrivalDow: 5, arrivalKinds: ['fish'], prefix: 'rl:' },
+  { id: 'reefland', name: 'ReefLand', kinds: ['fish', 'food', 'consumable', 'equip', 'substrate'], waters: ['salt'], subIds: ['aragonite', 'coral'], eqKinds: ['skimmer', 'light', 'chiller', 'pump', 'probe', 'ato', 'ro', 'uv'], price: { fish: 0.92, consumable: 0.95, food: 1.05, equip: 1.03, substrate: 0.97 }, fee: 7.9, freeOver: 90, extraH: 2, arrivalDow: 5, arrivalKinds: ['fish'], prefix: 'rl:' },
   // LeBonFish : petites annonces entre particuliers (occasion). Annonces du jour, une seule pièce chacune, vendu en l'état, sans retour.
   { id: 'lebonfish', name: 'LeBonFish', kinds: ['fish', 'equip'], price: {}, fee: 5.5, freeOver: 1e9, extraH: 8, arrivalDow: -1, arrivalKinds: [], prefix: 'lb:' },
 ];
@@ -62,6 +64,7 @@ export function catalogue(g: Game, now: number, supplierId: string = SUPPLIER): 
   for (const c of CONSUMABLES) if (!sup.consGroups || sup.consGroups.includes(c.group)) push(`cons:${c.id}`, 'consumable', c.id, c.fr, c.price, `${c.qty} ${c.unit}`, c.lvl, w(c.water), SMALL);
   for (const e of EQUIPMENT) if (!sup.eqKinds || sup.eqKinds.includes(e.kind)) push(`eq:${e.id}`, 'equip', e.id, e.fr, e.price, 'pièce', e.lvl, w(e.water), GEAR);
   for (const e of EQUIPMENT) push(`part:${e.id}`, 'part', e.id, `Pièce de rechange — ${e.fr}`, r2(e.price * PART_RATIO), 'pièce', e.lvl, w(e.water), SMALLPARTS);
+  for (const sd of SUBSTRATES) if (!sup.subIds || sup.subIds.includes(sd.id)) push(`sub:${sd.id}`, 'substrate', sd.id, sd.fr, r2(sd.price * SUB_BAG_L * SUB_ORDER_FACTOR), `sac de ${SUB_BAG_L} L`, sd.lvl, w(sd.water === 'both' ? undefined : sd.water), HARD);
   for (const p of PLANTS) push(`plant:${p.id}`, 'plant', p.id, p.fr, p.price, 'plant', p.lvl, w(p.water), PLANT);
   for (const h of HARDSCAPE) h.sizes.forEach((sz, i) => push(`hard:${h.id}:${i}`, 'hard', h.id, `${h.fr} (${sz.label.toLowerCase()})`, sz.price, 'pièce', h.lvl, w(h.water), HARD, i));
   return out;
@@ -161,6 +164,8 @@ export function processOrders(g: Game, now: number) {
       } else if (l.kind === 'equip' || l.kind === 'plant' || l.kind === 'hard' || l.kind === 'part') {
         const d = (g.depot = g.depot ?? []); const ex = l.used ? undefined : d.find((x) => !x.used && x.kind === l.kind && x.defId === l.defId && x.size === l.size);
         if (ex) ex.qty += l.qty; else d.push({ kind: l.kind, defId: l.defId, size: l.size, name: l.name, qty: l.qty, ...(l.used ? { used: l.used } : {}) });
+      } else if (l.kind === 'substrate') {
+        g.inv[subKey(l.defId)] = (g.inv[subKey(l.defId)] ?? 0) + SUB_BAG_L * l.qty;
       } else {
         const f = FOODS.find((x) => x.id === l.defId); const c = CONSUMABLES.find((x) => x.id === l.defId); const per = f ? f.pkg : c ? c.qty : 0;
         g.inv[l.defId] = (g.inv[l.defId] ?? 0) + per * l.qty;

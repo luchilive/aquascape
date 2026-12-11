@@ -221,17 +221,19 @@ function installSubstrate0(g: Game, t: Tank, defId: string, depth: number, slope
   const sd = substrateById(defId); if (!hasUnlocked(g, sd.lvl)) return no(`Débloqué au niveau ${sd.lvl}.`);
   if (sd.water !== 'both' && sd.water !== t.waterType) return no(`Ce substrat convient à l’eau ${sd.water === 'salt' ? 'de mer' : 'douce'}.`);
   const liters = substrateLiters(t.dims, depth, slope);
-  const cost = liters * sd.price;
+  const stock = g.inv['sub:' + defId] ?? 0; const fromStock = Math.min(stock, liters);   // substrat déjà livré (commandé sur Internet) : utilisé en premier, sans second paiement
+  const cost = (liters - fromStock) * sd.price;
   const refund = t.substrate ? t.substrate.liters * substrateById(t.substrate.def).price * 0.4 : 0;
   if (g.money + refund < cost) return no(`Il manque ${eur(cost - g.money - refund)}.`);
   if (refund) earn(g, refund);
-  spend(g, cost);
+  if (cost > 0) spend(g, cost);
+  if (fromStock > 0) g.inv['sub:' + defId] = Math.max(0, stock - fromStock);
   t.substrate = { def: defId, depth, slope, liters, age: 0 };
   // replacer les éléments posés au sol
   for (const it of t.items) if (it.kind === 'rock' || it.kind === 'wood' || it.kind === 'plant') it.y = floorAt(t, it.z);
   markDirty(t);
   seen(g, 'sub:' + defId);
-  return ok(`${fmt(liters, 0)} L de ${sd.fr.toLowerCase()} installés (${eur(cost)}).`);
+  return ok(`${fmt(liters, 0)} L de ${sd.fr.toLowerCase()} installés${fromStock > 0 ? ` (dont ${fmt(fromStock, 0)} L de votre stock livré${cost > 0 ? `, ${eur(cost)} pour le complément` : ', rien à payer'})` : ` (${eur(cost)})`}.`);
 }
 export function seen(g: Game, key: string) { if (!g.seen.includes(key)) g.seen.push(key); }
 

@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { newGameEmpty, buyTank, installSubstrate, buyStock, fillTank, activeTank, simulate, exportFile, importFile } from './game';
-import { cancelOrder, catalogue, DELIVERY_H, HOUR, placeOrder, quote, SHIPPING, sellerReliability } from './commerce';
+import { subKey, SUB_BAG_L, SUB_ORDER_FACTOR, cancelOrder, catalogue, DELIVERY_H, HOUR, placeOrder, quote, SHIPPING, sellerReliability } from './commerce';
 import type { Game } from '../core/types';
 
 const T0 = 1_800_000_000_000;
@@ -107,7 +107,7 @@ import { SUPPLIERS, supplierById, dayIndex } from './commerce';
 describe('deuxième fournisseur : PlantFish', () => {
   it('assortiment spécialisé : plantes, décor, éclairage et CO₂, engrais — ni poissons ni nourriture', () => {
     const { g } = setup(); const c = catalogue(g, T0, 'plantfish'); const kinds = new Set(c.map((o) => o.kind));
-    expect([...kinds].sort()).toEqual(['consumable', 'equip', 'hard', 'plant']);
+    expect([...kinds].sort()).toEqual(['consumable', 'equip', 'hard', 'plant', 'substrate']);
     expect(c.filter((o) => o.kind === 'equip').every((o) => /led_|co2/.test(o.defId))).toBe(true); expect(c.filter((o) => o.kind === 'consumable').every((o) => o.defId === 'fert')).toBe(true);
     expect(c.every((o) => o.id.startsWith('pf:') && o.supplier === 'plantfish')).toBe(true); expect(catalogue(g, T0).every((o) => o.supplier === 'fishland' && !o.id.startsWith('pf:'))).toBe(true);
   });
@@ -142,7 +142,7 @@ describe('troisième fournisseur : ReefLand', () => {
     const kinds = new Set(c.map((o) => o.kind)); expect(kinds.has('plant')).toBe(false); expect(kinds.has('hard')).toBe(false); expect(kinds.has('fish')).toBe(true);
     expect(c.filter((o) => o.kind === 'fish').every((o) => o.water === 'salt')).toBe(true);
     expect(c.filter((o) => o.kind === 'equip').every((o) => /skimmer|led_|chiller|pump|wave|probe|ato|ro|uv/.test(o.defId))).toBe(true);
-    expect(c.some((o) => /coral|corail/i.test(o.defId + o.name))).toBe(false);
+    expect(c.some((o) => o.kind !== 'substrate' && /coral|corail/i.test(o.defId + o.name))).toBe(false);   // le corail concassé est un substrat, pas un corail vivant
   });
   it('poissons marins moins chers que chez FishLand, port plus élevé, délai plus long ; les catalogues restent séparés', () => {
     const { g } = setup(); const fl = catalogue(g, T0).find((o) => o.id === 'fish:clown')!, rl = catalogue(g, T0, 'reefland').find((o) => o.id === 'rl:fish:clown')!;
@@ -197,5 +197,28 @@ describe('occasion : LeBonFish', () => {
     const { g, t } = setup(); const o = catalogue(g, T0, 'lebonfish').find((x) => x.kind === 'equip' && x.water !== 'salt')!; g.money = 1e6;
     expect(placeOrder(g, T0, { lines: [{ offerId: o.id, qty: 1 }], tank: t, supplier: 'lebonfish' }).ok).toBe(true);
     expect(placeOrder(g, T0, { lines: [{ offerId: o.id, qty: 1 }], tank: t, supplier: 'lebonfish' }).ok).toBe(false);
+  });
+});
+
+describe('substrats commandés', () => {
+  const DAYMS = 86_400_000;
+  const emptyTank = () => { const g = newGameEmpty({ capital: 3000 }); g.settings.unlockAll = true; buyTank(g, { model: 'std250', name: 'Bac', waterType: 'fresh' }); return { g, t: activeTank(g) }; };
+  it('catalogue : FishLand propose tous les substrats du bon type d’eau, PlantFish les sols d’eau douce, ReefLand ceux de la mer ; sac de 10 L moins cher que l’achat immédiat', () => {
+    const { g } = emptyTank(); const fl = catalogue(g, T0).filter((o) => o.kind === 'substrate'); expect(fl.length).toBe(5);
+    const q = fl.find((o) => o.defId === 'quartz')!; expect(q.base).toBeCloseTo(1.1 * SUB_BAG_L * SUB_ORDER_FACTOR, 2); expect(q.unit).toMatch(/10 L/);
+    expect(catalogue(g, T0, 'plantfish').filter((o) => o.kind === 'substrate').map((o) => o.defId).sort()).toEqual(['aquasoil', 'gravel', 'quartz']);
+    const rl = catalogue(g, T0, 'reefland').filter((o) => o.kind === 'substrate'); expect(rl.map((o) => o.defId).sort()).toEqual(['aragonite', 'coral']); expect(rl.every((o) => o.water !== 'fresh')).toBe(true);
+  });
+  it('commande → livraison en litres dans le stock → installation qui consomme le stock d’abord et ne facture que le complément', () => {
+    const { g, t } = emptyTank(); g.money = 5000; let day = 0; let o = catalogue(g, T0, 'fishland').find((x) => x.defId === 'quartz' && x.kind === 'substrate')!;
+    while (o.stock < 3 && day < 30) { day++; o = catalogue(g, T0 + day * DAYMS, 'fishland').find((x) => x.defId === 'quartz' && x.kind === 'substrate')!; } const now = T0 + day * DAYMS;
+    expect(placeOrder(g, now, { lines: [{ offerId: o.id, qty: 3 }] }).ok).toBe(true); simulate(g, 12 * 3600, now, false); expect(g.inv[subKey('quartz')]).toBe(30);
+    const m0 = g.money; const r = installSubstrate(g, t, 'quartz', 5, 0.5); expect(r.ok).toBe(true);
+    const L = t.substrate!.liters; expect(L).toBeGreaterThan(30); expect(g.inv[subKey('quartz')]).toBe(0); expect(m0 - g.money).toBeCloseTo((L - 30) * 1.1, 1); expect(r.msg).toMatch(/stock livré/);
+  });
+  it('stock suffisant : installation gratuite, le reste du stock demeure ; sans stock : comportement inchangé', () => {
+    const { g, t } = emptyTank(); g.money = 5000; g.inv[subKey('gravel')] = 500; const m0 = g.money; expect(installSubstrate(g, t, 'gravel', 2, 0.2).ok).toBe(true);
+    expect(g.money).toBe(m0); expect(g.inv[subKey('gravel')]).toBeCloseTo(500 - t.substrate!.liters, 3);
+    const b = emptyTank(); const m1 = b.g.money; expect(installSubstrate(b.g, b.t, 'quartz', 2, 0.2).ok).toBe(true); expect(m1 - b.g.money).toBeCloseTo(b.t.substrate!.liters * 1.1, 2);
   });
 });
