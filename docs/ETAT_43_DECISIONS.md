@@ -317,3 +317,8 @@ Livraison Codex vérifiée (SHA256SUMS : 0 écart) : discus, piranha, oscar, clo
 - Vecteur unique : roche vivante (15 % par roche, paramètre de conception). Pas de roche sèche, pas d'eau douce, pas de coraux/boutures (boutique fermée). Découverte par un simple message d'information à 5 % de population, sans alerte. Le bac de démonstration est remis à zéro pour rester déterministe.
 - Effet : population limitée par les nutriments (s'éteint seule en eau pauvre), gêne des coraux seulement au-delà de 30 %. Retrait manuel −70 % : `removeAiptasia` existe dans le moteur mais **n'est branché à aucun bouton** de l'interface (non fait). Pas de prédateur (crevette peppermint, poisson papillon) : non modélisé.
 - Vérifié : 4 tests (229 au total), build, mesure d'équilibre par niveau de phosphate. Non vérifié : effet sur de vrais coraux en simulation longue, affichage à l'écran, équilibrage sur une partie réelle.
+
+### Bouton de retrait des Aiptasia (décision « vasy » de Lucas)
+- Ajouté dans le panneau **Entretien** de l'interface classique (`src/ui/care.ts`), visible seulement quand la population atteint 5 % (même seuil que le message de découverte). Il appelle `removeAiptasia` (−70 %).
+- **Le prototype 3D (`src/proto`) n'a aujourd'hui aucun panneau d'entretien** (ni siphon, ni vitres, ni changement d'eau) : ce bouton n'y est donc pas, et ces actions non plus. À traiter avec la direction artistique de l'interface, pas avant ta validation.
+- Vérifié : compilation, 229 tests, build. **Non vérifié à l'écran.**
