@@ -166,7 +166,7 @@ export function stepFishLife(g: Game, t: Tank, dtReal: number, hm: number, hb: n
     }
     if (f.carrier && !f.disease) t.bio.pathogens = clamp(t.bio.pathogens + 0.004 * hm, 0, 1);
     // — soin / sénescence
-    const lifeH = s.life * 8760;
+    const lifeH = s.life * 8760 * (s.invert ? 0.8 + 0.4 * ((f.id * 0.7548776662) % 1) : 1);   // invertébrés : durée de vie variable d'un individu à l'autre (±20 %), pour que les colonies ne s'éteignent pas par vagues
     const old = f.ageH / lifeH;
     if (Math.random() < 1 - Math.exp(-hb * Math.exp(12 * (old - 1)) / (0.06 * lifeH))) { hurt(200, 'vieillesse'); }
     if (s.invert) for (const k in C.meds) { const tox = MEDS[k]?.toxInvertebres ?? 1; if (C.meds[k] > 0.03 && tox > 0) hurt(400 * C.meds[k] * tox, `traitement (${MEDS[k]?.fr.toLowerCase() ?? k})`); }
@@ -180,7 +180,8 @@ export function stepFishLife(g: Game, t: Tank, dtReal: number, hm: number, hb: n
     const rp = s.repro;
     if (rp.type === 'livebearer' && rp.implemented) {
       if (f.cd) f.cd = Math.max(0, f.cd - hb);
-      const mature = f.ageH > rp.matDays * 24 && isAdult(f, s);
+      const matF = s.invert ? 0.85 + 0.3 * ((f.id * 0.6180339887) % 1) : 1;   // maturité étalée d'un individu à l'autre (invertébrés)
+      const mature = f.ageH > rp.matDays * 24 * matF && isAdult(f, s);
       if (mature && f.sex === 'f') {
         if (f.preg) {
           f.preg.t -= hb * (f.health > 50 ? 1 : 0.5);
@@ -192,12 +193,12 @@ export function stepFishLife(g: Game, t: Tank, dtReal: number, hm: number, hb: n
               const fry = makeFish(g, t, f.sp, { len: rp.fryLen ?? 0.7, ageH: 0, at: { x: f.x + rr(-3, 3), y: f.y + rr(-2, 2), z: clamp(f.z + rr(-0.1, 0.1), 0, 1) } });
               fry.reserve = 0.8; fry.gut = gutCap(fry, s) * 0.3; R.births.push(fry);
             }
-            f.preg = undefined; f.cd = (rp.cooldownDays ?? 8) * 24;
+            f.preg = undefined; f.cd = (rp.cooldownDays ?? 8) * 24 * (s.invert ? rr(0.7, 1.5) : 1);
           }
         } else if (!f.cd && f.reserve > 0.5 && f.health > 55 && f.stress < 60) {
           const hasMale = alive.some((m) => m.sp === f.sp && m.sex === 'm' && m.ageH > rp.matDays * 24 * 0.8 && m.health > 40);
-          if (hasMale && Math.random() < 1 - Math.exp(-hb * 0.012)) {
-            const [a, b] = rp.brood!; f.preg = { t: rp.gestDays! * 24, n: Math.round(rr(a, b) * clamp(f.len / f.lenMax, 0.5, 1.1)) };
+          if (hasMale && Math.random() < 1 - Math.exp(-hb * (s.invert ? 0.005 : 0.012))) {
+            const [a, b] = rp.brood!; f.preg = { t: rp.gestDays! * 24 * (s.invert ? rr(0.8, 1.25) : 1), n: Math.round(rr(a, b) * clamp(f.len / f.lenMax, 0.5, 1.1)) };
           }
         }
       }

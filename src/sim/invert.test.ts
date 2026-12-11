@@ -53,3 +53,14 @@ describe('bernard-l’ermite (moteur)', () => {
     } finally { sp.shelled = was; }
   }, 120_000);
 });
+
+describe('colonie de crevettes : âges mélangés', () => {
+  it('la colonie ne s’éteint pas par vagues : sur 40 jours d’essai (≈ 6,6 ans biologiques), jamais plus d’un quart des crevettes affaiblies (< 60 % de santé) en même temps', () => {
+    let a = (1 * 2654435761) >>> 0; Math.random = () => { a = (a + 0x6D2B79F5) >>> 0; let tt = a; tt = Math.imul(tt ^ (tt >>> 15), tt | 1); tt ^= tt + Math.imul(tt ^ (tt >>> 7), tt | 61); return ((tt ^ (tt >>> 14)) >>> 0) / 4294967296; };
+    const g = buildShowTank('fresh'); const t = g.tanks[0]; g.money = 1e6; t.fish = []; buyFish(g, t, 'neocaridina', 4, true);
+    const sx = t.fish.map((f) => f.sex).join(''); expect(sx).toMatch(/m/); expect(sx).toMatch(/f/);   // graine fixée : les deux sexes sont présents
+    let now = Date.now(), worst = 0, minN = 999;
+    for (let d = 0; d < 40; d++) { simulateWithCare(g, DAY, now, true); now += DAY * 1000; const sh = t.fish.filter((f) => f.sp === 'neocaridina' && f.state !== 'dead'); if (d > 6) { worst = Math.max(worst, sh.filter((f) => f.health < 60).length / Math.max(1, sh.length)); minN = Math.min(minN, sh.length); } }
+    expect(minN).toBeGreaterThan(40); expect(worst).toBeLessThan(0.25);
+  }, 120_000);
+});
