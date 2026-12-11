@@ -9,7 +9,7 @@ import { freshWater, mixInto, TAP, SEA, calcPH, gh as ghOf, nh3ppm, no3ppm, no2p
 import { readSave, validateGame, writeSave } from '../core/store';
 import { checksum } from '../core/transfer';
 import { processOrders } from './commerce';
-import { processListings } from './reputation';
+import { processListings, quarantineDone } from './reputation';
 import { processService } from './service';
 import { ALGAE_N_PER_M2, bacteriaCapacity, feedAbstract, logAct, logTo, stepTank, type Env } from './step';
 import { derive, floorAt, itemSize, markDirty, newEquipState, newTank, substrateLiters, waterHeight, innerDims, systemVolume } from './tank';
@@ -582,6 +582,8 @@ export function testWater(g: Game, t: Tank, p: string): Res & { v?: number } {
 
 // ───────── Poissons
 export function acclimTemp(): number { return 24; }
+/** Part de la charge d'agent qu'apporte encore un porteur sain ayant fini sa quarantaine (paramètre de conception). */
+export const QUARANTINE_RESIDUAL = 0.3;
 function buyFish0(g: Game, t: Tank, spId: string, n: number, acclimate: boolean, prepaid = false, used?: { carrier?: boolean; lenFrac?: number }): Res {
   const s = speciesById(spId);
   if (!hasUnlocked(g, s.lvl)) return no(`Débloqué au niveau ${s.lvl}.`);
@@ -621,7 +623,10 @@ export function moveFish(g: Game, from: Tank, to: Tank, ids: number[]): Res {
     from.fish = from.fish.filter((x) => x.id !== f.id);
     const sh = Math.abs(from.water.temp - to.water.temp) * 3 + Math.abs(from.water.ph - to.water.ph) * 14 + Math.abs(from.water.sal - to.water.sal) * 2;
     f.stress = Math.max(f.stress, 25 + sh);
-    if (f.disease || f.carrier) to.bio.pathogens = Math.min(1, to.bio.pathogens + 0.25);   // transfert d'un malade ou porteur : +0,25 d'agent dans l'eau d'arrivée (paramètre de conception)
+    // Transfert d'un malade ou d'un porteur : +0,25 d'agent dans l'eau d'arrivée. Un malade visible apporte toujours la pleine charge.
+    // Un porteur resté 21 jours de bac en quarantaine SANS jamais tomber malade n'apporte que 30 % de cette charge (risque résiduel, jamais nul).
+    // Ces 0,25 et 30 % sont des PARAMÈTRES DE CONCEPTION (aucune donnée sourcée, référentiel des incidents §17 : ND).
+    if (f.disease || f.carrier) to.bio.pathogens = Math.min(1, to.bio.pathogens + 0.25 * (!f.disease && quarantineDone(f) ? QUARANTINE_RESIDUAL : 1));
     f.x = rr(10, derive(to).innerL - 10); f.y = waterHeight(to) - 4; f.z = Math.random();
     to.fish.push(f);
   }

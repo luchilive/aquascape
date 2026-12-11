@@ -101,7 +101,7 @@ describe('référentiel — propriétés (§24)', () => {
   });
 });
 
-import { dose, buyTank, moveFish, testWater, cleanGlass } from './game';
+import { dose, buyTank, moveFish, testWater, cleanGlass, QUARANTINE_RESIDUAL } from './game';
 import { ALGAE_N_PER_M2 } from './step';
 import { caco3Exchange, nh4ppm } from './chem';
 import { readKit, kitBias } from './game';
@@ -175,6 +175,18 @@ describe('référentiel — azote, calcaire, appareils, exposition', () => {
     buyFish(g, B, 'neon', 2, true); B.fish[0].carrier = true;
     const r = moveFish(g, B, A, [B.fish[0].id]);
     expect(r.ok).toBe(true); expect(A.bio.pathogens).toBeGreaterThan(0);
+  });
+  it('quarantaine : un porteur sain qui a fini ses 21 jours n’apporte que le risque résiduel, un malade apporte toute la charge', () => {
+    const g = fresh(); const A = g.tanks[0];
+    buyTank(g, { model: 'std120', name: 'Q', waterType: 'fresh', quarantine: true });
+    const B = g.tanks[g.tanks.length - 1];
+    installSubstrate(g, B, 'quartz', 5, 0.3); for (const id of ['canister4000', 'heater500']) addEquipment(g, B, id);
+    fillTank(g, B, { conditioner: true, temp: 25, roPct: 0 });
+    buyFish(g, B, 'neon', 3, true);
+    const [f1, f2, f3] = B.fish; f1.carrier = true; f1.quarantineH = 21 * 24 + 1; f2.carrier = true; f2.quarantineH = 5 * 24; f3.carrier = true; f3.quarantineH = 21 * 24 + 1; f3.disease = { id: 'ich', sev: 0.3 };
+    const moved = (f: typeof f1) => { A.bio.pathogens = 0; expect(moveFish(g, B, A, [f.id]).ok).toBe(true); return A.bio.pathogens; };
+    const full = moved(f2), done = moved(f1), sick = moved(f3);
+    expect(full).toBeCloseTo(0.25, 5); expect(done).toBeCloseTo(0.25 * QUARANTINE_RESIDUAL, 5); expect(done).toBeGreaterThan(0); expect(sick).toBeCloseTo(0.25, 5);
   });
   it('NH3 : l’ammoniaque libre est une fraction du TAN, jamais supérieure', () => {
     expect(nh4ppm(1, 25, 7) + 0).toBeGreaterThan(0); void SPECIES;

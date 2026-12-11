@@ -32,9 +32,10 @@ Aucune valeur de cette section n'est une donnée scientifique ni une fréquence 
 
 | Coefficient | Valeur | Où | Rôle |
 |---|---|---|---|
-| Porteur à l'achat, espèce très sensible (sensibilité > 0,7) | 22 % par poisson | `buyFish0` | contamination à l'achat, identique pour tous les vendeurs ; la quarantaine du bac n'a aucun effet (écart connu) |
+| Porteur à l'achat, espèce très sensible (sensibilité > 0,7) | 22 % par poisson | `buyFish0` | contamination à l'achat, identique pour tous les vendeurs ; la quarantaine n'agit pas sur ce tirage mais sur le transfert (ligne ci-dessous) |
 | Porteur à l'achat, autre espèce | 9 % par poisson | `buyFish0` | idem |
 | Agent apporté par un transfert de malade ou de porteur | +0,25 | transfert entre bacs (`game.ts`) | dans l'eau du bac d'arrivée |
+| Risque résiduel d'un porteur sain ayant fini 21 jours de quarantaine sans maladie | 30 % de ces +0,25 (`QUARANTINE_RESIDUAL`) | `game.ts` | la quarantaine réduit le risque sans l'annuler ; un malade visible apporte toujours 100 % |
 | Poids de base de la contagion | 0,03 | `fish.ts` | risque minimal même sans stress, proportionnel à l'agent présent |
 | Poids du stress dans la contagion | 0,55 × stress / 100 | `fish.ts` | le stress augmente le risque, ne crée pas l'agent |
 | Multiplicateur d'un porteur | × 4 | `fish.ts` | un porteur tombe plus facilement malade |
