@@ -5,7 +5,7 @@
 //   d'installation : leur garantie est « inconnue » (jamais inventée).
 import type { EquipState, Game, PlacedItem, Tank, Ticket } from '../core/types';
 import { eqById } from '../data/equipment';
-import { uid } from '../core/util';
+import { uid, fr2 } from '../core/util';
 import { logTo } from './step';
 import { spend, canAfford } from './game';
 import { markDirty } from './tank';
@@ -52,11 +52,11 @@ export function sendToSav(g: Game, t: Tank, uidv: string, now = Date.now()): { o
   if (it.eq.sav) return { ok: false, msg: 'Déjà chez le SAV.' };
   if (!it.eq.broken) return { ok: false, msg: 'Le SAV ne reprend que les appareils en panne.' };
   const d = eqById(it.def); const w = warrantyOf(t, it.eq); const cost = w.state === 'sous' ? 0 : Math.round(d.price * SAV_PAID_RATIO * 100) / 100;
-  if (cost > 0 && !canAfford(g, cost)) return { ok: false, msg: `Il manque ${(cost - g.money).toFixed(2)} €.` };
+  if (cost > 0 && !canAfford(g, cost)) return { ok: false, msg: `Il manque ${fr2((cost - g.money))} €.` };
   if (cost > 0) spend(g, cost);
   const tk: Ticket = { id: uid('sav'), tank: t.id, uid: uidv, defId: it.def, name: d.fr, warranty: w.state === 'sous', cost, placed: now, eta: now + SAV_DELAY_H * HOUR, status: 'en_cours' };
   (g.tickets = g.tickets ?? []).push(tk); it.eq.sav = tk.id; it.eq.broken = 'dead'; it.eq.on = false; markDirty(t);
-  const m = `${d.fr} renvoyé au SAV (${w.state === 'sous' ? 'sous garantie : gratuit' : w.state === 'hors' ? `hors garantie : ${cost.toFixed(2)} €` : `garantie inconnue : ${cost.toFixed(2)} €`}) — retour dans ${SAV_DELAY_H} h (temps réel).`;
+  const m = `${d.fr} renvoyé au SAV (${w.state === 'sous' ? 'sous garantie : gratuit' : w.state === 'hors' ? `hors garantie : ${fr2(cost)} €` : `garantie inconnue : ${fr2(cost)} €`}) — retour dans ${SAV_DELAY_H} h (temps réel).`;
   logTo(g, 'info', m, t, now); return { ok: true, msg: m };
 }
 

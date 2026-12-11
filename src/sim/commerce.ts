@@ -7,7 +7,7 @@ import { CONSUMABLES, EQUIPMENT, FOODS } from '../data/equipment';
 import { HARDSCAPE, PLANTS, SUBSTRATES } from '../data/materials';
 import { CORALS, CORAL_FLAGS } from '../data/corals';
 import { SPECIES } from '../data/species';
-import { uid } from '../core/util';
+import { uid, fr2 } from '../core/util';
 import { addCoral, addEquipment, addHardscape, addPlant, buyFish, hasUnlocked, spend } from './game';
 import { PART_RATIO, repairWithPart } from './service';
 import { logTo } from './step';
@@ -133,13 +133,13 @@ export function quote(g: Game, now: number, req: { lines: { offerId: string; qty
 
 export function placeOrder(g: Game, now: number, req: { lines: { offerId: string; qty: number }[]; tank?: Tank; express?: boolean; acclimate?: boolean; supplier?: string }): { ok: boolean; msg: string; order?: Order } {
   const q = quote(g, now, req); if (!q.ok) return { ok: false, msg: q.msg };
-  if (g.money < q.total) return { ok: false, msg: `Il manque ${r2(q.total - g.money)} €.` };
+  if (g.money < q.total) return { ok: false, msg: `Il manque ${fr2(q.total - g.money)} €.` };
   spend(g, q.total); const m = market(g, now); for (const l of q.lines) m.sold[l.offerId] = (m.sold[l.offerId] ?? 0) + l.qty;
   const eta = now + q.hours * HOUR;
   const o: Order = { id: uid('cmd'), supplier: supplierById(req.supplier ?? SUPPLIER).id, tank: req.tank?.id, acclimate: req.acclimate !== false, lines: q.lines, goods: q.goods, shipping: q.shipping, express: !!req.express, placed: now, shipAt: now + (eta - now) * SHIPPING.shipFraction, eta, status: 'commandee' };
   (g.orders = g.orders ?? []).push(o);
-  logTo(g, 'info', `Commande ${o.id.slice(-5)} confirmée (${q.total.toFixed(2)} € dont ${q.shipping.toFixed(2)} € de port) : livraison prévue dans ${q.hours >= 1 ? `${q.hours.toFixed(q.hours % 1 ? 1 : 0)} h` : `${Math.round(q.hours * 60)} min`} (temps réel).`, req.tank, now);
-  return { ok: true, msg: `Commande confirmée : ${q.total.toFixed(2)} €.`, order: o };
+  logTo(g, 'info', `Commande ${o.id.slice(-5)} confirmée (${fr2(q.total)} € dont ${fr2(q.shipping)} € de port) : livraison prévue dans ${q.hours >= 1 ? `${q.hours.toFixed(q.hours % 1 ? 1 : 0)} h` : `${Math.round(q.hours * 60)} min`} (temps réel).`, req.tank, now);
+  return { ok: true, msg: `Commande confirmée : ${fr2(q.total)} €.`, order: o };
 }
 
 const refund = (g: Game, x: number) => { g.money += x; g.ledger.spent = Math.max(0, g.ledger.spent - x); };

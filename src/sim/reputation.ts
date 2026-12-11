@@ -3,7 +3,7 @@
 //   Les acheteurs sont fictifs et leurs décisions sont tirées d'une graine (annonce + date), donc reproductibles.
 import type { Fish, Game, Listing, RepEntry, Tank } from '../core/types';
 import { speciesById } from '../data/species';
-import { uid } from '../core/util';
+import { uid, fr2 } from '../core/util';
 import { earn } from './game';
 import { logTo } from './step';
 
@@ -42,8 +42,8 @@ export function listFish(g: Game, t: Tank, fishId: number, price: number, honest
   if (!(price >= 1 && price <= 5000)) return { ok: false, msg: 'Prix : entre 1 et 5 000 €.' };
   const id = uid('ann'); const wait = (4 + 20 * u01('wait|' + id)) * (1.2 - 0.05 * effStars(g));   // heures réelles
   const l: Listing = { id, tank: t.id, fishId, sp: f.sp, len: f.len, price: Math.round(price * 100) / 100, honest, placed: now, resolveAt: now + wait * HOUR, status: 'active' };
-  ls.push(l); logTo(g, 'info', `Annonce publiée : ${speciesById(f.sp).fr} à ${l.price.toFixed(2)} €${honest ? '' : ' (défauts non mentionnés)'}.`, t, now);
-  return { ok: true, msg: `Annonce publiée à ${l.price.toFixed(2)} €. Réponse d'un acheteur sous ${Math.round(wait)} h environ (temps réel).`, listing: l };
+  ls.push(l); logTo(g, 'info', `Annonce publiée : ${speciesById(f.sp).fr} à ${fr2(l.price)} €${honest ? '' : ' (défauts non mentionnés)'}.`, t, now);
+  return { ok: true, msg: `Annonce publiée à ${fr2(l.price)} €. Réponse d'un acheteur sous ${Math.round(wait)} h environ (temps réel).`, listing: l };
 }
 export function cancelListing(g: Game, id: string): { ok: boolean; msg: string } {
   const l = g.listings?.find((x) => x.id === id); if (!l || l.status !== 'active') return { ok: false, msg: 'Annonce introuvable.' };
@@ -71,11 +71,11 @@ export function processListings(g: Game, now: number) {
     const t = g.tanks.find((x) => x.id === l.tank); const f = t?.fish.find((x) => x.id === l.fishId);
     if (!t || !f || f.state === 'dead') { l.status = 'annulee'; l.note = 'Le poisson n’est plus disponible.'; continue; }
     const fair = fairValue(f); const buyerMax = buyerCeiling(g, fair) * (0.9 + 0.2 * u01('b|' + l.id));
-    if (l.price > buyerMax) { l.status = 'expiree'; l.note = 'Aucun acheteur à ce prix.'; logTo(g, 'info', `Annonce ${speciesById(l.sp).fr} : aucun acheteur à ${l.price.toFixed(2)} €.`, t, l.resolveAt); continue; }
+    if (l.price > buyerMax) { l.status = 'expiree'; l.note = 'Aucun acheteur à ce prix.'; logTo(g, 'info', `Annonce ${speciesById(l.sp).fr} : aucun acheteur à ${fr2(l.price)} €.`, t, l.resolveAt); continue; }
     const r = buyerRating(f, l, fair); t.fish = t.fish.filter((x) => x.id !== f.id); earn(g, l.price);
     l.status = 'vendue'; l.rating = r.stars; l.note = r.note; (g.rep = g.rep ?? []).push({ t: l.resolveAt, stars: r.stars, sp: l.sp, note: r.note });
     if (g.rep.length > 60) g.rep.splice(0, g.rep.length - 60);
-    logTo(g, r.stars >= 4 ? 'good' : r.stars >= 3 ? 'info' : 'warn', `${speciesById(l.sp).fr} vendu ${l.price.toFixed(2)} € — avis ${r.stars} ★ : ${r.note}.`, t, l.resolveAt);
+    logTo(g, r.stars >= 4 ? 'good' : r.stars >= 3 ? 'info' : 'warn', `${speciesById(l.sp).fr} vendu ${fr2(l.price)} € — avis ${r.stars} ★ : ${r.note}.`, t, l.resolveAt);
   }
   const done = g.listings.filter((l) => l.status !== 'active'); if (done.length > 30) { const drop = new Set(done.slice(0, done.length - 30).map((x) => x.id)); g.listings = g.listings.filter((x) => !drop.has(x.id)); }
 }

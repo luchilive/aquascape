@@ -17,6 +17,8 @@ export const pick = <T,>(a: T[]): T => a[Math.floor(Math.random() * a.length)];
 let _uid = Date.now() % 100000;
 export const uid = (p = 'u') => `${p}${(_uid++).toString(36)}${Math.floor(Math.random() * 1296).toString(36)}`;
 export const fmt = (v: number, d = 1) => (Number.isFinite(v) ? v.toFixed(d) : '–');
+/** Montant en euros pour un message : deux décimales, virgule française (ex. 49,30 €). */
+export const fr2 = (v: number) => v.toFixed(2).replace('.', ',');
 export const eur = (v: number) => `${Math.round(v).toLocaleString('fr-FR')} €`;
 export const eur2 = (v: number) => `${v.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €`;
 export function hash(s: string): number { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
