@@ -193,6 +193,8 @@ describe('référentiel — azote, calcaire, appareils, exposition', () => {
   });
 });
 
+// Midi fixe : la lampe est allumée à cette heure ; avec l'heure réelle ce test échouait la nuit (algues = 0).
+const NOON = new Date(2026, 5, 10, 12, 0, 0).getTime();
 describe('référentiel — algues : azote stocké, rendu, exporté', () => {
   const Ntot = (t: ReturnType<typeof fresh>['tanks'][0]) => {
     const D = derive(t), V = t.water.L + D.sump;
@@ -202,7 +204,7 @@ describe('référentiel — algues : azote stocké, rendu, exporté', () => {
     const g = fresh(true); const t = g.tanks[0]; g.inv.nh4 = 100;
     derive(t).denitPot = 0; dose(g, t, 'nh4', 8);
     const n0 = Ntot(t);
-    for (let h = 0; h < 72; h++) simulate(g, 3600, Date.now(), false);
+    for (let h = 0; h < 72; h++) simulate(g, 3600, NOON, false);
     expect(t.bio.algaeG).toBeGreaterThan(0.05); // les algues ont bien poussé
     expect(Math.abs(Ntot(t) - n0) / n0).toBeLessThan(0.04);
   });
