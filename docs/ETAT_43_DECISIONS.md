@@ -410,3 +410,5 @@ Livraison Codex vérifiée (SHA256SUMS : 0 écart) : discus, piranha, oscar, clo
 - NON vérifié : Montipora/Acropora en vrai jeu avec boutique ouverte, performance avec beaucoup de colonies, LOD1 à distance, ombres (les colonies ne projettent pas d'ombre), courant réel (constante), jour/nuit, éclairage de la lampe marine, rendu à `size` intermédiaire sur de vraies roches (hauteur d'ancrage = celle du moteur ; à juger), 4K, 24 h.
 - Réserves artistiques de Codex : Montipora trop concentrique, Acropora plus clairsemé que la référence, détails répétitifs, pas de diffusion sous la surface. Le stade dense d'Acropora mesure ≈ 21 cm de large pour `adultCm` = 28 : mis à l'échelle par le rendu.
 - Pour voir : `?coraux` (ouvre aussi la boutique) ; `CORAL_FLAGS.shop` reste `false` par défaut tant que Lucas n'a pas validé.
+
+- **Montipora et Acropora validés par Lucas le 11 déc. 2026 (rendu).** Boutique ReefLand ouverte pour ces deux coraux seulement (`CORAL_FLAGS.modeled`) ; les autres coraux restent invendus tant qu'ils n'ont pas de modèle. Les points « non vérifié » ci-dessus restent à regarder en jouant.

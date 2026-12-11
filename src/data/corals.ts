@@ -32,4 +32,4 @@ export const CORALS: CoralDef[] = [
 ];
 export const coralById = (id: string) => CORALS.find((c) => c.id === id)!;
 /** Interrupteur de la boutique : tant qu'aucun modèle 3D de corail n'existe, ReefLand ne les vend pas (le joueur ne verrait rien). Les tests l'activent. */
-export const CORAL_FLAGS = { shop: false };
+export const CORAL_FLAGS: { shop: boolean; modeled: string[] | null } = { shop: false, modeled: null };   // `modeled` : seuls ces coraux ont un modèle 3D validé et sont vendus ; null = tous (tests)

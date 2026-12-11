@@ -67,7 +67,7 @@ export function catalogue(g: Game, now: number, supplierId: string = SUPPLIER): 
   for (const e of EQUIPMENT) if (!sup.eqKinds || sup.eqKinds.includes(e.kind)) push(`eq:${e.id}`, 'equip', e.id, e.fr, e.price, 'pièce', e.lvl, w(e.water), GEAR);
   for (const e of EQUIPMENT) push(`part:${e.id}`, 'part', e.id, `Pièce de rechange — ${e.fr}`, r2(e.price * PART_RATIO), 'pièce', e.lvl, w(e.water), SMALLPARTS);
   for (const sd of SUBSTRATES) if (!sup.subIds || sup.subIds.includes(sd.id)) push(`sub:${sd.id}`, 'substrate', sd.id, sd.fr, r2(sd.price * SUB_BAG_L * SUB_ORDER_FACTOR), `sac de ${SUB_BAG_L} L`, sd.lvl, w(sd.water === 'both' ? undefined : sd.water), HARD);
-  if (CORAL_FLAGS.shop) for (const c of CORALS) push(`coral:${c.id}`, 'coral', c.id, `${c.fr} (bouture)`, c.price, 'bouture', c.lvl, 'salt', PLANT);
+  if (CORAL_FLAGS.shop) for (const c of CORALS) if (!CORAL_FLAGS.modeled || CORAL_FLAGS.modeled.includes(c.id)) push(`coral:${c.id}`, 'coral', c.id, `${c.fr} (bouture)`, c.price, 'bouture', c.lvl, 'salt', PLANT);
   for (const p of PLANTS) push(`plant:${p.id}`, 'plant', p.id, p.fr, p.price, 'plant', p.lvl, w(p.water), PLANT);
   for (const h of HARDSCAPE) h.sizes.forEach((sz, i) => push(`hard:${h.id}:${i}`, 'hard', h.id, `${h.fr} (${sz.label.toLowerCase()})`, sz.price, 'pièce', h.lvl, w(h.water), HARD, i));
   return out;
