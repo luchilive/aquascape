@@ -14,9 +14,9 @@ export function makeEntretien(getG: () => Game, getTank: () => Tank, host: HTMLE
   const st = document.createElement('style');
   st.textContent = `.ent .ac{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:6px 0 14px}.ent .a{text-align:left;font:inherit;color:#f3ecdd;background:rgba(20,18,12,.5);border:1px solid rgba(230,214,170,.24);border-radius:16px;padding:12px 16px;cursor:pointer}
 .ent .a:hover:not(:disabled){background:rgba(217,197,138,.14);border-color:rgba(217,197,138,.5)}.ent .a:disabled{opacity:.45;cursor:default}.ent .a b{display:block;font-style:italic;font-weight:400;font-size:16px;color:#fff6df}.ent .a small{font-size:12px;color:#cdbf9b}
-.ent .wc{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:6px 0}.ent select{font:inherit;color:#fff6df;background:rgba(20,18,12,.55);border:1px solid rgba(230,214,170,.3);border-radius:999px;padding:6px 14px}.ent .dz{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid rgba(230,214,170,.12);font-size:13.5px}.ent .dz span{flex:1}.ent .dz small{color:#b9ad8a;font-family:ui-monospace,Menlo,monospace}.ent .dz .btn{padding:3px 14px}.ent h3{font-weight:400;font-style:italic;color:#fff6df;margin:14px 0 4px}`;
+.ent .wc{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:6px 0}.ent select{font:inherit;color:#fff6df;background:rgba(20,18,12,.55);border:1px solid rgba(230,214,170,.3);border-radius:999px;padding:6px 14px}.ent .dz{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid rgba(230,214,170,.12);font-size:13.5px}.ent .dz span{flex:1}.ent .dz small{color:#b9ad8a;font-family:ui-monospace,Menlo,monospace}.ent .dz .btn{padding:3px 14px}.ent summary{cursor:pointer;font-style:italic;font-size:17px;color:#fff6df;margin:14px 0 4px}.ent summary small{font-family:ui-monospace,Menlo,monospace;font-style:normal;font-size:11.5px;color:#b9ad8a}.ent h3{font-weight:400;font-style:italic;color:#fff6df;margin:14px 0 4px}`;
   document.head.append(st);
-  let msg = ''; let pct = 25; let cond = true;
+  let msg = ''; let pct = 25; let cond = true; let dzOpen = false;   // la section des dosages est repliée par défaut (le panneau reste court)
   function render() {
     const g = getG(), t = getTank(); const dead = t.fish.filter((f) => f.state === 'dead').length; const algae = Math.max(t.bio.algaeG, t.bio.diatom ?? 0);
     const aip = (t.bio.aiptasia ?? 0) >= 0.05;   // visible seulement une fois découvertes (même seuil que le message du journal)
@@ -33,10 +33,11 @@ export function makeEntretien(getG: () => Game, getTank: () => Tank, host: HTMLE
         ${t.waterType === 'fresh' ? `<label><input type="checkbox" id="ec"${cond ? ' checked' : ''}> conditionneur</label>` : ''}
         <button class="btn" id="ew"${t.filled ? '' : ' disabled'}>Effectuer (${fmt(L, 0)} L)</button></div>
       <div class="sub">L’eau neuve est amenée à la température du bac. ${t.waterType === 'salt' ? `Eau de mer préparée en stock : ${fmt(g.stock.saltL, 0)} L.` : 'Pensez au conditionneur pour l’eau du robinet.'}</div>
-      <h3>Dosages et traitements</h3>
+      <details id="edz"${dzOpen ? ' open' : ''}><summary>Dosages et traitements <small>(${dosable.filter((c) => (g.inv[c.id] ?? 0) > 0).length} en stock)</small></summary>
       ${dosable.map((c) => `<div class="dz"><span><b>${esc(c.fr)}</b> <small>stock ${g.inv[c.id] ?? 0}</small></span>${[1, 3].map((n) => `<button class="btn" data-dz="${c.id}" data-n="${n}"${!t.filled || (g.inv[c.id] ?? 0) < n ? ' disabled' : ''}>+${n}</button>`).join('')}</div>`).join('')}
-      ${hasInv && dosable.some((c) => c.id.startsWith('med_')) ? '<div class="sub">Les traitements sont dangereux pour les invertébrés (crevettes, escargots, bernards-l’ermite) : un bac de soin est préférable.</div>' : ''}
+      ${hasInv && dosable.some((c) => c.id.startsWith('med_')) ? '<div class="sub">Les traitements sont dangereux pour les invertébrés (crevettes, escargots, bernards-l’ermite) : un bac de soin est préférable.</div>' : ''}</details>
       <div class="sub" style="color:#e8dcc0">${esc(msg)}</div>`;
+    const dtl = el.querySelector('#edz') as HTMLDetailsElement | null; if (dtl) dtl.ontoggle = () => { dzOpen = dtl.open; };
     const q = <T extends HTMLElement>(s: string) => el.querySelector(s) as T | null;
     const say = (r: { ok: boolean; msg: string }) => { msg = r.msg; if (r.ok) onChange(); render(); };
     q('#ex')!.onclick = () => toggle(false);
