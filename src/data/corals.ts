@@ -15,19 +15,20 @@ export interface CoralDef {
   no3max: number; po4max: number;             // au-delà : stress (mg/L ; no3 en N, po4 en PO4)
   growth: number;                             // fraction de la taille adulte gagnée par jour dans les meilleures conditions
   skeletonG: number;                          // g de CaCO3 déposés pour une colonie adulte (0 = négligeable)
+  hard: number;                               // robustesse générale 0.7 (délicat) … 1.3 (rustique) : élargit les plages de tolérance et ralentit la perte de tissu
   heat: number;                               // sensibilité au blanchiment thermique 0..1
   nature: 'paramètre de conception';
 }
 const base = { temp: [24, 27] as Range, sal: [33, 36] as Range, alk: [7, 11] as Range, ca: [380, 450] as Range, mg: [1250, 1400] as Range, nature: 'paramètre de conception' as const };
 export const CORALS: CoralDef[] = [
-  { id: 'sarcophyton', group: 'soft', fr: 'Corail cuir', latin: 'Sarcophyton sp.', lvl: 2, price: 28, adultCm: 18, startCm: 4, photo: 0.85, light: [22, 120], flow: [1.5, 8], ...base, no3max: 1.5, po4max: 0.2, growth: 0.012, skeletonG: 0.5, heat: 0.5 },
-  { id: 'xenia', group: 'xenia', fr: 'Xénia pulsante', latin: 'Xenia sp.', lvl: 2, price: 22, adultCm: 14, startCm: 3, photo: 0.9, light: [20, 110], flow: [1, 7], ...base, no3max: 2, po4max: 0.25, growth: 0.03, skeletonG: 0.2, heat: 0.45 },
-  { id: 'zoanthus', group: 'zoanthid', fr: 'Zoanthaire', latin: 'Zoanthus sp.', lvl: 1, price: 18, adultCm: 10, startCm: 2.5, photo: 0.8, light: [20, 140], flow: [1, 7], ...base, no3max: 3, po4max: 0.3, growth: 0.015, skeletonG: 0.2, heat: 0.4 },
-  { id: 'euphyllia', group: 'euphyllia', fr: 'Euphyllie', latin: 'Euphyllia sp.', lvl: 3, price: 65, adultCm: 20, startCm: 5, photo: 0.8, light: [35, 130], flow: [1.5, 7], ...base, no3max: 1.2, po4max: 0.12, growth: 0.007, skeletonG: 25, heat: 0.6 },
-  { id: 'goniopora', group: 'goniopora', fr: 'Goniopore', latin: 'Goniopora sp.', lvl: 4, price: 55, adultCm: 14, startCm: 4, photo: 0.7, light: [35, 120], flow: [1.5, 6], ...base, no3max: 0.8, po4max: 0.08, growth: 0.006, skeletonG: 10, heat: 0.7 },
-  { id: 'montipora', group: 'montipora', fr: 'Montipora', latin: 'Montipora sp.', lvl: 3, price: 40, adultCm: 22, startCm: 5, photo: 0.9, light: [50, 170], flow: [3, 10], ...base, no3max: 0.8, po4max: 0.06, growth: 0.012, skeletonG: 40, heat: 0.65 },
-  { id: 'acropora', group: 'acropora', fr: 'Acropora', latin: 'Acropora sp.', lvl: 5, price: 80, adultCm: 28, startCm: 5, photo: 0.95, light: [70, 220], flow: [4, 12], ...base, no3max: 0.5, po4max: 0.04, growth: 0.014, skeletonG: 60, heat: 0.85 },
-  { id: 'tubastraea', group: 'tubastraea', fr: 'Tubastrée (corail soleil)', latin: 'Tubastraea sp.', lvl: 4, price: 50, adultCm: 12, startCm: 3, photo: 0, light: [0, 40], flow: [2, 9], ...base, no3max: 3, po4max: 0.3, growth: 0.006, skeletonG: 12, heat: 0.15 },
+  { id: 'sarcophyton', group: 'soft', fr: 'Corail cuir', latin: 'Sarcophyton sp.', lvl: 2, price: 28, adultCm: 18, startCm: 4, photo: 0.85, light: [22, 120], flow: [1.5, 8], ...base, no3max: 1.5, po4max: 0.2, growth: 0.012, skeletonG: 0.5, hard: 1.25, heat: 0.5 },
+  { id: 'xenia', group: 'xenia', fr: 'Xénia pulsante', latin: 'Xenia sp.', lvl: 2, price: 22, adultCm: 14, startCm: 3, photo: 0.9, light: [20, 110], flow: [1, 7], ...base, no3max: 2, po4max: 0.25, growth: 0.03, skeletonG: 0.2, hard: 1.15, heat: 0.45 },
+  { id: 'zoanthus', group: 'zoanthid', fr: 'Zoanthaire', latin: 'Zoanthus sp.', lvl: 1, price: 18, adultCm: 10, startCm: 2.5, photo: 0.8, light: [20, 140], flow: [1, 7], ...base, no3max: 3, po4max: 0.3, growth: 0.015, skeletonG: 0.2, hard: 1.3, heat: 0.4 },
+  { id: 'euphyllia', group: 'euphyllia', fr: 'Euphyllie', latin: 'Euphyllia sp.', lvl: 3, price: 65, adultCm: 20, startCm: 5, photo: 0.8, light: [35, 130], flow: [1.5, 7], ...base, no3max: 1.2, po4max: 0.12, growth: 0.007, skeletonG: 25, hard: 1.0, heat: 0.6 },
+  { id: 'goniopora', group: 'goniopora', fr: 'Goniopore', latin: 'Goniopora sp.', lvl: 4, price: 55, adultCm: 14, startCm: 4, photo: 0.7, light: [35, 120], flow: [1.5, 6], ...base, no3max: 0.8, po4max: 0.08, growth: 0.006, skeletonG: 10, hard: 0.75, heat: 0.7 },
+  { id: 'montipora', group: 'montipora', fr: 'Montipora', latin: 'Montipora sp.', lvl: 3, price: 40, adultCm: 22, startCm: 5, photo: 0.9, light: [50, 170], flow: [3, 10], ...base, no3max: 0.8, po4max: 0.06, growth: 0.012, skeletonG: 40, hard: 0.9, heat: 0.65 },
+  { id: 'acropora', group: 'acropora', fr: 'Acropora', latin: 'Acropora sp.', lvl: 5, price: 80, adultCm: 28, startCm: 5, photo: 0.95, light: [70, 220], flow: [4, 12], ...base, no3max: 0.5, po4max: 0.04, growth: 0.014, skeletonG: 60, hard: 0.7, heat: 0.85 },
+  { id: 'tubastraea', group: 'tubastraea', fr: 'Tubastrée (corail soleil)', latin: 'Tubastraea sp.', lvl: 4, price: 50, adultCm: 12, startCm: 3, photo: 0, light: [0, 40], flow: [2, 9], ...base, no3max: 3, po4max: 0.3, growth: 0.006, skeletonG: 12, hard: 1.0, heat: 0.15 },
 ];
 export const coralById = (id: string) => CORALS.find((c) => c.id === id)!;
 /** Interrupteur de la boutique : tant qu'aucun modèle 3D de corail n'existe, ReefLand ne les vend pas (le joueur ne verrait rien). Les tests l'activent. */

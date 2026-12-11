@@ -90,3 +90,11 @@ describe('coraux : boutique ReefLand', () => {
     expect(installFromDepot(g, t, idx).ok).toBe(true); expect(g.money).toBe(m1); expect(t.corals!.length).toBe(1); expect(r.order!.goods).toBeCloseTo(o.price, 2);
   });
 });
+
+describe('coraux : équilibrage', () => {
+  it('à chaleur égale (+2 °C), une espèce délicate meurt bien avant une espèce rustique, et un squelette est perdu après plusieurs jours, pas en quelques heures', () => {
+    const first = (id: string) => { const { g, t } = mk(); addCoral(g, t, id, true); const c = t.corals![0]; for (let h = 0; h < 24 * 40; h++) { t.water.temp = 29; run(g, t, 1 / 24); if (c.dead) return h / 24; } return Infinity; };
+    const ac = first('acropora'), zo = first('zoanthus');
+    expect(ac).toBeGreaterThan(4); expect(zo).toBeGreaterThan(ac * 1.8);
+  });
+});

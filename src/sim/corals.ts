@@ -21,11 +21,11 @@ export interface CoralDiag { thermal: number; light: number; flow: number; chem:
 /** Détail des contraintes pour une valeur d'eau donnée (utile à l'affichage et aux tests). Chaque terme va de 0 (aucune gêne) à 1 (létal à terme). */
 export function coralDiag(c: Coral, d: CoralDef, e: CoralEnv): CoralDiag {
   const w = e.w, par = e.parAt(c.x, c.y), fl = e.flowAt(c.x, c.y);
-  const thermal = harm(w.temp, d.temp, 3);
+  const k = d.hard; const thermal = harm(w.temp, d.temp, 3 * k);
   const light = d.photo > 0 && par > d.light[1] ? clamp((par - d.light[1]) / (d.light[1] * 0.6), 0, 1) : 0;
   const flow = 0.7 * (fl < d.flow[0] ? (d.flow[0] - fl) / d.flow[0] : fl > d.flow[1] ? (fl - d.flow[1]) / d.flow[1] : 0);
-  const chem = Math.max(harm(w.sal, d.sal, 4), harm(w.alk, d.alk, 4), 0.6 * harm(w.ca, d.ca, 150), 0.4 * harm(w.mg, d.mg, 400));
-  const nutrients = Math.max(w.no3 > d.no3max ? (w.no3 - d.no3max) / (d.no3max * 3) : 0, w.po4 > d.po4max ? (w.po4 - d.po4max) / (d.po4max * 3) : 0);
+  const chem = Math.max(harm(w.sal, d.sal, 4 * k), harm(w.alk, d.alk, 4 * k), 0.6 * harm(w.ca, d.ca, 150 * k), 0.4 * harm(w.mg, d.mg, 400 * k));
+  const nutrients = Math.max(w.no3 > d.no3max ? (w.no3 - d.no3max) / (d.no3max * 3 * k) : 0, w.po4 > d.po4max ? (w.po4 - d.po4max) / (d.po4max * 3 * k) : 0);
   const meds = clamp(e.medTox * 2, 0, 1);
   const toxic = clamp((w.tan + w.no2) / 0.5, 0, 1);
   const fL = d.photo > 0 ? Math.pow(clamp(par / Math.max(1, d.light[0]), 0, 1), 0.8) : 0;
@@ -49,7 +49,7 @@ export function stepCorals(t: Tank, e: CoralEnv): { died: Coral[] } {
       c.bleach = clamp(c.bleach + (drive > 0.1 ? 0.015 * drive : -0.003 * (1 - c.stress)) * hb, 0, 1);
     }
     // tissu vivant : se dégrade sous contrainte forte ou blanchiment avancé, se reconstitue très lentement quand tout va bien
-    const dH = c.stress > 0.45 ? -0.0035 * ((c.stress - 0.45) / 0.55) - 0.0025 * Math.max(0, c.bleach - 0.6) / 0.4 : c.stress < 0.3 ? 0.0006 * (1 - c.stress) : 0;
+    const dH = c.stress > 0.45 ? (-0.0030 * ((c.stress - 0.45) / 0.55) - 0.0020 * Math.max(0, c.bleach - 0.6) / 0.4) / d.hard : c.stress < 0.3 ? 0.0006 * (1 - c.stress) : 0;
     c.health = clamp(c.health + dH * hb, 0, 1);
     // croissance et calcification
     const gain = d.growth / 24 * clamp(dg.energy, 0, 1) * Math.pow(1 - c.stress, 2) * c.health * Math.max(0, 1 - c.size / 1.0) * hb;

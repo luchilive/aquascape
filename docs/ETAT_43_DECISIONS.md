@@ -226,3 +226,11 @@ Livraison Codex vérifiée (SHA256SUMS : 0 écart) : discus, piranha, oscar, clo
 - Les pistes sont des catégories que le joueur peut vérifier lui-même (température, courant, lumière, chimie à tester, nutriments, traitement) : l'interface ne révèle aucune valeur interne non mesurée. Retirer un corail est sans remboursement.
 - `?coraux` dans l'URL ouvre la boutique pour les tests ; le joueur ne la voit pas (`CORAL_FLAGS.shop = false`).
 - Vérifié dans le navigateur : onglet, liste, pistes, pose d'une bouture sur la roche choisie (colis consommé, pas de second paiement). Non vérifié : le bouton Retirer (confirmation native), le rendu sur mobile, la commande en ligne (boutique fermée).
+
+### Coraux : équilibrage (paramètres de conception, aucune source)
+- **Constat de départ** : les 8 espèces réagissaient de la même façon (une vague de chaleur de +2 °C tuait tout en 12 jours, qu'il s'agisse d'un zoanthaire ou d'un acropora).
+- **Changement** : chaque espèce a une robustesse `hard` (0,7 délicat à 1,3 rustique) qui élargit ses plages de tolérance (température, salinité, KH, calcium, magnésium, nutriments) et ralentit la perte de tissu ; la perte maximale est un peu plus lente (mort à contrainte maximale ≈ 10 à 20 jours selon l'espèce). Zoanthaire 1,3 · corail cuir 1,25 · xénia 1,15 · euphyllie 1,0 · tubastrée 1,0 · montipora 0,9 · goniopore 0,75 · acropora 0,7.
+- **Résultat mesuré** (bac de démonstration + 2 pompes, 30 jours simulés) : à +2 °C, mort de l'acropora en ≈ 7 j, du goniopore en ≈ 9 j, de la montipora en ≈ 12 j, de l'euphyllie en ≈ 15 j, du xénia, du corail cuir et du zoanthaire en 19 à 22 j ; la tubastrée (sans photosymbiontes) ne blanchit pas. À KH 4, les espèces rustiques survivent en souffrance au-delà de 3 semaines. Aucun corail ne meurt en eau saine, sauf la tubastrée **sans nourriture en suspension** (≈ 18 jours à tissu < 60 %) : voulu.
+- La mortalité n'a pas été corrigée par une résistance globale accrue : la différenciation par espèce est un choix de conception, à ajuster avec des tolérances sourcées.
+- Interface : un corail dont la cause est identifiée mais dont le stress lissé n'a pas encore réagi est marqué « à surveiller » au lieu de « sain ».
+- Non fait / non vérifié : le délai de blanchiment est le même pour toutes les espèces (≈ 1,5 à 2 jours à +2 °C, jugé rapide) ; ressenti sur parties réelles inconnu.

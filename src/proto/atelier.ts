@@ -135,7 +135,7 @@ export function makeAtelier(getG: () => Game, getTank: () => Tank, host: HTMLEle
     const pendHtml = pend.length ? `<div class="grid">${pend.map(({ x, i }) => `<div class="it"><div class="nm">${x.name}</div><div class="tags"><span class="tag">bouture × ${x.qty}</span></div><div class="buy">${rocks.length ? `<select id="cfr">${rockOpts}</select><button class="btn" data-cf="${i}">Fixer sur cette roche</button>` : '<span class="ds">Posez d’abord une roche (onglet Matériel ou Décor).</span>'}</div></div>`).join('')}</div>` : '<div class="tip">Aucune bouture en attente.</div>';
     const cards = list.map((c) => {
       const def = coralById(c.def); const issues = c.dead ? [] : coralIssues(c, def, env);
-      const state = c.dead ? ['squelette nu', 'bad'] : c.bleach > 0.5 ? ['blanchi', 'bad'] : c.health < 0.6 ? ['dépérit', 'bad'] : c.bleach > 0.15 || c.stress > 0.45 ? ['en souffrance', 'warn'] : ['sain', 'ok'];
+      const state = c.dead ? ['squelette nu', 'bad'] : c.bleach > 0.5 ? ['blanchi', 'bad'] : c.health < 0.6 ? ['dépérit', 'bad'] : c.bleach > 0.15 || c.stress > 0.45 ? ['en souffrance', 'warn'] : issues.length ? ['à surveiller', 'warn'] : ['sain', 'ok'];
       return `<div class="it"><div class="nm">${def.fr}</div><div class="tags"><span class="tag ${state[1]}">${state[0]}</span><span class="tag">${def.latin}</span></div>
         <div class="ds">Taille : ${pct(c.size)} de la colonie adulte · tissu vivant : ${pct(c.health)}${def.photo > 0 ? ` · blanchiment : ${pct(c.bleach)}` : ''} · polypes ouverts : ${pct(c.open)}</div>
         ${issues.length ? `<div class="ds">Pistes : ${issues.slice(0, 3).join(' ')}</div>` : c.dead ? '<div class="ds">Le tissu est perdu : un squelette ne repart pas. Retirez-le pour éviter qu’il ne pollue.</div>' : ''}
