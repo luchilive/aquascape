@@ -159,6 +159,9 @@ export function makeAtelier(getG: () => Game, getTank: () => Tank, host: HTMLEle
       <div class="sub" id="slk">Il faut ≈ ${kg.toFixed(1)} kg de sel${kg > stock ? ' — il en manque (Internet › Produits)' : ''}.</div>
       <div><button class="btn" id="saltprep">Préparer</button></div></div>`;
   }
+  // Appareils & SAV ouvert avec un dossier en cours : le décompte et le retour de l'appareil s'affichent sans changer d'onglet (cet onglet n'a aucun champ de saisie)
+  let savWas = false;   // un dernier rafraîchissement est fait quand le dernier dossier vient de se terminer (affichage du retour de l'appareil)
+  setInterval(() => { const pend = (getG().tickets ?? []).some((k) => k.status === 'en_cours'); const need = pend || savWas; savWas = pend; if (!need || !el.classList.contains('on') || tab !== 'sav') return; const sc = el.scrollTop; render(); el.scrollTop = sc; }, 3000);
   function toggle(show?: boolean) { const on = show ?? !el.classList.contains('on'); if (on) { onOpen(); msg = ''; render(); } el.classList.toggle('on', on); }
   return { toggle, close: () => el.classList.remove('on'), get open() { return el.classList.contains('on'); } };
 }
