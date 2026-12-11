@@ -104,8 +104,9 @@ export function makeGLBFish(id: string, seed: number): GlbFish | null {
     root.traverse((o) => {
       const m = o as THREE.Mesh; if (!m.isMesh) return; m.frustumCulled = false; m.castShadow = lod === 0;
       const src = m.material as THREE.MeshStandardMaterial;
+      // la coquille de la néritine est déjà saturée (ocre / brun) : la hausse appliquée à la crevette la tirerait vers le jaune vif
       let c = matCache.get(src); if (!c) { c = src.clone(); c.userData.fishU = { uVarHue: varU.hue, uVarVal: varU.val }; if (inv && c.transparent) c.forceSinglePass = true;   // contrat du pilote : membranes BLEND en un seul passage (3 → 2 appels couleur)
-      patch(c, inv ? { caustics: true, fogScale: 0.1, sat: 1.6 } : { caustics: true, fogScale: 0.35, variation: true }); matCache.set(src, c); mats.push(c); }
+      patch(c, inv ? { caustics: true, fogScale: 0.1, sat: def.kind === 'snail' ? 1.3 : 1.6 } : { caustics: true, fogScale: 0.35, variation: true }); matCache.set(src, c); mats.push(c); }
       m.material = c;
     });
     cur.root = root; cur.lod = lod; cur.mixer = new THREE.AnimationMixer(root); cur.actions.clear();
