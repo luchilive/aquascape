@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<html lang="fr"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no"/><meta name="mobile-web-app-capable" content="yes"/><meta name="apple-mobile-web-app-capable" content="yes"/>
 <title>AquaScape — Prototype 3D</title><meta name="robots" content="noindex"/>
 <style>
 *{box-sizing:border-box;margin:0}html,body{height:100%;background:#05080a;overflow:hidden;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:#dff3f2}
@@ -38,6 +38,13 @@ button:hover{background:rgba(120,220,215,.16)}button.on{background:rgba(70,200,1
 #dock button{display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;border:0;background:transparent;color:#e8dcc0;font:inherit;font-style:italic;font-size:14px;cursor:pointer;white-space:nowrap}
 #dock button:hover{background:rgba(255,248,225,.08)}#dock button.on{background:rgba(217,197,138,.24);color:#fff6df}#dock svg{flex:none}
 @media(max-width:1100px){#dock button span{display:none}}
+/* Mobile (téléphone en paysage) : le jeu se joue à l'horizontal, le bac est large. Portrait : invitation à tourner le téléphone. */
+canvas{touch-action:none}
+#rotate{position:fixed;inset:0;z-index:99;display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#05080a;color:#dff3f2;text-align:center;padding:32px;font-family:Georgia,serif;font-style:italic;font-size:18px}
+#rotate svg{width:72px;height:72px;animation:rot 2.4s ease-in-out infinite}@keyframes rot{0%,20%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
+@media (orientation:portrait) and (pointer:coarse) and (max-width:900px){#rotate{display:flex}}
+@media (pointer:coarse){#dock button,#bar button{min-height:44px;min-width:44px}#dock{bottom:max(10px,env(safe-area-inset-bottom))}#top{left:max(14px,env(safe-area-inset-left))}}
+@media (max-height:520px){#help{display:none}#info{font-size:11px;line-height:1.4;min-width:0;top:8px;right:max(10px,env(safe-area-inset-right));padding:8px 10px}#top{top:8px;padding:8px 10px;gap:10px}#fish{top:84px;right:max(10px,env(safe-area-inset-right));width:230px;padding:12px 14px}#bar{bottom:76px;gap:10px}#dock{padding:4px 8px}#dock button{padding:8px 12px}}
 </style></head><body>
 <canvas id="c"></canvas><div id="clock"></div><div id="v2" style="display:none;position:fixed;left:50%;bottom:18px;transform:translateX(-50%);padding:6px 16px;border-radius:999px;background:rgba(10,12,10,.7);color:#e8dcc0;font:italic 13px Georgia,serif;z-index:30"></div>
 <div id="ui">
@@ -46,4 +53,5 @@ button:hover{background:rgba(120,220,215,.16)}button.on{background:rgba(70,200,1
  <div class="panel" id="help">Glisser : orbite · Molette : zoom · Clic poisson : fiche · 1-4 rendu · D jour/nuit · C caméra · F plein écran · H masquer l’interface</div>
  <div class="panel" id="bar"></div>
 </div><div id="load"><div class="rays"></div><div class="logo"><img src="/icons/logo-main-640.webp" alt="AquaScape" decoding="async"></div><div class="lb"><i></i></div><p id="tip"></p><div class="waves"><svg viewBox="0 0 1200 90" preserveAspectRatio="none"><path fill="#2a8fa0" fill-opacity=".35" d="M0 40 Q150 10 300 40 T600 40 T900 40 T1200 40 V90 H0Z"/></svg><svg viewBox="0 0 1200 90" preserveAspectRatio="none"><path fill="#58c4cf" fill-opacity=".25" d="M0 50 Q150 22 300 50 T600 50 T900 50 T1200 50 V90 H0Z"/></svg></div></div><script>const T=["Un bac mûr se compte en semaines : le cycle de l’azote ne se brusque pas.","Les poissons de banc ont besoin d’être nombreux pour se sentir en sécurité.","Les plantes boivent les nitrates : un bac planté est un bac stable.","Un changement d’eau régulier vaut mieux qu’un gros changement rare.","Chaque poisson affiché ici est un individu simulé, avec sa santé et son humeur."];document.getElementById("tip").textContent=T[Math.floor(Math.random()*T.length)];(function(){var l=document.getElementById("load");for(var i=0;i<16;i++){var b=document.createElement("span");b.className="bub";b.style.cssText="--x:"+(4+Math.random()*92)+"%;--s:"+(5+Math.random()*13)+"px;--d:"+(7+Math.random()*7)+"s;--w:-"+(Math.random()*12)+"s";l.appendChild(b)}window.hideLoad=function(){var el=document.getElementById("load");if(!el)return;var wait=Math.max(0,2600-performance.now());setTimeout(function(){el.style.opacity="0";setTimeout(function(){el.remove()},900)},wait)}})()</script>
+<div id="rotate"><svg viewBox="0 0 24 24" fill="none" stroke="#d9c58a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg><div>Tourne ton téléphone à l’horizontale :<br>l’aquarium se regarde en largeur.</div></div>
 <script type="module" src="/src/proto/entry.ts"></script></body></html>

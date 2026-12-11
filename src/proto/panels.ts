@@ -73,6 +73,8 @@ export function makePanels(getG: () => Game, getTank: () => Tank, host: HTMLElem
 .pe .stat{display:flex;gap:18px;flex-wrap:wrap}.pe .stat div{font-style:italic;font-size:12px;color:#cdbf9b}.pe .stat b{display:block;font-family:ui-monospace,Menlo,monospace;font-style:normal;font-weight:400;font-size:22px;color:#fff6df}
 #toast{position:absolute;left:50%;top:28px;transform:translateX(-50%);padding:11px 24px;border-radius:999px;font-family:Georgia,serif;font-style:italic;font-size:14px;color:#fff6df;background:rgba(36,30,20,.88);border:1px solid rgba(230,214,170,.4);backdrop-filter:blur(10px);opacity:0;transition:opacity .35s;pointer-events:none}
 #toast.on{opacity:1}#toast.bad{border-color:#e58f6e}
+/* écran bas (téléphone en paysage) : le panneau prend toute la hauteur au-dessus du dock et défile en entier */
+@media(max-height:520px){.pe{top:8px;transform:translateX(-50%);width:min(1180px,96vw);max-height:calc(100vh - 78px);padding:12px 16px;border-radius:18px}.pe .el,.pe .dt{max-height:none}}
 @media(max-width:900px){.pe .enc,.pe .inv2{grid-template-columns:1fr}.pe .grid{grid-template-columns:repeat(2,1fr)}.pe .mi{grid-template-columns:1fr}}`;
   document.head.append(st);
   const mk = (id: string) => { const d = document.createElement('div'); d.className = 'pe'; d.id = id; host.append(d); return d; };
