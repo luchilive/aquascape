@@ -26,3 +26,24 @@ Tous les coefficients sont des **approximations de jeu**, pas des données mesur
 
 ## Approximations connues
 Mélange parfait ; pH calculé par le système carbonate sans acides organiques détaillés ; dénitrification et algues non limitées par l'oxygène local ; autopilote du bac de démonstration (dosage KH/GH) non validé sans aide ; coefficient bactérien 0,3 réglé pour viser un cycle de plusieurs semaines, jamais confronté à des mesures.
+
+## Maladies, contamination et agents (`src/sim/fish.ts`, `game.ts`, `step.ts`) — tous des paramètres de conception
+Aucune valeur de cette section n'est une donnée scientifique ni une fréquence réelle : le référentiel des incidents (§17, §19) les déclare « ND ». Ils sont à régler par essais de jeu, pas à citer comme faits. Commentés dans le code au même endroit.
+
+| Coefficient | Valeur | Où | Rôle |
+|---|---|---|---|
+| Porteur à l'achat, espèce très sensible (sensibilité > 0,7) | 22 % par poisson | `buyFish0` | contamination à l'achat, identique pour tous les vendeurs ; la quarantaine du bac n'a aucun effet (écart connu) |
+| Porteur à l'achat, autre espèce | 9 % par poisson | `buyFish0` | idem |
+| Agent apporté par un transfert de malade ou de porteur | +0,25 | transfert entre bacs (`game.ts`) | dans l'eau du bac d'arrivée |
+| Poids de base de la contagion | 0,03 | `fish.ts` | risque minimal même sans stress, proportionnel à l'agent présent |
+| Poids du stress dans la contagion | 0,55 × stress / 100 | `fish.ts` | le stress augmente le risque, ne crée pas l'agent |
+| Multiplicateur d'un porteur | × 4 | `fish.ts` | un porteur tombe plus facilement malade |
+| Gravité initiale | 0,08 (parasitaire), 0,1 (bactérienne) | `fish.ts` | |
+| Pourriture des nageoires spontanée | stress > 55 et (nitrates > 55 mg/L ou détritus de sol par litre > 4), probabilité 0,015 par heure de biologie × sensibilité | `fish.ts` | syndrome multifactoriel sans agent désigné |
+| Évolution de la gravité | +0,05 à +0,10 par heure de biologie selon le stress (×0,8 bactérienne) | `fish.ts` | |
+| Guérison naturelle | −0,012 par heure de biologie si stress < 22 et gravité < 0,35 | `fish.ts` | |
+| Dégâts de la maladie | à partir de gravité 0,4 : (gravité − 0,3) × 2,6 | `fish.ts` | |
+| Agent relâché par un malade | +0,02 × gravité par heure de biologie | `fish.ts` | |
+| Agent relâché par un porteur sain | +0,004 par heure de biologie | `fish.ts` | |
+| Disparition de l'agent | −0,012 par heure de biologie (+ UV), −0,05 de plus sans poisson vivant | `step.ts` | |
+| Toxicité des médicaments pour les invertébrés | 1 (antiparasitaire), 0,12 (antibactérien) | `data/meds.ts` | « paramètre de conception, confiance faible » ; l'antiparasitaire est jugé trop brutal (voir l'analyse) |

@@ -350,6 +350,7 @@ export function stepTank(g: Game, t: Tank, dt: number, env: Env): void {
 
   // ───────── Médicaments, pathogènes
   { const m = (b.meds = medsOf(b)); for (const k in m) m[k] = Math.max(0, m[k] - MED_DECAY_PER_H * hb); syncMeds(b); }
+  // Disparition de l'agent : 0,012 par heure de biologie + UV, et 0,05 de plus sans aucun poisson vivant (l'agent n'a plus d'hôte) — paramètres de conception
   b.pathogens = Math.max(0, b.pathogens - (0.012 + uvK * 0.6) * hm);
   const nonFree = !t.fish.some((f) => f.state !== 'dead');
   if (nonFree) b.pathogens = Math.max(0, b.pathogens - 0.05 * hm);

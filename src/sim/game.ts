@@ -591,7 +591,9 @@ function buyFish0(g: Game, t: Tank, spId: string, n: number, acclimate: boolean,
   if (!prepaid) { if (!canAfford(g, price)) return no(`Il manque ${eur(price - g.money)}.`); spend(g, price); }
   const w = t.water;
   const shock = Math.abs(w.temp - 24) * 4 + Math.abs(w.ph - 7.4) * 18 + Math.abs(w.sal - (s.water === 'salt' ? 35 : 0.3)) * 1.5;
-  const carrierP = (s.suscept > 0.7 ? 0.22 : 0.09) * (t.quarantine ? 1 : 1);
+  // Contamination à l'achat : PARAMÈTRE DE CONCEPTION (aucune prévalence réelle connue, référentiel des incidents §17 : ND). 22 % par poisson si l'espèce est très sensible (> 0,7), sinon 9 %,
+  // quels que soit le vendeur et l'état du bac. Écart connu (docs/ANALYSE_REFERENTIEL_INCIDENTS.md §4) : ni la provenance ni la quarantaine du bac ne modifient cette probabilité.
+  const carrierP = s.suscept > 0.7 ? 0.22 : 0.09;
   for (let i = 0; i < n; i++) {
     const f = makeFish(g, t, spId, { carrier: used?.carrier ?? Math.random() < carrierP, ...(used?.lenFrac ? { len: s.adult * used.lenFrac } : {}) });
     f.stress = 28 + shock * (acclimate ? 0.22 : 1);
@@ -619,7 +621,7 @@ export function moveFish(g: Game, from: Tank, to: Tank, ids: number[]): Res {
     from.fish = from.fish.filter((x) => x.id !== f.id);
     const sh = Math.abs(from.water.temp - to.water.temp) * 3 + Math.abs(from.water.ph - to.water.ph) * 14 + Math.abs(from.water.sal - to.water.sal) * 2;
     f.stress = Math.max(f.stress, 25 + sh);
-    if (f.disease || f.carrier) to.bio.pathogens = Math.min(1, to.bio.pathogens + 0.25);
+    if (f.disease || f.carrier) to.bio.pathogens = Math.min(1, to.bio.pathogens + 0.25);   // transfert d'un malade ou porteur : +0,25 d'agent dans l'eau d'arrivée (paramètre de conception)
     f.x = rr(10, derive(to).innerL - 10); f.y = waterHeight(to) - 4; f.z = Math.random();
     to.fish.push(f);
   }

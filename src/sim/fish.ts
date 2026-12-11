@@ -143,6 +143,11 @@ export function stepFishLife(g: Game, t: Tank, dtReal: number, hm: number, hb: n
     if (f.reserve < 0.12) { hurt((0.12 - f.reserve) * 8, 'famine'); }
     if (f.stress > 65) { hurt((f.stress - 65) * 0.045, `stress chronique (${Object.entries(sBy).sort((a, b) => b[1] - a[1])[0]?.[0] ?? 'indéterminé'})`); }
     // — maladies
+    // ⚠ TOUS les coefficients de ce bloc sont des PARAMÈTRES DE CONCEPTION (gameplay), aucun n'est une donnée scientifique ni une fréquence réelle (référentiel des incidents, §17 et §19 : ND).
+    //   Exposition : l'agent n'existe que dans l'eau (t.bio.pathogens), apporté par un porteur ou un malade ; jamais de génération spontanée de l'agent parasitaire.
+    //   Contagion : 0,03 + 0,55 × stress/100 (poids du stress), ×4 si le poisson est porteur, × sensibilité de l'espèce ; gravité initiale 0,08.
+    //   Pourriture des nageoires (syndrome multifactoriel) : seulement si stress > 55 ET (nitrates > 55 mg/L OU détritus de sol par litre > 4, unité du moteur), probabilité 0,015 par heure de biologie × sensibilité ; gravité initiale 0,1.
+    //   Évolution : +0,05 à +0,10 par heure de biologie selon le stress (×0,8 si bactérienne) ; guérison naturelle −0,012 si stress < 22 et gravité < 0,35 ; dégâts au-delà de 0,4.
     const path = t.bio.pathogens;
     if (!f.disease) {
       if (s.invert) { /* les invertébrés n'attrapent pas les maladies de poissons */ } else {
@@ -164,6 +169,7 @@ export function stepFishLife(g: Game, t: Tank, dtReal: number, hm: number, hb: n
         if (!bact) t.bio.pathogens = clamp(t.bio.pathogens + 0.02 * d.sev * hm, 0, 1);
       }
     }
+    // un porteur sain relâche un peu d'agent dans l'eau (0,004 par heure de biologie, paramètre de conception) ; un malade en relâche 0,02 × gravité (ci-dessus)
     if (f.carrier && !f.disease) t.bio.pathogens = clamp(t.bio.pathogens + 0.004 * hm, 0, 1);
     // — soin / sénescence
     const lifeH = s.life * 8760 * (s.invert ? 0.8 + 0.4 * ((f.id * 0.7548776662) % 1) : 1);   // invertébrés : durée de vie variable d'un individu à l'autre (±20 %), pour que les colonies ne s'éteignent pas par vagues
