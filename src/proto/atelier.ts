@@ -2,20 +2,24 @@
 // Sol, matériel, eau, consommables. Rien n'est bloqué par l'interface : un refus vient du moteur (budget, bac plein d'eau, etc.) et son message est affiché tel quel.
 import { gaugeHtml, barHtml } from '../core/gauge';
 import type { Game, Tank } from '../core/types';
-import { addEquipment, repairEquip, serviceEquip, drainTank, fillTank, installSubstrate, topUp, prepareSaltwater, saltReady, toggleEquip, testWater, waterChange, buyStock, removeItem, PARAMS } from '../sim/game';
+import { removeCoral, addEquipment, repairEquip, serviceEquip, drainTank, fillTank, installSubstrate, topUp, prepareSaltwater, saltReady, toggleEquip, testWater, waterChange, buyStock, removeItem, PARAMS } from '../sim/game';
 import { infoHtml, INFO_CSS } from './info';
 import { CONSUMABLES, EQUIPMENT, FOODS, eqById } from '../data/equipment';
 import { SUBSTRATES, substrateById } from '../data/materials';
 import { substrateLiters } from '../sim/tank';
 import { guideSteps } from './guide';
 import { installFromDepot } from '../sim/commerce';
+import { CORAL_FLAGS, coralById } from '../data/corals';
+import { coralIssues } from '../sim/corals';
+import { coralEnvFor } from '../sim/step';
+import { hardById } from '../data/materials';
 import { diagnostic, repairOptions, sendToSav, warrantyOf } from '../sim/service';
 
 const profile = (t: Tank, depth: number, slope: number) => { const df = depth * (1 - 0.45 * slope), db = depth * (1 + 0.9 * slope); const H = Math.max(20, t.dims.h * 0.5); const y = (v: number) => 54 - Math.min(52, v / H * 52 * 2.2); return `<svg viewBox="0 0 260 60" width="260" height="60" style="border:1px solid rgba(160,230,230,.2);border-radius:8px;background:rgba(80,140,160,.12)"><polygon points="0,${y(db).toFixed(1)} 260,${y(df).toFixed(1)} 260,60 0,60" fill="#d9c58a" opacity=".85"/><text x="6" y="12" font-size="9" fill="#8fb3b3">fond</text><text x="226" y="12" font-size="9" fill="#8fb3b3">devant</text></svg><div class="ds" data-prof>devant ${fr1(df)} cm · fond ${fr1(db)} cm</div>`; };
 const fr1 = (v: number) => v.toLocaleString('fr-FR', { maximumFractionDigits: 1 });
 function subPreview(t: Tank, id: string, depth: number, slope = 0.5, stock = 0): string { const L = substrateLiters(t.dims, depth, slope); const st = Math.min(stock, L); return `${depth} cm, pente ${Math.round(slope * 100)} % : ${Math.round(L)} L · ${eur((L - st) * substrateById(id).price)}${st > 0 ? ` (dont ${Math.round(st)} L déjà livrés)` : ''}`; }
 const eur = (v: number) => v.toLocaleString('fr-FR', { maximumFractionDigits: v < 10 ? 2 : 0 }) + ' €';
-type Tab = 'guide' | 'colis' | 'sol' | 'mat' | 'sav' | 'eau' | 'cons';
+type Tab = 'guide' | 'colis' | 'coraux' | 'sol' | 'mat' | 'sav' | 'eau' | 'cons';
 export interface Atelier { toggle(show?: boolean): void; close(): void; readonly open: boolean }
 
 export function makeAtelier(getG: () => Game, getTank: () => Tank, host: HTMLElement, onOpen: () => void, onChange: () => void, onRebuild: () => void): Atelier {
@@ -27,7 +31,8 @@ export function makeAtelier(getG: () => Game, getTank: () => Tank, host: HTMLEle
   function render() {
     const g = getG(), t = getTank(); const w = t.water;
     const nColis = (g.depot ?? []).reduce((n, d) => n + d.qty, 0);
-    const tabs: [Tab, string][] = [['guide', 'Guide'], ['colis', `Colis${nColis ? ` (${nColis})` : ''}`], ['sol', 'Sol'], ['mat', 'Matériel'], ['sav', 'Appareils & SAV'], ['eau', 'Eau'], ['cons', 'Consommables']];
+    const nCor = t.corals?.length ?? 0; const showCor = t.waterType === 'salt' && (CORAL_FLAGS.shop || nCor > 0 || (g.depot ?? []).some((d) => d.kind === 'coral'));
+    const tabs: [Tab, string][] = [['guide', 'Guide'], ['colis', `Colis${nColis ? ` (${nColis})` : ''}`], ...(showCor ? [['coraux', `Coraux${nCor ? ` (${nCor})` : ''}`] as [Tab, string]] : []), ['sol', 'Sol'], ['mat', 'Matériel'], ['sav', 'Appareils & SAV'], ['eau', 'Eau'], ['cons', 'Consommables']];
     let body = '';
     if (tab === 'guide') {
       const on = !!g.settings.assist; const steps = on ? guideSteps(g, t) : [];
@@ -39,6 +44,8 @@ export function makeAtelier(getG: () => Game, getTank: () => Tank, host: HTMLEle
       const d = g.depot ?? [];
       body = `<div class="sub">Colis reçus (commandés sur Internet, déjà payés). Installez-les dans « ${t.name} » : le jeu applique les règles habituelles (type d'eau, substrat pour planter, un seul exemplaire de certains appareils). Un refus laisse le colis intact.</div>
       ${d.length ? `<div class="grid">${d.map((x, i) => `<div class="it"><div class="nm">${x.name}</div><div class="tags"><span class="tag">${x.kind === 'equip' ? 'matériel' : x.kind === 'plant' ? 'plante' : x.kind === 'part' ? 'pièce de rechange' : x.kind === 'coral' ? 'corail (bouture)' : 'décor'}</span><span class="tag">× ${x.qty}</span></div><div class="buy"><button class="btn" data-dp="${i}">${x.kind === 'part' ? 'Poser sur un appareil en panne' : 'Installer ici'}</button></div></div>`).join('')}</div>` : '<div class="tip">Aucun colis en attente. Commandez sur FishLand (Internet › Matériel, Plantes, Décor).</div>'}`;
+    } else if (tab === 'coraux') {
+      body = coralBody(g, t);
     } else if (tab === 'sol') {
       const cur = t.substrate ? SUBSTRATES.find((s) => s.id === t.substrate!.def) : null;
       body = `<div class="sub">${cur ? `Sol actuel : ${cur.fr}, ${t.substrate!.depth} cm (${Math.round(t.substrate!.liters)} L).` : 'Aucun sol installé.'} ${t.filled ? (cur ? 'Videz le bac (onglet Eau) avant de changer de sol.' : 'Le bac est rempli : videz-le (onglet Eau) pour poser un sol, puis rechargez l’eau.') : ''}</div>
@@ -95,6 +102,8 @@ export function makeAtelier(getG: () => Game, getTank: () => Tank, host: HTMLEle
     el.querySelectorAll<HTMLElement>('[data-sv]').forEach((b) => b.onclick = () => say(sendToSav(g, t, b.dataset.sv!)));
     el.querySelectorAll<HTMLElement>('[data-pt]').forEach((b) => b.onclick = () => { const k = (g.depot ?? []).findIndex((x) => x.kind === 'part' && x.defId === b.dataset.pt); say(installFromDepot(g, t, k)); });
     el.querySelectorAll<HTMLElement>('[data-dp]').forEach((b) => b.onclick = () => say(installFromDepot(g, t, +b.dataset.dp!)));
+    el.querySelectorAll<HTMLElement>('[data-cf]').forEach((b) => b.onclick = () => { const sel = q<HTMLSelectElement>('#cfr'); say(installFromDepot(g, t, +b.dataset.cf!, { rock: sel?.value || undefined })); });
+    el.querySelectorAll<HTMLElement>('[data-cx]').forEach((b) => b.onclick = () => { const c = (t.corals ?? []).find((x) => x.uid === b.dataset.cx); if (c && confirm(`Retirer ce corail (${coralById(c.def).fr}) ? Aucun remboursement : une bouture déjà fixée ne se revend pas.`)) say(removeCoral(g, t, c.uid)); });
     el.querySelectorAll<HTMLElement>('[data-eq]').forEach((b) => b.onclick = () => say(addEquipment(g, t, b.dataset.eq!)));
     el.querySelectorAll<HTMLInputElement>('[data-lp]').forEach((r) => { const upd = () => { const it = t.items.find((x) => x.uid === r.dataset.lp); if (!it?.eq) return; const k = r.dataset.k as 'on_h' | 'off_h' | 'power' | 'ramp' | 'tone'; it.eq[k] = +r.value; const o = r.parentElement?.querySelector('output'); if (o) o.textContent = k === 'power' ? `${Math.round(+r.value * 100)} %` : k === 'ramp' ? `${(+r.value).toLocaleString('fr-FR')} h` : k === 'tone' ? (+r.value < -0.05 ? 'plus chaude' : +r.value > 0.05 ? 'plus froide' : 'neutre') : `${Math.floor(+r.value)} h ${+r.value % 1 ? '30' : '00'}`; }; r.oninput = upd; r.onchange = () => { upd(); onChange(); }; });
     el.querySelectorAll<HTMLElement>('[data-info]').forEach((b) => b.onclick = () => { const k = b.dataset.info!; if (infoOpen.has(k)) infoOpen.delete(k); else infoOpen.add(k); const sc = el.scrollTop; render(); el.scrollTop = sc; });
@@ -115,6 +124,26 @@ export function makeAtelier(getG: () => Game, getTank: () => Tank, host: HTMLEle
     clearTimeout(saltTimer);
     if (tab === 'eau' && t.waterType === 'salt' && g.stock.saltL > 0 && !saltReady(g)) saltTimer = window.setTimeout(() => { if (el.classList.contains('on') && tab === 'eau') render(); }, 1000);
     bt('#wcb', () => waterChange(g, t, { pct: wcPct, conditioner: cond, temp: w.temp, roPct: 0 })); bt('#top', () => topUp(g, t));
+  }
+  /** Onglet Coraux : boutures en attente (choix de la roche) et suivi de chaque corail. Les causes affichées sont des catégories vérifiables par le joueur, jamais une valeur interne non mesurée. */
+  function coralBody(g: Game, t: Tank): string {
+    const d = g.depot ?? []; const pend = d.map((x, i) => ({ x, i })).filter((o) => o.x.kind === 'coral');
+    const rocks = t.items.filter((i) => i.kind === 'rock'); const list = t.corals ?? [];
+    const rockOpts = rocks.map((r, k) => { const n = list.filter((c) => c.rock === r.uid).length; return `<option value="${r.uid}">${hardById(r.def).fr} n° ${k + 1} (x ${Math.round(r.x)} cm, ${n}/4)</option>`; }).join('');
+    const env = { ...coralEnvFor(t, new Date().getHours() + new Date().getMinutes() / 60), hb: 0 };
+    const pct = (v: number) => `${Math.round(v * 100)} %`;
+    const pendHtml = pend.length ? `<div class="grid">${pend.map(({ x, i }) => `<div class="it"><div class="nm">${x.name}</div><div class="tags"><span class="tag">bouture × ${x.qty}</span></div><div class="buy">${rocks.length ? `<select id="cfr">${rockOpts}</select><button class="btn" data-cf="${i}">Fixer sur cette roche</button>` : '<span class="ds">Posez d’abord une roche (onglet Matériel ou Décor).</span>'}</div></div>`).join('')}</div>` : '<div class="tip">Aucune bouture en attente.</div>';
+    const cards = list.map((c) => {
+      const def = coralById(c.def); const issues = c.dead ? [] : coralIssues(c, def, env);
+      const state = c.dead ? ['squelette nu', 'bad'] : c.bleach > 0.5 ? ['blanchi', 'bad'] : c.health < 0.6 ? ['dépérit', 'bad'] : c.bleach > 0.15 || c.stress > 0.45 ? ['en souffrance', 'warn'] : ['sain', 'ok'];
+      return `<div class="it"><div class="nm">${def.fr}</div><div class="tags"><span class="tag ${state[1]}">${state[0]}</span><span class="tag">${def.latin}</span></div>
+        <div class="ds">Taille : ${pct(c.size)} de la colonie adulte · tissu vivant : ${pct(c.health)}${def.photo > 0 ? ` · blanchiment : ${pct(c.bleach)}` : ''} · polypes ouverts : ${pct(c.open)}</div>
+        ${issues.length ? `<div class="ds">Pistes : ${issues.slice(0, 3).join(' ')}</div>` : c.dead ? '<div class="ds">Le tissu est perdu : un squelette ne repart pas. Retirez-le pour éviter qu’il ne pollue.</div>' : ''}
+        <div class="buy"><button class="btn" data-cx="${c.uid}">Retirer</button></div></div>`;
+    }).join('');
+    return `<div class="sub">Coraux de « ${t.name} ». Chaque bouture se fixe sur une roche (4 au plus par roche). Ce que vous voyez ici vient de l’observation du corail ; pour la chimie (salinité, KH, calcium, magnésium, nitrates), il faut tester l’eau.</div>
+      <h4 style="margin:10px 0 6px">Boutures en attente</h4>${pendHtml}
+      <h4 style="margin:14px 0 6px">Dans le bac</h4>${list.length ? `<div class="grid">${cards}</div>` : '<div class="tip">Aucun corail dans ce bac.</div>'}`;
   }
   function saltCard(g: Game, L: number): string {
     const have = g.stock.saltL; const ready = saltReady(g);

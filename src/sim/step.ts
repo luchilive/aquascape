@@ -7,7 +7,7 @@ import { speciesById } from '../data/species';
 import { coralById } from '../data/corals';
 import { calcPH, caco3Exchange, co2eq, gh as ghOf, nh3ppm, no3ppm, no2ppm, o2sat, phFactor, q10, tempFactor, TAP } from './chem';
 import { derive, waterHeight, markDirty } from './tank';
-import { stepCorals } from './corals';
+import { stepCorals, type CoralEnv } from './corals';
 import { flowAt } from './flow';
 import { stepFishLife, fishMass, gutCap, type ChemSnap } from './fish';
 
@@ -57,6 +57,14 @@ export function lamps(t: Tank, hour: number): Lamp[] {
     out.push({ cx: item.x, half: (def.len ?? 100) / 2, par: def.par ?? 50, level: lvl });
   }
   return out;
+}
+/** Environnement vu par les coraux d'un bac à l'heure donnée (même calcul que la simulation ; sert aussi à l'interface). */
+export function coralEnvFor(t: Tank, hour: number): Omit<CoralEnv, 'hb'> {
+  const D = derive(t), w = t.water, b = t.bio, wh = waterHeight(t); const L = lamps(t, hour); const V = Math.max(10, w.L + D.sump);
+  const kd = 0.013 * (1 + 2.2 * b.algaeW + 1.2 * w.tannin) * (1 + 0.5 * b.algaeG);
+  const m = medsOf(b); let medTox = 0; for (const k in m) medTox += m[k] * (MEDS[k]?.toxInvertebres ?? 0);
+  const fr = b.detW / V;
+  return { w, V, parAt: (x, y) => parSurface(L, x) * Math.exp(-kd * Math.max(0, wh - y)) * (1 - 0.45 * b.algaeG), flowAt: (x, y) => flowAt(D.flow, D.innerL, D.innerH, x, y).sp, food: fr / (fr + 0.05), medTox };
 }
 export function parSurface(L: Lamp[], x: number): number {
   let p = 0;
@@ -311,9 +319,7 @@ export function stepTank(g: Game, t: Tank, dt: number, env: Env): void {
   if (w.po4 < 0) w.po4 = 0;
   // ───────── Coraux (eau de mer)
   if (t.corals?.length) {
-    const m = medsOf(b); let medTox = 0; for (const k in m) medTox += m[k] * (MEDS[k]?.toxInvertebres ?? 0);
-    const fr = b.detW / Math.max(1, V);
-    const r = stepCorals(t, { w, V, hb, parAt: (x, y) => parSurface(Lamps, x) * Math.exp(-kd2 * Math.max(0, wh - y)) * (1 - 0.45 * b.algaeG), flowAt: (x, y) => flowAt(D.flow, D.innerL, D.innerH, x, y).sp, food: fr / (fr + 0.05), medTox });
+    const r = stepCorals(t, { ...coralEnvFor(t, env.hour), hb });
     for (const c of r.died) logTo(g, 'bad', `Un corail est mort dans ${t.name} (squelette nu) : ${coralById(c.def).fr}.`, t, env.now);
   }
   // ───────── Algues

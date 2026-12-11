@@ -5,6 +5,7 @@ import { makeNourrir } from './nourrir';
 import { makeEffets } from './effets';
 import { worldEvents } from '../sim/behave';
 import { makeQuetes } from './quetes';
+import { CORAL_FLAGS } from '../data/corals';
 import { lampColor } from '../sim/lamp';
 import { eqById } from '../data/equipment';
 import { activeTank, simulate, buyFish, save, exportFile, importFile, currentSaveKey, eraseSave } from '../sim/game';
@@ -43,6 +44,8 @@ renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadow
 // ── Simulation réelle (même moteur que le jeu) ──
 const g = session.g; const tank = activeTank(g); const D0 = derive(tank);
 // ?guppys=N : ajoute N guppys (mâles et femelles) au bac de démonstration, pour juger les deux modèles GLB. Hors démo par défaut : le guppy supporte mal l'eau douce acide de ce bac.
+// ?coraux : ouvre la boutique de coraux (outil de test : tant qu'aucun modèle 3D n'existe, elle reste fermée pour le joueur).
+if (qp.has('coraux')) CORAL_FLAGS.shop = true;
 const nGuppy = Math.min(24, Math.max(0, +(qp.get('guppys') ?? 0) || 0)); if (nGuppy > 0) buyFish(g, tank, 'guppy', nGuppy, true);
 // ?fish=neon:30,discus:4 : peuple le bac de démonstration (mesures de performance, revue des modèles). Outil de test, sans effet sur une partie normale.
 for (const part of (qp.get('fish') ?? '').split(',')) { const [sp, n] = part.split(':'); if (sp && +n > 0) buyFish(g, tank, sp, Math.min(200, +n), true); }

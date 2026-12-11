@@ -181,10 +181,10 @@ export function processOrders(g: Game, now: number) {
 }
 
 /** Installe un colis du dépôt dans un bac, avec les règles normales du moteur (compatibilité, substrat, doublons). Un refus laisse le colis intact. */
-export function installFromDepot(g: Game, t: Tank, index: number): { ok: boolean; msg: string } {
+export function installFromDepot(g: Game, t: Tank, index: number, opts?: { rock?: string }): { ok: boolean; msg: string } {
   const it = g.depot?.[index]; if (!it || it.qty < 1) return { ok: false, msg: 'Colis introuvable.' };
   if (it.kind === 'part') { const r = repairWithPart(g, t, it.defId); if (r.ok && --it.qty < 1) g.depot!.splice(index, 1); return r; }
-  const r = it.kind === 'equip' ? addEquipment(g, t, it.defId, true) : it.kind === 'plant' ? addPlant(g, t, it.defId, true) : it.kind === 'coral' ? addCoral(g, t, it.defId, true) : addHardscape(g, t, it.defId, it.size ?? 0, true);
+  const r = it.kind === 'equip' ? addEquipment(g, t, it.defId, true) : it.kind === 'plant' ? addPlant(g, t, it.defId, true) : it.kind === 'coral' ? addCoral(g, t, it.defId, true, opts?.rock) : addHardscape(g, t, it.defId, it.size ?? 0, true);
   if (r.ok && it.used && it.kind === 'equip') { const added = [...t.items].reverse().find((i) => i.kind === 'equip' && i.def === it.defId && i.eq); if (added?.eq) { added.eq.wear = it.used.wear ?? added.eq.wear; added.eq.hours = it.used.hours ?? added.eq.hours; if (it.used.defect) { added.eq.broken = it.used.defect; added.eq.on = false; } } }
   if (r.ok && --it.qty < 1) g.depot!.splice(index, 1);
   return r;

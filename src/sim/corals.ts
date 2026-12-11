@@ -66,3 +66,17 @@ export function stepCorals(t: Tank, e: CoralEnv): { died: Coral[] } {
 export function coralVisual(c: Coral, d: CoralDef, flowCmS = 0): { growth: number; polypOpen: number; bleach: number; tissueLoss: number; flow: number } {
   return { growth: clamp(c.size, 0, 1), polypOpen: c.dead ? 0 : clamp(c.open, 0, 1), bleach: clamp(c.bleach, 0, 1), tissueLoss: c.dead ? 1 : clamp((0.6 - c.health) / 0.6, 0, 1), flow: clamp(flowCmS / Math.max(1, d.flow[1]), 0, 1) };
 }
+
+/** Causes probables, formulées par catégories que le joueur peut vérifier lui-même (aucune valeur interne non mesurée n'est révélée : la chimie se teste). */
+export function coralIssues(c: Coral, d: CoralDef, e: CoralEnv): string[] {
+  const g = coralDiag(c, d, e); const out: [number, string][] = [];
+  if (g.thermal > 0.2) out.push([g.thermal, e.w.temp > d.temp[1] ? 'Eau trop chaude : lisez le thermomètre.' : 'Eau trop froide : lisez le thermomètre.']);
+  if (g.light > 0.2) out.push([g.light, 'Éclairement trop fort pour cette espèce : baissez la puissance ou placez-la plus bas.']);
+  if (g.flow > 0.2) out.push([g.flow, e.flowAt(c.x, c.y) < d.flow[0] ? 'Courant insuffisant à cet endroit : ajoutez une pompe ou déplacez la bouture.' : 'Courant trop violent à cet endroit.']);
+  if (g.chem > 0.2) out.push([g.chem, 'Chimie de l’eau hors plage (salinité, KH, calcium ou magnésium) : testez l’eau.']);
+  if (g.nutrients > 0.2) out.push([g.nutrients, 'Nutriments trop élevés (nitrates ou phosphates) : testez l’eau.']);
+  if (g.toxic > 0.2) out.push([g.toxic, 'Ammoniaque ou nitrites présents : testez l’eau.']);
+  if (g.meds > 0.2) out.push([g.meds, 'Un traitement toxique pour les invertébrés est présent dans l’eau.']);
+  if (g.starve > 0.15) out.push([g.starve, d.photo > 0 ? 'Pas assez de lumière à cet endroit.' : 'Pas assez de nourriture en suspension (espèce non photosynthétique).']);
+  return out.sort((a, b) => b[0] - a[0]).map((x) => x[1]);
+}
