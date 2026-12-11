@@ -97,4 +97,10 @@ describe('coraux : équilibrage', () => {
     const ac = first('acropora'), zo = first('zoanthus');
     expect(ac).toBeGreaterThan(4); expect(zo).toBeGreaterThan(ac * 1.8);
   });
+  it('le blanchiment prévient : il atteint 50 % avant la mort, plus tôt pour une espèce délicate, et se rattrape si la chaleur cesse à temps', () => {
+    const go = (id: string) => { const { g, t } = mk(); addCoral(g, t, id, true); const c = t.corals![0]; let b = Infinity; for (let h = 0; h < 24 * 40 && !c.dead; h++) { t.water.temp = 29; run(g, t, 1 / 24); if (b === Infinity && c.bleach > 0.5) b = h / 24; } return { b, dead: c.dead }; };
+    const ac = go('acropora'), zo = go('zoanthus'); expect(ac.b).toBeLessThan(zo.b); expect(ac.b).toBeGreaterThan(1.5);
+    const { g, t } = mk(); addCoral(g, t, 'acropora', true); const c = t.corals![0]; run(g, t, 3, () => { t.water.temp = 29; }); expect(c.bleach).toBeGreaterThan(0.3); expect(c.dead).toBeFalsy();
+    run(g, t, 14, () => { t.water.temp = 25.5; }); expect(c.bleach).toBeLessThan(0.1);
+  });
 });

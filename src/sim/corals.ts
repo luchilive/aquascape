@@ -46,7 +46,7 @@ export function stepCorals(t: Tank, e: CoralEnv): { died: Coral[] } {
     // blanchiment : chaleur ou lumière excessive, seulement pour les espèces à photosymbiontes ; retour lent quand les conditions redeviennent bonnes
     if (d.photo > 0) {
       const drive = Math.max(clamp((w.temp - d.temp[1]) / 2, 0, 1) * (0.5 + 0.5 * d.heat), dg.light);
-      c.bleach = clamp(c.bleach + (drive > 0.1 ? 0.015 * drive : -0.003 * (1 - c.stress)) * hb, 0, 1);
+      c.bleach = clamp(c.bleach + (drive > 0.1 ? 0.0044 * drive / (d.hard * d.hard) : -0.003 * (1 - c.stress)) * hb, 0, 1);
     }
     // tissu vivant : se dégrade sous contrainte forte ou blanchiment avancé, se reconstitue très lentement quand tout va bien
     const dH = c.stress > 0.45 ? (-0.0030 * ((c.stress - 0.45) / 0.55) - 0.0020 * Math.max(0, c.bleach - 0.6) / 0.4) / d.hard : c.stress < 0.3 ? 0.0006 * (1 - c.stress) : 0;
