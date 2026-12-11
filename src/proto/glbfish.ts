@@ -7,7 +7,7 @@ import { patch } from './shading';
 import type { FishInstance } from './fish3d';
 
 /** Modèles GLB produits par Codex (1 unité = 1 cm, +Y haut, +Z avant), avec repli procédural tant qu'ils ne sont pas chargés. */
-export const GLB_FILES: Record<string, { adultCm: number; file: (lod: number) => string; invert?: boolean; kind?: 'shrimp' | 'snail' }> = {
+export const GLB_FILES: Record<string, { adultCm: number; file: (lod: number) => string; invert?: boolean; kind?: 'shrimp' | 'snail' | 'hermit'; shells?: Record<string, (lod: number) => string> }> = {
   neon: { adultCm: 3.5, file: (l) => `models/neon/fish_paracheirodon-innesi_lod${l}.glb` },
   cardinal: { adultCm: 4.5, file: (l) => `models/cardinal/fish_paracheirodon-axelrodi_lod${l}.glb` },
   rasbora: { adultCm: 4.5, file: (l) => `models/rasbora/fish_trigonostigma-heteromorpha_lod${l}.glb` },
@@ -29,13 +29,17 @@ export const GLB_FILES: Record<string, { adultCm: number; file: (lod: number) =>
   neocaridina: { adultCm: 3, invert: true, file: (l) => `models/neocaridina/invert_neocaridina_lod${l}.glb` },
   // Gastéropode (18 os, clips crawl/idle_retracted/feed/dead ; origine = contact avec le support ; coquille de 2,5 cm apex–bord de l'ouverture) — pilote validé par Lucas le 2026-12-11 :
   neritina: { adultCm: 2.5, invert: true, kind: 'snail', file: (l) => `models/neritina/invert_neritina_lod${l}.glb` },
+  // Bernard-l'ermite (animal commun à 54 os + deux coquilles interchangeables ; 6 clips walk/idle/retract/feed/shell_swap/dead ; la coquille suit la matrice monde du nœud shell_socket) — pilote de Codex, EN ATTENTE de validation de Lucas :
+  paguristes: { adultCm: 3, invert: true, kind: 'hermit', file: (l) => `models/paguristes/invert_paguristes_lod${l}.glb`,
+    shells: { turbinated: (l) => `models/paguristes/shell_turbinated_lod${l}.glb`, conical: (l) => `models/paguristes/shell_conical_lod${l}.glb` } },
   bluetang: { adultCm: 30, file: (l) => `models/bluetang/fish_paracanthurus-hepatus_lod${l}.glb` },
 };
 /** Clé de modèle : le guppy a un GLB par sexe. */
 export const glbKey = (sp: string, sex?: string) => (sp === 'guppy' ? 'guppy-' + (sex === 'f' ? 'f' : 'm') : sp);
 
 interface Tpl { scene: THREE.Group; clips: Map<string, THREE.AnimationClip>; }
-const tpl = new Map<string, Tpl>();          // clé "id:lod"
+const tpl = new Map<string, Tpl>();
+const shellTpl = new Map<string, THREE.Group>();   // clé "id:variante:lod"          // clé "id:lod"
 const pending = new Map<string, Promise<void>>();
 let loader: GLTFLoader | null = null;
 const base = import.meta.env.BASE_URL || '/';
@@ -53,13 +57,16 @@ export function loadGLB(id: string, lod: number): Promise<void> {
   const k = id + ':' + lod; const def = GLB_FILES[id];
   if (!def || !loader || tpl.has(k)) return Promise.resolve();
   let p = pending.get(k); if (p) return p;
-  p = new Promise<void>((res) => loader!.load(base + def.file(lod), (g) => {
-    tpl.set(k, { scene: g.scene, clips: new Map(g.animations.map((a) => [a.name, a])) }); res();
-  }, undefined, (e) => { console.warn('GLB indisponible, repli procédural :', k, e); res(); }));
+  const one = (url: string, ok: (g: { scene: THREE.Group; animations: THREE.AnimationClip[] }) => void) => new Promise<boolean>((res) => loader!.load(base + url, (g) => { ok(g); res(true); }, undefined, (e) => { console.warn('GLB indisponible, repli procédural :', k, e); res(false); }));
+  // un bernard-l'ermite n'est « prêt » que si l'animal ET ses deux coquilles de ce niveau de détail sont chargés (sinon repli procédural)
+  const parts = [one(def.file(lod), (g) => { tpl.set(k, { scene: g.scene, clips: new Map(g.animations.map((a) => [a.name, a])) }); })];
+  for (const [v, f] of Object.entries(def.shells ?? {})) parts.push(one(f(lod), (g) => { shellTpl.set(`${id}:${v}:${lod}`, g.scene); }));
+  p = Promise.all(parts).then((r) => { if (!r.every(Boolean)) tpl.delete(k); });
   pending.set(k, p); return p;
 }
 export const glbLoader = () => loader;
 export const hasGLB = (id: string) => tpl.has(id + ':0');
+const readyLod = (id: string, lod: number) => tpl.has(id + ':' + lod) && Object.keys(GLB_FILES[id]?.shells ?? {}).every((v) => shellTpl.has(`${id}:${v}:${lod}`));
 
 
 /** Les maillages d'un même poisson (corps, nageoires…) viennent d'une seule « skin » mais three leur crée un squelette chacun :
@@ -84,22 +91,31 @@ export interface GlbFish extends FishInstance {
 }
 
 export function makeGLBFish(id: string, seed: number): GlbFish | null {
-  const def = GLB_FILES[id]; if (!def || !tpl.has(id + ':0')) return null;
+  const def = GLB_FILES[id]; if (!def || !readyLod(id, 0)) return null;
   const group = new THREE.Group();
   const holder = new THREE.Group(); holder.rotation.y = Math.PI / 2; holder.scale.setScalar(1 / def.adultCm); group.add(holder);   // +Z (glTF) → +X (jeu), 1 cm → échelle unitaire
   const mats: THREE.MeshStandardMaterial[] = [];
   // cible de clic invisible (le raycast ignore la visibilité du matériau, pas les squelettes animés)
   const inv = !!def.invert;
   const pick = new THREE.Mesh(inv ? new THREE.BoxGeometry(1, 0.55, 0.5) : new THREE.BoxGeometry(1, 0.3, 0.3), new THREE.MeshBasicMaterial({ visible: false })); if (inv) pick.position.y = 0.2; group.add(pick);
-  const cur = { lod: -1, mixer: null as THREE.AnimationMixer | null, root: null as THREE.Object3D | null, clip: '', actions: new Map<string, THREE.AnimationAction>() };
+  const cur = { shell: null as THREE.Object3D | null, socket: null as THREE.Object3D | null, lod: -1, mixer: null as THREE.AnimationMixer | null, root: null as THREE.Object3D | null, clip: '', actions: new Map<string, THREE.AnimationAction>() };
   const matCache = new Map<THREE.Material, THREE.MeshStandardMaterial>();
   // variation individuelle (masque ORM-alpha du modèle) : amplitude = paramètre de conception, propre à chaque poisson via sa graine
   const vh = (Math.sin(seed * 127.1 + 4.7) * 43758.5453) % 1, vv = (Math.sin(seed * 311.7 + 1.3) * 12543.371) % 1;
   const varU = { hue: { value: VAR_DEBUG ? 2.2 : vh * 0.32 }, val: { value: VAR_DEBUG ? 1.0 : 1 + vv * 0.14 } };
-  const setLod = (lod: number) => {
-    const t = tpl.get(id + ':' + lod); if (!t || lod === cur.lod) return;
+  /** Coquille portée : sa racine suit la matrice monde du nœud shell_socket (rattachement à l'identité, d'après le contrat du pilote). Remplaçable sans toucher à l'animal. */
+  const attachShell = (lod: number) => {
+    if (cur.shell) { holder.remove(cur.shell); cur.shell = null; }
+    const root = cur.root; const src0 = shellTpl.get(`${id}:${shellKind()}:${lod}`); if (!root || !src0) return;
+    const sc = SkeletonUtils.clone(src0); sc.matrixAutoUpdate = false; holder.add(sc); cur.shell = sc; cur.socket = root.getObjectByName('shell_socket') ?? null;
+    sc.traverse((o) => { const m = o as THREE.Mesh; if (!m.isMesh) return; m.frustumCulled = false; m.castShadow = lod === 0; const src = m.material as THREE.MeshStandardMaterial;
+      let c = matCache.get(src); if (!c) { c = src.clone(); c.userData.fishU = { uVarHue: varU.hue, uVarVal: varU.val }; patch(c, { caustics: true, fogScale: 0.1, sat: 1.15 }); matCache.set(src, c); mats.push(c); } m.material = c; });
+  };
+  const setLod = (lod: number, force = false) => {
+    const t = tpl.get(id + ':' + lod); if (!t || (lod === cur.lod && !force) || !readyLod(id, lod)) return;
     const prev = cur.clip, prevT = cur.clip && cur.mixer ? cur.actions.get(cur.clip)?.time ?? 0 : 0;
     if (cur.root) { holder.remove(cur.root); cur.mixer?.stopAllAction(); }
+    if (cur.shell) { holder.remove(cur.shell); cur.shell = null; cur.socket = null; }
     const root = SkeletonUtils.clone(t.scene); shareSkeleton(root); holder.add(root);
     root.traverse((o) => {
       const m = o as THREE.Mesh; if (!m.isMesh) return; m.frustumCulled = false; m.castShadow = lod === 0;
@@ -109,8 +125,9 @@ export function makeGLBFish(id: string, seed: number): GlbFish | null {
       patch(c, inv ? { caustics: true, fogScale: 0.1, sat: def.kind === 'snail' ? 1.15 : 1.6 } : { caustics: true, fogScale: 0.35, variation: true }); matCache.set(src, c); mats.push(c); }
       m.material = c;
     });
-    cur.root = root; cur.lod = lod; cur.mixer = new THREE.AnimationMixer(root); cur.actions.clear();
-    for (const [n, a] of t.clips) { const ac = cur.mixer.clipAction(a); ac.enabled = true; if (n === 'flick_escape' || n === 'molt') { ac.setLoop(THREE.LoopOnce, 1); ac.clampWhenFinished = true; } cur.actions.set(n, ac); }
+    cur.root = root; cur.lod = lod; if (hermit) attachShell(lod);
+ cur.mixer = new THREE.AnimationMixer(root); cur.actions.clear();
+    for (const [n, a] of t.clips) { const ac = cur.mixer.clipAction(a); ac.enabled = true; if (n === 'flick_escape' || n === 'molt' || n === 'retract' || n === 'shell_swap') { ac.setLoop(THREE.LoopOnce, 1); ac.clampWhenFinished = true; } cur.actions.set(n, ac); }
     cur.clip = ''; if (prev) { play(prev, prevT); }
   };
   const play = (name: string, t0?: number) => {
@@ -121,14 +138,28 @@ export function makeGLBFish(id: string, seed: number): GlbFish | null {
     cur.clip = name;
   };
   const snail = def.kind === 'snail';
-  setLod(0); play(snail ? 'idle_retracted' : inv ? 'idle_antennae' : 'swim_slow', (seed * 2) % 2);
+  const hermit = def.kind === 'hermit';
+  let shellIdx = Math.floor(Math.abs(seed * 7.13) % 2), swapT = 0, swapDone = false, nextSwap = 60 + Math.abs(seed * 91.7 % 1) * 90, retractT = 0; if (typeof location !== 'undefined' && new URLSearchParams(location.search).has('swapdebug')) nextSwap = 1;   // ?swapdebug : échange de coquille après quelques secondes (pour le voir sans attendre)
+  // dates de conception : un échange spontané toutes les 60 à 150 s environ
+  const shellNames = Object.keys(def.shells ?? {}); function shellKind() { return shellNames[shellIdx % Math.max(1, shellNames.length)] ?? 'turbinated'; }
+  setLod(0); play(snail ? 'idle_retracted' : hermit ? 'idle' : inv ? 'idle_antennae' : 'swim_slow', (seed * 2) % 2);
   let fleeT = 0, lastState = '';
   const inst: GlbFish = {
     anchor(name, out) { const b = cur.root?.getObjectByName('joint_' + name); if (!b) return null; group.updateWorldMatrix(true, false); return b.getWorldPosition(out); },
     invert: inv, group, body: pick, fins: pick, mats, u: { uL: { value: 1 }, uSwim: { value: 0 }, uPhase: { value: 0 }, uOmega: { value: 0 } },
     tick(dt, o) {
-      const k = inv ? 0.5 : 1; const want = o.dist > 170 * k ? 2 : o.dist > 80 * k ? 1 : 0; if (tpl.has(id + ':' + want)) setLod(want); else if (want && !tpl.has(id + ':' + want)) void loadGLB(id, want);
+      const k = inv ? 0.5 : 1; const want = o.dist > 170 * k ? 2 : o.dist > 80 * k ? 1 : 0; if (readyLod(id, want)) setLod(want); else if (want) void loadGLB(id, want);
       let clip: string;
+      if (hermit) {   // bernard-l'ermite : marche, immobile, rentre dans sa coquille quand il fuit, mange, change parfois de coquille (échange VISUEL spontané : le moteur n'a pas encore d'événement de coquille)
+        if (o.state === 'flee') retractT = 3; else retractT = Math.max(0, retractT - dt);
+        if (swapT > 0) { swapT -= dt; if (!swapDone && swapT < 2) { swapDone = true; shellIdx++; attachShell(cur.lod); } }
+        else if (o.state !== 'dead' && retractT <= 0 && o.spd < 0.12 && (nextSwap -= dt) <= 0) { swapT = 4; swapDone = false; nextSwap = 60 + Math.random() * 90; }
+        clip = o.state === 'dead' ? 'dead' : swapT > 0 ? 'shell_swap' : retractT > 0 ? 'retract' : o.state === 'forage' && o.spd < 0.25 ? 'feed' : o.spd > 0.04 ? 'walk' : 'idle';
+        play(clip); const ts = clip === 'walk' ? 0.6 + o.spd * 1.5 : 1; for (const a of cur.actions.values()) a.timeScale = ts;
+        cur.mixer?.update(dt);
+        if (cur.shell && cur.socket) { holder.updateWorldMatrix(true, true); cur.shell.matrix.copy(holder.matrixWorld).invert().multiply(cur.socket.matrixWorld); cur.shell.matrixWorldNeedsUpdate = true; }
+        const gi = 1 - o.sick * 0.35; for (const m of mats) m.color.setScalar(gi); return;
+      }
       if (snail) {   // escargot : rampe quand il avance, broute le support, se tient rétracté au repos ; le moteur assure la translation
         clip = o.state === 'dead' ? 'dead' : o.state === 'forage' && o.spd < 0.25 ? 'feed' : o.spd > 0.04 ? 'crawl' : 'idle_retracted';
         play(clip); const ts = clip === 'crawl' ? 0.6 + o.spd * 2 : 1; for (const a of cur.actions.values()) a.timeScale = ts;

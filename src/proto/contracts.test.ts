@@ -38,4 +38,17 @@ describe('contrats invertébrés et coraux', () => {
     expect(validateAsset({ ...entry, budget: 'invertSmall' }).length).toBeGreaterThan(0);   // hors exception, ce serait refusé
     expect(GLB_FILES.neritina.file(2)).toBe('models/neritina/' + m.lods[2].file);
   });
+  it('le pilote Paguristes livré respecte le contrat propre à son assemblage animal + coquille (le plus gros des deux assemblages), 9 GLB ≤ 1 Mo, 6 clips, deux coquilles enregistrées', () => {
+    const dir = 'public/models/paguristes/'; const m = JSON.parse(readFileSync(dir + 'manifest.json', 'utf8'));
+    const files: { file: string; bytes: number; triangles: number }[] = [...m.lods, ...Object.values(m.shells as Record<string, { file: string; bytes: number; triangles: number }[]>).flat()];
+    for (const f of files) expect(statSync(dir + f.file).size).toBe(f.bytes);
+    const total = files.reduce((n, f) => n + f.bytes, 0) + statSync(dir + 'manifest.json').size;
+    const tris = [0, 1, 2].map((l) => m.lods[l].triangles + Math.max(...Object.values(m.shells as Record<string, { triangles: number }[]>).map((v) => v[l].triangles)));
+    const entry = { id: m.id, category: 'invert' as const, kind: m.kind, budget: 'invertHermitPilot' as const, triangles: tris, sizeBytes: total, materials: 1, clips: Object.keys(m.clips), unitIsCm: m.units === 'centimetres' };
+    expect(validateAsset(entry)).toEqual([]);
+    expect(validateAsset({ ...entry, budget: 'invertSmall' }).length).toBeGreaterThan(0);   // hors exception, ce serait refusé
+    expect(GLB_FILES.paguristes.file(2)).toBe('models/paguristes/' + m.lods[2].file);
+    expect(Object.keys(GLB_FILES.paguristes.shells!).sort()).toEqual(Object.keys(m.shells).sort());
+    for (const v of Object.keys(m.shells)) expect(GLB_FILES.paguristes.shells![v](1)).toBe('models/paguristes/' + m.shells[v][1].file);
+  });
 });

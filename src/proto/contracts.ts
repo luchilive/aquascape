@@ -43,6 +43,9 @@ export const BUDGETS = {
   invertShrimpPilot: { tris: [8000, 3000, 1052], maxBytes: 1_200_000, maxMaterials: 2 },
   // Néritine pilote (Codex, validée par Lucas le 2026-12-11) : exceptions acceptées pour CE modèle (LOD2 ≤ 1000 tri., 3 GLB autonomes ≤ 1 Mo, 1 matériau opaque). Ne change pas l'enveloppe générale.
   invertSnailPilot: { tris: [3000, 1200, 1000], maxBytes: 1_000_000 },
+  // Bernard-l'ermite pilote (Codex, EN ATTENTE de validation de Lucas) : budget propre à l'ASSEMBLAGE animal + coquille (LOD2 ≤ 1000 tri. au total), 9 GLB autonomes + manifeste ≤ 1 Mo,
+  // un matériau par fichier. N'élargit pas l'enveloppe générale ni les exceptions crevette/néritine.
+  invertHermitPilot: { tris: [6000, 2500, 1000], maxBytes: 1_000_000 },
   invertMedium: { tris: [8000, 3000, 1000], maxBytes: 400_000 },   // oursin, bénitier, anémone
   coralFrag: { tris: [6000, 2500, 800], maxBytes: 500_000 },       // bouture ou petite colonie
   coralColony: { tris: [12000, 5000, 1500], maxBytes: 600_000 },
