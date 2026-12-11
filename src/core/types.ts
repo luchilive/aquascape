@@ -137,6 +137,10 @@ export interface JournalNote { id: string; t: number; text: string; tag: 'observ
 /** Commande passée sur le catalogue commun : payée à la commande, livrée plus tard (temps réel), traitée même hors ligne. */
 /** Annonce d'occasion (LeBonFish). `seller/rating/sales/claim` sont ce que voit le joueur ; le reste est l'état RÉEL, caché jusqu'à l'usage. */
 export interface UsedInfo { seller: string; rating: number; sales: number; claim: string; wear?: number; hours?: number; defect?: 'dead' | 'stuck'; carrier?: boolean; lenFrac?: number }
+/** Annonce de vente du joueur sur LeBonFish. Le poisson reste dans son bac jusqu'à la vente. */
+export interface Listing { id: string; tank: string; fishId: number; sp: string; len: number; price: number; honest: boolean; placed: number; resolveAt: number; status: 'active' | 'vendue' | 'expiree' | 'annulee'; rating?: number; note?: string }
+/** Avis laissés par les acheteurs au joueur-vendeur. La note affichée est la moyenne des 20 derniers. */
+export interface RepEntry { t: number; stars: number; sp: string; note: string }
 export interface OrderLine { offerId: string; kind: 'fish' | 'food' | 'consumable' | 'equip' | 'plant' | 'hard' | 'part'; defId: string; name: string; qty: number; unit: number; size?: number; used?: UsedInfo }
 /** Colis reçus, pas encore installés (matériel, plantes, décor) : payés à la commande, installés par le joueur dans le bac de son choix. */
 export interface DepotItem { kind: 'equip' | 'plant' | 'hard' | 'part'; defId: string; size?: number; name: string; qty: number; used?: UsedInfo }
@@ -154,7 +158,7 @@ export interface Game {
   rev?: number;
   created: number; lastSeen: number;
   /** Commandes du catalogue commun (voir sim/commerce.ts) et ventes du jour par offre (stocks). */
-  orders?: Order[]; depot?: DepotItem[]; tickets?: Ticket[]; quetes?: Quetes; market?: { day: number; sold: Record<string, number> };
+  orders?: Order[]; listings?: Listing[]; rep?: RepEntry[]; depot?: DepotItem[]; tickets?: Ticket[]; quetes?: Quetes; market?: { day: number; sold: Record<string, number> };
   money: number; xp: number;
   tanks: Tank[]; active: string;
   /** Partie commencée sans aquarium (n'a jamais acheté de bac). Seule une telle partie peut être sauvegardée sans bac. */

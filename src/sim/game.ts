@@ -8,6 +8,7 @@ import { freshWater, mixInto, TAP, SEA, calcPH, gh as ghOf, nh3ppm, no3ppm, no2p
 import { readSave, validateGame, writeSave } from '../core/store';
 import { checksum } from '../core/transfer';
 import { processOrders } from './commerce';
+import { processListings } from './reputation';
 import { processService } from './service';
 import { ALGAE_N_PER_M2, bacteriaCapacity, feedAbstract, logAct, logTo, stepTank, type Env } from './step';
 import { derive, floorAt, itemSize, markDirty, newEquipState, newTank, substrateLiters, waterHeight, innerDims, systemVolume } from './tank';
@@ -96,7 +97,7 @@ export function simulate(g: Game, seconds: number, fromMs: number, online: boole
     done += dt;
   }
   // Revenu passif : seulement pour les anciennes parties (sans le réglage) ; les parties de zéro ne gagnent que ce qu'elles gagnent réellement (ventes, etc.)
-  processOrders(g, fromMs + el * 1000); processService(g, fromMs + el * 1000);
+  processOrders(g, fromMs + el * 1000); processListings(g, fromMs + el * 1000); processService(g, fromMs + el * 1000);
   const inc = g.tanks.length && g.settings.passiveIncome !== false ? el / 3600 * INCOME_PER_HOUR : 0; earn(g, inc);
   const evs = g.log.slice(Math.max(0, logStart - 0)).map((e) => ({ lvl: e.lvl, msg: e.msg }));
   return { seconds: el, income: inc, power: g.ledger.power - p0, events: evs, deaths: g.tanks.reduce((s, t) => s + t.stats.deaths, 0) - d0 };
