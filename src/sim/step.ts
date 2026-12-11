@@ -4,8 +4,11 @@ import { foodById } from '../data/equipment';
 import { MEDS, MED_DECAY_PER_H, medsOf, syncMeds } from '../data/meds';
 import { plantById, hardById, substrateById } from '../data/materials';
 import { speciesById } from '../data/species';
+import { coralById } from '../data/corals';
 import { calcPH, caco3Exchange, co2eq, gh as ghOf, nh3ppm, no3ppm, no2ppm, o2sat, phFactor, q10, tempFactor, TAP } from './chem';
 import { derive, waterHeight, markDirty } from './tank';
+import { stepCorals } from './corals';
+import { flowAt } from './flow';
 import { stepFishLife, fishMass, gutCap, type ChemSnap } from './fish';
 
 export interface Env { now: number; hour: number; room: number; online: boolean }
@@ -306,6 +309,13 @@ export function stepTank(g: Game, t: Tank, dt: number, env: Env): void {
   w.tan -= fromTan / V; w.no3 = Math.max(0, w.no3 - (uN - fromTan) / V);
   w.po4 = Math.max(0, w.po4 - uP / V);
   if (w.po4 < 0) w.po4 = 0;
+  // ───────── Coraux (eau de mer)
+  if (t.corals?.length) {
+    const m = medsOf(b); let medTox = 0; for (const k in m) medTox += m[k] * (MEDS[k]?.toxInvertebres ?? 0);
+    const fr = b.detW / Math.max(1, V);
+    const r = stepCorals(t, { w, V, hb, parAt: (x, y) => parSurface(Lamps, x) * Math.exp(-kd2 * Math.max(0, wh - y)) * (1 - 0.45 * b.algaeG), flowAt: (x, y) => flowAt(D.flow, D.innerL, D.innerH, x, y).sp, food: fr / (fr + 0.05), medTox });
+    for (const c of r.died) logTo(g, 'bad', `Un corail est mort dans ${t.name} (squelette nu) : ${coralById(c.def).fr}.`, t, env.now);
+  }
   // ───────── Algues
   const parMean = Lamps.reduce((s, l) => s + l.par * l.level * (l.half * 2), 0) / Math.max(40, D.innerL);
   const nut = clamp(Math.min(w.no3 / (w.no3 + 0.7), w.po4 / (w.po4 + 0.1)) * 1.1, 0, 1);

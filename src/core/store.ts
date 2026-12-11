@@ -48,7 +48,7 @@ export function validateGame(g: unknown): string | null {
     const w = t?.water as Record<string, unknown> | undefined;
     if (!w) return 'eau manquante';
     for (const k of ['temp', 'alk', 'ca', 'mg', 'sal', 'o2', 'co2', 'tan', 'no2', 'no3', 'po4', 'L']) if (!finite(w[k])) return `valeur d’eau invalide : ${k}`;
-    if (!Array.isArray(t.fish) || t.fish.length > 5000 || !Array.isArray(t.items) || t.items.length > 5000) return 'listes invalides';
+    if (!Array.isArray(t.fish) || t.fish.length > 5000 || !Array.isArray(t.items) || t.items.length > 5000 || (t.corals !== undefined && (!Array.isArray(t.corals) || t.corals.length > 2000))) return 'listes invalides';
   }
   return null;
 }

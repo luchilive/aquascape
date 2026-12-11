@@ -1,0 +1,68 @@
+// Simulation des coraux (eau de mer). Les coraux sont posés sur une roche (Tank.corals) et ne touchent pas à Tank.items.
+// ⚠ Tous les coefficients sont des PARAMÈTRES DE CONCEPTION (voir src/data/corals.ts) : ils donnent un comportement cohérent et lisible,
+// pas une prédiction scientifique. Non modélisés dans cette version : compétition et agression entre coraux, ombrage mutuel, bouturage,
+// variations rapides d'alcalinité (seule la valeur instantanée compte), nourrissage ciblé par le joueur, parasites et prédateurs, effet du
+// courant sur la croissance au-delà de la plage tolérée, lumière nocturne (lune).
+import type { Coral, Tank, Water } from '../core/types';
+import { clamp } from '../core/util';
+import { coralById, type CoralDef, type Range } from '../data/corals';
+import { caco3Exchange } from './chem';
+
+export interface CoralEnv {
+  w: Water; V: number; hb: number;
+  parAt: (x: number, y: number) => number;      // éclairement au point (unités de lampe, atténué par la profondeur)
+  flowAt: (x: number, y: number) => number;     // courant local, cm/s
+  food: number;                                 // 0..1 : matière en suspension disponible
+  medTox: number;                               // somme (concentration × toxicité invertébrés) des traitements présents
+}
+const harm = (v: number, r: Range, tol: number) => v < r[0] ? clamp((r[0] - v) / tol, 0, 1) : v > r[1] ? clamp((v - r[1]) / tol, 0, 1) : 0;
+
+export interface CoralDiag { thermal: number; light: number; flow: number; chem: number; nutrients: number; meds: number; toxic: number; starve: number; energy: number }
+/** Détail des contraintes pour une valeur d'eau donnée (utile à l'affichage et aux tests). Chaque terme va de 0 (aucune gêne) à 1 (létal à terme). */
+export function coralDiag(c: Coral, d: CoralDef, e: CoralEnv): CoralDiag {
+  const w = e.w, par = e.parAt(c.x, c.y), fl = e.flowAt(c.x, c.y);
+  const thermal = harm(w.temp, d.temp, 3);
+  const light = d.photo > 0 && par > d.light[1] ? clamp((par - d.light[1]) / (d.light[1] * 0.6), 0, 1) : 0;
+  const flow = 0.7 * (fl < d.flow[0] ? (d.flow[0] - fl) / d.flow[0] : fl > d.flow[1] ? (fl - d.flow[1]) / d.flow[1] : 0);
+  const chem = Math.max(harm(w.sal, d.sal, 4), harm(w.alk, d.alk, 4), 0.6 * harm(w.ca, d.ca, 150), 0.4 * harm(w.mg, d.mg, 400));
+  const nutrients = Math.max(w.no3 > d.no3max ? (w.no3 - d.no3max) / (d.no3max * 3) : 0, w.po4 > d.po4max ? (w.po4 - d.po4max) / (d.po4max * 3) : 0);
+  const meds = clamp(e.medTox * 2, 0, 1);
+  const toxic = clamp((w.tan + w.no2) / 0.5, 0, 1);
+  const fL = d.photo > 0 ? Math.pow(clamp(par / Math.max(1, d.light[0]), 0, 1), 0.8) : 0;
+  const energy = d.photo * fL * (1 - c.bleach) + (1 - d.photo) * e.food;
+  const starve = 0.6 * clamp((0.3 - energy) / 0.3, 0, 1);
+  return { thermal, light, flow: clamp(flow, 0, 1), chem, nutrients: clamp(nutrients, 0, 1), meds, toxic, starve, energy };
+}
+export const coralStressTarget = (g: CoralDiag) => Math.max(g.thermal, g.light, g.flow, g.chem, g.nutrients, g.meds, g.toxic, g.starve);
+
+/** Un pas de simulation pour tous les coraux du bac. Modifie les coraux et l'eau (calcium et alcalinité consommés par la calcification). */
+export function stepCorals(t: Tank, e: CoralEnv): { died: Coral[] } {
+  const died: Coral[] = []; const list = t.corals; if (!list || !list.length || t.waterType !== 'salt') return { died };
+  const w = e.w, hb = e.hb;
+  for (const c of list) {
+    const d = coralById(c.def); c.ageH += hb; if (c.dead) { c.open = 0; continue; }
+    const dg = coralDiag(c, d, e); const target = coralStressTarget(dg);
+    c.stress += (target - c.stress) * Math.min(1, 0.15 * hb);
+    // blanchiment : chaleur ou lumière excessive, seulement pour les espèces à photosymbiontes ; retour lent quand les conditions redeviennent bonnes
+    if (d.photo > 0) {
+      const drive = Math.max(clamp((w.temp - d.temp[1]) / 2, 0, 1) * (0.5 + 0.5 * d.heat), dg.light);
+      c.bleach = clamp(c.bleach + (drive > 0.1 ? 0.015 * drive : -0.003 * (1 - c.stress)) * hb, 0, 1);
+    }
+    // tissu vivant : se dégrade sous contrainte forte ou blanchiment avancé, se reconstitue très lentement quand tout va bien
+    const dH = c.stress > 0.45 ? -0.0035 * ((c.stress - 0.45) / 0.55) - 0.0025 * Math.max(0, c.bleach - 0.6) / 0.4 : c.stress < 0.3 ? 0.0006 * (1 - c.stress) : 0;
+    c.health = clamp(c.health + dH * hb, 0, 1);
+    // croissance et calcification
+    const gain = d.growth / 24 * clamp(dg.energy, 0, 1) * Math.pow(1 - c.stress, 2) * c.health * Math.max(0, 1 - c.size / 1.0) * hb;
+    c.size = clamp(c.size + gain, 0.05, 1.15);
+    if (gain > 0 && d.skeletonG > 0 && e.V > 0) { const mg = gain * d.skeletonG * 1000; const x = caco3Exchange(mg / e.V); w.ca = Math.max(0, w.ca - x.dCa); w.alk = Math.max(0.1, w.alk - x.dAlk); }
+    // polypes : ouverts quand tout va bien et que le courant convient ; fermés sous contrainte
+    const fitFlow = 1 - dg.flow; c.open += (clamp((1 - 1.2 * c.stress) * fitFlow * c.health, 0, 1) - c.open) * Math.min(1, 0.5 * hb);
+    if (c.health <= 0.02) { c.dead = true; c.open = 0; died.push(c); t.bio.detS += Math.max(5, c.size * d.adultCm * 100); }
+  }
+  return { died };
+}
+
+/** Sorties pour le rendu (contrat CoralVisual, voir docs/CONTRAT_INVERTEBRES_CORAUX.md §3). Aucun modèle 3D n'existe encore : ces valeurs sont prêtes pour le shader. */
+export function coralVisual(c: Coral, d: CoralDef, flowCmS = 0): { growth: number; polypOpen: number; bleach: number; tissueLoss: number; flow: number } {
+  return { growth: clamp(c.size, 0, 1), polypOpen: c.dead ? 0 : clamp(c.open, 0, 1), bleach: clamp(c.bleach, 0, 1), tissueLoss: c.dead ? 1 : clamp((0.6 - c.health) / 0.6, 0, 1), flow: clamp(flowCmS / Math.max(1, d.flow[1]), 0, 1) };
+}

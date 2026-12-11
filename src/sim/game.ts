@@ -3,6 +3,7 @@ import { clamp, eur, fmt, gauss, rr, uid } from '../core/util';
 import { CONSUMABLES, consById, eqById, FOODS, foodById, TANK_MODELS } from '../data/equipment';
 import { medsOf, syncMeds } from '../data/meds';
 import { hardById, PLANTS, plantById, substrateById, SUBSTRATES } from '../data/materials';
+import { coralById } from '../data/corals';
 import { SPECIES, speciesById } from '../data/species';
 import { freshWater, mixInto, TAP, SEA, calcPH, gh as ghOf, nh3ppm, no3ppm, no2ppm, nh4ppm, o2sat } from './chem';
 import { readSave, validateGame, writeSave } from '../core/store';
@@ -262,6 +263,26 @@ function addPlant0(g: Game, t: Tank, defId: string, prepaid = false): Res {
   markDirty(t); seen(g, 'plant:' + defId);
   return ok(`${p.fr} plantée.`);
 }
+function addCoral0(g: Game, t: Tank, defId: string, prepaid = false, rockUid?: string): Res {
+  const c = coralById(defId); if (!c) return no('Corail inconnu.');
+  if (!hasUnlocked(g, c.lvl)) return no(`Débloqué au niveau ${c.lvl}.`);
+  if (t.waterType !== 'salt') return no('Les coraux vivent en eau de mer.');
+  const rocks = t.items.filter((i) => i.kind === 'rock'); if (!rocks.length) return no('Il faut d’abord poser une roche pour y fixer la bouture.');
+  const rock = (rockUid && rocks.find((r) => r.uid === rockUid)) || rocks[Math.floor(Math.random() * rocks.length)];
+  if (!prepaid && !canAfford(g, c.price)) return no(`Il manque ${eur(c.price - g.money)}.`);
+  const sz = itemSize(rock); const placed = (t.corals ?? []).filter((x) => x.rock === rock.uid).length;
+  if (placed >= 4) return no('Cette roche porte déjà 4 boutures : choisissez-en une autre.');
+  if (!prepaid) spend(g, c.price);
+  (t.corals = t.corals ?? []).push({ uid: uid('c'), def: defId, rock: rock.uid, x: rock.x + rr(-0.3, 0.3) * sz.w, y: rock.y + sz.h * 0.9, z: rock.z, size: c.startCm / c.adultCm, health: 1, bleach: 0, stress: 0, open: 0.5, ageH: 0, seed: Math.floor(Math.random() * 1e6) });
+  seen(g, 'coral:' + defId);
+  return ok(`${c.fr} fixé${c.fr.endsWith('e') ? 'e' : ''} sur la roche.`);
+}
+/** Retire un corail du bac (aucun remboursement : une bouture déjà fixée ne se revend pas). */
+export function removeCoral(g: Game, t: Tank, uidv: string): Res {
+  const i = (t.corals ?? []).findIndex((c) => c.uid === uidv); if (i < 0) return no('Corail introuvable.');
+  const c = t.corals![i]; t.corals!.splice(i, 1); t.bio.detS += Math.max(5, c.size * coralById(c.def).adultCm * 50);
+  return ok('Corail retiré.');
+}
 function addEquipment0(g: Game, t: Tank, id: string, prepaid = false): Res {
   const d = eqById(id); if (!hasUnlocked(g, d.lvl)) return no(`Débloqué au niveau ${d.lvl}.`);
   if (d.water !== 'both' && d.water !== t.waterType) return no(`Cet équipement est prévu pour l’eau ${d.water === 'salt' ? 'de mer' : 'douce'}.`);
@@ -315,6 +336,7 @@ function removeItem0(g: Game, t: Tank, uidv: string): Res {
   else if (it.kind === 'plant') { const p = plantById(it.def); refund = p.price * 0.2 * (it.bio ?? 0.3) / (p.startH / p.maxH); }
   if (it.kind === 'equip' && it.eq && (eqById(it.def).kind === 'feeder') && (it.eq.stock ?? 0) > 0) g.inv[it.eq.food ?? 'flakes'] = (g.inv[it.eq.food ?? 'flakes'] ?? 0) + (it.eq.stock ?? 0);
   t.items.splice(i, 1); markDirty(t);
+  if (it.kind === 'rock' && t.corals?.length) { const lost = t.corals.filter((c) => c.rock === it.uid); t.corals = t.corals.filter((c) => c.rock !== it.uid); for (const c of lost) t.bio.detS += Math.max(5, c.size * coralById(c.def).adultCm * 50); }
   const after = bacteriaCapacity(t);
   if (before > 0 && after < before) { t.bio.aob *= after / before; t.bio.nob *= after / before; }
   earn(g, refund);
@@ -625,6 +647,7 @@ const acted = <A extends unknown[]>(f: Act<A>, say?: (r: Res, ...a: A) => string
 export const installSubstrate = acted(installSubstrate0);
 export const addHardscape = acted(addHardscape0, (r) => r.msg.split(' — ')[0] + '.');
 export const addPlant = acted(addPlant0);
+export const addCoral = acted(addCoral0);
 export const addEquipment = acted(addEquipment0, (r: Res, id: string, _p?: boolean) => r.msg || `Matériel installé : ${eqById(id).fr}.`);
 export const removeItem = acted(removeItem0, (r) => `Élément retiré du bac. ${r.msg}`);
 export const fillTank = acted(fillTank0, (r) => r.msg || 'Aquarium rempli.');

@@ -128,7 +128,11 @@ export interface Tank {
   notes?: JournalNote[];
   /** Coupure de courant en cours : heures RÉELLES restantes (tout le matériel s'arrête). */
   outage?: number;
+  /** Coraux (eau de mer). Absent = aucun : les anciennes sauvegardes restent valides. */
+  corals?: Coral[];
 }
+/** Corail posé sur une roche d'un bac d'eau de mer. `size` 0..1.15 = taille relative à la colonie adulte ; `health` = tissu vivant (1 sain, 0 squelette nu) ; `bleach` 0..1 ; `stress` = dernière contrainte combinée 0..1. */
+export interface Coral { uid: string; def: string; rock: string; x: number; y: number; z: number; size: number; health: number; bleach: number; stress: number; open: number; ageH: number; seed: number; dead?: boolean }
 export interface HistPoint { t: number; temp: number; ph: number; tan: number; no2: number; no3: number; o2: number; po4: number; kh: number; sal: number }
 
 /** Note du joueur dans le journal d'un bac. `ctx` = ce que le joueur pouvait observer à ce moment (jamais une valeur interne non mesurée). */
@@ -141,9 +145,9 @@ export interface UsedInfo { seller: string; rating: number; sales: number; claim
 export interface Listing { id: string; tank: string; fishId: number; sp: string; len: number; price: number; honest: boolean; placed: number; resolveAt: number; status: 'active' | 'vendue' | 'expiree' | 'annulee'; rating?: number; note?: string }
 /** Avis laissés par les acheteurs au joueur-vendeur. La note affichée est la moyenne des 20 derniers. */
 export interface RepEntry { t: number; stars: number; sp: string; note: string }
-export interface OrderLine { offerId: string; kind: 'fish' | 'food' | 'consumable' | 'equip' | 'plant' | 'hard' | 'part' | 'substrate'; defId: string; name: string; qty: number; unit: number; size?: number; used?: UsedInfo }
+export interface OrderLine { offerId: string; kind: 'fish' | 'food' | 'consumable' | 'equip' | 'plant' | 'hard' | 'part' | 'substrate' | 'coral'; defId: string; name: string; qty: number; unit: number; size?: number; used?: UsedInfo }
 /** Colis reçus, pas encore installés (matériel, plantes, décor) : payés à la commande, installés par le joueur dans le bac de son choix. */
-export interface DepotItem { kind: 'equip' | 'plant' | 'hard' | 'part'; defId: string; size?: number; name: string; qty: number; used?: UsedInfo }
+export interface DepotItem { kind: 'equip' | 'plant' | 'hard' | 'part' | 'coral'; defId: string; size?: number; name: string; qty: number; used?: UsedInfo }
 export interface Order { id: string; supplier: string; tank?: string; acclimate?: boolean; lines: OrderLine[]; goods: number; shipping: number; express: boolean; placed: number; shipAt: number; eta: number; status: 'commandee' | 'expediee' | 'livree' | 'annulee' | 'retournee'; note?: string }
 /** Dossier SAV : retour d'un appareil en panne au fournisseur (gratuit sous garantie), avec délai réel. */
 export interface Ticket { id: string; tank: string; uid: string; defId: string; name: string; warranty: boolean; cost: number; placed: number; eta: number; status: 'en_cours' | 'termine' | 'annule'; note?: string }

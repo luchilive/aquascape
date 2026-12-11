@@ -5,15 +5,16 @@
 import type { Game, Order, OrderLine, Tank, UsedInfo } from '../core/types';
 import { CONSUMABLES, EQUIPMENT, FOODS } from '../data/equipment';
 import { HARDSCAPE, PLANTS, SUBSTRATES } from '../data/materials';
+import { CORALS, CORAL_FLAGS } from '../data/corals';
 import { SPECIES } from '../data/species';
 import { uid } from '../core/util';
-import { addEquipment, addHardscape, addPlant, buyFish, hasUnlocked, spend } from './game';
+import { addCoral, addEquipment, addHardscape, addPlant, buyFish, hasUnlocked, spend } from './game';
 import { PART_RATIO, repairWithPart } from './service';
 import { logTo } from './step';
 
 export const HOUR = 3_600_000;
 /** Heures RÉELLES de livraison par type de produit (le jeu court plus vite que le temps réel). */
-export const DELIVERY_H = { fish: 2, food: 1, consumable: 1, plant: 2, hard: 3, equip: 4, part: 3, substrate: 5 } as const;
+export const DELIVERY_H = { fish: 2, food: 1, consumable: 1, plant: 2, hard: 3, equip: 4, part: 3, substrate: 5, coral: 3 } as const;
 /** Substrat commandé : sacs de 10 L, 8 % moins cher que l'achat immédiat à l'installation (paramètres de conception). Le stock livré est consommé en premier à l'installation (g.inv['sub:<id>'], en litres). */
 export const SUB_BAG_L = 10; export const SUB_ORDER_FACTOR = 0.92; export const subKey = (id: string) => 'sub:' + id;
 export const SHIPPING = { fee: 4.9, freeOver: 60, expressFee: 6, expressFactor: 0.25, shipFraction: 0.25 } as const;
@@ -27,7 +28,7 @@ export const SUPPLIERS: Supplier[] = [
   { id: 'fishland', name: 'FishLand', kinds: ['fish', 'food', 'consumable', 'equip', 'part', 'plant', 'hard', 'substrate'], price: {}, fee: 4.9, freeOver: 60, extraH: 0, arrivalDow: 4, arrivalKinds: ['fish'], prefix: '' },
   { id: 'plantfish', name: 'PlantFish', kinds: ['plant', 'hard', 'equip', 'consumable', 'substrate'], subIds: ['quartz', 'gravel', 'aquasoil'], eqKinds: ['light', 'co2'], consGroups: ['engrais'], price: { plant: 0.9, hard: 0.95, equip: 1, consumable: 0.95, substrate: 0.95 }, fee: 6.9, freeOver: 45, extraH: 1, arrivalDow: 2, arrivalKinds: ['plant'], prefix: 'pf:' },
   // ReefLand : spécialiste de l'eau de mer (poissons, sel, tests, écumeur, éclairage récif…). Pas de coraux : ils n'existent pas encore dans le jeu.
-  { id: 'reefland', name: 'ReefLand', kinds: ['fish', 'food', 'consumable', 'equip', 'substrate'], waters: ['salt'], subIds: ['aragonite', 'coral'], eqKinds: ['skimmer', 'light', 'chiller', 'pump', 'probe', 'ato', 'ro', 'uv'], price: { fish: 0.92, consumable: 0.95, food: 1.05, equip: 1.03, substrate: 0.97 }, fee: 7.9, freeOver: 90, extraH: 2, arrivalDow: 5, arrivalKinds: ['fish'], prefix: 'rl:' },
+  { id: 'reefland', name: 'ReefLand', kinds: ['fish', 'food', 'consumable', 'equip', 'substrate', 'coral'], waters: ['salt'], subIds: ['aragonite', 'coral'], eqKinds: ['skimmer', 'light', 'chiller', 'pump', 'probe', 'ato', 'ro', 'uv'], price: { fish: 0.92, consumable: 0.95, food: 1.05, equip: 1.03, substrate: 0.97, coral: 1 }, fee: 7.9, freeOver: 90, extraH: 2, arrivalDow: 5, arrivalKinds: ['fish', 'coral'], prefix: 'rl:' },
   // LeBonFish : petites annonces entre particuliers (occasion). Annonces du jour, une seule pièce chacune, vendu en l'état, sans retour.
   { id: 'lebonfish', name: 'LeBonFish', kinds: ['fish', 'equip'], price: {}, fee: 5.5, freeOver: 1e9, extraH: 8, arrivalDow: -1, arrivalKinds: [], prefix: 'lb:' },
 ];
@@ -65,6 +66,7 @@ export function catalogue(g: Game, now: number, supplierId: string = SUPPLIER): 
   for (const e of EQUIPMENT) if (!sup.eqKinds || sup.eqKinds.includes(e.kind)) push(`eq:${e.id}`, 'equip', e.id, e.fr, e.price, 'pièce', e.lvl, w(e.water), GEAR);
   for (const e of EQUIPMENT) push(`part:${e.id}`, 'part', e.id, `Pièce de rechange — ${e.fr}`, r2(e.price * PART_RATIO), 'pièce', e.lvl, w(e.water), SMALLPARTS);
   for (const sd of SUBSTRATES) if (!sup.subIds || sup.subIds.includes(sd.id)) push(`sub:${sd.id}`, 'substrate', sd.id, sd.fr, r2(sd.price * SUB_BAG_L * SUB_ORDER_FACTOR), `sac de ${SUB_BAG_L} L`, sd.lvl, w(sd.water === 'both' ? undefined : sd.water), HARD);
+  if (CORAL_FLAGS.shop) for (const c of CORALS) push(`coral:${c.id}`, 'coral', c.id, `${c.fr} (bouture)`, c.price, 'bouture', c.lvl, 'salt', PLANT);
   for (const p of PLANTS) push(`plant:${p.id}`, 'plant', p.id, p.fr, p.price, 'plant', p.lvl, w(p.water), PLANT);
   for (const h of HARDSCAPE) h.sizes.forEach((sz, i) => push(`hard:${h.id}:${i}`, 'hard', h.id, `${h.fr} (${sz.label.toLowerCase()})`, sz.price, 'pièce', h.lvl, w(h.water), HARD, i));
   return out;
@@ -161,7 +163,7 @@ export function processOrders(g: Game, now: number) {
       if (l.kind === 'fish') {
         const r = t && t.filled ? buyFish(g, t, l.defId, l.qty, o.acclimate !== false, true, l.used ? { carrier: l.used.carrier, lenFrac: l.used.lenFrac } : undefined) : { ok: false, msg: t ? `« ${t.name} » n’est pas rempli d’eau` : 'aquarium introuvable' };
         if (!r.ok) { const v = l.unit * l.qty; refund(g, v); returned += v; notes.push(`${l.qty} × ${l.name} renvoyé(s) au fournisseur et remboursé(s) (${r.msg.replace(/\.$/, '')})`); }
-      } else if (l.kind === 'equip' || l.kind === 'plant' || l.kind === 'hard' || l.kind === 'part') {
+      } else if (l.kind === 'equip' || l.kind === 'plant' || l.kind === 'hard' || l.kind === 'part' || l.kind === 'coral') {
         const d = (g.depot = g.depot ?? []); const ex = l.used ? undefined : d.find((x) => !x.used && x.kind === l.kind && x.defId === l.defId && x.size === l.size);
         if (ex) ex.qty += l.qty; else d.push({ kind: l.kind, defId: l.defId, size: l.size, name: l.name, qty: l.qty, ...(l.used ? { used: l.used } : {}) });
       } else if (l.kind === 'substrate') {
@@ -182,7 +184,7 @@ export function processOrders(g: Game, now: number) {
 export function installFromDepot(g: Game, t: Tank, index: number): { ok: boolean; msg: string } {
   const it = g.depot?.[index]; if (!it || it.qty < 1) return { ok: false, msg: 'Colis introuvable.' };
   if (it.kind === 'part') { const r = repairWithPart(g, t, it.defId); if (r.ok && --it.qty < 1) g.depot!.splice(index, 1); return r; }
-  const r = it.kind === 'equip' ? addEquipment(g, t, it.defId, true) : it.kind === 'plant' ? addPlant(g, t, it.defId, true) : addHardscape(g, t, it.defId, it.size ?? 0, true);
+  const r = it.kind === 'equip' ? addEquipment(g, t, it.defId, true) : it.kind === 'plant' ? addPlant(g, t, it.defId, true) : it.kind === 'coral' ? addCoral(g, t, it.defId, true) : addHardscape(g, t, it.defId, it.size ?? 0, true);
   if (r.ok && it.used && it.kind === 'equip') { const added = [...t.items].reverse().find((i) => i.kind === 'equip' && i.def === it.defId && i.eq); if (added?.eq) { added.eq.wear = it.used.wear ?? added.eq.wear; added.eq.hours = it.used.hours ?? added.eq.hours; if (it.used.defect) { added.eq.broken = it.used.defect; added.eq.on = false; } } }
   if (r.ok && --it.qty < 1) g.depot!.splice(index, 1);
   return r;
