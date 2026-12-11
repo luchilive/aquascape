@@ -466,3 +466,4 @@ Livraison Codex vérifiée (SHA256SUMS : 0 écart) : discus, piranha, oscar, clo
 - Constat (capture iPhone en paysage, partie de zéro) : le rail en une colonne dépassait de l'écran (boutons coupés en haut et en bas) ; le panneau Missions, à gauche, passait sous le rail et le recouvrait.
 - Corrigé : rail en deux colonnes de boutons de 42 px (12 boutons tiennent sur 330 px de haut, défilement en secours), barre du haut et barre de vue décalées de la largeur du rail, panneau Missions en volet à droite comme les autres panneaux.
 - Vérifié : fenêtre émulée 740×330 avec 12 boutons (tous visibles). NON vérifié : le panneau Missions réellement ouvert (absent du mode démo), sur le téléphone de Lucas.
+- Mobile seulement (demande de Lucas) : panneau Missions et son bouton du rail masqués en CSS (écran bas en paysage) ; ordinateur inchangé. Non vérifié sur le téléphone (le bouton Missions n'existe qu'en partie de zéro, absent du mode démo).
