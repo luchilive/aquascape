@@ -7,7 +7,7 @@ import { patch } from './shading';
 import type { FishInstance } from './fish3d';
 
 /** Modèles GLB produits par Codex (1 unité = 1 cm, +Y haut, +Z avant), avec repli procédural tant qu'ils ne sont pas chargés. */
-export const GLB_FILES: Record<string, { adultCm: number; file: (lod: number) => string; invert?: boolean }> = {
+export const GLB_FILES: Record<string, { adultCm: number; file: (lod: number) => string; invert?: boolean; kind?: 'shrimp' | 'snail' }> = {
   neon: { adultCm: 3.5, file: (l) => `models/neon/fish_paracheirodon-innesi_lod${l}.glb` },
   cardinal: { adultCm: 4.5, file: (l) => `models/cardinal/fish_paracheirodon-axelrodi_lod${l}.glb` },
   rasbora: { adultCm: 4.5, file: (l) => `models/rasbora/fish_trigonostigma-heteromorpha_lod${l}.glb` },
@@ -27,6 +27,8 @@ export const GLB_FILES: Record<string, { adultCm: number; file: (lod: number) =>
   yellowtang: { adultCm: 20, file: (l) => `models/yellowtang/fish_zebrasoma-flavescens_lod${l}.glb` },
   // Invertébré (squelette propre de 55 os, clips walk/swim/idle_antennae/feed/flick_escape/molt/dead ; origine = contact avec le support) — pilote validé par Lucas le 2026-12-10 :
   neocaridina: { adultCm: 3, invert: true, file: (l) => `models/neocaridina/invert_neocaridina_lod${l}.glb` },
+  // Gastéropode (18 os, clips crawl/idle_retracted/feed/dead ; origine = contact avec le support ; coquille de 2,5 cm apex–bord de l'ouverture) — pilote validé par Lucas le 2026-12-11 :
+  neritina: { adultCm: 2.5, invert: true, kind: 'snail', file: (l) => `models/neritina/invert_neritina_lod${l}.glb` },
   bluetang: { adultCm: 30, file: (l) => `models/bluetang/fish_paracanthurus-hepatus_lod${l}.glb` },
 };
 /** Clé de modèle : le guppy a un GLB par sexe. */
@@ -117,7 +119,8 @@ export function makeGLBFish(id: string, seed: number): GlbFish | null {
     if (old && old !== next) old.crossFadeTo(next, 0.35, false);
     cur.clip = name;
   };
-  setLod(0); play(inv ? 'idle_antennae' : 'swim_slow', (seed * 2) % 2);
+  const snail = def.kind === 'snail';
+  setLod(0); play(snail ? 'idle_retracted' : inv ? 'idle_antennae' : 'swim_slow', (seed * 2) % 2);
   let fleeT = 0, lastState = '';
   const inst: GlbFish = {
     anchor(name, out) { const b = cur.root?.getObjectByName('joint_' + name); if (!b) return null; group.updateWorldMatrix(true, false); return b.getWorldPosition(out); },
@@ -125,6 +128,11 @@ export function makeGLBFish(id: string, seed: number): GlbFish | null {
     tick(dt, o) {
       const k = inv ? 0.5 : 1; const want = o.dist > 170 * k ? 2 : o.dist > 80 * k ? 1 : 0; if (tpl.has(id + ':' + want)) setLod(want); else if (want && !tpl.has(id + ':' + want)) void loadGLB(id, want);
       let clip: string;
+      if (snail) {   // escargot : rampe quand il avance, broute le support, se tient rétracté au repos ; le moteur assure la translation
+        clip = o.state === 'dead' ? 'dead' : o.state === 'forage' && o.spd < 0.25 ? 'feed' : o.spd > 0.04 ? 'crawl' : 'idle_retracted';
+        play(clip); const ts = clip === 'crawl' ? 0.6 + o.spd * 2 : 1; for (const a of cur.actions.values()) a.timeScale = ts;
+        cur.mixer?.update(dt); const gi = 1 - o.sick * 0.35; for (const m of mats) m.color.setScalar(gi); return;
+      }
       if (inv) {   // crevette : marche au fond, nage quand elle fuit vite, détente à chaque début de fuite, antennes au repos, brosses en broutant
         if (o.state === 'flee' && lastState !== 'flee') fleeT = 0.75; fleeT = Math.max(0, fleeT - dt); lastState = o.state;
         clip = o.state === 'dead' ? 'dead' : fleeT > 0 ? 'flick_escape' : o.state === 'flee' ? 'swim' : o.state === 'forage' && o.spd < 0.25 ? 'feed' : o.spd > 0.12 ? 'walk' : 'idle_antennae';
