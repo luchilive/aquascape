@@ -12,7 +12,7 @@ import { processOrders } from './commerce';
 import { processListings, quarantineDone } from './reputation';
 import { processService } from './service';
 import { ALGAE_N_PER_M2, bacteriaCapacity, feedAbstract, logAct, logTo, stepTank, type Env } from './step';
-import { derive, floorAt, itemSize, markDirty, newEquipState, newTank, substrateLiters, waterHeight, innerDims, systemVolume } from './tank';
+import { ROCK_SAT_KG_L, derive, floorAt, itemSize, markDirty, newEquipState, newTank, substrateLiters, waterHeight, innerDims, systemVolume } from './tank';
 import { makeFish, fishMass } from './fish';
 
 export const SAVE_KEY = 'aquascape.save.v1';
@@ -258,6 +258,10 @@ export const AIPTASIA_INTRO_P = 0.15, AIPTASIA_SEED = 0.02;
 export const SNAIL_INTRO_P = 0.12, SNAIL_SEED = 0.02;
 /** Vers plats (mer) : probabilité par roche vivante / par bouture, taille initiale. PARAMÈTRES DE CONCEPTION (aucune donnée sourcée). */
 export const FLAT_INTRO_P_ROCK = 0.08, FLAT_INTRO_P_CORAL = 0.1, FLAT_SEED = 0.02;
+/** kg de roche par litre d'eau nette si le bac de mer dépasse nettement la règle empirique (1,25 × le seuil de saturation = 0,3 kg/L), sinon 0. Avertissement seulement : rien n'est bloqué. */
+export function rockOverload(t: Tank): number {
+  if (t.waterType !== 'salt') return 0; const D = derive(t); const kgL = D.rockKg / Math.max(10, D.innerLiters - D.disp); return kgL > ROCK_SAT_KG_L * 1.25 ? kgL : 0;
+}
 function addHardscape0(g: Game, t: Tank, defId: string, size: number, prepaid = false): Res {
   const h = hardById(defId); if (!hasUnlocked(g, h.lvl)) return no(`Débloqué au niveau ${h.lvl}.`);
   if (h.water !== 'both' && h.water !== t.waterType) return no(`Cet élément convient à l’eau ${h.water === 'salt' ? 'de mer' : 'douce'}.`);
@@ -272,7 +276,9 @@ function addHardscape0(g: Game, t: Tank, defId: string, size: number, prepaid = 
   if (t.waterType === 'salt' && h.live > 0 && !(t.bio.aiptasia && t.bio.aiptasia > 0) && Math.random() < AIPTASIA_INTRO_P) t.bio.aiptasia = AIPTASIA_SEED;
   if (t.waterType === 'salt' && h.live > 0 && !(t.bio.flat && t.bio.flat > 0) && Math.random() < FLAT_INTRO_P_ROCK) t.bio.flat = FLAT_SEED;
   if (t.filled && h.kind === 'wood' && t.waterType === 'fresh') logTo(g, 'info', 'Une racine fraîchement immergée va libérer des tanins : l’eau va jaunir et le pH baisser légèrement.', t);
-  return ok(`${h.fr} (${s.label.toLowerCase()}) ajouté — placez-le en mode Aménager.`);
+  const over = rockOverload(t);
+  if (over) logTo(g, 'info', `Beaucoup de roche dans ${t.name} : ${over.toFixed(2)} kg par litre. Au-delà de ≈ 0,3 kg/L, chaque pierre de plus filtre de moins et crée des zones mortes où les débris s’accumulent.`, t);
+  return ok(`${h.fr} (${s.label.toLowerCase()}) ajouté — placez-le en mode Aménager.${over ? ` ⚠ Beaucoup de roche (${over.toFixed(2)} kg/L) : au-delà de ≈ 0,3 kg/L, chaque pierre de plus apporte peu.` : ''}`);
 }
 function addPlant0(g: Game, t: Tank, defId: string, prepaid = false): Res {
   const p = plantById(defId); if (!hasUnlocked(g, p.lvl)) return no(`Débloquée au niveau ${p.lvl}.`);
