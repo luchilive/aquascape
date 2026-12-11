@@ -74,7 +74,7 @@ export function tickQuetes(g: Game, now = Date.now()): Quete[] {
 // ───────── Série de jours (motivation, pas pression)
 // Une série compte les jours où TOUTES les missions quotidiennes sont terminées. Elle pardonne : un « joker » couvre un jour de repos (1 au départ, +1 tous les 7 jours de série, 2 au plus).
 // Rien n'est perdu à la rupture sauf la série elle-même ; les paliers donnent un peu d'XP (aucun argent : pas d'économie parallèle). Valeurs = PARAMÈTRES DE CONCEPTION.
-// Limite connue : le mode vacances n'est pas relié à la série (les jokers servent à ça).
+// Le mode vacances n'est volontairement pas relié à la série (décision de Lucas) : seuls les jokers couvrent une absence ; le panneau « Mode vacances » l'indique au joueur.
 export const SERIE_PALIERS: Record<number, number> = { 3: 10, 7: 25, 14: 50, 30: 120, 60: 250, 100: 400 };
 export const JOKERS_MAX = 2;
 const dayNum = (key: string) => { const [y, m, d] = key.split('-').map(Number); return Math.round(Date.UTC(y, m - 1, d) / 86_400_000); };
