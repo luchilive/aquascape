@@ -11,6 +11,7 @@ import { uid, fr2 } from '../core/util';
 import { addCoral, addEquipment, addHardscape, addPlant, buyFish, hasUnlocked, spend } from './game';
 import { PART_RATIO, repairWithPart } from './service';
 import { logTo } from './step';
+import { reputation } from './reputation';
 
 export const HOUR = 3_600_000;
 /** Heures RÉELLES de livraison par type de produit (le jeu court plus vite que le temps réel). */
@@ -79,15 +80,23 @@ const SELLERS = ['Marc_Récif', 'Aqua_Léa', 'Pierre83', 'Nano_Jo', 'Mme Garrigu
 export const sellerReliability = (name: string) => (hash('seller|' + name) % 1000) / 1000;
 const u01 = (key: string) => (hash(key) % 10000) / 10000;
 
+/** Effet de la note du joueur-vendeur sur ce qu'on lui propose en occasion. ⚠ PARAMÈTRES DE CONCEPTION (non observés sur un vrai marché) :
+ *  à partir de 3 avis, chaque étoile au-dessus de 3,5 baisse les prix de 4 % (plafonné à ±6 %) et augmente de 10 % le nombre d'annonces du jour (plafonné à ±15 %).
+ *  Avant 3 avis ou sans avis : aucun effet. La fiabilité cachée des vendeurs et les défauts des annonces ne changent JAMAIS avec la note. */
+export function repStanding(g: Game): { stars: number | null; n: number; active: boolean; price: number; avail: number } {
+  const r = reputation(g); const active = r.stars != null && r.n >= 3; const d = active ? (r.stars as number) - 3.5 : 0;
+  return { stars: r.stars, n: r.n, active, price: Math.min(1.06, Math.max(0.94, 1 - 0.04 * d)), avail: Math.min(1.15, Math.max(0.85, 1 + 0.1 * d)) };
+}
+
 function usedListings(g: Game, now: number): Offer[] {
-  const m = market(g, now); const day = dayIndex(now); const out: Offer[] = [];
+  const rs = repStanding(g); const m = market(g, now); const day = dayIndex(now); const out: Offer[] = [];
   const mk = (rawId: string, kind: 'fish' | 'equip', defId: string, name: string, base: number, price: number, unit: string, lvl: number, water: Offer['water'], used: UsedInfo) => {
-    const id = 'lb:' + rawId; out.push({ id, kind, defId, name, base: r2(base), price: r2(Math.max(0.5, price)), promo: 0, stock: Math.max(0, 1 - (m.sold[id] ?? 0)), unit, water, lvl, supplier: 'lebonfish', used });
+    const id = 'lb:' + rawId; out.push({ id, kind, defId, name, base: r2(base), price: r2(Math.max(0.5, price * rs.price)), promo: 0, stock: Math.max(0, 1 - (m.sold[id] ?? 0)), unit, water, lvl, supplier: 'lebonfish', used });
   };
   const seller = (key: string) => { const name = SELLERS[hash('who|' + key) % SELLERS.length]; const r = sellerReliability(name); const sales = 3 + (hash('n|' + name) % 70);
     const rating = Math.min(5, Math.max(2.4, 2.6 + 2.4 * r + (u01('rt|' + name) - 0.5) * 0.7)); return { name, r, sales, rating: Math.round(rating * 10) / 10 }; };
   for (const e of EQUIPMENT) {
-    const key = `${day}|eq|${e.id}`; if (u01('has|' + key) > 0.2 || e.price < 20) continue;
+    const key = `${day}|eq|${e.id}`; if (u01('has|' + key) > 0.2 * rs.avail || e.price < 20) continue;
     const sl = seller(key); const wear = 0.08 + 0.72 * u01('wear|' + key); const hours = Math.round(wear * 9000 * (0.7 + 0.6 * u01('h|' + key)));
     const pDefect = Math.min(0.6, 0.03 + 0.5 * (1 - sl.r) * (0.3 + wear)); const defect = u01('def|' + key) < pDefect ? (u01('dk|' + key) < 0.6 ? 'dead' as const : 'stuck' as const) : undefined;
     // ce que dit l'annonce : un vendeur sérieux dit vrai (et avoue la panne) ; un vendeur peu fiable minimise l'usure et ne parle pas de la panne
@@ -99,7 +108,7 @@ function usedListings(g: Game, now: number): Offer[] {
     mk(`eq:${e.id}:${day}`, 'equip', e.id, `${e.fr} (occasion)`, e.price, price, 'pièce', e.lvl, e.water === 'both' ? undefined : e.water, { seller: sl.name, rating: sl.rating, sales: sl.sales, claim, wear, hours, defect });
   }
   for (const sp of SPECIES) {
-    if (sp.invert) continue; const key = `${day}|fish|${sp.id}`; if (u01('has|' + key) > 0.18) continue;
+    if (sp.invert) continue; const key = `${day}|fish|${sp.id}`; if (u01('has|' + key) > 0.18 * rs.avail) continue;
     const sl = seller(key); const lenFrac = 0.72 + 0.28 * u01('len|' + key); const pCar = Math.min(0.55, 0.08 + 0.4 * (1 - sl.r));
     const carrier = u01('car|' + key) < pCar; const knows = carrier && sl.r > 0.6 && u01('kn|' + key) < 0.5;
     const claim = `${sp.fr} adulte, ≈ ${(sp.adult * lenFrac).toFixed(1)} cm, ${knows ? 'soigné récemment pour une maladie (points blancs), maintenant rétabli' : sl.r > 0.3 ? 'en bonne santé, aucun souci connu' : 'quarantaine faite, aucun souci'}. Cession pour manque de place. Vendu en l'état.`;

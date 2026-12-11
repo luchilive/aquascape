@@ -3,7 +3,7 @@
 import { gaugeHtml } from '../core/gauge';
 import type { Game, Tank } from '../core/types';
 import { sellFish } from '../sim/game';
-import { cancelOrder, catalogue, placeOrder, quote, SHIPPING, supplierById } from '../sim/commerce';
+import { cancelOrder, catalogue, placeOrder, quote, repStanding, SHIPPING, supplierById } from '../sim/commerce';
 import { SPECIES } from '../data/species';
 import { buyerCeiling, cancelListing, fairValue, listFish, MAX_ACTIVE, quarantineDone, reputation, visibleIssues } from '../sim/reputation';
 import { purchaseAdvice } from './guide';
@@ -104,6 +104,7 @@ export function makeInternet(getG: () => Game, getTank: () => Tank, host: HTMLEl
         <div class="buy" style="margin-top:6px;flex-wrap:wrap;gap:14px"><label><input type="checkbox" id="cx"${express ? ' checked' : ''}> Express (plus rapide, +${eur(SHIPPING.expressFee)})</label>${hasFish ? `<label><input type="checkbox" id="ca"${acclimate ? ' checked' : ''}> Acclimatation soignée à l’arrivée</label>` : ''}<button class="btn" id="co"${q.ok ? '' : ' disabled'}>Commander</button><button class="btn" id="cc">Vider</button></div></div>` : '';
     return `<div class="sub">Livraison dans « ${t.name} » (${t.waterType === 'salt' ? 'eau de mer' : 'eau douce'}) · ${eur(g.money)} disponibles. Tout est payé à la commande et livré plus tard. Animaux : le bac doit alors être rempli, sinon ils sont renvoyés et remboursés (le port reste dû). Matériel, plantes et décor arrivent en colis : installez-les depuis l'Atelier › Colis. Stocks et promotions changent chaque jour. <i>Délais, frais, stocks et promotions : paramètres de conception, à équilibrer.</i></div>
       ${sup.waters && !sup.waters.includes(t.waterType) ? `<div class="tip" style="margin:10px 0;color:#f0d08a">${sup.name} ne vend que pour l’${sup.waters[0] === 'salt' ? 'eau de mer' : 'eau douce'} : votre aquarium actif est en ${t.waterType === 'salt' ? 'eau de mer' : 'eau douce'}, donc rien n’est proposé pour lui. Changez d’aquarium actif ou commandez ailleurs.</div>` : ''}
+      ${sup.id === 'lebonfish' ? (() => { const rs = repStanding(g); const pct = (f: number) => Math.round(Math.abs(1 - f) * 100); return `<div class="tip" style="margin:10px 0">Votre note de vendeur : ${rs.stars == null ? 'aucun avis pour l’instant' : `${String(rs.stars).replace('.', ',')} ★ (${rs.n} avis)`}. ${rs.active ? (rs.price < 1 ? `Les vendeurs vous font ${pct(rs.price)} % de remise et ${pct(rs.avail)} % d’annonces en plus.` : rs.price > 1 ? `Les vendeurs vous majorent de ${pct(rs.price)} % et proposent ${pct(rs.avail)} % d’annonces en moins.` : 'Pas d’effet sur les annonces.') : 'À partir de 3 avis, votre note modifie légèrement les prix et le nombre d’annonces (paramètre de conception).'}</div>`; })() : ''}
       <div class="bar">${tabs.map(([id, l]) => `<button class="tab${id === tab ? ' on' : ''}" data-tab="${id}">${l}</button>`).join('')}</div>${cartHtml}${body}`;
   }
   function market(): string {

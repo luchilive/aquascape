@@ -222,3 +222,24 @@ describe('substrats commandés', () => {
     const b = emptyTank(); const m1 = b.g.money; expect(installSubstrate(b.g, b.t, 'quartz', 2, 0.2).ok).toBe(true); expect(m1 - b.g.money).toBeCloseTo(b.t.substrate!.liters * 1.1, 2);
   });
 });
+
+describe('réputation du joueur-vendeur et achats d’occasion', () => {
+  const withRep = (g: Game, stars: number, n: number) => { g.rep = Array.from({ length: n }, (_, i) => ({ t: T0 + i, stars, sp: 'neon', note: '' })); };
+  it('sans avis ou avec moins de 3 avis : aucun effet', () => {
+    const { g } = setup(); const base = JSON.stringify(catalogue(g, T0, 'lebonfish')); withRep(g, 5, 2); expect(JSON.stringify(catalogue(g, T0, 'lebonfish'))).toBe(base);
+  });
+  it('une bonne note baisse les prix (≤ 6 %) et augmente le nombre d’annonces ; une mauvaise fait l’inverse', () => {
+    const { g } = setup(); let nb = 0, ng = 0, nm = 0, pb = 0, pg = 0, pm = 0, cnt = 0;
+    for (let d = 0; d < 30; d++) { const now = T0 + d * 86_400_000;
+      g.rep = []; const base = catalogue(g, now, 'lebonfish'); withRep(g, 5, 10); const good = catalogue(g, now, 'lebonfish'); withRep(g, 2, 10); const bad = catalogue(g, now, 'lebonfish');
+      nb += base.length; ng += good.length; nm += bad.length;
+      for (const o of good) { const b = base.find((x) => x.id === o.id); if (b) { pg += o.price / b.price; cnt++; const bo = bad.find((x) => x.id === o.id); if (bo) { pm += bo.price / b.price; pb += 1; } } } }
+    expect(ng).toBeGreaterThan(nb); expect(nm).toBeLessThan(nb);
+    expect(pg / cnt).toBeLessThan(1); expect(pg / cnt).toBeGreaterThan(0.93); expect(pm / pb).toBeGreaterThan(1); expect(pm / pb).toBeLessThan(1.07);
+  });
+  it('la fiabilité cachée du vendeur, les défauts et le texte des annonces ne changent pas avec la note', () => {
+    const { g } = setup(); const strip = (l: ReturnType<typeof catalogue>) => l.map((o) => ({ id: o.id, u: o.used && { s: o.used.seller, d: o.used.defect, c: o.used.carrier, w: o.used.wear, claim: o.used.claim } }));
+    g.rep = []; const base = strip(catalogue(g, T0 + 86_400_000 * 3, 'lebonfish')); withRep(g, 5, 10); const good = strip(catalogue(g, T0 + 86_400_000 * 3, 'lebonfish'));
+    for (const o of good) { const b = base.find((x) => x.id === o.id); if (b) expect(o.u).toEqual(b.u); }
+  });
+});
