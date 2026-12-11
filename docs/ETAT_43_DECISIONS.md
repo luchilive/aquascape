@@ -179,3 +179,9 @@ Livraison Codex vérifiée (SHA256SUMS : 0 écart) : discus, piranha, oscar, clo
 - Constat (mode studio) : dans l'eau du jeu la crevette était délavée (saumon grisâtre) alors que les planches de Codex montrent un rouge vif. Cause : brouillard d'eau et éclairage.
 - Correction côté rendu, sans toucher au modèle : invertébrés avec `fogScale 0,1` et une saturation ×1,6 (nouvelle option `sat` de `patch()`). La clé de cache des programmes inclut maintenant `variation` et `sat`, pour éviter qu'un matériau en réutilise un autre.
 - Vérifié : captures studio avant/après (rouge franc après). Non vérifié : rendu dans un bac réel avec décor, autres lumières (nuit, cycle), pattes toujours pâles.
+
+## Neocaridina : animations vérifiées dans un bac (2026-12-11)
+- Bac de démonstration, crevette adulte placée devant la caméra, page au premier plan (120 i/s côté navigateur ; une première mesure à 1,3 i/s a été écartée, page en arrière-plan).
+- Marche : les extrémités de pattes (péréiopodes 3 et 5) se déplacent de 0,03 à 0,05 longueur de corps (≈ 0,1 à 0,15 cm), les antennes de 0,03 à 0,07 ; l'abdomen et les pléopodes à peine. Cohérent avec un cycle de marche de faible amplitude (valeur de conception 0,2 cm).
+- Détente de fuite : la distance carapace-telson passe de 0,62 à 0,49 (≈ −21 %) en ~300 ms puis revient, puis la crevette enchaîne en nage.
+- Non vérifié à l'œil : fluidité réelle, pas de glissement des pieds, lisibilité à distance normale (crevette de 3 cm ≈ 25 pixels sur une capture réduite à 556 px de large ; Lucas doit juger sur son écran).
