@@ -56,6 +56,7 @@ html body #fish{top:70px;right:max(8px,env(safe-area-inset-right));width:min(40v
 html body #bar{left:calc(max(6px,env(safe-area-inset-left)) + 106px);bottom:8px;transform:none;gap:8px;max-width:calc(100vw - 80px)}
 html body .pe,html body #dash{left:auto;right:max(6px,env(safe-area-inset-right));top:6px;transform:none;width:min(46vw,440px);max-height:calc(100vh - 12px);padding:10px 12px;border-radius:16px}
 html body .pe .el,html body .pe .dt{max-height:none}
+html body .pe,html body #dash{overflow-x:hidden}html body .pe .tabs{flex-wrap:wrap;gap:6px;margin-bottom:10px}html body .pe .tab{padding:6px 12px;font-size:13px}html body .pe>*,html body .pe .head,html body .pe .tabs{max-width:100%;min-width:0}
 /* Mobile seulement (demande de Lucas) : plus de panneau Missions, ni son bouton dans le rail ; sur ordinateur rien ne change. */
 html body #quetes,html body #dock button[data-d="mis"]{display:none!important}
 html body .pe .grid{grid-template-columns:minmax(0,1fr)}html body .pe h2{font-size:24px}html body #dash .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
