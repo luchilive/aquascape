@@ -193,6 +193,13 @@ export function stepTank(g: Game, t: Tank, dt: number, env: Env): void {
       }
     }
   }
+  // Alerte de réserve d'osmolateur (une fois par palier, pas de répétition) : presque vide à 25 % de la réserve, vide à 0. Paliers = paramètre de conception.
+  for (const e of D.eq) if (e.def.kind === 'ato' && e.st.on && env.online) {
+    const cap = e.def.cap ?? 20, s = e.st.stock ?? 0, lvl = e.st.lowAlert ?? 0;
+    if (s > cap * 0.5) { if (lvl) e.st.lowAlert = 0; }
+    else if (s <= 0.3 && lvl < 2) { e.st.lowAlert = 2; logTo(g, 'bad', `La réserve de l’osmolateur de ${t.name} est vide : l’eau qui s’évapore n’est plus remplacée, la salinité va monter. Remplissez-la.`, t, env.now); }
+    else if (s <= cap * 0.25 && s > 0.3 && lvl < 1) { e.st.lowAlert = 1; logTo(g, 'warn', `La réserve de l’osmolateur de ${t.name} est presque vide (${s.toFixed(1)} L). Pensez à la remplir.`, t, env.now); }
+  }
   if (w.L < D.cap * 0.72 && env.online && Math.random() < 0.002) logTo(g, 'warn', `Niveau d’eau bas dans ${t.name} : complétez ou installez un osmolateur.`, t, env.now);
 
   // ───────── Échanges gazeux

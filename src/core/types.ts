@@ -65,6 +65,7 @@ export interface EquipState {
   on_h?: number; off_h?: number;// photopériode (heure réelle)
   ramp?: number; tone?: number; // rampe haut de gamme : durée d'aube/crépuscule (h) et décalage de teinte (-1 chaud … +1 froid)
   stock?: number;               // consommable embarqué (CO2 g, eau L, nourriture g)
+  lowAlert?: 0 | 1 | 2;         // osmolateur : alertes déjà données (1 = presque vide, 2 = vide) ; remis à 0 après remplissage
   food?: string; times?: number[]; dose?: number; lastDrop?: number;
   duty?: number;                // rapport cyclique instantané 0..1
   media?: number;               // âge des médias (0..1)
