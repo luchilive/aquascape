@@ -105,3 +105,8 @@ Aucune valeur n'est sourcée ; ce sont des réglages de jeu. Les populations son
 | Croissance des vers plats | 0,005 × nutriments × (1 − pop) − 0,0015, le tout × pop, par heure de biologie | `step.ts` |
 | Gêne des coraux | −0,0003 de tissu par heure à 100 %, au-delà de 30 % de population | `step.ts` |
 | Retrait manuel / siphon | −60 % / −30 % | `removeFlatworms`, `siphon` |
+
+## Échange de coquille du bernard-l'ermite (paramètres de conception, aucune donnée sourcée)
+- Condition : au moins une coquille vide de rechange dans le bac (`t.shells`) ; le stock ne diminue pas (l'ancienne coquille reste sur place).
+- Déclencheurs : croissance de 8 % depuis le dernier échange, ou probabilité 0,004 par heure de biologie (intervalle moyen ≈ 250 h de biologie, soit ≈ 42 h réelles en mode hybride).
+- Sans coquille de rechange : aucun échange ; le comportement « tuer un gastéropode pour sa coquille » existant est inchangé.

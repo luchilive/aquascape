@@ -419,6 +419,7 @@ export function stepTank(g: Game, t: Tank, dt: number, env: Env): void {
     dT: pv.dT, dpH: pv.dpH, dSal: pv.dSal, V, loadG, med: b.med, medKind: b.medKind, meds: medsOf(b), cover: D.cover, lit: ambientLit(t, env.hour),
   };
   const R = stepFishLife(g, t, dt, hm, hb, hp, C, env.online);
+  if (R.shellSwaps.length && env.online) logTo(g, 'info', R.shellSwaps.length > 1 ? `Des bernards-l’ermites changent de coquille dans ${t.name}.` : `Un bernard-l’ermite change de coquille dans ${t.name}.`, t, env.now);
   w.tan += R.tanN / V; w.po4 += R.po4 / V; b.detW += R.detW; w.o2 -= R.o2 / V; w.co2 += R.co2 / V;
   for (const f of R.deaths) {
     t.stats.deaths++;

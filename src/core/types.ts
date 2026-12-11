@@ -98,6 +98,9 @@ export interface Fish {
   home: { x: number; y: number; z: number };
   preg?: { t: number; n: number };
   cause?: string;
+  shell?: 'turbinated' | 'conical';   // bernard-l'ermite : forme de la coquille portée (affichage 3D) ; absent = tirée au sort à la première occasion
+  shellSwaps?: number;               // nombre d'échanges de coquille réalisés (le rendu 3D rejoue le clip à chaque incrément)
+  shellLen?: number;                 // longueur au dernier échange (cm) : sert à détecter qu'il a grandi
   quarantineH?: number;
   name?: string;
   win?: boolean; harass?: number; carrier?: boolean; cd?: number; deadH?: number; mate?: number; lenMax: number; fed?: number; bred?: boolean; dmgBy?: Record<string, number>;

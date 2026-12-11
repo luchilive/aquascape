@@ -85,7 +85,7 @@ export function shareSkeleton(root: THREE.Object3D) {
 export interface GlbFish extends FishInstance {
   /** Invertébré posé sur un support (le jeu ne le tangue ni ne le retourne) : l'affichage décale sa position et ne garde que le cap. */
   invert?: boolean;
-  tick(dt: number, o: { state: string; spd: number; dist: number; sick: number }): void;
+  tick(dt: number, o: { state: string; spd: number; dist: number; sick: number; shell?: string; swaps?: number }): void;
   /** Position monde d'une ancre anatomique du modèle (os `joint_<nom>` : mouth, fin_dorsal…) ; null si absente. */
   anchor(name: string, out: THREE.Vector3): THREE.Vector3 | null;
 }
@@ -139,8 +139,8 @@ export function makeGLBFish(id: string, seed: number): GlbFish | null {
   };
   const snail = def.kind === 'snail';
   const hermit = def.kind === 'hermit';
-  let shellIdx = Math.floor(Math.abs(seed * 7.13) % 2), swapT = 0, swapDone = false, nextSwap = 60 + Math.abs(seed * 91.7 % 1) * 90, retractT = 0; if (typeof location !== 'undefined' && new URLSearchParams(location.search).has('swapdebug')) nextSwap = 1;   // ?swapdebug : échange de coquille après quelques secondes (pour le voir sans attendre)
-  // dates de conception : un échange spontané toutes les 60 à 150 s environ
+  let shellIdx = Math.floor(Math.abs(seed * 7.13) % 2), swapT = 0, swapDone = false, retractT = 0, swapsSeen = -1;
+  const debugSwap = typeof location !== 'undefined' && new URLSearchParams(location.search).has('swapdebug'); let nextSwap = debugSwap ? 1 : 1e9;   // ?swapdebug : échange de coquille après ~1 s de simulation, pour le voir en studio (sans moteur)
   const shellNames = Object.keys(def.shells ?? {}); function shellKind() { return shellNames[shellIdx % Math.max(1, shellNames.length)] ?? 'turbinated'; }
   setLod(0); play(snail ? 'idle_retracted' : hermit ? 'idle' : inv ? 'idle_antennae' : 'swim_slow', (seed * 2) % 2);
   let fleeT = 0, lastState = '';
@@ -150,10 +150,12 @@ export function makeGLBFish(id: string, seed: number): GlbFish | null {
     tick(dt, o) {
       const k = inv ? 0.5 : 1; const want = o.dist > 170 * k ? 2 : o.dist > 80 * k ? 1 : 0; if (readyLod(id, want)) setLod(want); else if (want) void loadGLB(id, want);
       let clip: string;
-      if (hermit) {   // bernard-l'ermite : marche, immobile, rentre dans sa coquille quand il fuit, mange, change parfois de coquille (échange VISUEL spontané : le moteur n'a pas encore d'événement de coquille)
+      if (hermit) {   // bernard-l'ermite : marche, immobile, rentre dans sa coquille quand il fuit, mange ; change de coquille quand le MOTEUR le décide (compteur f.shellSwaps)
+        if (o.shell && swapsSeen < 0) { swapsSeen = o.swaps ?? 0; const k = shellNames.indexOf(o.shell); if (k >= 0 && k !== shellIdx % Math.max(1, shellNames.length)) { shellIdx = k; if (cur.root) attachShell(cur.lod); } }   // première image : coquille actuelle sans animation
         if (o.state === 'flee') retractT = 3; else retractT = Math.max(0, retractT - dt);
-        if (swapT > 0) { swapT -= dt; if (!swapDone && swapT < 2) { swapDone = true; shellIdx++; attachShell(cur.lod); } }
-        else if (o.state !== 'dead' && retractT <= 0 && o.spd < 0.12 && (nextSwap -= dt) <= 0) { swapT = 4; swapDone = false; nextSwap = 60 + Math.random() * 90; }
+        if (swapT > 0) { swapT -= dt; if (!swapDone && swapT < 2) { swapDone = true; const k = o.shell ? shellNames.indexOf(o.shell) : -1; shellIdx = k >= 0 ? k : shellIdx + 1; attachShell(cur.lod); } }
+        else if (o.state !== 'dead' && retractT <= 0 && o.spd < 0.12 && ((o.swaps ?? 0) > swapsSeen || (debugSwap && (nextSwap -= dt) <= 0))) { swapsSeen = o.swaps ?? swapsSeen; swapT = 4; swapDone = false; nextSwap = 1e9; }
+        if ((o.swaps ?? 0) > swapsSeen && o.state === 'dead') swapsSeen = o.swaps ?? 0;
         clip = o.state === 'dead' ? 'dead' : swapT > 0 ? 'shell_swap' : retractT > 0 ? 'retract' : o.state === 'forage' && o.spd < 0.25 ? 'feed' : o.spd > 0.04 ? 'walk' : 'idle';
         play(clip); const ts = clip === 'walk' ? 0.6 + o.spd * 1.5 : 1; for (const a of cur.actions.values()) a.timeScale = ts;
         cur.mixer?.update(dt);

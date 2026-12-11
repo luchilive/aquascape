@@ -58,12 +58,12 @@ export function rangeStress(v: number, lo: number, hi: number, minHalf = 0.01): 
   return 7 * x * x;
 }
 
-export interface LifeResult { tanN: number; po4: number; detW: number; o2: number; co2: number; deaths: Fish[]; births: Fish[]; spawns: { sp: string; n: number }[]; lost: { sp: string; n: number; why: string }[]; hunts: { pred: Fish; prey: Fish; win: boolean }[]; harass: { by: Fish; to: Fish }[] }
+export interface LifeResult { tanN: number; po4: number; detW: number; o2: number; co2: number; deaths: Fish[]; births: Fish[]; spawns: { sp: string; n: number }[]; lost: { sp: string; n: number; why: string }[]; hunts: { pred: Fish; prey: Fish; win: boolean }[]; harass: { by: Fish; to: Fish }[]; shellSwaps: Fish[] }
 
 /** Vie des poissons sur un pas : métabolisme, croissance, stress, santé, maladies, prédation, reproduction. */
 export function stepFishLife(g: Game, t: Tank, dtReal: number, hm: number, hb: number, hp: number, C: ChemSnap, online: boolean): LifeResult {
   const D = derive(t);
-  const R: LifeResult = { tanN: 0, po4: 0, detW: 0, o2: 0, co2: 0, deaths: [], births: [], spawns: [], lost: [], hunts: [], harass: [] };
+  const R: LifeResult = { tanN: 0, po4: 0, detW: 0, o2: 0, co2: 0, deaths: [], births: [], spawns: [], lost: [], hunts: [], harass: [], shellSwaps: [] };
   const alive = t.fish.filter((f) => f.state !== 'dead');
   const counts: Record<string, number> = {};
   for (const f of alive) counts[f.sp] = (counts[f.sp] ?? 0) + 1;
@@ -307,6 +307,15 @@ export function stepFishLife(g: Game, t: Tank, dtReal: number, hm: number, hb: n
       const snails = alive.filter((q) => q.state !== 'dead' && q.health > 0 && speciesById(q.sp).shelled);
       if (snails.length && Math.random() < 1 - Math.exp(-hb * 0.004 * lack * hermits.length)) { const q = pick(snails); q.health = 0; q.state = 'dead'; q.cause = 'tué pour sa coquille (bernard-l’ermite)'; q.deadH = 999; R.deaths.push(q); }
     }
+  }
+  // — échange de coquille : un bernard-l'ermite change de coquille quand il a grandi ou, parfois, pour en essayer une autre — seulement s'il y a une coquille vide de rechange
+  //   dans le bac (`t.shells`). L'ancienne coquille est laissée sur place et reste disponible : le stock ne diminue pas. PARAMÈTRES DE CONCEPTION (aucune donnée sourcée) :
+  //   croissance de 8 % depuis le dernier échange → échange ; sinon 0,004 par heure de biologie (intervalle moyen 250 h de biologie ≈ 42 h réelles en mode hybride) tant qu'il y a une coquille de rechange.
+  for (const h of hermits) {
+    h.shell = h.shell ?? (Math.random() < 0.5 ? 'turbinated' : 'conical'); h.shellLen = h.shellLen ?? h.len;
+    if ((t.shells ?? 0) < 1 || h.state === 'dead') continue;
+    const grown = h.len >= h.shellLen * 1.08;
+    if (grown || Math.random() < 1 - Math.exp(-hb * 0.004)) { h.shell = h.shell === 'turbinated' ? 'conical' : 'turbinated'; h.shellLen = h.len; h.shellSwaps = (h.shellSwaps ?? 0) + 1; R.shellSwaps.push(h); }
   }
   // — territorialité / agressivité
   for (const a of alive) {
