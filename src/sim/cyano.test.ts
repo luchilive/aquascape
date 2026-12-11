@@ -18,7 +18,12 @@ describe('cyanobactéries : conséquence de déchets accumulés et de lumière, 
     }
     Math.random = real;
   });
-  it('un bac laissé sans siphonnage accumule des déchets : cause identifiable, pas d’apparition spontanée', () => { const a = run('fresh', 40, null); expect(a.t.bio.detS / a.t.water.L).toBeGreaterThan(1.5); });
+  it('un bac laissé sans siphonnage accumule des déchets : cause identifiable, pas d’apparition spontanée', () => {
+    const real = Math.random; let x = 4242; Math.random = () => (x = (x * 1664525 + 1013904223) >>> 0) / 4294967296;
+    setTimeScale('hybrid'); const g = buildShowTank('fresh'); const t = activeTank(g); t.fish = []; const d0 = t.bio.detS / t.water.L; let now = Date.now();
+    for (let k = 0; k < 40 * 4; k++) { simulate(g, 6 * 3600, now, false); now += 6 * 3600e3; }
+    Math.random = real; expect(t.bio.detS / t.water.L).toBeGreaterThan(d0 + 0.3);
+  });
   it('un sol chargé de détritus en développe', () => { expect(run('fresh', 40, 6).peak).toBeGreaterThan(0.1); });
   it('sans lumière, même chargé : aucune', () => { expect(run('fresh', 40, 6, (t) => { for (const it of t.items) if (it.kind === 'equip' && it.eq) it.eq.on = it.def === 'canister4000' || it.def === 'heater500'; }).peak).toBeLessThan(0.02); });
   it('le siphon retire 70 % du tapis ; il disparaît quand les déchets sont retirés', () => {
