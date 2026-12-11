@@ -330,6 +330,7 @@ export function stepTank(g: Game, t: Tank, dt: number, env: Env): void {
   const nut = clamp(Math.min(w.no3 / (w.no3 + 0.7), w.po4 / (w.po4 + 0.1)) * 1.1, 0, 1);
   let graze = 0;
   for (const f of t.fish) if (f.state !== 'dead') { const s = speciesById(f.sp); graze += s.graze * (f.len / 10); }
+  graze += 0.5 * (b.snails ?? 0);   // escargots de plantes : broutage = 0,5 × population (paramètre de conception ; le meilleur brouteur du catalogue vaut ≈ 0,6)
   const gG = (0.0045 * Math.pow(parMean / 70, 1.2) * nut * (1 - b.algaeG) - 0.0036 * graze * b.algaeG) * hb;
   // L'azote des algues est un stock (algaeG × ALGAE_N_PER_M2 × surface) : la croissance le prélève (TAN d'abord, puis NO3),
   // le broutage et la mort le rendent sous forme de TAN, le nettoyage le transforme en détritus. Rien n'est créé ni perdu.
@@ -373,6 +374,23 @@ export function stepTank(g: Game, t: Tank, dt: number, env: Env): void {
     else if (c1 < c0) { b.detS += (c0 - c1) * cPool / 0.07; }
     b.cyano = c1 < c0 && c1 < 0.002 ? 0 : c1;   // l'extinction ne remet à zéro qu'une population qui décline (sinon la croissance par petits pas serait effacée)
     if (c0 < 0.05 && c1 >= 0.05) logTo(g, 'info', `Un voile visqueux se forme sur le sol de ${t.name}. Observez-le : il se développe là où les déchets s'accumulent et où l'eau circule peu.`, t, env.now); }
+  // Escargots de plantes (eau douce, §11) — PARAMÈTRES DE CONCEPTION : croissance 0,004 × nourriture × (1 − pop), mortalité 0,0008 par heure de biologie ;
+  // nourriture = 0,25 + détritus au sol par litre / 12 (plafonné à 1) : ils persistent à bas bruit dans un bac propre, pullulent dans un bac sale.
+  // Ils broutent les algues (voir graze). Leurs propres déchets ne sont pas modélisés (évite une boucle d'emballement ; à reconsidérer).
+  if (t.waterType === 'fresh' && (b.snails ?? 0) > 0) {
+    const s0 = b.snails ?? 0, food = clamp(0.25 + b.detS / Math.max(1, V) / 12, 0, 1);
+    const s1 = clamp(s0 + (0.004 * food * (1 - s0) - 0.0008) * s0 * hb, 0, 1);
+    b.snails = s1 < 0.002 ? 0 : s1;
+    if (s0 < 0.05 && s1 >= 0.05) logTo(g, 'info', `De petits escargots se promènent sur les vitres de ${t.name}. Ils mangent des algues et des restes ; leur nombre suit ce que le bac leur laisse à manger.`, t, env.now);
+  }
+  // Vers plats (mer, §11) — PARAMÈTRES DE CONCEPTION : croissance 0,005 × nutriments × (1 − pop) − mortalité 0,0015, par heure de biologie, proportionnelle à la population ;
+  // gêne des coraux au-delà de 30 % (−0,0003 de tissu par heure à 100 %).
+  if (t.waterType === 'salt' && (b.flat ?? 0) > 0) {
+    const f0 = b.flat ?? 0, f1 = clamp(f0 + (0.005 * nut * (1 - f0) - 0.0015) * f0 * hb, 0, 1);
+    b.flat = f1 < 0.002 ? 0 : f1;
+    if (f0 < 0.05 && f1 >= 0.05) logTo(g, 'info', `De minuscules vers plats rougeâtres apparaissent sur la roche de ${t.name}. Observez si leur nombre augmente et si les coraux en souffrent.`, t, env.now);
+    if (f1 > 0.3) for (const c of t.corals ?? []) if (!c.dead) c.health = clamp(c.health - 0.0003 * (f1 - 0.3) / 0.7 * hb, 0, 1);
+  }
   // Aiptasia (passager clandestin marin, référentiel §11) : population logistique limitée par les nutriments ; elle s'éteint seule si l'eau est pauvre.
   // PARAMÈTRES DE CONCEPTION (aucune donnée sourcée) : croissance 0,0035 × nutriments × (1 − pop), mortalité 0,0012 par heure de biologie ; gêne des coraux
   // au-delà de 30 % de population (−0,0004 de tissu vivant par heure à 100 %).

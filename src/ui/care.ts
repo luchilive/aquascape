@@ -1,6 +1,6 @@
 import { eur, fmt } from '../core/util';
 import { CONSUMABLES, eqById, FOODS } from '../data/equipment';
-import { cleanGlass, removeAiptasia, dose, drainTank, refillAto, removeDead, repairEquip, serviceEquip, siphon, toggleEquip, topUp, trimPlants, waterChange } from '../sim/game';
+import { cleanGlass, removeAiptasia, removeFlatworms, removeSnails, dose, drainTank, refillAto, removeDead, repairEquip, serviceEquip, siphon, toggleEquip, topUp, trimPlants, waterChange } from '../sim/game';
 import { derive, markDirty } from '../sim/tank';
 import { app, say } from './ctx';
 import { confirmBox, h, openSheet } from './dom';
@@ -20,6 +20,8 @@ export function openCare() {
       btn('Compléter le niveau', 'Eau osmosée (évaporation)', () => { say(topUp(g, t)); sh.close(); }, !t.filled)));
     // visible seulement une fois découvert (≥ 5 % de population), comme le message du journal
     if ((t.bio.aiptasia ?? 0) >= 0.05) body.append(btn('Retirer les petites anémones indésirables', 'Une à une, à la seringue : retire environ 70 %', () => { say(removeAiptasia(g, t)); sh.close(); }));
+    if ((t.bio.snails ?? 0) >= 0.05) body.append(btn('Retirer des escargots', 'À la main : retire environ 70 %', () => { say(removeSnails(g, t)); sh.close(); }));
+    if ((t.bio.flat ?? 0) >= 0.05) body.append(btn('Aspirer les vers plats', 'À la pipette : retire environ 60 %', () => { say(removeFlatworms(g, t)); sh.close(); }));
     if (D.eq.some((e) => e.def.kind === 'ato')) body.append(btn('Remplir l’osmolateur', 'Réserve d’eau osmosée', () => { say(refillAto(g, t)); sh.close(); }));
     // dosage
     const dosable = CONSUMABLES.filter((c) => ['conditioner', 'khup', 'ghup', 'phdown', 'caup', 'fert', 'nh4', 'bact', 'med_ich', 'med_bact'].includes(c.id) && (!c.water || c.water === 'both' || c.water === t.waterType));

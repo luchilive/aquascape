@@ -254,6 +254,10 @@ export function seen(g: Game, key: string) { if (!g.seen.includes(key)) g.seen.p
 
 /** Probabilité qu'une roche vivante apporte des Aiptasia et taille initiale de la population (paramètres de conception). */
 export const AIPTASIA_INTRO_P = 0.15, AIPTASIA_SEED = 0.02;
+/** Escargots de plantes (eau douce) : probabilité par plante achetée, taille initiale. PARAMÈTRES DE CONCEPTION (aucune donnée sourcée). */
+export const SNAIL_INTRO_P = 0.12, SNAIL_SEED = 0.02;
+/** Vers plats (mer) : probabilité par roche vivante / par bouture, taille initiale. PARAMÈTRES DE CONCEPTION (aucune donnée sourcée). */
+export const FLAT_INTRO_P_ROCK = 0.08, FLAT_INTRO_P_CORAL = 0.1, FLAT_SEED = 0.02;
 function addHardscape0(g: Game, t: Tank, defId: string, size: number, prepaid = false): Res {
   const h = hardById(defId); if (!hasUnlocked(g, h.lvl)) return no(`Débloqué au niveau ${h.lvl}.`);
   if (h.water !== 'both' && h.water !== t.waterType) return no(`Cet élément convient à l’eau ${h.water === 'salt' ? 'de mer' : 'douce'}.`);
@@ -266,6 +270,7 @@ function addHardscape0(g: Game, t: Tank, defId: string, size: number, prepaid = 
   // Passager clandestin (référentiel des incidents §11) : seule une roche VIVANTE peut en apporter, jamais une roche sèche, et jamais à coup sûr.
   // AIPTASIA_INTRO_P = probabilité par roche vivante posée : PARAMÈTRE DE CONCEPTION (aucune donnée sourcée).
   if (t.waterType === 'salt' && h.live > 0 && !(t.bio.aiptasia && t.bio.aiptasia > 0) && Math.random() < AIPTASIA_INTRO_P) t.bio.aiptasia = AIPTASIA_SEED;
+  if (t.waterType === 'salt' && h.live > 0 && !(t.bio.flat && t.bio.flat > 0) && Math.random() < FLAT_INTRO_P_ROCK) t.bio.flat = FLAT_SEED;
   if (t.filled && h.kind === 'wood' && t.waterType === 'fresh') logTo(g, 'info', 'Une racine fraîchement immergée va libérer des tanins : l’eau va jaunir et le pH baisser légèrement.', t);
   return ok(`${h.fr} (${s.label.toLowerCase()}) ajouté — placez-le en mode Aménager.`);
 }
@@ -279,6 +284,8 @@ function addPlant0(g: Game, t: Tank, defId: string, prepaid = false): Res {
   const x = rr(D.innerL * 0.08, D.innerL * 0.92);
   if (!prepaid) spend(g, p.price);
   t.items.push({ uid: uid('p'), kind: 'plant', def: defId, size: 0, x, y: floorAt(t, z), z, rot: 0, flip: Math.random() < 0.5, seed: Math.floor(Math.random() * 1e6), bio: p.startH / p.maxH, hue: Math.random() });
+  // Passager clandestin d'eau douce : des œufs d'escargots peuvent arriver avec une plante (référentiel §11). Jamais à coup sûr ; SNAIL_INTRO_P = paramètre de conception.
+  if (t.waterType === 'fresh' && !(t.bio.snails && t.bio.snails > 0) && Math.random() < SNAIL_INTRO_P) t.bio.snails = SNAIL_SEED;
   markDirty(t); seen(g, 'plant:' + defId);
   return ok(`${p.fr} plantée.`);
 }
@@ -293,6 +300,8 @@ function addCoral0(g: Game, t: Tank, defId: string, prepaid = false, rockUid?: s
   if (placed >= 4) return no('Cette roche porte déjà 4 boutures : choisissez-en une autre.');
   if (!prepaid) spend(g, c.price);
   (t.corals = t.corals ?? []).push({ uid: uid('c'), def: defId, rock: rock.uid, x: rock.x + rr(-0.3, 0.3) * sz.w, y: rock.y + sz.h * 0.9, z: rock.z, size: c.startCm / c.adultCm, health: 1, bleach: 0, stress: 0, open: 0.5, ageH: 0, seed: Math.floor(Math.random() * 1e6) });
+  // Passager clandestin marin : une bouture peut porter des vers plats (référentiel §11). Paramètre de conception.
+  if (!(t.bio.flat && t.bio.flat > 0) && Math.random() < FLAT_INTRO_P_CORAL) t.bio.flat = FLAT_SEED;
   seen(g, 'coral:' + defId);
   return ok(`${c.fr} fixé${c.fr.endsWith('e') ? 'e' : ''} sur la roche.`);
 }
@@ -486,6 +495,7 @@ export function refillAto(g: Game, t: Tank): Res {
 export function siphon(g: Game, t: Tank): Res {
   if (!t.filled) return no('L’aquarium est vide.');
   const b = t.bio; const rem = b.detS * 0.88; b.detS -= rem;
+  b.flat = (b.flat ?? 0) * 0.7;   // le siphon emporte aussi une part des vers plats (paramètre de conception : −30 %)
   b.cyano = (b.cyano ?? 0) * 0.3;   // le siphon emporte 70 % du tapis (matière retirée du bac, comme le détritus siphonné)
   const r = waterChange(g, t, { pct: 5, conditioner: (g.inv.conditioner ?? 0) >= 10, temp: t.water.temp, roPct: 0 });
   g.learned.siphon = (g.learned.siphon ?? 0) + 1; awardXP(g, 3);
@@ -734,6 +744,18 @@ export function buyStock(g: Game, id: string): Res {
   return ok(`${f ? f.fr : c!.fr} acheté (${eur(price)}).`);
 }
 
+/** Retrait manuel des escargots visibles (à la main, piège à salade) : retire 70 % ; ils reviennent tant que la nourriture et les déchets abondent. */
+export function removeSnails(g: Game, t: Tank): Res {
+  const s = t.bio.snails ?? 0; if (s <= 0.005) return no('Aucun escargot indésirable visible.');
+  t.bio.snails = s * 0.3; awardXP(g, 1);
+  return ok('Escargots retirés à la main. Il en reste dans le décor ; tant que les déchets et la nourriture non mangée abondent, ils se multiplient.');
+}
+/** Retrait manuel des vers plats : retire 60 % (rinçage des supports, aspiration à la pipette) ; le siphon en emporte aussi une part. */
+export function removeFlatworms(g: Game, t: Tank): Res {
+  const f = t.bio.flat ?? 0; if (f <= 0.005) return no('Aucun ver plat visible.');
+  t.bio.flat = f * 0.4; awardXP(g, 2);
+  return ok('Vers plats aspirés à la pipette. Il en reste de cachés ; l’eau riche en déchets les laisse revenir.');
+}
 /** Retrait manuel des Aiptasia visibles (seringue, injection, grattage) : retire 70 % de la population, qui peut revenir si les nutriments restent élevés. */
 export function removeAiptasia(g: Game, t: Tank): Res {
   const a = t.bio.aiptasia ?? 0; if (a <= 0.005) return no('Aucune anémone indésirable visible.');

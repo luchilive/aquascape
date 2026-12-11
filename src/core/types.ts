@@ -42,6 +42,8 @@ export interface TankBio {
   algaeG: number;               // algues sur vitres 0..1
   diatom?: number;              // dépôt brun de diatomées sur vitres et sol 0..1 (bacs jeunes) — absent dans les anciennes sauvegardes
   cyano?: number;               // tapis de cyanobactéries (voile visqueux sur le sol) 0..1 ; absent = aucun
+  snails?: number;              // passager clandestin d'eau douce : escargots de plantes (physes, planorbes) 0..1 ; introduits seulement par des plantes
+  flat?: number;                // passager clandestin marin : vers plats (planaires récifaux) 0..1 ; introduits par une roche vivante ou une bouture
   aiptasia?: number;            // passager clandestin marin : population d'Aiptasia 0..1 (0/absent = aucune) ; introduit seulement par une roche vivante
   ageH?: number;                // heures de biologie écoulées depuis la mise en eau (sert à la « jeunesse » du bac)
   algaeW: number;               // eau verte 0..1

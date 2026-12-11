@@ -90,3 +90,18 @@ Référentiel des incidents §05. Relations **qualitatives** (déchets, lumière
 | Stock d'azote | 20 % de celui des algues vertes, prélevé sur le détritus du sol (7 % N), rendu à la disparition | |
 | Siphonnage | −70 % du tapis | matière retirée du bac |
 Mesuré (10 graines par milieu, 6 mois de bac, soin automatique) : eau douce 0 ; mer pic ≤ 0,025, sous le seuil de découverte (0,05).
+
+## Escargots de plantes (eau douce) et vers plats (mer) — passagers clandestins (`game.ts`, `step.ts`) — paramètres de conception
+Aucune valeur n'est sourcée ; ce sont des réglages de jeu. Les populations sont des fractions 0..1 d'une capacité sans unité.
+| Paramètre | Valeur | Où |
+| --- | --- | --- |
+| Probabilité qu'une plante apporte des escargots | 12 % par plante, population initiale 0,02 | `SNAIL_INTRO_P`, `SNAIL_SEED` |
+| Croissance des escargots | 0,004 × nourriture × (1 − pop) par heure de biologie | `step.ts` |
+| Mortalité des escargots | 0,0008 par heure de biologie | `step.ts` |
+| Nourriture des escargots | 0,25 + détritus au sol par litre / 12, plafonnée à 1 | `step.ts` |
+| Broutage des algues | 0,5 × population, ajouté au broutage des poissons (le meilleur brouteur du catalogue ≈ 0,6) | `step.ts` |
+| Retrait manuel des escargots | −70 % | `removeSnails` |
+| Probabilité qu'une roche vivante / une bouture apporte des vers plats | 8 % / 10 %, population initiale 0,02 | `FLAT_INTRO_P_ROCK`, `FLAT_INTRO_P_CORAL`, `FLAT_SEED` |
+| Croissance des vers plats | 0,005 × nutriments × (1 − pop) − 0,0015, le tout × pop, par heure de biologie | `step.ts` |
+| Gêne des coraux | −0,0003 de tissu par heure à 100 %, au-delà de 30 % de population | `step.ts` |
+| Retrait manuel / siphon | −60 % / −30 % | `removeFlatworms`, `siphon` |
