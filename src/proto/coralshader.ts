@@ -10,7 +10,7 @@ import * as THREE from 'three';
  * Skeleton stays rigid (R=G=delta=0). Displacement occurs before instancing.
  * ORM alpha is hue-variation mask; base alpha remains opacity (opaque here).
  */
-export function attachCoralShader(material: THREE.MeshStandardMaterial, visual: Record<string, number> = {}) {
+function attachHard(material: THREE.MeshStandardMaterial, visual: Record<string, number> = {}) {
  const state={polypOpen:1,bleach:0,tissueLoss:0,flow:.3,time:0,variation:0,fade:1,fadeSide:0,...visual};
  const u: Record<string, { value: number }> = {};for(const [k,v]of Object.entries(state))u[k]={value:v};
  material.vertexColors=true;material.userData.coralUniforms=u;
@@ -74,3 +74,72 @@ roughnessFactor=mix(0.91,roughnessFactor,coralLiving(vCoralMask.b,vCoralVisual.z
  * This is a visual crossfade, not continuous biological growth topology.
  */
 export function growthStages(growth: number){const g=Math.min(1,Math.max(0,growth)),x=g*2,i=Math.min(1,Math.floor(x)),f=x-i,names=['young','mature','dense'];return [{stage:names[i],weight:1-f,fadeSide:0},{stage:names[i+1],weight:f,fadeSide:1}].filter((x)=>x.weight>0);}
+
+/* Coraux mous (lot Sarcophyton / Xenia / Zoanthus de Codex) : branche « soft » de shader.mjs, copiée telle quelle hors typage. Repli sur le shader dur si l'id n'est pas mou. */
+function attachSoft(material: THREE.MeshStandardMaterial, visual: Record<string, number> = {}){
+ const meta=(material.userData.aquascape||{}) as Record<string, any>,id=meta.softCoralKind||material.name.replace('_pbr',''),kind=({sarcophyton:1,xenia:2,zoanthus:3} as Record<string, number>)[id];if(!kind)return attachHard(material,visual);
+ const state: Record<string, number>={polypOpen:1,bleach:0,tissueLoss:0,flow:.3,time:0,variation:0,fade:1,fadeSide:0,pulse:kind===2?1:0,kind,heightCm:meta.heightCm||10,swayCm:meta.swayCm||.4,...visual},u: Record<string, { value: number }>={};for(const[k,v]of Object.entries(state))u[k]={value:v};material.vertexColors=true;material.userData.coralUniforms=u;
+ material.onBeforeCompile=(shader: any)=>{
+  for(const[k,v]of Object.entries(u))shader.uniforms['uCoral_'+k]=v;
+  const common=`
+attribute vec3 _polyp_delta;
+varying vec3 vCoralMask;
+varying vec4 vCoralVisual;
+varying float vCoralVariation;
+uniform float uCoral_polypOpen,uCoral_bleach,uCoral_tissueLoss,uCoral_flow,uCoral_time,uCoral_variation,uCoral_kind,uCoral_heightCm,uCoral_swayCm,uCoral_pulse;
+#ifdef USE_INSTANCING
+attribute vec4 coralVisual;
+attribute float coralVariation;
+#endif
+float softLiving(float b,float loss){if(loss<0.00001)return 1.0;if(loss>0.99999)return 0.0;return 1.0-smoothstep(1.0-loss-0.006,1.0-loss+0.006,b);}
+`;
+  shader.vertexShader=shader.vertexShader.replace('#include <common>','#include <common>'+common);
+  shader.vertexShader=shader.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
+vCoralMask=color.rgb;
+#ifdef USE_INSTANCING
+vCoralVisual=coralVisual;vCoralVariation=coralVariation;
+#else
+vCoralVisual=vec4(uCoral_polypOpen,uCoral_bleach,uCoral_tissueLoss,uCoral_flow);vCoralVariation=uCoral_variation;
+#endif
+float anchor=vCoralMask.b;
+#ifdef USE_COLOR_ALPHA
+anchor=color.a;
+#endif
+float phase=6.28318530718*fract(anchor*17.37);
+float pulsing=0.5-0.5*cos(uCoral_time*3.14159265359+phase);
+float pulseFactor=(uCoral_kind>1.5&&uCoral_kind<2.5)?mix(1.0,pulsing,uCoral_pulse):1.0;
+float opening=clamp(vCoralVisual.x,0.0,1.0)*pulseFactor*(1.0-0.18*vCoralVisual.y)*softLiving(anchor,vCoralVisual.z);
+transformed+=_polyp_delta*(opening-1.0)*vCoralMask.g;
+if(uCoral_kind<1.5){float capOpen=clamp(vCoralVisual.x*(1.0-0.18*vCoralVisual.y)*(1.0-0.55*vCoralVisual.z),0.0,1.0);transformed*=vec3(mix(0.66,1.0,capOpen),mix(0.78,1.0,capOpen),mix(0.66,1.0,capOpen));}
+// Positive affine collapse: no cream skeleton. Tissue fades to matte grey below.
+transformed*=vec3(1.0-0.04*vCoralVisual.z,1.0-0.42*vCoralVisual.z,1.0-0.04*vCoralVisual.z);
+// R=B in the files. R/B=1, including on retractile masses after local closure.
+// This makes the current a single affine shear of every triangle, not separate oscillators.
+float weight=vCoralMask.b>0.000001?vCoralMask.r/vCoralMask.b:1.0;
+float amplitude=uCoral_swayCm*vCoralVisual.w*(1.0-0.8*vCoralVisual.z);
+float sy=transformed.y/max(uCoral_heightCm,0.001);
+transformed.x+=amplitude*sy*sin(uCoral_time*3.14159265359)*weight;
+transformed.z+=amplitude*sy*0.65*cos(uCoral_time*3.14159265359)*weight;
+`);
+  shader.fragmentShader=shader.fragmentShader.replace('#include <common>',`#include <common>
+varying vec3 vCoralMask;varying vec4 vCoralVisual;varying float vCoralVariation;
+uniform float uCoral_fade,uCoral_fadeSide;
+float softLiving(float b,float loss){if(loss<0.00001)return 1.0;if(loss>0.99999)return 0.0;return 1.0-smoothstep(1.0-loss-0.006,1.0-loss+0.006,b);}
+`);
+  shader.fragmentShader=shader.fragmentShader.replace('#include <color_fragment>',`float living=softLiving(vCoralMask.b,vCoralVisual.z);
+float variationMask=texture2D(roughnessMap,vRoughnessMapUv).a;
+vec3 tissueColor=diffuseColor.rgb+vec3(-0.2,0.38,0.12)*vCoralVariation*variationMask;
+float bleach=pow(clamp(vCoralVisual.y,0.0,1.0),1.5);float grey=dot(tissueColor,vec3(0.2126,0.7152,0.0722));
+tissueColor=mix(tissueColor,vec3(grey),bleach*0.85);tissueColor=mix(tissueColor,vec3(0.57,0.53,0.46),bleach*0.64);
+vec3 necrotic=vec3(0.055,0.050,0.046)*(0.86+0.14*texture2D(roughnessMap,vRoughnessMapUv).r);
+diffuseColor.rgb=mix(necrotic,tissueColor,living);
+float noise=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(0.06711056,0.00583715))));
+if(uCoral_fadeSide<0.5){if(noise>uCoral_fade)discard;}else{if(noise<1.0-uCoral_fade)discard;}
+`);
+  shader.fragmentShader=shader.fragmentShader.replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
+roughnessFactor=mix(0.94,roughnessFactor,softLiving(vCoralMask.b,vCoralVisual.z));`);
+ };
+ material.customProgramCacheKey=()=> 'aquascape-soft-corals-v1';material.needsUpdate=true;return{set(values: Record<string, number>){for(const[k,v]of Object.entries(values))if(u[k])u[k].value=v;},uniforms:u};
+}
+
+export function attachCoralShader(material: THREE.MeshStandardMaterial, visual: Record<string, number> = {}) { return attachSoft(material, visual); }

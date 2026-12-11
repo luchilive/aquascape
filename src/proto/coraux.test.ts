@@ -5,7 +5,7 @@ import { growthStages } from './coralshader';
 import { coralById } from '../data/corals';
 
 const CAPS = { young: [6000, 500_000], mature: [12000, 600_000], dense: [12000, 600_000] } as const;
-describe('lot de coraux Montipora / Acropora (Codex)', () => {
+describe('lots de coraux GLB (Codex : durs et mous)', () => {
   for (const id of CORAL_MODELS) {
     it(`${id} : 9 GLB présents, octets conformes au manifeste et plafonds par fichier`, () => {
       const man = JSON.parse(readFileSync(`public/models/${id}/manifest.json`, 'utf8'));
@@ -20,5 +20,16 @@ describe('lot de coraux Montipora / Acropora (Codex)', () => {
   }
   it('growthStages : un seul stade au repos, deux en transition', () => {
     expect(growthStages(0).length).toBe(1); expect(growthStages(0.5).length).toBe(1); expect(growthStages(0.25).length).toBe(2); expect(growthStages(1)[0].stage).toBe('dense');
+  });
+});
+
+describe('coraux mous : branche soft du shader', () => {
+  it('les trois ids mous sont enregistrés et chaque manifeste liste 9 fichiers', () => {
+    for (const id of ['sarcophyton', 'xenia', 'zoanthus']) { expect(CORAL_MODELS.has(id)).toBe(true); const m = JSON.parse(readFileSync(`public/models/${id}/manifest.json`, 'utf8')); expect(Object.keys(m.stages).length).toBe(3); }
+  });
+  it('la clé de cache du shader mou diffère de celle du shader dur', async () => {
+    const THREE = await import('three'); const { attachCoralShader } = await import('./coralshader');
+    const a = new THREE.MeshStandardMaterial(); a.name = 'xenia_pbr'; attachCoralShader(a); const b = new THREE.MeshStandardMaterial(); b.name = 'montipora_pbr'; attachCoralShader(b);
+    expect(a.customProgramCacheKey()).toContain('soft'); expect(b.customProgramCacheKey()).not.toBe(a.customProgramCacheKey());
   });
 });

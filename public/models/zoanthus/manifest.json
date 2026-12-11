@@ -1,0 +1,136 @@
+{
+  "version": 1,
+  "id": "zoanthus",
+  "category": "coral",
+  "kind": "zoanthus",
+  "taxon": "Zoanthus cf. sansibaricus",
+  "units": "centimetres",
+  "axes": {
+    "up": "+Y",
+    "forward": "+Z"
+  },
+  "origin": "base of attachment",
+  "stages": {
+    "young": {
+      "footprintCm": 1.8595599026195302,
+      "lods": [
+        {
+          "lod": 0,
+          "file": "coral_zoanthus_young_lod0.glb",
+          "triangles": 1032,
+          "bytes": 216428,
+          "sha256": "90827cee243090910e80f1895187380b302e76c4f47e3e0c9dde8d2c82076108",
+          "textureSize": 512,
+          "materials": 1,
+          "fragPoints": 0
+        },
+        {
+          "lod": 1,
+          "file": "coral_zoanthus_young_lod1.glb",
+          "triangles": 456,
+          "bytes": 199060,
+          "sha256": "37b27d682531af4083e33adeac5f017d8ccd982ffa2fff515fa10945d97d6248",
+          "textureSize": 512,
+          "materials": 1,
+          "fragPoints": 0
+        },
+        {
+          "lod": 2,
+          "file": "coral_zoanthus_young_lod2.glb",
+          "triangles": 139,
+          "bytes": 60104,
+          "sha256": "1e2b88b44eccce2526ed731dcb122ab3c0178255f774c87de339a56339451234",
+          "textureSize": 256,
+          "materials": 1,
+          "fragPoints": 0
+        }
+      ]
+    },
+    "mature": {
+      "footprintCm": 3.2308554585980866,
+      "lods": [
+        {
+          "lod": 0,
+          "file": "coral_zoanthus_mature_lod0.glb",
+          "triangles": 4492,
+          "bytes": 313864,
+          "sha256": "a9c81c3a7e1e925c81b2ae3f6770e371063d72682af6e0db75479f019bc5d250",
+          "textureSize": 512,
+          "materials": 1,
+          "fragPoints": 3
+        },
+        {
+          "lod": 1,
+          "file": "coral_zoanthus_mature_lod1.glb",
+          "triangles": 1996,
+          "bytes": 239192,
+          "sha256": "7dadea77195eaec14c37c745a5507494f6c5dcf62012eed4609b2dbe51ae8a1d",
+          "textureSize": 512,
+          "materials": 1,
+          "fragPoints": 3
+        },
+        {
+          "lod": 2,
+          "file": "coral_zoanthus_mature_lod2.glb",
+          "triangles": 609,
+          "bytes": 68332,
+          "sha256": "cd0e0306543fbcd8f51cf31357acbf938428f826f8905256cd0325d3b0565b24",
+          "textureSize": 256,
+          "materials": 1,
+          "fragPoints": 3
+        }
+      ]
+    },
+    "dense": {
+      "footprintCm": 5.399049347543708,
+      "lods": [
+        {
+          "lod": 0,
+          "file": "coral_zoanthus_dense_lod0.glb",
+          "triangles": 10720,
+          "bytes": 487400,
+          "sha256": "ae9f57035b28620f8e7bfa70d4c9706a808ec185dcbf6bebaf62772ae6ca956f",
+          "textureSize": 512,
+          "materials": 1,
+          "fragPoints": 3
+        },
+        {
+          "lod": 1,
+          "file": "coral_zoanthus_dense_lod1.glb",
+          "triangles": 4768,
+          "bytes": 309760,
+          "sha256": "e550408320fd2311e5c9fd268580da7749016ed7ff0d207bc2df326489da99bb",
+          "textureSize": 512,
+          "materials": 1,
+          "fragPoints": 3
+        },
+        {
+          "lod": 2,
+          "file": "coral_zoanthus_dense_lod2.glb",
+          "triangles": 1455,
+          "bytes": 82340,
+          "sha256": "d76994db10b91c9937bd05e06dd81cf0a7ded814ca11b74d97e63bc85b8dec7b",
+          "textureSize": 256,
+          "materials": 1,
+          "fragPoints": 3
+        }
+      ]
+    }
+  },
+  "totalGlbBytes": 1976480,
+  "texturePackaging": "embedded KTX2, autonomous GLB",
+  "attributes": {
+    "COLOR_0": {
+      "R": "normalized height, coherent affine shear",
+      "G": "polyp mask",
+      "B": "normalized Y height"
+    },
+    "_POLYP_DELTA": "VEC3 FLOAT, open minus retracted in glTF cm; shader before instancing",
+    "COLOR_0_ALPHA": "head anchor height, constant per retractile head; hash supplies Xenia pulse phase"
+  },
+  "shader": "tools/models/coral-batch/shader.mjs",
+  "artisticValidation": "pending Lucas",
+  "provenance": "Original geometry and procedural PBR maps. Photographic references observed only; no external pixels.",
+  "biologicalStatus": "representative morphology, not a reconstruction certified by a taxonomist",
+  "dependencies": []
+}

@@ -5,10 +5,10 @@ import { attachCoralShader, growthStages } from './coralshader';
 import type { Coral } from '../core/types';
 import { coralById } from '../data/corals';
 
-/** Coraux GLB (lot Montipora / Acropora de Codex). Une colonie = un groupe qui contient au plus 2 stades en fondu tramé.
+/** Coraux GLB (lots Montipora / Acropora puis Sarcophyton / Xenia / Zoanthus de Codex ; les coraux mous passent par la branche « soft » du shader, choisie par `softCoralKind` dans les extras du matériau, clé de cache distincte). Une colonie = un groupe qui contient au plus 2 stades en fondu tramé.
  *  Les valeurs d'état (ouverture, blanchiment, perte de tissu) viennent du moteur ; leur traduction visuelle est une convention de rendu, pas un modèle biologique. */
 const base = import.meta.env.BASE_URL || '/';
-export const CORAL_MODELS = new Set(['montipora', 'acropora']);
+export const CORAL_MODELS = new Set(['montipora', 'acropora', 'sarcophyton', 'xenia', 'zoanthus']);
 const STAGES = ['young', 'mature', 'dense'] as const;
 const tpl = new Map<string, { scene: THREE.Group; span: number }>();
 const pending = new Set<string>();
@@ -36,7 +36,7 @@ export function makeCoralView(c: Coral): CoralView | null {
     for (const st of names) {
       const t = tpl.get(`${c.def}:${st}:${lod}`) ?? tpl.get(`${c.def}:${st}:0`)!; const root = t.scene.clone(true); let mat!: THREE.MeshStandardMaterial; let ctl!: ReturnType<typeof attachCoralShader>;
       root.traverse((o) => { const m = o as THREE.Mesh; if (!m.isMesh) return; m.frustumCulled = false; m.castShadow = false; m.receiveShadow = true;
-        if (!mat) { mat = (m.material as THREE.MeshStandardMaterial).clone(); ctl = attachCoralShader(mat); const A = mat.onBeforeCompile; patch(mat, { caustics: true, fogScale: 0.1 }); const B = mat.onBeforeCompile; mat.onBeforeCompile = (sh, r) => { A(sh, r); B(sh, r); }; mat.customProgramCacheKey = () => 'aquascape-coral-masks-2+patch'; mat.needsUpdate = true; }
+        if (!mat) { mat = (m.material as THREE.MeshStandardMaterial).clone(); ctl = attachCoralShader(mat); const K0 = mat.customProgramCacheKey(); const A = mat.onBeforeCompile; patch(mat, { caustics: true, fogScale: 0.1 }); const B = mat.onBeforeCompile; mat.onBeforeCompile = (sh, r) => { A(sh, r); B(sh, r); }; mat.customProgramCacheKey = () => K0 + '+patch'; mat.needsUpdate = true; }
         m.material = mat; });
       group.add(root); parts.push({ mesh: root, mat, ctl, span: t.span });
     }

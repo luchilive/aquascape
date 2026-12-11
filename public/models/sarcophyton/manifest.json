@@ -1,0 +1,136 @@
+{
+  "version": 1,
+  "id": "sarcophyton",
+  "category": "coral",
+  "kind": "sarcophyton",
+  "taxon": "Sarcophyton cf. glaucum",
+  "units": "centimetres",
+  "axes": {
+    "up": "+Y",
+    "forward": "+Z"
+  },
+  "origin": "base of attachment",
+  "stages": {
+    "young": {
+      "footprintCm": 2.1419925689697266,
+      "lods": [
+        {
+          "lod": 0,
+          "file": "coral_sarcophyton_young_lod0.glb",
+          "triangles": 3118,
+          "bytes": 238708,
+          "sha256": "4d1f045f841cd9afdf02cb5668db9adf4a4d447289b8f19f2aedcead66ad6f56",
+          "textureSize": 512,
+          "materials": 1,
+          "fragPoints": 0
+        },
+        {
+          "lod": 1,
+          "file": "coral_sarcophyton_young_lod1.glb",
+          "triangles": 1344,
+          "bytes": 209472,
+          "sha256": "68ce40f4b1af9c3227dd296d262a854df7135673b9000e6563fb753af98a8033",
+          "textureSize": 512,
+          "materials": 1,
+          "fragPoints": 0
+        },
+        {
+          "lod": 2,
+          "file": "coral_sarcophyton_young_lod2.glb",
+          "triangles": 413,
+          "bytes": 64476,
+          "sha256": "6129732507598a5b64d5c671eeb2335ec1baa06f0172a0e901492351bdcf6003",
+          "textureSize": 256,
+          "materials": 1,
+          "fragPoints": 0
+        }
+      ]
+    },
+    "mature": {
+      "footprintCm": 5.89047908782959,
+      "lods": [
+        {
+          "lod": 0,
+          "file": "coral_sarcophyton_mature_lod0.glb",
+          "triangles": 5890,
+          "bytes": 315792,
+          "sha256": "330c4e4474ae4659bc7ad50724d8abab47065fea7f61b5f5f298c4cedf8a524a",
+          "textureSize": 512,
+          "materials": 1,
+          "fragPoints": 3
+        },
+        {
+          "lod": 1,
+          "file": "coral_sarcophyton_mature_lod1.glb",
+          "triangles": 2400,
+          "bytes": 237492,
+          "sha256": "075bac3349358854918ecb7578a2907cc560b0d93dc5b8134b842b5f5a1817bf",
+          "textureSize": 512,
+          "materials": 1,
+          "fragPoints": 3
+        },
+        {
+          "lod": 2,
+          "file": "coral_sarcophyton_mature_lod2.glb",
+          "triangles": 699,
+          "bytes": 75304,
+          "sha256": "035494f8fe5e1c53461d1344dc5d338277a5c66ccc6d8e3314fd0cb16fccd23b",
+          "textureSize": 256,
+          "materials": 1,
+          "fragPoints": 3
+        }
+      ]
+    },
+    "dense": {
+      "footprintCm": 9.63896656036377,
+      "lods": [
+        {
+          "lod": 0,
+          "file": "coral_sarcophyton_dense_lod0.glb",
+          "triangles": 10174,
+          "bytes": 439164,
+          "sha256": "deab8dc08d2fd7c7c0cdac122ce7c3f9ef477280e8740a9976e9425a74020f65",
+          "textureSize": 512,
+          "materials": 1,
+          "fragPoints": 3
+        },
+        {
+          "lod": 1,
+          "file": "coral_sarcophyton_dense_lod1.glb",
+          "triangles": 4032,
+          "bytes": 281072,
+          "sha256": "2123a40b167b39ada532cace94f3715c51aa3a3143a10ef1e4d0a029ac29c5f8",
+          "textureSize": 512,
+          "materials": 1,
+          "fragPoints": 3
+        },
+        {
+          "lod": 2,
+          "file": "coral_sarcophyton_dense_lod2.glb",
+          "triangles": 1141,
+          "bytes": 93220,
+          "sha256": "156d09ef39a9ba84fb18621df8844670e0f730e89c04d05d0b5d0d6a51a06ea4",
+          "textureSize": 256,
+          "materials": 1,
+          "fragPoints": 3
+        }
+      ]
+    }
+  },
+  "totalGlbBytes": 1954700,
+  "texturePackaging": "embedded KTX2, autonomous GLB",
+  "attributes": {
+    "COLOR_0": {
+      "R": "normalized height, coherent affine shear",
+      "G": "polyp mask",
+      "B": "normalized Y height"
+    },
+    "_POLYP_DELTA": "VEC3 FLOAT, open minus retracted in glTF cm; shader before instancing",
+    "COLOR_0_ALPHA": "head anchor height, constant per retractile head; hash supplies Xenia pulse phase"
+  },
+  "shader": "tools/models/coral-batch/shader.mjs",
+  "artisticValidation": "pending Lucas",
+  "provenance": "Original geometry and procedural PBR maps. Photographic references observed only; no external pixels.",
+  "biologicalStatus": "representative morphology, not a reconstruction certified by a taxonomist",
+  "dependencies": []
+}

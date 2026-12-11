@@ -1,0 +1,136 @@
+{
+  "version": 1,
+  "id": "xenia",
+  "category": "coral",
+  "kind": "xenia",
+  "taxon": "Xenia umbellata",
+  "units": "centimetres",
+  "axes": {
+    "up": "+Y",
+    "forward": "+Z"
+  },
+  "origin": "base of attachment",
+  "stages": {
+    "young": {
+      "footprintCm": 1.8676771969534036,
+      "lods": [
+        {
+          "lod": 0,
+          "file": "coral_xenia_young_lod0.glb",
+          "triangles": 708,
+          "bytes": 175688,
+          "sha256": "7feb5f8458a3bce62ef5e09708fef8c27ae0860bcfa5ae5dfe678ffe81877692",
+          "textureSize": 512,
+          "materials": 1,
+          "fragPoints": 0
+        },
+        {
+          "lod": 1,
+          "file": "coral_xenia_young_lod1.glb",
+          "triangles": 282,
+          "bytes": 160636,
+          "sha256": "41e671dc3bb00206a16ebfc7939a579d9c8436c8d464c1f5603671bef4be0a89",
+          "textureSize": 512,
+          "materials": 1,
+          "fragPoints": 0
+        },
+        {
+          "lod": 2,
+          "file": "coral_xenia_young_lod2.glb",
+          "triangles": 83,
+          "bytes": 48020,
+          "sha256": "eaa7bd4ecee961020559cee779f30fca5dd2843db1225f3971c68eea42dbb7df",
+          "textureSize": 256,
+          "materials": 1,
+          "fragPoints": 0
+        }
+      ]
+    },
+    "mature": {
+      "footprintCm": 4.267562436391874,
+      "lods": [
+        {
+          "lod": 0,
+          "file": "coral_xenia_mature_lod0.glb",
+          "triangles": 4336,
+          "bytes": 297720,
+          "sha256": "de91f9db286b221ba2b7675f30f9c9386cc5957cb7762f156fb4dd5641a71583",
+          "textureSize": 512,
+          "materials": 1,
+          "fragPoints": 3
+        },
+        {
+          "lod": 1,
+          "file": "coral_xenia_mature_lod1.glb",
+          "triangles": 1762,
+          "bytes": 208080,
+          "sha256": "7cdf62b5411299adfea63c5dfd46e2822895c3e534c6da5e1ae2b67aefe59627",
+          "textureSize": 512,
+          "materials": 1,
+          "fragPoints": 3
+        },
+        {
+          "lod": 2,
+          "file": "coral_xenia_mature_lod2.glb",
+          "triangles": 531,
+          "bytes": 61564,
+          "sha256": "1baaa69f34efaa8d633120b4f4b6b4a6e78232223294eb256043a404e156607f",
+          "textureSize": 256,
+          "materials": 1,
+          "fragPoints": 3
+        }
+      ]
+    },
+    "dense": {
+      "footprintCm": 7.015867030607332,
+      "lods": [
+        {
+          "lod": 0,
+          "file": "coral_xenia_dense_lod0.glb",
+          "triangles": 11552,
+          "bytes": 548208,
+          "sha256": "ad6795e9cb82aea03c06052f6eebc46e5d595c402eefbc2ae87ad21c9738e954",
+          "textureSize": 512,
+          "materials": 1,
+          "fragPoints": 3
+        },
+        {
+          "lod": 1,
+          "file": "coral_xenia_dense_lod1.glb",
+          "triangles": 4490,
+          "bytes": 301028,
+          "sha256": "afdbdea64cb6d2193918d0957430521e033c82a29489a913f5ff0d276455c5cf",
+          "textureSize": 512,
+          "materials": 1,
+          "fragPoints": 3
+        },
+        {
+          "lod": 2,
+          "file": "coral_xenia_dense_lod2.glb",
+          "triangles": 1213,
+          "bytes": 85296,
+          "sha256": "b68e6a67eefca57142499f9780fab0d80ddee6b76084ffe7b729afd8fb387045",
+          "textureSize": 256,
+          "materials": 1,
+          "fragPoints": 3
+        }
+      ]
+    }
+  },
+  "totalGlbBytes": 1886240,
+  "texturePackaging": "embedded KTX2, autonomous GLB",
+  "attributes": {
+    "COLOR_0": {
+      "R": "normalized height, coherent affine shear",
+      "G": "polyp mask",
+      "B": "normalized Y height"
+    },
+    "_POLYP_DELTA": "VEC3 FLOAT, open minus retracted in glTF cm; shader before instancing",
+    "COLOR_0_ALPHA": "head anchor height, constant per retractile head; hash supplies Xenia pulse phase"
+  },
+  "shader": "tools/models/coral-batch/shader.mjs",
+  "artisticValidation": "pending Lucas",
+  "provenance": "Original geometry and procedural PBR maps. Photographic references observed only; no external pixels.",
+  "biologicalStatus": "representative morphology, not a reconstruction certified by a taxonomist",
+  "dependencies": []
+}
