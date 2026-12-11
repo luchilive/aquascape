@@ -473,10 +473,11 @@ export function siphon(g: Game, t: Tank): Res {
 }
 export function cleanGlass(g: Game, t: Tank): Res {
   const a = t.bio.algaeG; const left = Math.min(a, 0.03); t.bio.algaeG = left;
-  const D = derive(t); t.bio.detW += (a - left) * ALGAE_N_PER_M2 * (D.wallArea + D.area) / 0.07; // N retiré du film → détritus (7 % N)
-  if (a > 0.05) g.learned.glass = (g.learned.glass ?? 0) + 1;
+  const dt0 = t.bio.diatom ?? 0, dtLeft = Math.min(dt0, 0.03); t.bio.diatom = dtLeft;
+  const D = derive(t); t.bio.detW += ((a - left) + 0.25 * (dt0 - dtLeft)) * ALGAE_N_PER_M2 * (D.wallArea + D.area) / 0.07; // N retiré du film → détritus (7 % N) ; stock des diatomées = 25 % de celui des algues vertes
+  if (a > 0.05 || dt0 > 0.05) g.learned.glass = (g.learned.glass ?? 0) + 1;
   awardXP(g, 1);
-  return ok(a > 0.05 ? 'Vitres nettoyées — les algues détachées retombent en suspension.' : 'Vitres déjà propres.');
+  return ok(a > 0.05 || dt0 > 0.05 ? 'Vitres nettoyées — les algues détachées retombent en suspension.' : 'Vitres déjà propres.');
 }
 export function removeDead(g: Game, t: Tank): Res {
   const dead = t.fish.filter((f) => f.state === 'dead');

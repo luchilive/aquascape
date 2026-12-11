@@ -343,6 +343,16 @@ export function stepTank(g: Game, t: Tank, dt: number, env: Env): void {
     const rel = (g0 - g1) * algPool; w.tan += rel / V; w.po4 += rel / 7 * 3.07 / V;
   }
   b.algaeG = g1;
+  // Diatomées (dépôt brun des bacs jeunes) — référentiel des incidents §02/§05 : phénomène NATUREL du démarrage, jamais obligatoire.
+  // Toutes ces valeurs sont des PARAMÈTRES DE CONCEPTION (aucune donnée sourcée) : croissance 0,004 selon la lumière et les nutriments,
+  // « jeunesse » du bac exp(−âge/720 h de biologie) (≈ 30 jours de bac), perte 0,0015 par heure + broutage, stock d'azote = 25 % de celui des algues vertes.
+  b.ageH = (b.ageH ?? 0) + hb;
+  { const youth = Math.exp(-b.ageH / 720); const d0 = b.diatom ?? 0;
+    const gD = (0.004 * Math.pow(parMean / 70, 1.2) * nut * youth * (1 - d0) - (0.0015 + 0.0036 * graze) * d0) * hb;
+    const dPool = 0.25 * algPool; let d1 = clamp(d0 + gD, 0, 1);
+    if (d1 > d0) { const need = (d1 - d0) * dPool, availN = (w.tan + w.no3) * V * 0.8, take = Math.min(need, availN); d1 = d0 + (dPool > 0 ? take / dPool : 0); const fromTan = Math.min(take, w.tan * V); w.tan -= fromTan / V; w.no3 = Math.max(0, w.no3 - (take - fromTan) / V); }
+    else if (d1 < d0) { w.tan += (d0 - d1) * dPool / V; }
+    b.diatom = d1; }
   const uvK = uvFlow / V * 0.5;
   const gW = (0.012 * (parMean / 70) * nut * nut * (1 - b.algaeW) - (uvK * 0.6 + 0.0004 + (filterFlow / V) * 0.0007) * b.algaeW) * hb;
   b.algaeW = clamp(b.algaeW + gW, 0, 1);

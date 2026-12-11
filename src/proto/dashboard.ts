@@ -147,6 +147,7 @@ export function makeDashboard(tank: () => Tank, host: HTMLElement): Dashboard {
       if (st.sav) { rows.push(barHtml(`${d.fr} — chez le SAV`, 0, 'voir Atelier › Appareils & SAV', 'wait')); continue; }
       if (d.cap && st.stock != null && (d.kind === 'co2' || d.kind === 'ato' || d.kind === 'feeder')) rows.push(barHtml(`${d.fr} — réserve`, st.stock / d.cap, `${f(st.stock, d.kind === 'ato' ? 1 : 0)} / ${d.cap} ${d.kind === 'ato' ? 'L' : 'g'}`, st.stock / d.cap < 0.15 ? 'wait' : ''));
       if (d.mtbf < 1e8) rows.push(barHtml(`${d.fr} — usure`, st.wear, `${Math.round(st.wear * 100)} % · ${Math.round(st.hours)} h de service`, st.broken || st.wear > 0.8 ? 'wait' : '')); }
+    if ((t.bio.diatom ?? 0) > 0.1) rows.push(barHtml('Dépôt brun (diatomées)', t.bio.diatom ?? 0, 'normal en bac jeune, disparaît en général avec la maturité', ''));
     for (const m of medTimeline(t.bio)) rows.push(barHtml(`${m.fr} — dans l’eau`, m.conc / MED_CONC_MAX, m.hEffective > 0 ? `agit encore ≈ ${f(m.hEffective, 0)} h de bac · disparu dans ≈ ${f(m.hGone, 0)} h` : `n’agit plus · disparaît dans ≈ ${f(m.hGone, 0)} h`, m.hEffective > 0 ? '' : 'wait'));
     const sick = t.fish.filter((x) => x.state !== 'dead' && x.disease);
     if (sick.length) { const avg = sick.reduce((s, x) => s + x.disease!.sev, 0) / sick.length; rows.push(barHtml(`Signes anormaux — ${sick.length} poisson${sick.length > 1 ? 's' : ''}`, avg, avg < 0.3 ? 'léger' : avg < 0.6 ? 'marqué' : 'sévère', 'wait')); }

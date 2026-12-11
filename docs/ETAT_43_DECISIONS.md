@@ -305,3 +305,9 @@ Livraison Codex vérifiée (SHA256SUMS : 0 écart) : discus, piranha, oscar, clo
 - **Correction de mon analyse** : j'avais écrit que la mortalité des invertébrés était « quasi systématique ». C'était exact seulement pour l'antiparasitaire. Le moteur distingue déjà les produits (antibactérien 1 dose : 8 crevettes sur 8 survivantes, mesuré le 10 déc., `docs/RECHERCHES_MEDICAMENTS.md`). Je n'ai donc **pas modifié** les coefficients de toxicité : sans source par molécule et par groupe d'invertébrés, les changer serait en inventer (recherche déjà listée dans ce document).
 - Ajouté : un **avertissement** lors du dosage dans un bac abritant des invertébrés vivants (rien n'est bloqué, le joueur garde la main). Test ajouté (220 au total).
 - Reste : toxicité par groupe (crevette, escargot, bernard-l'ermite…), autres produits (cuivre, sel…), à faire quand les recherches sourcées seront rendues.
+
+### Diatomées de démarrage (décision « vasy » de Lucas, référentiel §02 et §05)
+- Nouvelle variable `bio.diatom` (+ `bio.ageH`, optionnelles : anciennes sauvegardes lues sans perte). Mesure (bac de démonstration sans poisson, échelle hybride) : pic de 0,12 (avec plantes) à 0,19 (sans plantes) vers le jour 10, 0,02 à 0,04 au jour 20, ≈ 0 au jour 30-40. Un bac déjà mûr n'en produit presque pas. Sans lumière : aucune.
+- Affichage : une ligne neutre « Dépôt brun (diatomées) — normal en bac jeune » au tableau de bord au-dessus de 10 % ; aucune alerte, aucun effet sur les poissons. Aucun effet sur la lumière des plantes pour l'instant.
+- **Non fait** : rendu 3D du dépôt (le moteur n'affiche pas non plus les algues vertes par cette variable), biofilm, voile bactérien, cyanobactéries, silicates, différence mer/eau douce. Vérifié : 5 tests (225 au total), build ; non vérifié à l'écran.
+- Observation hors sujet : dans ce bac de démonstration sans poisson ni brouteur, les algues vertes montent à 0,85-1,0 en 40 jours (comportement existant, non modifié).

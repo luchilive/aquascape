@@ -48,3 +48,12 @@ Aucune valeur de cette section n'est une donnée scientifique ni une fréquence 
 | Agent relâché par un porteur sain | +0,004 par heure de biologie | `fish.ts` | |
 | Disparition de l'agent | −0,012 par heure de biologie (+ UV), −0,05 de plus sans poisson vivant | `step.ts` | |
 | Toxicité des médicaments pour les invertébrés | 1 (antiparasitaire), 0,12 (antibactérien) | `data/meds.ts` | « paramètre de conception, confiance faible » ; l'antiparasitaire est jugé trop brutal (voir l'analyse) |
+
+## Diatomées de démarrage (`src/sim/step.ts`) — paramètres de conception
+Phénomène naturel des bacs jeunes (référentiel des incidents §02, §05), jamais obligatoire ni alarmant. Aucune valeur sourcée.
+| Coefficient | Valeur | Rôle |
+|---|---|---|
+| Croissance | 0,004 × (PAR/70)^1,2 × nutriments × jeunesse × (1 − dépôt) par heure de biologie | lumière et nutriments, comme les algues vertes mais plus lent |
+| Jeunesse du bac | exp(−âge / 720 h de biologie) | le dépôt s'efface avec la maturité (≈ 30 jours de bac) ; `bio.ageH` compte depuis la mise en eau |
+| Pertes | 0,0015 par heure + 0,0036 × broutage | |
+| Stock d'azote | 25 % de celui des algues vertes | prélevé sur TAN puis nitrates, rendu en TAN quand il disparaît ; le nettoyage des vitres le convertit en détritus |
