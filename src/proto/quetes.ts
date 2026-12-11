@@ -3,7 +3,7 @@ import type { Game, Tank } from '../core/types';
 import { barHtml, gaugeHtml } from '../core/gauge';
 import { level, levelOf, LEVELS } from '../sim/game';
 import { objectifs, reclamer } from './objectifs';
-import { lancement, PER_LABEL, periodOf, questsOf, tickLancement, tickQuetes, type Per } from '../sim/quetes';
+import { lancement, PER_LABEL, periodOf, questsOf, serieInfo, tickLancement, tickQuetes, type Per } from '../sim/quetes';
 
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
 const CSS = `#quetes{left:18px;top:62px;width:290px;max-height:calc(100vh - 180px);overflow:auto;font-family:Georgia,"Iowan Old Style",serif;padding:8px 10px}
@@ -30,6 +30,10 @@ export function makeQuetes(getG: () => Game, getTank: () => Tank, host: HTMLElem
     const lv = level(g), lo = LEVELS[lv - 1] ?? 0, hi = LEVELS[lv] ?? lo; const pct = hi > lo ? Math.min(100, (g.xp - lo) / (hi - lo) * 100) : 100; void levelOf;
     const obj = objectifs(g, t); const objOk = obj.filter((m) => m.v >= m.goal).length;
     let h = `<button class="qh" data-q="tog"><span>Missions</span><small>${lan.length && !lanReq ? `lancement ${lanDone}/${lan.length}` : tot ? `aujourd’hui ${fait}/${tot}` : ''}</small><i>▸</i></button><div class="qb">${barHtml(`Niveau ${lv}`, pct / 100, hi > lo ? `${Math.round(g.xp)} / ${hi} XP` : `${Math.round(g.xp)} XP · max`, '')}`;
+    { const si = serieInfo(g, now); if (si.n > 0 || si.best > 0) {
+        const lib = si.etat === 'faite' ? 'aujourd’hui : fait ✓' : si.etat === 'a-poursuivre' ? 'à poursuivre aujourd’hui' : si.etat === 'joker' ? 'un joker couvrira les jours manqués' : si.etat === 'rompue' ? 'rompue — on recommence sans pression' : '';
+        h += `<div class="qm"><b>Série : ${si.n} jour${si.n > 1 ? 's' : ''}</b> <small>${lib} · record ${si.best} · jokers ${'●'.repeat(si.jokers)}${'○'.repeat(Math.max(0, 2 - si.jokers))}</small>${si.prochain ? `<div class="why">Prochain palier dans ${si.prochain.jours} jour${si.prochain.jours > 1 ? 's' : ''} : +${si.prochain.xp} XP. Un jour de repos est pardonné par un joker (+1 joker tous les 7 jours de série).</div>` : ''}</div>`;
+      } }
     if (lan.length) {
       const o = secOpen.has('lancement'); h += `<div class="qs"><button data-q="lancement"><span>Lancement</span><small>${lanReq ? 'terminé ✓' : `${lanDone}/${lan.length}`}</small></button>`;
       if (o) h += barHtml('Départ de zéro', lanDone / lan.length, `${lanDone} sur ${lan.length}`, lanReq ? 'done' : '') + lan.map((s) => `<div class="qm${s.fait ? ' ok' : ''}"><b>${s.fait ? '✓ ' : ''}${esc(s.titre)}${s.optionnel && !s.fait ? ' <small>(facultatif)</small>' : ''}</b>${s.fait ? '' : `<div class="why">${esc(s.pourquoi)}</div>${GO[s.ou] ? `<button data-go="${GO[s.ou]}">Ouvrir</button>` : ''}`}</div>`).join('');

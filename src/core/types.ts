@@ -149,7 +149,9 @@ export interface Order { id: string; supplier: string; tank?: string; acclimate?
 export interface Ticket { id: string; tank: string; uid: string; defId: string; name: string; warranty: boolean; cost: number; placed: number; eta: number; status: 'en_cours' | 'termine' | 'annule'; note?: string }
 /** Missions périodiques : un jeu de repères par période (jour, semaine, mois). `base` = compteurs au début de la période ; `done` = missions déjà récompensées. */
 export interface QuetePeriode { key: string; base: Record<string, number>; done: string[] }
-export interface Quetes { d?: QuetePeriode; w?: QuetePeriode; m?: QuetePeriode; lancement?: boolean }
+/** Série de jours où toutes les missions quotidiennes ont été terminées. `day` = clé du dernier jour crédité ; `jokers` = jours de repos pardonnés. */
+export interface Serie { n: number; best: number; jokers: number; day: string }
+export interface Quetes { d?: QuetePeriode; w?: QuetePeriode; m?: QuetePeriode; lancement?: boolean; serie?: Serie }
 export interface LogEntry { t: number; lvl: 'info' | 'warn' | 'bad' | 'good'; msg: string; tank?: string; act?: string; n?: number }
 
 export interface Game {

@@ -3,7 +3,7 @@
 // (2) la sélection du jour/semaine/mois est déterministe (graine = clé de la période) : tout le monde a les mêmes, un rechargement ne les change pas ;
 // (3) la récompense est uniquement de l'XP (pas d'argent : aucune économie parallèle, le jeu ne donne pas de revenu passif) ; XP et cibles sont des PARAMÈTRES DE CONCEPTION à équilibrer ;
 // (4) une mission n'est proposée que si elle est faisable dans la partie (ex. nourrir : il faut des poissons).
-import type { Game, QuetePeriode, Tank } from '../core/types';
+import type { Game, QuetePeriode, Serie, Tank } from '../core/types';
 import { awardXP } from './game';
 import { guideSteps } from '../proto/guide';
 import { eqById } from '../data/equipment';
@@ -64,9 +64,40 @@ export function tickQuetes(g: Game, now = Date.now()): Quete[] {
   for (const per of ['d', 'w', 'm'] as Per[]) {
     const p = periodOf(per, now); let q = g.quetes[per];
     if (!q || q.key !== p.key) { q = { key: p.key, base: snapshot(g), done: [] } as QuetePeriode; g.quetes[per] = q; }
-    for (const m of questsOf(g, t, per, now)) if (m.fait && !q.done.includes(m.id)) { q.done.push(m.id); awardXP(g, m.xp, `Mission : ${m.titre}`); rewarded.push(m); }
+    const qs = questsOf(g, t, per, now);
+    for (const m of qs) if (m.fait && !q.done.includes(m.id)) { q.done.push(m.id); awardXP(g, m.xp, `Mission : ${m.titre}`); rewarded.push(m); }
+    if (per === 'd' && qs.length > 0 && qs.every((m) => q.done.includes(m.id))) creditSerie(g, p.key);
   }
   return rewarded;
+}
+
+// ───────── Série de jours (motivation, pas pression)
+// Une série compte les jours où TOUTES les missions quotidiennes sont terminées. Elle pardonne : un « joker » couvre un jour de repos (1 au départ, +1 tous les 7 jours de série, 2 au plus).
+// Rien n'est perdu à la rupture sauf la série elle-même ; les paliers donnent un peu d'XP (aucun argent : pas d'économie parallèle). Valeurs = PARAMÈTRES DE CONCEPTION.
+// Limite connue : le mode vacances n'est pas relié à la série (les jokers servent à ça).
+export const SERIE_PALIERS: Record<number, number> = { 3: 10, 7: 25, 14: 50, 30: 120, 60: 250, 100: 400 };
+export const JOKERS_MAX = 2;
+const dayNum = (key: string) => { const [y, m, d] = key.split('-').map(Number); return Math.round(Date.UTC(y, m - 1, d) / 86_400_000); };
+
+/** Crédite le jour `key` (appelé quand toutes les missions du jour sont faites). Sans effet s'il l'est déjà. Renvoie l'XP de palier éventuel. */
+export function creditSerie(g: Game, key: string): number {
+  g.quetes = g.quetes ?? {}; const s: Serie = (g.quetes.serie = g.quetes.serie ?? { n: 0, best: 0, jokers: 1, day: '' });
+  if (s.day === key) return 0;
+  const gap = s.day ? dayNum(key) - dayNum(s.day) - 1 : 0;
+  if (!s.day || gap < 0) s.n = 1; else if (gap === 0) s.n += 1; else if (gap <= s.jokers) { s.jokers -= gap; s.n += 1; } else { s.n = 1; }
+  s.day = key; s.best = Math.max(s.best, s.n);
+  if (s.n % 7 === 0) s.jokers = Math.min(JOKERS_MAX, s.jokers + 1);
+  const xp = SERIE_PALIERS[s.n] ?? 0; if (xp) awardXP(g, xp, `Série de ${s.n} jours`);
+  return xp;
+}
+export interface SerieInfo { n: number; best: number; jokers: number; etat: 'aucune' | 'faite' | 'a-poursuivre' | 'joker' | 'rompue'; prochain?: { jours: number; xp: number } }
+/** Série telle que le joueur la voit à l'instant `now` (une série dont les jours manqués dépassent les jokers est affichée comme rompue). */
+export function serieInfo(g: Game, now = Date.now()): SerieInfo {
+  const s = g.quetes?.serie; if (!s || !s.day) return { n: 0, best: s?.best ?? 0, jokers: s?.jokers ?? 1, etat: 'aucune' };
+  const gap = dayNum(periodOf('d', now).key) - dayNum(s.day);   // 0 = déjà créditée aujourd'hui
+  const etat: SerieInfo['etat'] = gap <= 0 ? 'faite' : gap === 1 ? 'a-poursuivre' : gap - 1 <= s.jokers ? 'joker' : 'rompue';
+  const n = etat === 'rompue' ? 0 : s.n; const nxt = Object.keys(SERIE_PALIERS).map(Number).find((k) => k > n);
+  return { n, best: s.best, jokers: s.jokers, etat, prochain: nxt ? { jours: nxt - n, xp: SERIE_PALIERS[nxt] } : undefined };
 }
 
 export interface Lancement { id: string; titre: string; pourquoi: string; fait: boolean; ou: string; optionnel: boolean }

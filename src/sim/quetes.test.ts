@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { newGameEmpty, buyTank, installSubstrate, buyStock, fillTank, activeTank, addHardscape, addEquipment, waterChange, siphon, buyFish, feedParticles, testWater } from './game';
-import { periodOf, questsOf, tickQuetes, lancement, tickLancement, lancementFini } from './quetes';
+import { periodOf, questsOf, tickQuetes, lancement, tickLancement, lancementFini, serieInfo, creditSerie, SERIE_PALIERS, JOKERS_MAX } from './quetes';
 
 const mk = () => { const g = newGameEmpty({ capital: 8000 }); g.settings.unlockAll = true; buyTank(g, { model: 'std250', name: 'B', waterType: 'fresh' }); return { g, t: activeTank(g) }; };
 const fill = (g: ReturnType<typeof mk>['g'], t: ReturnType<typeof mk>['t']) => { installSubstrate(g, t, 'quartz', 5, 0.5); buyStock(g, 'conditioner'); fillTank(g, t, { conditioner: true, temp: 25, roPct: 0 }); };
@@ -45,5 +45,35 @@ describe('mission de lancement', () => {
     addHardscape(g, t, 'dragon', 0); const ids = S().map((s) => s.id); expect(ids.indexOf('pierres')).toBe(ids.indexOf('sol') + 1);
     expect(S().find((s) => s.id === 'pierres')?.fait).toBe(true); expect(S().find((s) => s.id === 'plantes')?.optionnel).toBe(true);
     expect(tickLancement(g, t)).toBe(false); expect(g.quetes?.lancement).toBeFalsy(); void addEquipment;
+  });
+});
+
+const DAY = 86_400_000;
+const METRIC: Record<string, string> = { feed: 'feed', test: 'tests', wc: 'wc', siphon: 'siphon', glass: 'glass', trim: 'trim', service: 'service' };
+/** Fait toutes les missions quotidiennes du jour `now` par de vrais compteurs d'actes, puis laisse le moteur les constater. */
+function doDay(g: ReturnType<typeof mk>['g'], t: ReturnType<typeof mk>['t'], now: number) {
+  tickQuetes(g, now); for (const q of questsOf(g, t, 'd', now)) { const m = METRIC[q.id.split(':')[1]]; if (m) g.learned[m] = (g.learned[m] ?? 0) + q.cible; } tickQuetes(g, now);
+}
+describe('série de jours', () => {
+  it('compte les jours de suite où toutes les missions du jour sont faites, une seule fois par jour', () => {
+    const { g, t } = mk(); fill(g, t); expect(serieInfo(g, NOW).etat).toBe('aucune');
+    tickQuetes(g, NOW); expect(g.quetes!.serie).toBeUndefined();   // missions non faites : pas de série
+    doDay(g, t, NOW); expect(serieInfo(g, NOW)).toMatchObject({ n: 1, etat: 'faite' }); doDay(g, t, NOW); expect(g.quetes!.serie!.n).toBe(1);
+    doDay(g, t, NOW + DAY); expect(serieInfo(g, NOW + DAY).n).toBe(2);
+    expect(serieInfo(g, NOW + 2 * DAY)).toMatchObject({ n: 2, etat: 'a-poursuivre' });
+  });
+  it('un jour de repos est pardonné par un joker ; deux jours d’affilée sans joker rompent la série', () => {
+    const { g, t } = mk(); fill(g, t); doDay(g, t, NOW); doDay(g, t, NOW + DAY);
+    expect(serieInfo(g, NOW + 3 * DAY)).toMatchObject({ n: 2, etat: 'joker' });
+    doDay(g, t, NOW + 3 * DAY); expect(g.quetes!.serie!.n).toBe(3); expect(g.quetes!.serie!.jokers).toBe(0);
+    expect(serieInfo(g, NOW + 5 * DAY).etat).toBe('rompue'); expect(serieInfo(g, NOW + 5 * DAY).n).toBe(0); expect(serieInfo(g, NOW + 5 * DAY).best).toBe(3);
+    doDay(g, t, NOW + 5 * DAY); expect(g.quetes!.serie!.n).toBe(1); expect(g.quetes!.serie!.best).toBe(3);
+  });
+  it('paliers d’XP (3 jours = 10 XP), un joker regagné tous les 7 jours, jamais plus de 2', () => {
+    const { g, t } = mk(); fill(g, t); let xpAtPalier = 0;
+    for (let d = 0; d < 15; d++) { const before = g.xp; doDay(g, t, NOW + d * DAY); if (d === 2) xpAtPalier = g.xp - before; }
+    expect(xpAtPalier).toBeGreaterThanOrEqual(SERIE_PALIERS[3]); expect(g.quetes!.serie!.n).toBe(15);
+    expect(g.quetes!.serie!.jokers).toBe(Math.min(JOKERS_MAX, 1 + 2)); expect(JOKERS_MAX).toBe(2);
+    expect(creditSerie(g, periodOf('d', NOW + 14 * DAY).key)).toBe(0);   // déjà créditée
   });
 });

@@ -193,3 +193,11 @@ Livraison Codex vérifiée (SHA256SUMS : 0 écart) : discus, piranha, oscar, clo
 - Limites de règles : une annonce par poisson, 6 annonces actives au plus, retrait possible, poisson mort ou disparu = annonce annulée, prix de 1 à 5 000 €. L'état du poisson au moment de la réponse compte : un bac négligé pendant l'attente fait baisser la valeur et peut faire expirer l'annonce.
 - Vérifié : 7 tests (vente et encaissement, honnêteté vs défauts cachés, portage et quarantaine, annonce trop chère, effet de la note, règles, règlement après absence et export/import) ; navigateur : publication, réponse acheteur, vente à 1,20 €, avis 5 ★ « bon prix », réputation affichée, poisson sorti du bac.
 - Non vérifié : équilibrage (prix, délais, poids des avis), lisibilité pour le joueur, vente de nombreux poissons, achat côté occasion (la réputation ne change pas encore les annonces des vendeurs fictifs), effet sur les missions/objectifs.
+
+## Séries de missions (2026-12-11)
+- **Règle** : une série compte les jours où TOUTES les missions quotidiennes du jour sont terminées (lues dans les actes réels, comme les missions). Elle est créditée une seule fois par jour, dès que la dernière mission du jour est faite.
+- **Indulgence** (rattrapage) : un « joker » pardonne un jour de repos (1 au départ, +1 tous les 7 jours de série, 2 au plus). Un jour manqué sans joker remet la série à 1 ; le record est conservé. Rien d'autre n'est perdu.
+- **Récompense** : XP seulement, aux paliers 3, 7, 14, 30, 60 et 100 jours (10, 25, 50, 120, 250, 400 XP) ; pas d'argent (pas d'économie parallèle). Valeurs = paramètres de conception, sans source.
+- **Affichage** : dans le panneau Missions, une ligne « Série : N jours » avec l'état (faite aujourd'hui, à poursuivre, joker en cours, rompue), le record, les jokers et le prochain palier. Rien tant que le joueur n'a jamais complété un jour.
+- **Pourquoi indulgente** : un aquarium n'exige pas un geste chaque jour ; la série est un repère, pas une pression. Limite connue : le mode vacances n'est pas relié à la série (les jokers servent de filet).
+- Vérifié : 3 tests (crédit unique par jour, joker et rupture, paliers et regain de jokers) ; ligne affichée dans le navigateur (série fixée à la main puis retirée de la sauvegarde). Non vérifié : une vraie série sur plusieurs jours, la perception du joueur, l'équilibrage.
