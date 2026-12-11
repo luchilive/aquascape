@@ -43,3 +43,12 @@ describe('médicaments : une substance, ses propres effets', () => {
     expect(res.med_bact).toBeGreaterThan(res.med_ich);
   }, 60_000);
 });
+
+describe('médicaments : avertissement invertébrés', () => {
+  it('prévient quand un traitement est dosé dans un bac avec invertébrés, pas sinon', () => {
+    const { g, t } = tankWithShrimp(); g.inv.med_bact = 5;
+    const sans = dose(g, t, 'med_bact', 1); expect(sans.ok).toBe(true); expect(sans.msg).not.toMatch(/invertébré/);
+    t.fish.push(makeFish(g, t, 'neocaridina', {}));
+    const avec = dose(g, t, 'med_bact', 1); expect(avec.msg).toMatch(/1 invertébré vivant/);
+  });
+});

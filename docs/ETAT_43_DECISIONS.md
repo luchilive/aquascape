@@ -300,3 +300,8 @@ Livraison Codex vérifiée (SHA256SUMS : 0 écart) : discus, piranha, oscar, clo
 - Nouveau `src/sim/symptoms.ts` : la fiche du poisson et le tableau de bord affichent des **signes** (niveau léger/marqué/sévère) et des **hypothèses**, plus l'identifiant interne (`ich`…) ni la gravité en %. Les seuils d'apparition des signes sont des paramètres de présentation, pas des données scientifiques.
 - Le moteur n'est pas modifié. Les médicaments restent choisis par le joueur (non guidés). FishLab (« à venir ») reste le lieu prévu pour confirmer.
 - Vérifié : 3 tests (219 au total), build. **Non vérifié à l'écran** (fiche d'un poisson malade et tableau de bord).
+
+### Médicaments et invertébrés (décision « vasy » de Lucas)
+- **Correction de mon analyse** : j'avais écrit que la mortalité des invertébrés était « quasi systématique ». C'était exact seulement pour l'antiparasitaire. Le moteur distingue déjà les produits (antibactérien 1 dose : 8 crevettes sur 8 survivantes, mesuré le 10 déc., `docs/RECHERCHES_MEDICAMENTS.md`). Je n'ai donc **pas modifié** les coefficients de toxicité : sans source par molécule et par groupe d'invertébrés, les changer serait en inventer (recherche déjà listée dans ce document).
+- Ajouté : un **avertissement** lors du dosage dans un bac abritant des invertébrés vivants (rien n'est bloqué, le joueur garde la main). Test ajouté (220 au total).
+- Reste : toxicité par groupe (crevette, escargot, bernard-l'ermite…), autres produits (cuivre, sel…), à faire quand les recherches sourcées seront rendues.

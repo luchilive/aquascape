@@ -1,7 +1,7 @@
 import { ACCEL, type Fish, type Game, type PlacedItem, type Tank, type WaterType } from '../core/types';
 import { clamp, eur, fmt, gauss, rr, uid } from '../core/util';
 import { CONSUMABLES, consById, eqById, FOODS, foodById, TANK_MODELS } from '../data/equipment';
-import { medsOf, syncMeds } from '../data/meds';
+import { isMed, medsOf, syncMeds } from '../data/meds';
 import { hardById, PLANTS, plantById, substrateById, SUBSTRATES } from '../data/materials';
 import { coralById } from '../data/corals';
 import { SPECIES, speciesById } from '../data/species';
@@ -512,7 +512,10 @@ function dose0(g: Game, t: Tank, id: string, n: number): Res {
     default: return no('Produit non applicable.');
   }
   w.ph = calcPH(w); void D; void c;
-  return ok(`${n} dose${n > 1 ? 's' : ''} de ${c.fr.toLowerCase()} ajoutée${n > 1 ? 's' : ''}.`);
+  // Avertissement (information, rien n'est bloqué) : un traitement dans un bac qui abrite des invertébrés vivants (crevettes, escargots, bernards-l'ermite…).
+  const invs = isMed(id) ? t.fish.filter((f) => f.state !== 'dead' && speciesById(f.sp).invert).length : 0;
+  const warn = invs ? ` Attention : ${invs} invertébré${invs > 1 ? 's' : ''} vivant${invs > 1 ? 's' : ''} dans ce bac. Les traitements peuvent leur être dangereux (l’antiparasitaire très, l’antibactérien moins, à dose plus forte aussi) : préférez un bac de soin.` : '';
+  return ok(`${n} dose${n > 1 ? 's' : ''} de ${c.fr.toLowerCase()} ajoutée${n > 1 ? 's' : ''}.${warn}`);
 }
 
 // ───────── Tests
