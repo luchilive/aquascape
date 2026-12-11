@@ -16,7 +16,7 @@ export interface Panels { shop(show?: boolean): void; encyclo(show?: boolean): v
 export function makePanels(getG: () => Game, getTank: () => Tank, host: HTMLElement, onOpen: () => void): Panels {
   const st = document.createElement('style');
   st.textContent = `
-.pe{position:absolute;left:50%;top:calc(50% - 44px);transform:translate(-50%,-50%);width:min(1180px,94vw);max-height:calc(100vh - 230px);overflow:auto;display:none;padding:24px 30px 22px;border-radius:28px;
+.pe{position:absolute;left:50%;top:calc(50% - 4px);transform:translate(-50%,-50%);width:min(1180px,94vw);max-height:calc(100vh - 240px);overflow:auto;display:none;padding:24px 30px 22px;border-radius:28px;
  background:linear-gradient(160deg,rgba(40,34,24,.76),rgba(16,24,19,.7));backdrop-filter:blur(18px) saturate(1.2);border:1px solid rgba(230,214,170,.3);
  box-shadow:0 20px 70px rgba(0,0,0,.55),inset 0 0 0 5px rgba(255,248,225,.03);font-family:Georgia,"Iowan Old Style","Palatino Linotype",serif;color:#f3ecdd;pointer-events:auto}
 .pe.on{display:block}.pe h2{font-weight:400;font-style:italic;font-size:32px;color:#fff6df;margin:0}

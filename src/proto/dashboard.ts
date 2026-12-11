@@ -90,7 +90,7 @@ export interface Dashboard { toggle(show?: boolean): void; update(): void; el: H
 export function makeDashboard(tank: () => Tank, host: HTMLElement): Dashboard {
   const style = document.createElement('style');
   style.textContent = `
-#dash{position:absolute;left:50%;top:calc(50% - 44px);transform:translate(-50%,-50%);width:min(1180px,94vw);max-height:calc(100vh - 230px);overflow:auto;display:none;padding:26px 30px 24px;border-radius:28px;
+#dash{position:absolute;left:50%;top:calc(50% - 4px);transform:translate(-50%,-50%);width:min(1180px,94vw);max-height:calc(100vh - 240px);overflow:auto;display:none;padding:26px 30px 24px;border-radius:28px;
  background:linear-gradient(160deg,rgba(40,34,24,.74),rgba(16,24,19,.68));backdrop-filter:blur(18px) saturate(1.2);border:1px solid rgba(230,214,170,.3);
  box-shadow:0 20px 70px rgba(0,0,0,.55),inset 0 0 0 5px rgba(255,248,225,.03);font-family:Georgia,"Iowan Old Style","Palatino Linotype",serif;color:#f3ecdd;pointer-events:auto}
 #dash.on{display:block}
