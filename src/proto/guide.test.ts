@@ -26,3 +26,15 @@ describe('construction assistée', () => {
     expect(purchaseAdvice(g, t, 'oscar', 1).join(' ')).toMatch(/volume/);
   });
 });
+
+import { derive, markDirty } from '../sim/tank';
+import { buildShowTank } from '../sim/preset';
+describe('conseil de roche en eau de mer', () => {
+  it('apparaît seulement en mer, en conseil tant qu’il y a moins de 0,06 kg de roche par litre', () => {
+    const gs = buildShowTank('salt'), ts = activeTank(gs); const d = derive(ts);
+    const step = guideSteps(gs, ts).find((x) => x.id === 'roche'); expect(step).toBeTruthy();
+    expect(step!.etat).toBe(d.rockKg / Math.max(10, d.innerLiters - d.disp) >= 0.06 ? 'fait' : 'conseil');
+    ts.items = ts.items.filter((i) => i.kind !== 'rock'); markDirty(ts); expect(guideSteps(gs, ts).find((x) => x.id === 'roche')!.etat).toBe('conseil');
+    expect(guideSteps(buildShowTank('fresh'), activeTank(buildShowTank('fresh'))).some((x) => x.id === 'roche')).toBe(false);
+  });
+});

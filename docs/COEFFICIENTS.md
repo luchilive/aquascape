@@ -110,3 +110,7 @@ Aucune valeur n'est sourcée ; ce sont des réglages de jeu. Les populations son
 - Condition : au moins une coquille vide de rechange dans le bac (`t.shells`) ; le stock ne diminue pas (l'ancienne coquille reste sur place).
 - Déclencheurs : croissance de 8 % depuis le dernier échange, ou probabilité 0,004 par heure de biologie (intervalle moyen ≈ 250 h de biologie, soit ≈ 42 h réelles en mode hybride).
 - Sans coquille de rechange : aucun échange ; le comportement « tuer un gastéropode pour sa coquille » existant est inchangé.
+
+## Roche par litre en eau de mer (conseil de construction assistée, pas un effet moteur)
+- Règle empirique des aquariophiles marins : ≈ 1 à 2 livres de roche par gallon US, soit ≈ 0,12 à 0,24 kg/L ; décors aérés actuels : moins ; minimum cité ≈ 0,5 lb/gal ≈ 0,06 kg/L. Sources : forums et boutiques d'aquariophilie (reefbuilders.com, reef2reef.com, reefcentral.com), pas de données scientifiques ; conversion en kg/L faite par nous.
+- Utilisation : étape « Poser de la roche » du guide (conseil, jamais bloquant ; fait dès 0,06 kg/L). Le moteur n'applique aucun coefficient de plus : la dénitrification et la surface biologique dépendent déjà de la masse de roche posée (`denitPot`, `bioSA`).

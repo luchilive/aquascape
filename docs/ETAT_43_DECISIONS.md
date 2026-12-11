@@ -412,3 +412,7 @@ Livraison Codex vérifiée (SHA256SUMS : 0 écart) : discus, piranha, oscar, clo
 - Pour voir : `?coraux` (ouvre aussi la boutique) ; `CORAL_FLAGS.shop` reste `false` par défaut tant que Lucas n'a pas validé.
 
 - **Montipora et Acropora validés par Lucas le 11 déc. 2026 (rendu).** Boutique ReefLand ouverte pour ces deux coraux seulement (`CORAL_FLAGS.modeled`) ; les autres coraux restent invendus tant qu'ils n'ont pas de modèle. Les points « non vérifié » ci-dessus restent à regarder en jouant.
+
+### Roche par litre (eau de mer) — demande de Lucas, 11 déc. 2026
+- Ajout d'une étape-conseil « Poser de la roche » au guide, en mer seulement : fourchette ≈ 0,12 à 0,24 kg/L (1 à 2 lb/gal), « fait » dès 0,06 kg/L, mention explicite de règle empirique. Aucun nouvel effet moteur : la filtration/dénitrification suivent déjà la masse. Test ajouté (260 tests).
+- À décider avec Lucas : faut-il que le moteur sature l'effet de la roche (au-delà d'un certain kg/L), ou limite le nombre de roches posables ? Non fait : pas de donnée sourcée.

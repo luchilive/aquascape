@@ -5,6 +5,7 @@
 import type { Game, Tank } from '../core/types';
 import { eqById } from '../data/equipment';
 import { speciesById } from '../data/species';
+import { derive } from '../sim/tank';
 
 export type StepState = 'fait' | 'a_faire' | 'conseil';
 export interface Step { id: string; titre: string; etat: StepState; pourquoi: string; ou: 'sol' | 'mat' | 'eau' | 'cons' | 'boutique' | 'internet' | 'aucun'; }
@@ -24,6 +25,11 @@ export function guideSteps(g: Game, t: Tank): Step[] {
   add('sol', 'Installer un sol', !!t.substrate, 'Le sol héberge des bactéries, porte les plantes et définit l’allure du décor. Un bac sans sol est possible mais rare ; le sol se pose avant l’eau.', 'sol', true);
   add('filtre', 'Installer une filtration', has(t, 'filter'), 'Le filtre fait circuler l’eau et loge les bactéries qui transforment l’ammoniac des poissons en substances moins toxiques.', 'mat');
   add('chauffage', salt ? 'Installer un chauffage (récif tropical)' : 'Installer un chauffage (espèces tropicales)', has(t, 'heater'), 'La plupart des espèces vendues demandent une eau tempérée stable. Un chauffage est inutile pour des espèces d’eau fraîche : tout dépend de ce que vous voulez y mettre.', 'mat', true);
+  if (salt) {   // Règle empirique des aquariophiles marins (forums, non scientifique) : environ 1 à 2 livres de roche par gallon US, soit ≈ 0,12 à 0,24 kg par litre ; les aquascapes ouverts d'aujourd'hui en mettent moins, ≈ 0,06 kg/L au minimum.
+    const d = derive(t), L = Math.max(10, d.innerLiters - d.disp), kgL = d.rockKg / L;
+    add('roche', `Poser de la roche (≈ ${Math.round(0.12 * L)} à ${Math.round(0.24 * L)} kg pour ce bac)`, kgL >= 0.06,
+      `Les aquariophiles comptent en général 0,12 à 0,24 kg de roche par litre d’eau (1 à 2 livres par gallon), un peu moins pour un décor aéré, jamais beaucoup moins de 0,06 kg/L : la roche porte les bactéries et dénitrifie. Vous en avez ${d.rockKg.toFixed(0)} kg, soit ${kgL.toFixed(2)} kg/L. C’est une règle empirique, pas une mesure ; une roche vivante filtre mieux qu’une roche sèche.`, 'mat', true);
+  }
   add('lumiere', 'Installer un éclairage', has(t, 'light'), 'La lumière rythme le jour et la nuit ; elle est indispensable aux plantes et aux coraux, et favorise les algues si elle est trop longue.', 'mat', true);
   add('eau', 'Remplir le bac et traiter l’eau', t.filled, 'L’eau du robinet contient du chlore : un conditionneur est nécessaire. Remplissez doucement pour ne pas bouleverser le sol.', 'eau');
   add('marche', 'Mettre le matériel en marche', t.filled && has(t, 'filter') && running(t, 'filter'), 'Un filtre arrêté étouffe ses bactéries. Vérifiez que chaque appareil est bien allumé.', 'mat');
