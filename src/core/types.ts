@@ -131,6 +131,7 @@ export interface Tank {
   notes?: JournalNote[];
   /** Coupure de courant en cours : heures RÉELLES restantes (tout le matériel s'arrête). */
   outage?: number;
+  heatwave?: boolean;           // canicule en cours (sert aux messages de début et de fin)
   /** Coraux (eau de mer). Absent = aucun : les anciennes sauvegardes restent valides. */
   corals?: Coral[];
   /** Coquilles vides de rechange posées dans le bac (bernard-l'ermite). */

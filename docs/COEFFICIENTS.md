@@ -68,3 +68,13 @@ Référentiel des incidents §11 : vecteur obligatoire, jamais garanti, populati
 | Mortalité | 0,0012 par heure de biologie | l'équilibre dépend des nutriments : eau pauvre → extinction, eau moyenne → ≈ 0,38, eau riche → ≈ 0,58 (mesuré, no3 = 5 mg/L) |
 | Gêne des coraux | −0,0004 de tissu vivant par heure à 100 %, au-delà de 30 % de population | compétition/irritation |
 | Retrait manuel | −70 % | `removeAiptasia` |
+
+## Canicule (`game.ts` : `HEATWAVE`, `heatwaveAt`) — paramètres de conception
+Référentiel des incidents §14. Aucune valeur sourcée ; à ajuster ou à remplacer par une série climatique réelle si Lucas le décide.
+| Coefficient | Valeur | Rôle |
+|---|---|---|
+| `yearP` | 35 % des étés (mesuré sur 200 ans : 20 à 55 % exigé par le test) | une canicule dans l'année |
+| Début | jour 165 à 234 de l'année | été |
+| Durée | 4 à 9 jours | |
+| `add` | +5 °C sur la température de la pièce | bac d'eau douce de démonstration : +≈ 3 °C d'eau, aucun mort (une seule mesure) |
+| Détermination | hachage de l'année : même résultat à chaque lecture | pas de double tirage au rattrapage hors ligne |

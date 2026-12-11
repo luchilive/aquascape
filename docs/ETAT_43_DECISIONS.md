@@ -322,3 +322,9 @@ Livraison Codex vérifiée (SHA256SUMS : 0 écart) : discus, piranha, oscar, clo
 - Ajouté dans le panneau **Entretien** de l'interface classique (`src/ui/care.ts`), visible seulement quand la population atteint 5 % (même seuil que le message de découverte). Il appelle `removeAiptasia` (−70 %).
 - **Le prototype 3D (`src/proto`) n'a aujourd'hui aucun panneau d'entretien** (ni siphon, ni vitres, ni changement d'eau) : ce bouton n'y est donc pas, et ces actions non plus. À traiter avec la direction artistique de l'interface, pas avant ta validation.
 - Vérifié : compilation, 229 tests, build. **Non vérifié à l'écran.**
+
+### Événement extérieur : canicule (décision « vasy » de Lucas, référentiel §14)
+- Une canicule d'été, rare (≈ 35 % des années), 4 à 9 jours, +5 °C sur la pièce ; **déterminée par la date** (donc identique en ligne et au rattrapage hors ligne, jamais deux tirages). Un message d'information au début (conseils : brassage, ventilation, éclairage plus court) et un à la fin, par bac. Pas d'alerte permanente.
+- Les valeurs sont des paramètres de conception (`COEFFICIENTS.md`). Je n'ai **pas** inventé de fréquence « réelle » ; tu peux la changer en une ligne (`HEATWAVE`).
+- Vérifié : 4 tests (233 au total), build ; une mesure sur le bac d'eau douce de démonstration (+2,9 °C, 12 poissons sur 12 vivants). **Non vérifié** : bac de mer sans refroidisseur (ma mesure a donné 0 poisson à cause d'une simulation à date artificielle, résultat écarté), effet sur un bac réel mal ventilé, affichage à l'écran, effet du mode vacances.
+- Reste dans la catégorie « événements » : fuite, poisson qui saute, produit ménager, rupture d'appareil à un moment critique.

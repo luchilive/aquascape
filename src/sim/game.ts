@@ -71,13 +71,27 @@ const ok = (msg = ''): Res => ({ ok: true, msg });
 const no = (msg: string): Res => ({ ok: false, msg });
 
 // ───────── Environnement temporel
+/**
+ * Canicule (référentiel des incidents §14) : déterminée par l'ANNÉE et la date (hachage), donc identique à chaque lecture et sans double tirage au rattrapage hors ligne.
+ * PARAMÈTRES DE CONCEPTION (aucune donnée sourcée) : 35 % des étés en ont une, début entre le jour 165 et 235 de l'année, durée 4 à 9 jours (minDays + 0 à extraDays), +5 °C sur la température de la pièce.
+ */
+export const HEATWAVE = { yearP: 0.35, startMin: 165, startSpan: 70, minDays: 4, extraDays: 5, add: 5 } as const;
+const hash01 = (n: number) => { let x = (n * 2654435761) >>> 0; x ^= x >>> 15; x = Math.imul(x, 2246822519) >>> 0; x ^= x >>> 13; return (x >>> 0) / 4294967296; };
+export function heatwaveAt(ms: number): number {
+  const d = new Date(ms); const y = d.getFullYear();
+  if (hash01(y * 7 + 1) >= HEATWAVE.yearP) return 0;
+  const start = HEATWAVE.startMin + Math.floor(hash01(y * 7 + 2) * HEATWAVE.startSpan), len = HEATWAVE.minDays + Math.floor(hash01(y * 7 + 3) * (HEATWAVE.extraDays + 1));
+  const doy = Math.floor((ms - new Date(y, 0, 1).getTime()) / 86400000) + 1;
+  return doy >= start && doy < start + len ? HEATWAVE.add : 0;
+}
 export function envAt(ms: number, online: boolean): Env {
   const d = new Date(ms);
   const hour = d.getHours() + d.getMinutes() / 60 + d.getSeconds() / 3600;
   const doy = (d.getMonth() * 30.4 + d.getDate());
   const season = 2.2 * Math.sin(2 * Math.PI * (doy - 110) / 365);
   const room = 20.5 + season + 1.6 * Math.sin(2 * Math.PI * (hour - 15) / 24);
-  return { now: ms, hour, room, online };
+  const heat = heatwaveAt(ms);
+  return { now: ms, hour, room: room + heat, online, heat };
 }
 
 export interface Report { seconds: number; income: number; power: number; events: { lvl: string; msg: string }[]; deaths: number }
