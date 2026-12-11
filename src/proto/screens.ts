@@ -19,15 +19,15 @@ export function makeScreens(o: {
   st.textContent = `
 .pe .sg{margin:0 0 20px}.pe .sg h4{margin:0 0 8px;font-weight:400;font-style:italic;font-size:14px;color:#9fbf7a}
 .pe .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
-.pe .op{font:inherit;text-align:left;color:#e8dcc0;background:rgba(20,18,12,.5);border:1px solid rgba(230,214,170,.24);border-radius:14px;padding:11px 14px;cursor:pointer}
-.pe .op b{display:block;font-weight:400;font-style:italic;font-size:15px;color:#fff6df}.pe .op small{display:block;font-size:11.5px;color:#b9ad8a;margin-top:2px;font-style:italic}
-.pe .op:hover{background:rgba(255,248,225,.07)}.pe .op.on{background:rgba(217,197,138,.2);border-color:#d9c58a}
-#homep{text-align:center;padding:46px 40px 40px;width:min(640px,92vw)}#homep h1{margin:0;font-weight:400;font-style:italic;font-size:56px;color:#fff6df;letter-spacing:.02em}
-#homep .tg{font-style:italic;color:#cdbf9b;margin:6px 0 22px;font-size:15px}#homep .sm{display:inline-flex;gap:18px;padding:10px 22px;border-radius:999px;border:1px solid rgba(230,214,170,.28);font-size:13.5px;font-style:italic;color:#e8dcc0;margin-bottom:26px}
+.pe .op{font:inherit;text-align:left;color:#d6e4e6;background:rgba(11,26,32,.5);border:1px solid rgba(140,180,190,.24);border-radius:14px;padding:11px 14px;cursor:pointer}
+.pe .op b{display:block;font-weight:400;font-style:italic;font-size:15px;color:#e6f0f1}.pe .op small{display:block;font-size:11.5px;color:#7f9ca2;margin-top:2px;font-style:italic}
+.pe .op:hover{background:rgba(214,228,230,.07)}.pe .op.on{background:rgba(127,183,176,.2);border-color:#7fb7b0}
+#homep{text-align:center;padding:46px 40px 40px;width:min(640px,92vw)}#homep h1{margin:0;font-weight:400;font-style:italic;font-size:56px;color:#e6f0f1;letter-spacing:.02em}
+#homep .tg{font-style:italic;color:#9fb8bd;margin:6px 0 22px;font-size:15px}#homep .sm{display:inline-flex;gap:18px;padding:10px 22px;border-radius:999px;border:1px solid rgba(140,180,190,.28);font-size:13.5px;font-style:italic;color:#d6e4e6;margin-bottom:26px}
 #homep .sm b{font-family:ui-monospace,Menlo,monospace;font-style:normal;font-weight:400;color:#fff}
-#homep .bt{display:flex;flex-direction:column;gap:10px;align-items:center}#homep .bt button{font:inherit;font-style:italic;font-size:16px;border-radius:999px;padding:12px 34px;min-width:300px;cursor:pointer;border:1px solid #d9c58a;background:transparent;color:#e8dcc0}
-#homep .bt button.main{background:#d9c58a;color:#2a2210}#homep .bt button:hover{background:rgba(217,197,138,.28);color:#fff6df}#homep .bt button.main:hover{background:#ecd9a0;color:#2a2210}
-#homep .ft{margin-top:22px;font-size:12px;font-style:italic;color:#9a8f72}`;
+#homep .bt{display:flex;flex-direction:column;gap:10px;align-items:center}#homep .bt button{font:inherit;font-style:italic;font-size:16px;border-radius:999px;padding:12px 34px;min-width:300px;cursor:pointer;border:1px solid #7fb7b0;background:transparent;color:#d6e4e6}
+#homep .bt button.main{background:#7fb7b0;color:#10201f}#homep .bt button:hover{background:rgba(127,183,176,.28);color:#e6f0f1}#homep .bt button.main:hover{background:#9ad0c9;color:#10201f}
+#homep .ft{margin-top:22px;font-size:12px;font-style:italic;color:#7f9ca2}`;
   document.head.append(st);
   const mk = (id: string) => { const d = document.createElement('div'); d.className = 'pe'; d.id = id; o.host.append(d); return d; };
   const setEl = mk('setp'), homeEl = mk('homep'); let s = { ...o.state }; let setOpen = false;

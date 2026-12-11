@@ -11,8 +11,8 @@ const when = (ms: number) => new Date(ms).toLocaleString('fr-FR', { day: '2-digi
 export function makeJournal(getG: () => Game, getTank: () => Tank, host: HTMLElement, onOpen: () => void, onChange: () => void): Journal {
   const el = document.createElement('div'); el.className = 'pe jrn'; host.append(el);
   const st = document.createElement('style');
-  st.textContent = `.jrn textarea{width:100%;min-height:58px;background:rgba(0,0,0,.35);color:#e8dcc0;border:1px solid rgba(230,214,170,.25);border-radius:10px;padding:8px 10px;font:inherit;resize:vertical}
-  .jrn .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0}.jrn .ev{border-left:3px solid rgba(230,214,170,.3);padding:6px 12px;margin:6px 0;font-size:13px}
+  st.textContent = `.jrn textarea{width:100%;min-height:58px;background:rgba(0,0,0,.35);color:#d6e4e6;border:1px solid rgba(140,180,190,.25);border-radius:10px;padding:8px 10px;font:inherit;resize:vertical}
+  .jrn .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0}.jrn .ev{border-left:3px solid rgba(140,180,190,.3);padding:6px 12px;margin:6px 0;font-size:13px}
   .jrn .ev.note{border-color:#d9b25c;background:rgba(217,178,92,.08)}.jrn .ev.action{border-color:#7fb3c9}.jrn .ev.warn{border-color:#e0a14a}.jrn .ev.bad{border-color:#d9604a}.jrn .ev.good{border-color:#8fbf6c}
   .jrn .ev small{opacity:.65;display:block}.jrn .ev .ctx{font-style:italic;opacity:.6}.jrn .ev button{font-size:11px;margin-left:8px}.jrn svg{width:100%;height:150px;background:rgba(0,0,0,.25);border-radius:10px}`;
   document.head.append(st);
@@ -27,7 +27,7 @@ export function makeJournal(getG: () => Game, getTank: () => Tank, host: HTMLEle
       const c = i.kind === 'note' ? '#d9b25c' : i.kind === 'action' ? '#7fb3c9' : i.lvl === 'bad' ? '#d9604a' : i.lvl === 'warn' ? '#e0a14a' : '#8fbf6c';
       return `<g><title>${esc(when(i.t))} — ${esc(i.text)}</title><line x1="${X(i.t)}" x2="${X(i.t)}" y1="14" y2="130" stroke="${c}" stroke-opacity=".5" stroke-dasharray="3 3"/><circle cx="${X(i.t)}" cy="12" r="5" fill="${c}"/></g>`;
     }).join('');
-    return `<svg viewBox="0 0 800 150" role="img" aria-label="Courbe annotée"><path d="${line}" fill="none" stroke="#9fd0e0" stroke-width="2"/>${marks}<text x="8" y="146" fill="#e8dcc0" fill-opacity=".6" font-size="11">${esc(when(t0))}</text><text x="792" y="146" text-anchor="end" fill="#e8dcc0" fill-opacity=".6" font-size="11">${esc(when(t1))}</text><text x="8" y="136" fill="#e8dcc0" fill-opacity=".6" font-size="11">min ${lo.toFixed(2)} · max ${hi.toFixed(2)}</text></svg>`;
+    return `<svg viewBox="0 0 800 150" role="img" aria-label="Courbe annotée"><path d="${line}" fill="none" stroke="#9fd0e0" stroke-width="2"/>${marks}<text x="8" y="146" fill="#d6e4e6" fill-opacity=".6" font-size="11">${esc(when(t0))}</text><text x="792" y="146" text-anchor="end" fill="#d6e4e6" fill-opacity=".6" font-size="11">${esc(when(t1))}</text><text x="8" y="136" fill="#d6e4e6" fill-opacity=".6" font-size="11">min ${lo.toFixed(2)} · max ${hi.toFixed(2)}</text></svg>`;
   }
 
   function render() {
@@ -36,7 +36,7 @@ export function makeJournal(getG: () => Game, getTank: () => Tank, host: HTMLEle
     el.innerHTML = `<div class="head"><div><h2>Journal</h2><div class="sub">${esc(t.name)} · ${(t.notes ?? []).length} note(s) · ${all.length - (t.notes ?? []).length} événement(s)</div></div><button class="x" id="jx">Fermer</button></div>
       <textarea id="jt" maxlength="600" placeholder="Ce que vous avez observé, fait ou voulez vérifier…">${esc(draft)}</textarea>
       <div class="row"><select id="jg">${(Object.keys(TAGS) as NoteTag[]).map((k) => `<option value="${k}"${k === tag ? ' selected' : ''}>${TAGS[k]}</option>`).join('')}</select><button class="btn" id="ja">Ajouter la note</button><span class="sub" id="jm" style="color:#e58f6e">${esc(msg)}</span></div>
-      <div class="row"><label>Courbe : <select id="jc">${CURVES.map(([k, l]) => `<option value="${k}"${k === curve ? ' selected' : ''}>${l}</option>`).join('')}</select></label>${fl.map(([k, l]) => `<button class="tab${k === filter ? ' on' : ''}" data-f="${k}">${l}</button>`).join('')}<input id="js" placeholder="Rechercher" value="${esc(search)}" style="background:rgba(0,0,0,.35);color:#e8dcc0;border:1px solid rgba(230,214,170,.25);border-radius:8px;padding:4px 8px"><button class="btn" id="je">Exporter (.txt)</button></div>
+      <div class="row"><label>Courbe : <select id="jc">${CURVES.map(([k, l]) => `<option value="${k}"${k === curve ? ' selected' : ''}>${l}</option>`).join('')}</select></label>${fl.map(([k, l]) => `<button class="tab${k === filter ? ' on' : ''}" data-f="${k}">${l}</button>`).join('')}<input id="js" placeholder="Rechercher" value="${esc(search)}" style="background:rgba(0,0,0,.35);color:#d6e4e6;border:1px solid rgba(140,180,190,.25);border-radius:8px;padding:4px 8px"><button class="btn" id="je">Exporter (.txt)</button></div>
       ${chart(t, all)}
       <div class="sub" style="margin:6px 0">Les repères de la courbe : ● doré = vos notes, bleu = vos actions, orange et rouge = attention et alertes, vert = réussites. Survolez-les pour lire le message.</div>
       ${items.length ? items.map((i) => {

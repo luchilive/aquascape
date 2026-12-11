@@ -13,7 +13,7 @@ const ICON = { ok: '✓', info: 'i', warn: '!', bad: '✕' } as const; const COL
 export function makeVacances(getG: () => Game, getTank: () => Tank, host: HTMLElement, onOpen: () => void, onChange: () => void): Vacances {
   const el = document.createElement('div'); el.className = 'pe vac'; host.append(el);
   const st = document.createElement('style');
-  st.textContent = `.vac .f{display:flex;gap:10px;padding:6px 0;border-bottom:1px solid rgba(230,214,170,.12);font-size:13px}.vac .f b.i{flex:none;width:20px;height:20px;border-radius:50%;text-align:center;line-height:20px;font-size:12px;color:#111}.vac .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0}`;
+  st.textContent = `.vac .f{display:flex;gap:10px;padding:6px 0;border-bottom:1px solid rgba(140,180,190,.12);font-size:13px}.vac .f b.i{flex:none;width:20px;height:20px;border-radius:50%;text-align:center;line-height:20px;font-size:12px;color:#111}.vac .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0}`;
   document.head.append(st);
   let days = 7; let msg = ''; let fc: Forecast | null = null; let busy = false;
   const list = (fs: Finding[]) => fs.map((f) => `<div class="f"><b class="i" style="background:${COL[f.sev]}">${ICON[f.sev]}</b><div><b>${esc(f.label)}</b><br>${esc(f.detail)}</div></div>`).join('');

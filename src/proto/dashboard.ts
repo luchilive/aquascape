@@ -91,37 +91,37 @@ export function makeDashboard(tank: () => Tank, host: HTMLElement): Dashboard {
   const style = document.createElement('style');
   style.textContent = `
 #dash{position:absolute;left:50%;top:calc(50% - 4px);transform:translate(-50%,-50%);width:min(1180px,94vw);max-height:calc(100vh - 240px);overflow:auto;display:none;padding:26px 30px 24px;border-radius:28px;
- background:linear-gradient(160deg,rgba(40,34,24,.74),rgba(16,24,19,.68));backdrop-filter:blur(18px) saturate(1.2);border:1px solid rgba(230,214,170,.3);
- box-shadow:0 20px 70px rgba(0,0,0,.55),inset 0 0 0 5px rgba(255,248,225,.03);font-family:Georgia,"Iowan Old Style","Palatino Linotype",serif;color:#f3ecdd;pointer-events:auto}
+ background:linear-gradient(160deg,rgba(27,42,48,.74),rgba(27,42,48,.68));backdrop-filter:blur(18px) saturate(1.2);border:1px solid rgba(140,180,190,.3);
+ box-shadow:0 20px 70px rgba(0,0,0,.55),inset 0 0 0 5px rgba(214,228,230,.03);font-family:Georgia,"Iowan Old Style","Palatino Linotype",serif;color:#d6e4e6;pointer-events:auto}
 #dash.on{display:block}
-#dash h2{font-weight:400;font-style:italic;font-size:32px;color:#fff6df;margin:0}
-#dash .sub{font-style:italic;font-size:13.5px;color:#cdbf9b;margin:2px 0 18px}
+#dash h2{font-weight:400;font-style:italic;font-size:32px;color:#e6f0f1;margin:0}
+#dash .sub{font-style:italic;font-size:13.5px;color:#9fb8bd;margin:2px 0 18px}
 #dash .head{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
-#dash .x{font:inherit;font-style:italic;color:#e8dcc0;background:transparent;border:1px solid rgba(230,214,170,.35);border-radius:999px;padding:7px 18px;cursor:pointer}
-#dash .x:hover{background:rgba(217,197,138,.18)}
+#dash .x{font:inherit;font-style:italic;color:#d6e4e6;background:transparent;border:1px solid rgba(140,180,190,.35);border-radius:999px;padding:7px 18px;cursor:pointer}
+#dash .x:hover{background:rgba(127,183,176,.18)}
 #dash .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-#dash .tile{position:relative;padding:14px 15px 10px;border-radius:16px;background:rgba(20,18,12,.5);border:1px solid rgba(230,214,170,.26)}
-#dash .tile .lab{font-style:italic;font-size:13px;color:#e8dcc0;display:flex;justify-content:space-between;align-items:center;gap:6px}
+#dash .tile{position:relative;padding:14px 15px 10px;border-radius:16px;background:rgba(11,26,32,.5);border:1px solid rgba(140,180,190,.26)}
+#dash .tile .lab{font-style:italic;font-size:13px;color:#d6e4e6;display:flex;justify-content:space-between;align-items:center;gap:6px}
 #dash .tile .st{font-size:11px;font-style:normal;letter-spacing:.06em;text-transform:uppercase}
-#dash .val{font-family:ui-monospace,Menlo,"SF Mono",monospace;font-variant-numeric:tabular-nums;font-size:30px;color:#fff6df;letter-spacing:-.02em;margin:4px 0 6px}
-#dash .val small{font-size:12px;color:#cdbf9b;margin-left:5px;letter-spacing:0}
+#dash .val{font-family:ui-monospace,Menlo,"SF Mono",monospace;font-variant-numeric:tabular-nums;font-size:30px;color:#e6f0f1;letter-spacing:-.02em;margin:4px 0 6px}
+#dash .val small{font-size:12px;color:#9fb8bd;margin-left:5px;letter-spacing:0}
 #dash .gz{position:relative;height:5px;border-radius:5px;background:rgba(255,255,255,.1);margin-bottom:8px}
 #dash .zok{position:absolute;top:0;bottom:0;background:rgba(159,191,122,.38);border-radius:5px}
-#dash .gm{position:absolute;top:-3px;width:2px;height:11px;background:#fff6df;border-radius:1px}
+#dash .gm{position:absolute;top:-3px;width:2px;height:11px;background:#e6f0f1;border-radius:1px}
 #dash .sp{position:relative;height:46px}#dash .dot{position:absolute;width:8px;height:8px;border-radius:50%;margin-top:-4px;box-shadow:0 0 0 3px rgba(0,0,0,.25)}
-#dash .nt{font-size:11.5px;font-style:italic;color:#b9ad8a;margin-top:6px;display:flex;justify-content:space-between;font-family:inherit}
+#dash .nt{font-size:11.5px;font-style:italic;color:#7f9ca2;margin-top:6px;display:flex;justify-content:space-between;font-family:inherit}
 #dash .nt b{font-family:ui-monospace,Menlo,monospace;font-style:normal;font-weight:400}
 #dash .cols{display:grid;grid-template-columns:1.25fr 1fr;gap:14px;margin-top:14px}
-#dash .card{padding:16px 18px;border-radius:16px;background:rgba(20,18,12,.45);border:1px solid rgba(230,214,170,.22)}
+#dash .card{padding:16px 18px;border-radius:16px;background:rgba(11,26,32,.45);border:1px solid rgba(140,180,190,.22)}
 #dash h3{margin:0 0 10px;font-weight:400;font-style:italic;font-size:14px;color:#9fbf7a;letter-spacing:.02em}
 #dash .brow{display:grid;grid-template-columns:140px 1fr 34px;gap:10px;align-items:center;margin:6px 0;font-size:13px}
-#dash .brow .bn{font-style:italic;color:#e8dcc0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#dash .brow .bn{font-style:italic;color:#d6e4e6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #dash .bar{height:8px;border-radius:8px;background:rgba(255,255,255,.1);overflow:hidden}#dash .bar i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#9fbf7a,#e3f1c0)}
 #dash .mono{font-family:ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums;text-align:right;color:#fff}
-#dash .kv{display:flex;justify-content:space-between;font-size:13px;padding:6px 0;border-bottom:1px solid rgba(230,214,170,.14)}
-#dash .kv span{font-style:italic;color:#cdbf9b}#dash .kv b{font-family:ui-monospace,Menlo,monospace;font-weight:400;color:#fff}
-#dash .al{font-size:13px;margin:6px 0;display:flex;gap:9px;align-items:flex-start;line-height:1.4}#dash .al small{display:block;margin-top:2px;font-style:italic;color:#b9ad8a;font-size:12px;line-height:1.35}#dash .al i{flex:none;width:9px;height:9px;border-radius:50%;margin-top:5px}
-#dash .foot{margin-top:12px;font-size:12px;font-style:italic;color:#9a8f72;display:flex;justify-content:space-between}
+#dash .kv{display:flex;justify-content:space-between;font-size:13px;padding:6px 0;border-bottom:1px solid rgba(140,180,190,.14)}
+#dash .kv span{font-style:italic;color:#9fb8bd}#dash .kv b{font-family:ui-monospace,Menlo,monospace;font-weight:400;color:#fff}
+#dash .al{font-size:13px;margin:6px 0;display:flex;gap:9px;align-items:flex-start;line-height:1.4}#dash .al small{display:block;margin-top:2px;font-style:italic;color:#7f9ca2;font-size:12px;line-height:1.35}#dash .al i{flex:none;width:9px;height:9px;border-radius:50%;margin-top:5px}
+#dash .foot{margin-top:12px;font-size:12px;font-style:italic;color:#7f9ca2;display:flex;justify-content:space-between}
 @media(max-width:900px){#dash .tiles{grid-template-columns:repeat(2,1fr)}#dash .cols{grid-template-columns:1fr}}`;
   document.head.append(style);
   const el = document.createElement('div'); el.id = 'dash'; el.className = 'panel-free'; host.append(el);

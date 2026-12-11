@@ -10,10 +10,10 @@ const CSS = `#quetes{left:18px;top:62px;width:290px;max-height:calc(100vh - 180p
 #quetes .qh{display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;color:#e9e1c9;font-size:14px;font-style:italic;background:none;border:0;width:100%;padding:4px 2px;font-family:inherit}
 #quetes .qh small{font-style:normal;font-size:11px;color:#9fc3c6;font-family:system-ui,sans-serif}#quetes .qh i{font-style:normal;color:#9fe3df;transition:transform .2s}#quetes.open .qh i{transform:rotate(90deg)}
 #quetes .qb{display:none;margin-top:6px}#quetes.open .qb{display:block}
-#quetes .qs{border-top:1px solid rgba(160,230,230,.12);padding:6px 0}#quetes .qs>button{display:flex;justify-content:space-between;width:100%;background:none;border:0;color:#cdbf9b;font:italic 13px Georgia,serif;cursor:pointer;padding:3px 0}
+#quetes .qs{border-top:1px solid rgba(160,230,230,.12);padding:6px 0}#quetes .qs>button{display:flex;justify-content:space-between;width:100%;background:none;border:0;color:#9fb8bd;font:italic 13px Georgia,serif;cursor:pointer;padding:3px 0}
 #quetes .qs>button small{font:11px system-ui,sans-serif;color:#9fc3c6;font-style:normal}
 #quetes .qm{margin:6px 0 8px;font:12px system-ui,sans-serif;color:#cfe3e3}#quetes .qm.ok{opacity:.55}#quetes .qm b{font-weight:500}#quetes .qm .why{font-size:11px;color:#8fb3b3;margin-top:2px}
-#quetes .qm button{margin-top:4px;font:11px system-ui,sans-serif;color:#2a2210;background:#d9c58a;border:0;border-radius:999px;padding:3px 10px;cursor:pointer}
+#quetes .qm button{margin-top:4px;font:11px system-ui,sans-serif;color:#10201f;background:#7fb7b0;border:0;border-radius:999px;padding:3px 10px;cursor:pointer}
 #quetes .tg{margin:3px 0}#quetes .tgl{font-size:10.5px}`;
 
 export function makeQuetes(getG: () => Game, getTank: () => Tank, host: HTMLElement, go: (where: string) => void, onChange: () => void) {

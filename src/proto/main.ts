@@ -273,7 +273,7 @@ const IC: Record<string, string> = {
 };
 const dock = document.createElement('div'); dock.id = 'dock'; dock.className = 'panel';
 const DOCK: [string, string][] = [['dash', 'Tableau de bord'], ...(session.mode === 'partie' ? [['atl', 'Atelier'] as [string, string]] : []), ['net', 'Internet'], ...(session.mode === 'partie' ? [['ent', 'Entretien'] as [string, string], ['jrn', 'Journal'] as [string, string], ['vac', 'Vacances'] as [string, string]] : []), ['shop', 'Boutique'], ...(session.mode === 'partie' ? [['mis', 'Missions'] as [string, string]] : []), ['enc', 'Encyclopédie'], ['inv', 'Inventaire'], ['set', 'Réglages'], ['view', 'Vue']];
-for (const [id, lab] of DOCK) { const b = document.createElement('button'); b.dataset.d = id; b.innerHTML = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${IC[id]}</svg><span>${lab}</span>`; b.onclick = () => dockGo(id); dock.append(b); }
+for (const [id, lab] of DOCK) { const b = document.createElement('button'); b.dataset.d = id; b.title = lab; b.setAttribute('aria-label', lab); b.innerHTML = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${IC[id]}</svg><span>${lab}</span>`; b.onclick = () => dockGo(id); dock.append(b); }
 $('ui').append(dock); bar.style.display = 'none';
 function dockGo(id: string) {
   if (viewer) return;   // le second écran n'affiche que : aucune action locale
@@ -335,7 +335,7 @@ function showFish(id: number) {
   const STATE: Record<string, string> = { dead: 'mort', rest: 'au repos', forage: 'cherche à manger', school: 'en banc', flee: 'fuit', cruise: 'nage', hunt: 'chasse', defend: 'défend son territoire', spawn: 'fraie' };
   const months = f.ageH / 24 / 30; const pct = clamp(f.len / Math.max(0.1, f.lenMax) * 100, 0, 100);
   el.innerHTML = `<h3>${f.name ?? sp.fr}</h3><em>${sp.latin}</em><div class="fs">${f.sex === 'm' ? 'Mâle' : 'Femelle'} · ${months < 1 ? '< 1 mois' : months.toFixed(1).replace('.', ',') + ' mois'} · ${STATE[f.state] ?? f.state}</div>
-    <div class="fm"><span>Taille</span><b>${f.len.toFixed(1).replace('.', ',')} / ${f.lenMax.toFixed(1).replace('.', ',')} cm</b></div><div class="fb"><i style="width:${pct}%;background:#d9c58a"></i></div>
+    <div class="fm"><span>Taille</span><b>${f.len.toFixed(1).replace('.', ',')} / ${f.lenMax.toFixed(1).replace('.', ',')} cm</b></div><div class="fb"><i style="width:${pct}%;background:#7fb7b0"></i></div>
     ${m('Santé', f.health)}${m('Réserves', f.reserve * 100)}${m('Stress', f.stress, true)}${(() => { const o = observe(f); return o ? `<div class="fd">Signes (${o.level}) : ${o.signs.join(' ; ')}.<br><small>Hypothèses : ${o.hypotheses.join(' / ')}. Testez l’eau avant de traiter.</small></div>` : ''; })()}`;
 }
 

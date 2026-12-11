@@ -10,20 +10,20 @@ const eur = (v: number) => v.toLocaleString('fr-FR', { maximumFractionDigits: 0 
 (window as unknown as { hideLoad?: () => void }).hideLoad?.();
 const st = document.createElement('style');
 st.textContent = `
-#start{position:fixed;inset:0;overflow:auto;display:flex;justify-content:center;padding:40px 20px;background:radial-gradient(circle at 50% 30%,#1a2620,#05080a 72%);font-family:Georgia,"Iowan Old Style","Palatino Linotype",serif;color:#f3ecdd}
-#start .box{width:min(1040px,100%)}#start h1{font-weight:400;font-style:italic;font-size:46px;color:#fff6df;margin:0}
-#start .lead{font-style:italic;color:#cdbf9b;margin:6px 0 22px;font-size:15px;max-width:720px;line-height:1.5}
-#start .card{padding:18px 22px;border-radius:20px;background:rgba(20,18,12,.55);border:1px solid rgba(230,214,170,.25);margin-bottom:16px}
-#start h2{font-weight:400;font-style:italic;font-size:22px;color:#fff6df;margin:0 0 10px}
-#start label{font-style:italic;color:#e8dcc0;font-size:14px}#start input[type=number],#start input[type=text],#start select{font:inherit;color:#fff6df;background:rgba(20,18,12,.7);border:1px solid rgba(230,214,170,.35);border-radius:10px;padding:7px 12px;margin-left:8px}
+#start{position:fixed;inset:0;overflow:auto;display:flex;justify-content:center;padding:40px 20px;background:radial-gradient(circle at 50% 30%,#1a2620,#05080a 72%);font-family:Georgia,"Iowan Old Style","Palatino Linotype",serif;color:#d6e4e6}
+#start .box{width:min(1040px,100%)}#start h1{font-weight:400;font-style:italic;font-size:46px;color:#e6f0f1;margin:0}
+#start .lead{font-style:italic;color:#9fb8bd;margin:6px 0 22px;font-size:15px;max-width:720px;line-height:1.5}
+#start .card{padding:18px 22px;border-radius:20px;background:rgba(11,26,32,.55);border:1px solid rgba(140,180,190,.25);margin-bottom:16px}
+#start h2{font-weight:400;font-style:italic;font-size:22px;color:#e6f0f1;margin:0 0 10px}
+#start label{font-style:italic;color:#d6e4e6;font-size:14px}#start input[type=number],#start input[type=text],#start select{font:inherit;color:#e6f0f1;background:rgba(11,26,32,.7);border:1px solid rgba(140,180,190,.35);border-radius:10px;padding:7px 12px;margin-left:8px}
 #start .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
-#start .it{padding:14px;border-radius:16px;background:rgba(20,18,12,.5);border:1px solid rgba(230,214,170,.24);display:flex;flex-direction:column;gap:6px}
-#start .it.sel{border-color:#d9c58a;background:rgba(217,197,138,.12)}
-#start .nm{font-size:18px;font-style:italic;color:#fff6df}#start .ds{font-size:12.5px;color:#cdbf9b;flex:1}
-#start .mono{font-family:ui-monospace,Menlo,monospace;font-size:13px;color:#e8dcc0}
-#start button{font:inherit;font-style:italic;font-size:14px;color:#2a2210;background:#d9c58a;border:0;border-radius:999px;padding:8px 20px;cursor:pointer}#start button:disabled{opacity:.4;cursor:not-allowed}
-#start button.sec{background:transparent;color:#e8dcc0;border:1px solid rgba(230,214,170,.35)}
-#start .msg{margin-top:10px;font-style:italic;min-height:20px;color:#e58f6e}#start .warn{color:#f0d08a;font-style:italic;font-size:13px;margin-bottom:8px}
+#start .it{padding:14px;border-radius:16px;background:rgba(11,26,32,.5);border:1px solid rgba(140,180,190,.24);display:flex;flex-direction:column;gap:6px}
+#start .it.sel{border-color:#7fb7b0;background:rgba(127,183,176,.12)}
+#start .nm{font-size:18px;font-style:italic;color:#e6f0f1}#start .ds{font-size:12.5px;color:#9fb8bd;flex:1}
+#start .mono{font-family:ui-monospace,Menlo,monospace;font-size:13px;color:#d6e4e6}
+#start button{font:inherit;font-style:italic;font-size:14px;color:#10201f;background:#7fb7b0;border:0;border-radius:999px;padding:8px 20px;cursor:pointer}#start button:disabled{opacity:.4;cursor:not-allowed}
+#start button.sec{background:transparent;color:#d6e4e6;border:1px solid rgba(140,180,190,.35)}
+#start .msg{margin-top:10px;font-style:italic;min-height:20px;color:#e58f6e}#start .warn{color:#e0a95c;font-style:italic;font-size:13px;margin-bottom:8px}
 #start .row{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 `;
 document.head.append(st);

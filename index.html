@@ -13,15 +13,15 @@ canvas{display:block;position:fixed;inset:0;width:100%;height:100%}
 .row{display:flex;gap:4px}button{font:inherit;font-size:12px;color:#cfe9e8;background:rgba(255,255,255,.05);border:1px solid rgba(160,230,230,.12);border-radius:8px;padding:6px 10px;cursor:pointer}
 button:hover{background:rgba(120,220,215,.16)}button.on{background:rgba(70,200,190,.28);border-color:rgba(130,240,230,.5);color:#fff}
 #info{right:18px;top:16px;font-size:12px;line-height:1.6;color:#9cc;min-width:190px}#info b{color:#e8fffd;font-weight:500}
-#fish{right:18px;top:170px;width:270px;display:none;font-family:Georgia,"Iowan Old Style",serif;border-radius:22px;padding:18px 20px;background:linear-gradient(160deg,rgba(40,34,24,.72),rgba(16,24,19,.66));border-color:rgba(230,214,170,.3);color:#f3ecdd}
-#fish h3{font-size:24px;font-weight:400;font-style:italic;color:#fff6df;margin-bottom:1px}#fish em{font-size:12px;color:#b9ad8a;display:block;margin-bottom:6px}
-#fish .fs{font-size:12.5px;font-style:italic;color:#cdbf9b;margin-bottom:12px}#fish .fm{display:flex;justify-content:space-between;font-size:12.5px;font-style:italic;color:#e8dcc0;margin-top:8px}
+#fish{right:18px;top:170px;width:270px;display:none;font-family:Georgia,"Iowan Old Style",serif;border-radius:22px;padding:18px 20px;background:linear-gradient(160deg,rgba(27,42,48,.72),rgba(27,42,48,.66));border-color:rgba(140,180,190,.3);color:#d6e4e6}
+#fish h3{font-size:24px;font-weight:400;font-style:italic;color:#e6f0f1;margin-bottom:1px}#fish em{font-size:12px;color:#7f9ca2;display:block;margin-bottom:6px}
+#fish .fs{font-size:12.5px;font-style:italic;color:#9fb8bd;margin-bottom:12px}#fish .fm{display:flex;justify-content:space-between;font-size:12.5px;font-style:italic;color:#d6e4e6;margin-top:8px}
 #fish .fm b{font-family:ui-monospace,Menlo,monospace;font-style:normal;font-weight:400;color:#fff}#fish .fb{height:5px;border-radius:5px;background:rgba(255,255,255,.1);margin-top:4px;overflow:hidden}#fish .fb i{display:block;height:100%;border-radius:5px}
 #fish .fd{margin-top:12px;font-size:12.5px;font-style:italic;color:#e58f6e}
 .meter{height:5px;background:rgba(255,255,255,.08);border-radius:3px;margin:2px 0 8px}.meter i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#3fd2b9,#9cf2d6)}
 #clock{position:fixed;left:50%;top:22px;transform:translateX(-50%);font-weight:200;font-size:28px;letter-spacing:.2em;color:rgba(230,250,248,.65);pointer-events:none;display:none}
 #help{left:18px;bottom:18px;font-size:11px;color:#7ca;max-width:240px;line-height:1.5}
-#load{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#12303a 0%,#071a22 45%,#03090d 85%);color:#f3ecdd;font-family:Georgia,"Iowan Old Style",serif;transition:opacity .9s;z-index:50}
+#load{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#12303a 0%,#071a22 45%,#03090d 85%);color:#d6e4e6;font-family:Georgia,"Iowan Old Style",serif;transition:opacity .9s;z-index:50}
 #load .rays{position:absolute;inset:-20% -10% auto -10%;height:90%;background:repeating-linear-gradient(100deg,rgba(150,225,235,.0) 0 90px,rgba(150,225,235,.07) 130px,rgba(150,225,235,0) 190px);transform:skewX(-14deg);animation:lrays 14s ease-in-out infinite alternate;mask-image:linear-gradient(#000,transparent 85%);-webkit-mask-image:linear-gradient(#000,transparent 85%)}
 @keyframes lrays{from{transform:skewX(-14deg) translateX(-4%)}to{transform:skewX(-14deg) translateX(4%)}}
 #load .bub{position:absolute;bottom:-24px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;border:1px solid rgba(190,240,245,.55);background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.35),rgba(255,255,255,0) 60%);animation:lbub var(--d) linear var(--w) infinite;opacity:0}
@@ -34,9 +34,9 @@ button:hover{background:rgba(120,220,215,.16)}button.on{background:rgba(70,200,1
 #load p{margin:0;font-style:italic;color:#9fc3c6;font-size:14px;max-width:420px;text-align:center;min-height:40px;opacity:0;animation:lin .8s 1.2s forwards}
 #load .waves{position:absolute;left:0;right:0;bottom:0;height:90px;opacity:.55}#load .waves svg{position:absolute;bottom:0;width:200%;height:100%;animation:lwave 9s linear infinite}#load .waves svg+svg{animation-duration:14s;animation-direction:reverse;opacity:.6}@keyframes lwave{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){#load *{animation-duration:.01s!important;animation-iteration-count:1!important}}
-#dock{left:50%;bottom:18px;transform:translateX(-50%);display:flex;gap:4px;padding:8px 12px;border-radius:999px;font-family:Georgia,"Iowan Old Style",serif;background:linear-gradient(160deg,rgba(40,34,24,.7),rgba(16,24,19,.66));border-color:rgba(230,214,170,.3)}
-#dock button{display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;border:0;background:transparent;color:#e8dcc0;font:inherit;font-style:italic;font-size:14px;cursor:pointer;white-space:nowrap}
-#dock button:hover{background:rgba(255,248,225,.08)}#dock button.on{background:rgba(217,197,138,.24);color:#fff6df}#dock svg{flex:none}
+#dock{left:50%;bottom:18px;transform:translateX(-50%);display:flex;gap:4px;padding:8px 12px;border-radius:999px;font-family:Georgia,"Iowan Old Style",serif;background:linear-gradient(160deg,rgba(27,42,48,.7),rgba(27,42,48,.66));border-color:rgba(140,180,190,.3)}
+#dock button{display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;border:0;background:transparent;color:#d6e4e6;font:inherit;font-style:italic;font-size:14px;cursor:pointer;white-space:nowrap}
+#dock button:hover{background:rgba(214,228,230,.08)}#dock button.on{background:rgba(127,183,176,.24);color:#e6f0f1}#dock svg{flex:none}
 @media(max-width:1100px){#dock button span{display:none}}
 /* Mobile (téléphone en paysage) : le jeu se joue à l'horizontal, le bac est large. Portrait : invitation à tourner le téléphone. */
 canvas{touch-action:none}
@@ -44,31 +44,76 @@ canvas{touch-action:none}
 #rotate svg{width:72px;height:72px;animation:rot 2.4s ease-in-out infinite}@keyframes rot{0%,20%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
 @media (orientation:portrait) and (pointer:coarse) and (max-width:900px){#rotate{display:flex}}
 @media (pointer:coarse){#dock button,#bar button{min-height:44px;min-width:44px}#dock{bottom:max(10px,env(safe-area-inset-bottom))}#top{left:max(14px,env(safe-area-inset-left))}}
+/* Direction artistique B « poste de commande » (validée par Lucas le 11–12 déc. 2026), appliquée à toute l'interface : fond opaque, filets fins, coins droits, police à chasse fixe, un seul accent (#7fb7b0). Aucun flou, dégradé ni halo. */
+html body .panel{background:#1b2a30;backdrop-filter:none;-webkit-backdrop-filter:none;border:1px solid #3d5862;border-radius:0;box-shadow:none;color:#d6e4e6}
+html body :is(.panel,.pe,#dash,#quetes,#start,#toast,#fish) *:not(.dot),html body :is(.panel,.pe,#dash,#quetes,#start,#toast,#fish){font-family:ui-monospace,Menlo,"SF Mono",monospace!important;font-style:normal!important}
+html body :is(.panel,.pe,#dash,#quetes,#start,#toast,#fish) *:not(.dot){border-radius:0!important;box-shadow:none!important;text-shadow:none!important}
+html body #top{left:0;top:0;border-width:0 1px 1px 0;padding:7px 14px}html body #top b{color:#7fb7b0}html body #purse{color:#d6e4e6!important;border-left-color:#3d5862}
+html body #top button,html body #top select,html body #bar button{border-radius:0;background:#26404a;border:1px solid #3d5862;color:#d6e4e6}html body #bar button.on,html body #top button.on{background:#7fb7b0;color:#10201f;border-color:#7fb7b0}
+html body #info{right:0;top:0;border-width:0 0 1px 1px;padding:8px 12px}
+html body #fish{right:0;top:96px;border-width:1px 0 1px 1px;background:#1b2a30}
+html body #help{left:56px;bottom:10px;border:0;background:transparent;color:#7f9ca2}
+html body #bar{bottom:10px;border-width:1px}
+html body #dock{background:#1b2a30;border-radius:0;left:0;top:46px;bottom:auto;transform:none;flex-direction:column;gap:2px;padding:6px;border-width:0 1px 1px 0}
+html body #dock button{padding:0;width:38px;height:38px;justify-content:center;border-radius:0;color:#7f9ca2;font-size:0}html body #dock button span{display:none}
+html body #dock button:hover{background:#26404a;color:#d6e4e6}html body #dock button.on{background:#7fb7b0;color:#10201f}
+html body #toast{background:#1b2a30;border:1px solid #3d5862;backdrop-filter:none;border-radius:0}html body #toast.bad{border-color:#d9775a}
+html body .pe{left:auto;right:0;top:0;bottom:0;transform:none;width:min(470px,94vw);max-height:none;border-radius:0;padding:16px 18px;background:#1b2a30;backdrop-filter:none;border:0;border-left:1px solid #3d5862;box-shadow:none;color:#d6e4e6}
+html body .pe.net,html body .pe.jrn,html body .pe.ent,html body .pe.vac{width:min(600px,96vw)}
+html body .pe:has(.enc),html body .pe:has(.inv2){width:min(940px,96vw)}
+html body #dash{left:auto;right:0;top:0;bottom:0;transform:none;width:min(580px,96vw);max-height:none;border-radius:0;padding:16px 18px;background:#1b2a30;backdrop-filter:none;border:0;border-left:1px solid #3d5862;box-shadow:none}
+html body #dash .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}html body #dash .cols{grid-template-columns:minmax(0,1fr)}
+html body #homep.pe{left:50%;right:auto;top:50%;bottom:auto;transform:translate(-50%,-50%);width:min(640px,92vw);max-height:calc(100vh - 40px);border:1px solid #3d5862}
+html body #quetes{left:52px;right:auto;top:46px;bottom:auto;width:290px;max-height:calc(100vh - 110px);padding:8px 10px;border-width:1px}
+html body .pe h2,html body .pe h1,html body #dash h2{font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:#d6e4e6}html body #homep h1{font-size:30px}
+html body .pe .head,html body #dash .head{border-bottom:1px solid #3d5862;padding-bottom:10px;margin-bottom:10px}
+html body .pe .sub,html body #dash .sub{font-size:11px;color:#7f9ca2;margin:4px 0 6px}
+html body .pe .x,html body #dash .x{font-size:11px;border:1px solid #3d5862;color:#d6e4e6;padding:4px 10px;background:transparent}html body .pe .x:hover,html body #dash .x:hover{background:#26404a}
+html body .pe .tabs{gap:2px;margin:0 0 6px;flex-wrap:wrap}html body .pe .tab{font-size:11px;border:0;background:#26404a;color:#d6e4e6;padding:5px 10px}html body .pe .tab.on{background:#7fb7b0;color:#10201f}
+html body .pe .grid{grid-template-columns:minmax(0,1fr);gap:0}
+html body .pe .bar{flex-wrap:wrap;gap:4px}html body .net .site{background:#16232a!important;border-radius:0}html body .net .url{background:#16232a;border:1px solid #3d5862;color:#d6e4e6}
+html body .pe .it{background:transparent;border:0;border-top:1px solid #3d5862;padding:12px 0;gap:6px}
+html body .pe .sw{height:5px}html body .pe .sw i{display:none}
+html body .pe .nm{font-size:14px;color:#d6e4e6}html body .pe .lat{font-size:11px;color:#7f9ca2;margin-top:-2px}
+html body .pe .tag{border-color:#3d5862;color:#9fb8bd;font-size:10.5px}html body .pe .tag.ok{border-color:#7fb7b0;color:#7fb7b0}html body .pe .tag.warn{border-color:#e0a95c;color:#e0a95c}html body .pe .tag.bad{border-color:#d9775a;color:#d9775a}
+html body .pe .ds{font-size:11.5px;color:#9fb8bd}html body .pe .pr{color:#7fb7b0}
+html body .pe .st{border-color:#3d5862;color:#d6e4e6;background:transparent}
+html body .pe .btn,html body .pe .bt button.main{font-size:11px;text-transform:uppercase;letter-spacing:.06em;background:transparent;border:1px solid #7fb7b0;color:#7fb7b0;padding:5px 12px}html body .pe .btn:hover{background:#7fb7b0;color:#10201f}
+html body .pe .btn:disabled{opacity:1;border-color:#3d5862;color:#587279}
+html body .pe .foot,html body #dash .foot{font-size:11px;color:#7f9ca2;border-top:1px solid #3d5862;padding-top:10px}
+html body .pe .ms,html body .pe .xp,html body .pe .dt,html body .pe .op,html body #dash .tile,html body #dash .card{background:#16232a;border:1px solid #3d5862}
+html body .pe .op.on,html body .pe .ei.on{background:#26404a;border-color:#7fb7b0}
+html body .pe .pb,html body #dash .bar,html body #dash .gz,html body .pe .mini,html body .meter{background:#26404a}
+html body .pe .pb i,html body #dash .bar i,html body .meter i{background:#7fb7b0}html body .pe .ms.done .pb i{background:#7fb7b0}
+html body .pe select,html body .pe input,html body .pe .srch,html body #start input,html body #start select{background:#16232a;border:1px solid #3d5862;color:#d6e4e6}
+html body #start{background:#0b1a20}html body #start .card,html body #start .it{background:#16232a;border:1px solid #3d5862}html body #start .it.sel{border-color:#7fb7b0;background:#1b2a30}
+html body #start button{background:transparent;border:1px solid #7fb7b0;color:#7fb7b0;text-transform:uppercase;font-size:12px;letter-spacing:.06em}html body #start button.sec{border-color:#3d5862;color:#d6e4e6}
+html body #start h1{font-size:30px;letter-spacing:.06em;text-transform:uppercase}
 /* Direction B (validée par Lucas) : rail vertical à gauche, bac plein écran, panneaux en volet à droite. */
 @media (max-height:520px) and (orientation:landscape){
 #help{display:none}
-html body #dock{left:max(6px,env(safe-area-inset-left));top:50%;bottom:auto;transform:translateY(-50%);display:grid;grid-template-columns:repeat(2,42px);grid-auto-rows:42px;gap:2px;padding:6px;border-radius:22px;max-height:calc(100vh - 12px);overflow-y:auto;scrollbar-width:none}
+html body #dock{left:max(6px,env(safe-area-inset-left));top:50%;bottom:auto;transform:translateY(-50%);display:grid;grid-template-columns:repeat(2,42px);grid-auto-rows:42px;gap:2px;padding:4px;border-radius:0;border-width:1px;max-height:calc(100vh - 12px);overflow-y:auto;scrollbar-width:none}
 html body #dock::-webkit-scrollbar{display:none}
 html body #dock button{width:42px;height:42px;min-width:0;min-height:0;padding:0;justify-content:center}
-html body #top{left:calc(max(6px,env(safe-area-inset-left)) + 106px);top:6px;padding:6px 10px;gap:10px}
-html body #info{font-size:10.5px;line-height:1.35;min-width:0;top:6px;right:max(8px,env(safe-area-inset-right));padding:6px 9px}
-html body #fish{top:70px;right:max(8px,env(safe-area-inset-right));width:min(40vw,250px);padding:12px 14px}
-html body #bar{left:calc(max(6px,env(safe-area-inset-left)) + 106px);bottom:8px;transform:none;gap:8px;max-width:calc(100vw - 80px)}
-html body .pe:not(#shopp),html body #dash{left:auto;right:max(6px,env(safe-area-inset-right));top:6px;transform:none;width:min(46vw,440px);max-height:calc(100vh - 12px);padding:10px 12px;border-radius:16px}
+html body #top{left:calc(max(6px,env(safe-area-inset-left)) + 100px);top:0;padding:5px 10px;gap:10px;border-width:0 1px 1px 1px}
+html body #info{font-size:10.5px;line-height:1.35;min-width:0;top:0;right:0;padding:5px 8px}
+html body #fish{top:64px;right:0;width:min(40vw,250px);padding:12px 14px}
+html body #bar{left:calc(max(6px,env(safe-area-inset-left)) + 100px);bottom:0;transform:none;gap:8px;max-width:calc(100vw - 80px)}
+html body .pe,html body .pe.net,html body .pe.jrn,html body .pe.ent,html body .pe.vac,html body .pe:has(.enc),html body .pe:has(.inv2),html body #dash{left:auto;right:0;top:0;bottom:0;transform:none;width:min(50vw,440px);max-height:none;padding:8px 10px;border-radius:0}
 html body .pe .el,html body .pe .dt{max-height:none}
 html body .pe,html body #dash{overflow-x:hidden}html body .pe .tabs{flex-wrap:wrap;gap:6px;margin-bottom:10px}html body .pe .tab{padding:6px 12px;font-size:13px}html body .net .bar{flex-wrap:wrap;gap:6px}html body .net .bar .url{min-width:0}html body .pe>*,html body .pe .head,html body .pe .tabs{max-width:100%;min-width:0}
 /* Mobile seulement (demande de Lucas) : plus de bandeau « Missions » déplié en permanence en haut à gauche ; les missions restent accessibles par le bouton du rail, en volet à droite. */
 html body #quetes:not(.open){display:none}
-html body #quetes.open{left:auto;right:max(6px,env(safe-area-inset-right));top:6px;width:min(46vw,400px);max-height:calc(100vh - 12px)}
-html body #shopp.pe{width:min(46vw,380px);padding:8px 10px}html body #shopp .it{padding:8px 0}html body .pe .grid{grid-template-columns:minmax(0,1fr)}html body .pe h2{font-size:24px}html body #dash .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+html body #quetes.open{left:auto;right:0;top:0;bottom:0;width:min(50vw,400px);max-height:none}
+html body .pe{padding:8px 10px}html body .pe .it{padding:8px 0}html body .pe .grid{grid-template-columns:minmax(0,1fr)}html body .pe h2{font-size:24px}html body #dash .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 </style></head><body>
-<canvas id="c"></canvas><div id="clock"></div><div id="v2" style="display:none;position:fixed;left:50%;bottom:18px;transform:translateX(-50%);padding:6px 16px;border-radius:999px;background:rgba(10,12,10,.7);color:#e8dcc0;font:italic 13px Georgia,serif;z-index:30"></div>
+<canvas id="c"></canvas><div id="clock"></div><div id="v2" style="display:none;position:fixed;left:50%;bottom:18px;transform:translateX(-50%);padding:6px 16px;border-radius:999px;background:rgba(10,12,10,.7);color:#d6e4e6;font:italic 13px Georgia,serif;z-index:30"></div>
 <div id="ui">
  <div class="panel" id="top"><b>AquaScape</b><span id="purse" title="Votre budget" style="display:none"></span></div>
  <div class="panel" id="info"></div><div class="panel" id="fish"></div>
  <div class="panel" id="help">Glisser : orbite · Molette : zoom · Clic poisson : fiche · 1-4 rendu · D jour/nuit · C caméra · F plein écran · H masquer l’interface</div>
  <div class="panel" id="bar"></div>
 </div><div id="load"><div class="rays"></div><div class="logo"><img src="/icons/logo-main-640.webp" alt="AquaScape" decoding="async"></div><div class="lb"><i></i></div><p id="tip"></p><div class="waves"><svg viewBox="0 0 1200 90" preserveAspectRatio="none"><path fill="#2a8fa0" fill-opacity=".35" d="M0 40 Q150 10 300 40 T600 40 T900 40 T1200 40 V90 H0Z"/></svg><svg viewBox="0 0 1200 90" preserveAspectRatio="none"><path fill="#58c4cf" fill-opacity=".25" d="M0 50 Q150 22 300 50 T600 50 T900 50 T1200 50 V90 H0Z"/></svg></div></div><script>const T=["Un bac mûr se compte en semaines : le cycle de l’azote ne se brusque pas.","Les poissons de banc ont besoin d’être nombreux pour se sentir en sécurité.","Les plantes boivent les nitrates : un bac planté est un bac stable.","Un changement d’eau régulier vaut mieux qu’un gros changement rare.","Chaque poisson affiché ici est un individu simulé, avec sa santé et son humeur."];document.getElementById("tip").textContent=T[Math.floor(Math.random()*T.length)];(function(){var l=document.getElementById("load");for(var i=0;i<16;i++){var b=document.createElement("span");b.className="bub";b.style.cssText="--x:"+(4+Math.random()*92)+"%;--s:"+(5+Math.random()*13)+"px;--d:"+(7+Math.random()*7)+"s;--w:-"+(Math.random()*12)+"s";l.appendChild(b)}window.hideLoad=function(){var el=document.getElementById("load");if(!el)return;var wait=Math.max(0,2600-performance.now());setTimeout(function(){el.style.opacity="0";setTimeout(function(){el.remove()},900)},wait)}})()</script>
-<div id="rotate"><svg viewBox="0 0 24 24" fill="none" stroke="#d9c58a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg><div>Tourne ton téléphone à l’horizontale :<br>l’aquarium se regarde en largeur.</div></div>
+<div id="rotate"><svg viewBox="0 0 24 24" fill="none" stroke="#7fb7b0" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg><div>Tourne ton téléphone à l’horizontale :<br>l’aquarium se regarde en largeur.</div></div>
 <script type="module" src="/src/proto/entry.ts"></script></body></html>
