@@ -41,6 +41,7 @@ export interface TankBio {
   aob: number; nob: number;     // capacité bactérienne (mg N/h) oxydeurs d'ammoniac / de nitrites
   algaeG: number;               // algues sur vitres 0..1
   diatom?: number;              // dépôt brun de diatomées sur vitres et sol 0..1 (bacs jeunes) — absent dans les anciennes sauvegardes
+  aiptasia?: number;            // passager clandestin marin : population d'Aiptasia 0..1 (0/absent = aucune) ; introduit seulement par une roche vivante
   ageH?: number;                // heures de biologie écoulées depuis la mise en eau (sert à la « jeunesse » du bac)
   algaeW: number;               // eau verte 0..1
   detW: number; detS: number;   // détritus en suspension / au fond (mg)

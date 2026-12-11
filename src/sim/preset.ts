@@ -30,6 +30,7 @@ export function buildShowTank(water: WaterType): Game {
     g.inv.salt = 200; g.stock.saltL = 0;
   }
   if (water === 'salt') { const L = derive(t).cap; g.inv.salt = 200; g.stock.saltL = L * 3; g.stock.saltSal = 35; g.stock.saltReady = 0; }
+  t.bio.aiptasia = 0;   // bac de démonstration déterministe : pas de passager clandestin tiré au sort
   fillTank(g, t, { conditioner: true, temp: 25, roPct: 0 });
   const K = bacteriaCapacity(t); t.bio.aob = K * 0.9; t.bio.nob = K * 0.9; t.stats.cycled = true; t.lastWC = Date.now();
   for (const it of t.items) if (it.kind === 'plant') it.bio = 0.75;

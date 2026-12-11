@@ -57,3 +57,14 @@ Phénomène naturel des bacs jeunes (référentiel des incidents §02, §05), ja
 | Jeunesse du bac | exp(−âge / 720 h de biologie) | le dépôt s'efface avec la maturité (≈ 30 jours de bac) ; `bio.ageH` compte depuis la mise en eau |
 | Pertes | 0,0015 par heure + 0,0036 × broutage | |
 | Stock d'azote | 25 % de celui des algues vertes | prélevé sur TAN puis nitrates, rendu en TAN quand il disparaît ; le nettoyage des vitres le convertit en détritus |
+
+## Aiptasia, premier passager clandestin marin (`game.ts`, `step.ts`) — paramètres de conception
+Référentiel des incidents §11 : vecteur obligatoire, jamais garanti, population possiblement faible et stable. Aucune valeur sourcée.
+| Coefficient | Valeur | Rôle |
+|---|---|---|
+| `AIPTASIA_INTRO_P` | 15 % par roche vivante posée | seul vecteur : roche vivante en eau de mer (jamais roche sèche, jamais eau douce) |
+| `AIPTASIA_SEED` | 0,02 | population initiale |
+| Croissance | 0,0035 × nutriments × (1 − pop) par heure de biologie | même indice de nutriments que les algues |
+| Mortalité | 0,0012 par heure de biologie | l'équilibre dépend des nutriments : eau pauvre → extinction, eau moyenne → ≈ 0,38, eau riche → ≈ 0,58 (mesuré, no3 = 5 mg/L) |
+| Gêne des coraux | −0,0004 de tissu vivant par heure à 100 %, au-delà de 30 % de population | compétition/irritation |
+| Retrait manuel | −70 % | `removeAiptasia` |

@@ -358,6 +358,15 @@ export function stepTank(g: Game, t: Tank, dt: number, env: Env): void {
   b.algaeW = clamp(b.algaeW + gW, 0, 1);
   w.o2 -= b.algaeW * 0.02 * hp * (lightOn ? 0 : 1); // respiration nocturne des algues en suspension
 
+  // Aiptasia (passager clandestin marin, référentiel §11) : population logistique limitée par les nutriments ; elle s'éteint seule si l'eau est pauvre.
+  // PARAMÈTRES DE CONCEPTION (aucune donnée sourcée) : croissance 0,0035 × nutriments × (1 − pop), mortalité 0,0012 par heure de biologie ; gêne des coraux
+  // au-delà de 30 % de population (−0,0004 de tissu vivant par heure à 100 %).
+  if (t.waterType === 'salt' && (b.aiptasia ?? 0) > 0) {
+    const a0 = b.aiptasia ?? 0; const a1 = clamp(a0 + (0.0035 * nut * (1 - a0) - 0.0012) * a0 * hb, 0, 1);
+    b.aiptasia = a1 < 0.002 ? 0 : a1;
+    if (a0 < 0.05 && a1 >= 0.05) logTo(g, 'info', `Vous remarquez de petites anémones translucides qui poussent sur la roche de ${t.name}. Rien d’urgent : observez si elles se multiplient.`, t, env.now);
+    if (a1 > 0.3) for (const c of t.corals ?? []) if (!c.dead) c.health = clamp(c.health - 0.0004 * (a1 - 0.3) / 0.7 * hb, 0, 1);
+  }
   // ───────── Médicaments, pathogènes
   { const m = (b.meds = medsOf(b)); for (const k in m) m[k] = Math.max(0, m[k] - MED_DECAY_PER_H * hb); syncMeds(b); }
   // Disparition de l'agent : 0,012 par heure de biologie + UV, et 0,05 de plus sans aucun poisson vivant (l'agent n'a plus d'hôte) — paramètres de conception

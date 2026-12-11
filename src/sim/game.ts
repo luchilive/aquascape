@@ -238,6 +238,8 @@ function installSubstrate0(g: Game, t: Tank, defId: string, depth: number, slope
 }
 export function seen(g: Game, key: string) { if (!g.seen.includes(key)) g.seen.push(key); }
 
+/** Probabilité qu'une roche vivante apporte des Aiptasia et taille initiale de la population (paramètres de conception). */
+export const AIPTASIA_INTRO_P = 0.15, AIPTASIA_SEED = 0.02;
 function addHardscape0(g: Game, t: Tank, defId: string, size: number, prepaid = false): Res {
   const h = hardById(defId); if (!hasUnlocked(g, h.lvl)) return no(`Débloqué au niveau ${h.lvl}.`);
   if (h.water !== 'both' && h.water !== t.waterType) return no(`Cet élément convient à l’eau ${h.water === 'salt' ? 'de mer' : 'douce'}.`);
@@ -247,6 +249,9 @@ function addHardscape0(g: Game, t: Tank, defId: string, size: number, prepaid = 
   const x = clamp(rr(D.innerL * 0.2, D.innerL * 0.8), s.w / 2, D.innerL - s.w / 2);
   const it: PlacedItem = { uid: uid('i'), kind: h.kind, def: defId, size, x, y: floorAt(t, z), z, rot: 0, flip: Math.random() < 0.5, seed: Math.floor(Math.random() * 1e6), bio: h.kind === 'wood' ? 1 : undefined };
   if (!prepaid) spend(g, s.price); t.items.push(it); markDirty(t); seen(g, 'hard:' + defId);
+  // Passager clandestin (référentiel des incidents §11) : seule une roche VIVANTE peut en apporter, jamais une roche sèche, et jamais à coup sûr.
+  // AIPTASIA_INTRO_P = probabilité par roche vivante posée : PARAMÈTRE DE CONCEPTION (aucune donnée sourcée).
+  if (t.waterType === 'salt' && h.live > 0 && !(t.bio.aiptasia && t.bio.aiptasia > 0) && Math.random() < AIPTASIA_INTRO_P) t.bio.aiptasia = AIPTASIA_SEED;
   if (t.filled && h.kind === 'wood' && t.waterType === 'fresh') logTo(g, 'info', 'Une racine fraîchement immergée va libérer des tanins : l’eau va jaunir et le pH baisser légèrement.', t);
   return ok(`${h.fr} (${s.label.toLowerCase()}) ajouté — placez-le en mode Aménager.`);
 }
@@ -712,4 +717,11 @@ export function buyStock(g: Game, id: string): Res {
   if (!canAfford(g, price)) return no(`Il manque ${eur(price - g.money)}.`);
   spend(g, price); g.inv[id] = (g.inv[id] ?? 0) + qty;
   return ok(`${f ? f.fr : c!.fr} acheté (${eur(price)}).`);
+}
+
+/** Retrait manuel des Aiptasia visibles (seringue, injection, grattage) : retire 70 % de la population, qui peut revenir si les nutriments restent élevés. */
+export function removeAiptasia(g: Game, t: Tank): Res {
+  const a = t.bio.aiptasia ?? 0; if (a <= 0.005) return no('Aucune anémone indésirable visible.');
+  t.bio.aiptasia = a * 0.3; awardXP(g, 2);
+  return ok('Petites anémones indésirables retirées une à une. Il en reste peut-être de cachées dans la roche ; tant que l’eau reste riche en nutriments, elles peuvent revenir.');
 }
