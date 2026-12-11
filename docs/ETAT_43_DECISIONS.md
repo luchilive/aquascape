@@ -295,3 +295,8 @@ Livraison Codex vérifiée (SHA256SUMS : 0 écart) : discus, piranha, oscar, clo
 - Un porteur sain qui a terminé 21 jours de bac en quarantaine sans maladie n'apporte plus que 30 % de la charge d'agent (`QUARANTINE_RESIDUAL`, paramètre de conception) en rejoignant le bac principal ; un malade visible ou un porteur non quarantainé apporte toujours 100 %. Test ajouté (216 tests).
 - **Provenance non modifiée volontairement** : FishLand et ReefLand n'ont aucune donnée qui les distingue, leur donner des taux différents serait inventer. LeBonFish a déjà la provenance (fiabilité du vendeur → porteur). À reprendre si Lucas fixe des profils de vendeurs.
 - Mesure avant changement (30 bacs, 8 cardinaux, quarantaine 21 jours simulée, traitement automatique crudement scripté) : 26 achats avec porteur, 20 maladies déclarées en quarantaine, 0 mort en quarantaine ; 10 à 19 bacs principaux sur 30 ont ensuite eu une épidémie selon le script de traitement. **Non refaite après changement** : le script de mesure n'était pas fiable (traitement approximatif), je ne l'ai pas présenté comme preuve.
+
+### Diagnostic par symptômes (décision « vasy » de Lucas, référentiel §08)
+- Nouveau `src/sim/symptoms.ts` : la fiche du poisson et le tableau de bord affichent des **signes** (niveau léger/marqué/sévère) et des **hypothèses**, plus l'identifiant interne (`ich`…) ni la gravité en %. Les seuils d'apparition des signes sont des paramètres de présentation, pas des données scientifiques.
+- Le moteur n'est pas modifié. Les médicaments restent choisis par le joueur (non guidés). FishLab (« à venir ») reste le lieu prévu pour confirmer.
+- Vérifié : 3 tests (219 au total), build. **Non vérifié à l'écran** (fiche d'un poisson malade et tableau de bord).

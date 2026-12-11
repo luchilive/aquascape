@@ -149,7 +149,7 @@ export function makeDashboard(tank: () => Tank, host: HTMLElement): Dashboard {
       if (d.mtbf < 1e8) rows.push(barHtml(`${d.fr} — usure`, st.wear, `${Math.round(st.wear * 100)} % · ${Math.round(st.hours)} h de service`, st.broken || st.wear > 0.8 ? 'wait' : '')); }
     for (const m of medTimeline(t.bio)) rows.push(barHtml(`${m.fr} — dans l’eau`, m.conc / MED_CONC_MAX, m.hEffective > 0 ? `agit encore ≈ ${f(m.hEffective, 0)} h de bac · disparu dans ≈ ${f(m.hGone, 0)} h` : `n’agit plus · disparaît dans ≈ ${f(m.hGone, 0)} h`, m.hEffective > 0 ? '' : 'wait'));
     const sick = t.fish.filter((x) => x.state !== 'dead' && x.disease);
-    if (sick.length) { const avg = sick.reduce((s, x) => s + x.disease!.sev, 0) / sick.length; rows.push(barHtml(`Maladie — ${sick.length} poisson${sick.length > 1 ? 's' : ''} touché${sick.length > 1 ? 's' : ''}`, avg, `gravité moyenne ${Math.round(avg * 100)} %`, 'wait')); }
+    if (sick.length) { const avg = sick.reduce((s, x) => s + x.disease!.sev, 0) / sick.length; rows.push(barHtml(`Signes anormaux — ${sick.length} poisson${sick.length > 1 ? 's' : ''}`, avg, avg < 0.3 ? 'léger' : avg < 0.6 ? 'marqué' : 'sévère', 'wait')); }
     // Jeunes : progression de taille vers l'âge adulte (la maturité sexuelle exige aussi l'âge, comme dans le moteur)
     const young = new Map<string, typeof t.fish>(); for (const x of t.fish) if (x.state !== 'dead' && !isAdult(x, speciesById(x.sp))) { const a2 = young.get(x.sp) ?? []; a2.push(x); young.set(x.sp, a2); }
     for (const [spId, fs] of young) { const s = speciesById(spId); const p = fs.reduce((q, x) => q + Math.min(1, x.len / (x.lenMax * 0.78)), 0) / fs.length; const len = fs.reduce((q, x) => q + x.len, 0) / fs.length;

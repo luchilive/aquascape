@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { observe } from '../sim/symptoms';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { session } from './session';
 import { makeNourrir } from './nourrir';
@@ -316,7 +317,7 @@ function showFish(id: number) {
   const months = f.ageH / 24 / 30; const pct = clamp(f.len / Math.max(0.1, f.lenMax) * 100, 0, 100);
   el.innerHTML = `<h3>${f.name ?? sp.fr}</h3><em>${sp.latin}</em><div class="fs">${f.sex === 'm' ? 'Mâle' : 'Femelle'} · ${months < 1 ? '< 1 mois' : months.toFixed(1).replace('.', ',') + ' mois'} · ${STATE[f.state] ?? f.state}</div>
     <div class="fm"><span>Taille</span><b>${f.len.toFixed(1).replace('.', ',')} / ${f.lenMax.toFixed(1).replace('.', ',')} cm</b></div><div class="fb"><i style="width:${pct}%;background:#d9c58a"></i></div>
-    ${m('Santé', f.health)}${m('Réserves', f.reserve * 100)}${m('Stress', f.stress, true)}${f.disease ? `<div class="fd">Maladie : ${f.disease.id} (gravité ${(f.disease.sev * 100).toFixed(0)} %)</div>` : ''}`;
+    ${m('Santé', f.health)}${m('Réserves', f.reserve * 100)}${m('Stress', f.stress, true)}${(() => { const o = observe(f); return o ? `<div class="fd">Signes (${o.level}) : ${o.signs.join(' ; ')}.<br><small>Hypothèses : ${o.hypotheses.join(' / ')}. Testez l’eau avant de traiter.</small></div>` : ''; })()}`;
 }
 
 // ── Studio : un poisson grand format (?studio=espèce) pour juger la modélisation ──
