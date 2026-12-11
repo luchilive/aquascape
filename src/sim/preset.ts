@@ -81,10 +81,11 @@ function careTank(g: Game, t: Tank, nowMs: number, free: boolean) {
     else if (e.st.wear > 0.6 || e.st.clog > 0.6) serviceEquip(g, t, e.item.uid);
   }
   if (w.L < D.cap * 0.95) topUp(g, t);
-  if (t.waterType === 'fresh' && w.alk < 3.5) { g.inv.khup = 999; dose(g, t, 'khup', 3); } // sol nourrissant : l'alcalinité est entretenue comme par un aquariophile
+  // sol nutritif : il absorbe la dureté carbonatée en continu ; le pas d'entretien automatique étant grossier (≈ 15 jours biologiques à ×60), on rétablit d'un coup ≈ 4,5 dKH au lieu d'une dose fixe, sinon l'alcalinité (et le pH) oscillent fortement
+  if (t.waterType === 'fresh' && w.alk < 3.5) { g.inv.khup = 999; dose(g, t, 'khup', Math.min(12, Math.max(3, Math.ceil((4.5 - w.alk) * w.L / 100)))); } // sol nourrissant : l'alcalinité est entretenue comme par un aquariophile
   // récif : un aquariophile garde l'alcalinité vers 8–12 dKH (fiches du pseudochromis) ; on la ramène à 10 par petites doses, ce qui place le pH vers 8,1
   if (t.waterType === 'salt' && w.alk < 9.5) { g.inv.khup = 999; dose(g, t, 'khup', Math.min(3, Math.max(1, Math.ceil((10 - w.alk) * w.L / 100)))); }
-  if (t.waterType === 'fresh' && ghOf(w) < 3) { g.inv.ghup = 999; dose(g, t, 'ghup', 2); }
+  if (t.waterType === 'fresh' && ghOf(w) < 5) { g.inv.ghup = 999; dose(g, t, 'ghup', Math.min(12, Math.max(2, Math.ceil((6 - ghOf(w)) * w.L / 100 * 1.2)))); }
   if (t.fish.some((f) => f.state === 'dead')) removeDead(g, t);
   const no3 = trueValue(t, 'no3');
   // un aquariophile change ~25 % de l'eau par semaine d'aquarium (168 h) : l'intervalle suit l'échelle de temps
