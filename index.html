@@ -54,13 +54,13 @@ html body #top{left:calc(max(6px,env(safe-area-inset-left)) + 106px);top:6px;pad
 html body #info{font-size:10.5px;line-height:1.35;min-width:0;top:6px;right:max(8px,env(safe-area-inset-right));padding:6px 9px}
 html body #fish{top:70px;right:max(8px,env(safe-area-inset-right));width:min(40vw,250px);padding:12px 14px}
 html body #bar{left:calc(max(6px,env(safe-area-inset-left)) + 106px);bottom:8px;transform:none;gap:8px;max-width:calc(100vw - 80px)}
-html body .pe,html body #dash{left:auto;right:max(6px,env(safe-area-inset-right));top:6px;transform:none;width:min(46vw,440px);max-height:calc(100vh - 12px);padding:10px 12px;border-radius:16px}
+html body .pe:not(#shopp),html body #dash{left:auto;right:max(6px,env(safe-area-inset-right));top:6px;transform:none;width:min(46vw,440px);max-height:calc(100vh - 12px);padding:10px 12px;border-radius:16px}
 html body .pe .el,html body .pe .dt{max-height:none}
 html body .pe,html body #dash{overflow-x:hidden}html body .pe .tabs{flex-wrap:wrap;gap:6px;margin-bottom:10px}html body .pe .tab{padding:6px 12px;font-size:13px}html body .net .bar{flex-wrap:wrap;gap:6px}html body .net .bar .url{min-width:0}html body .pe>*,html body .pe .head,html body .pe .tabs{max-width:100%;min-width:0}
 /* Mobile seulement (demande de Lucas) : plus de bandeau « Missions » déplié en permanence en haut à gauche ; les missions restent accessibles par le bouton du rail, en volet à droite. */
 html body #quetes:not(.open){display:none}
 html body #quetes.open{left:auto;right:max(6px,env(safe-area-inset-right));top:6px;width:min(46vw,400px);max-height:calc(100vh - 12px)}
-html body .pe .grid{grid-template-columns:minmax(0,1fr)}html body .pe h2{font-size:24px}html body #dash .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+html body #shopp.pe{width:min(46vw,380px);padding:8px 10px}html body #shopp .it{padding:8px 0}html body .pe .grid{grid-template-columns:minmax(0,1fr)}html body .pe h2{font-size:24px}html body #dash .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 </style></head><body>
 <canvas id="c"></canvas><div id="clock"></div><div id="v2" style="display:none;position:fixed;left:50%;bottom:18px;transform:translateX(-50%);padding:6px 16px;border-radius:999px;background:rgba(10,12,10,.7);color:#e8dcc0;font:italic 13px Georgia,serif;z-index:30"></div>

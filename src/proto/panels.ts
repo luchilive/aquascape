@@ -71,6 +71,25 @@ export function makePanels(getG: () => Game, getTank: () => Tank, host: HTMLElem
 .pe .sw2.on{color:#cfe6b4;border:1px solid #9fbf7a}.pe .sw2.off{color:#f0ae96;border:1px solid #e58f6e}
 .pe .mini{height:4px;border-radius:4px;background:rgba(255,255,255,.1);margin-top:4px;overflow:hidden}.pe .mini i{display:block;height:100%}
 .pe .stat{display:flex;gap:18px;flex-wrap:wrap}.pe .stat div{font-style:italic;font-size:12px;color:#cdbf9b}.pe .stat b{display:block;font-family:ui-monospace,Menlo,monospace;font-style:normal;font-weight:400;font-size:22px;color:#fff6df}
+/* Direction artistique B « poste de commande » (validée par Lucas le 11 déc. 2026) : appliquée d'abord à la boutique seule, puis généralisée après validation. Opaque : ni flou, ni dégradé, ni halo. */
+#shopp.pe{left:auto;right:0;top:0;bottom:0;transform:none;width:min(470px,94vw);max-height:none;border-radius:0;padding:16px 18px;background:#1b2a30;backdrop-filter:none;border:0;border-left:1px solid #3d5862;box-shadow:none;font-family:ui-monospace,Menlo,"SF Mono",monospace;color:#d6e4e6}
+#shopp h2{font-style:normal;font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:#d6e4e6}
+#shopp .head{border-bottom:1px solid #3d5862;padding-bottom:10px;margin-bottom:10px}
+#shopp .sub{font-style:normal;font-size:11px;color:#7f9ca2;margin:4px 0 0}
+#shopp .x{font:inherit;font-size:11px;font-style:normal;border-radius:0;border:1px solid #3d5862;color:#d6e4e6;padding:4px 10px}#shopp .x:hover{background:#26404a}
+#shopp .tabs{gap:2px;margin:0 0 6px;flex-wrap:wrap}#shopp .tab{font:inherit;font-size:11px;font-style:normal;border-radius:0;border:0;background:#26404a;color:#d6e4e6;padding:5px 10px}
+#shopp .tab.on{background:#7fb7b0;color:#10201f}
+#shopp .grid{grid-template-columns:minmax(0,1fr);gap:0}
+#shopp .it{border-radius:0;background:transparent;border:0;border-top:1px solid #3d5862;padding:12px 0;gap:6px}
+#shopp .sw{height:5px;border-radius:0;box-shadow:none}#shopp .sw i{display:none}
+#shopp .nm{font-style:normal;font-size:14px;color:#d6e4e6}#shopp .lat{font-style:normal;font-size:11px;color:#7f9ca2;margin-top:-2px}
+#shopp .tag{border-radius:0;border-color:#3d5862;color:#9fb8bd;font-size:10.5px}
+#shopp .tag.ok{border-color:#7fb7b0;color:#7fb7b0}#shopp .tag.warn{border-color:#e0a95c;color:#e0a95c}#shopp .tag.bad{border-color:#d9775a;color:#d9775a}
+#shopp .ds{font-size:11.5px;color:#9fb8bd}
+#shopp .pr{color:#7fb7b0}#shopp .st{border-radius:0;border-color:#3d5862;color:#d6e4e6;background:transparent}
+#shopp .btn{font:inherit;font-size:11px;font-style:normal;text-transform:uppercase;letter-spacing:.06em;border-radius:0;background:transparent;border:1px solid #7fb7b0;color:#7fb7b0;padding:5px 12px}#shopp .btn:hover{background:#7fb7b0;color:#10201f}
+#shopp .btn:disabled{opacity:1;border-color:#3d5862;color:#587279}
+#shopp .foot{font-style:normal;font-size:11px;color:#7f9ca2;border-top:1px solid #3d5862;padding-top:10px}
 #toast{position:absolute;left:50%;top:28px;transform:translateX(-50%);padding:11px 24px;border-radius:999px;font-family:Georgia,serif;font-style:italic;font-size:14px;color:#fff6df;background:rgba(36,30,20,.88);border:1px solid rgba(230,214,170,.4);backdrop-filter:blur(10px);opacity:0;transition:opacity .35s;pointer-events:none}
 #toast.on{opacity:1}#toast.bad{border-color:#e58f6e}
 @media(max-width:900px){.pe .enc,.pe .inv2{grid-template-columns:1fr}.pe .grid{grid-template-columns:repeat(2,1fr)}.pe .mi{grid-template-columns:1fr}}`;

@@ -1,0 +1,90 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AquaScape — maquettes de direction artistique</title>
+<style>
+body{margin:0;background:#161616;color:#ddd;font:14px/1.5 system-ui,sans-serif;padding:20px}
+h1{font-size:20px;margin:0 0 4px}h2{font-size:16px;margin:28px 0 4px}p{margin:0 0 10px;color:#aaa;max-width:760px}
+.row{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start}
+.scr{position:relative;overflow:hidden;border-radius:8px;flex:none}
+.d{width:680px;height:340px}.p{width:430px;height:200px;border-radius:16px;border:3px solid #333}
+.tank{position:absolute;background:#2b6f80}.sand{position:absolute;background:#cdbf9b}.rock{position:absolute;background:#8f8a78;border-radius:60px 60px 0 0}
+.f{position:absolute;width:20px;height:8px;border-radius:50%}
+.o{background:#e9824f}.b{background:#6fb6e8}
+.ic{width:34px;height:34px;display:flex;align-items:center;justify-content:center;font-size:11px;box-sizing:border-box}
+/* A */
+.A{background:#0f2a35;font-family:Georgia,serif}
+.A .top{position:absolute;left:10px;top:10px;background:#efe6d2;border:1px solid #bba985;padding:5px 12px;color:#2b2418;font-size:13px;display:flex;gap:14px}
+.A .rail{position:absolute;left:10px;top:56px;display:flex;flex-direction:column;gap:4px}
+.A .ic{background:#efe6d2;border:1px solid #bba985;color:#2b2418}.A .ic.on{background:#2b2418;color:#efe6d2}
+.A .pan{position:absolute;right:10px;top:10px;bottom:10px;width:232px;background:#efe6d2;border:1px solid #bba985;border-radius:3px;padding:12px 14px;color:#2b2418}
+.A h3{margin:0;font-weight:400;font-size:20px;border-bottom:1px solid #bba985;padding-bottom:6px;display:flex;justify-content:space-between;align-items:baseline}
+.A .tabs{display:flex;gap:10px;font-size:12px;margin:9px 0;color:#6b5d44}.A .tabs .on{border-bottom:2px solid #2b2418;color:#2b2418}
+.A .it{border-bottom:1px dotted #bba985;padding:7px 0}.A .it i{display:block;font-size:11px;color:#6b5d44}.A .it div{display:flex;justify-content:space-between;align-items:center;margin-top:5px;font-size:13px}
+.A .btn{background:#2b2418;color:#efe6d2;padding:3px 10px;border-radius:2px;font-size:12px}
+/* B */
+.B{background:#0b1a20;font-family:ui-monospace,Menlo,monospace;color:#d6e4e6}
+.B .top{position:absolute;left:0;right:0;top:0;height:26px;background:#1b2a30;border-bottom:1px solid #3d5862;display:flex;align-items:center;gap:18px;padding:0 10px;font-size:11px}
+.B .rail{position:absolute;left:0;top:26px;bottom:0;width:36px;background:#1b2a30;border-right:1px solid #3d5862;display:flex;flex-direction:column;align-items:center;gap:2px;padding-top:6px}
+.B .ic{width:30px;height:30px;color:#7f9ca2}.B .ic.on{background:#7fb7b0;color:#10201f}
+.B .pan{position:absolute;right:0;top:26px;bottom:0;width:250px;background:#1b2a30;border-left:1px solid #3d5862;padding:10px 12px}
+.B h3{margin:0;font-weight:400;font-size:13px;letter-spacing:.08em;border-bottom:1px solid #3d5862;padding-bottom:6px;display:flex;justify-content:space-between}
+.B .tabs{display:flex;gap:2px;font-size:11px;margin:8px 0}.B .tabs span{background:#26404a;padding:3px 8px}.B .tabs .on{background:#7fb7b0;color:#10201f}
+.B .g{display:grid;grid-template-columns:1fr auto auto;gap:6px 12px;font-size:11px}.B .g .h{color:#7f9ca2}
+.B .btn{border:1px solid #7fb7b0;color:#7fb7b0;text-align:center;padding:4px;margin-top:12px;font-size:11px}
+/* C */
+.C{background:#1d1713;font-family:Georgia,serif;color:#f1e6d0}
+.C .top{position:absolute;left:10px;top:10px;display:flex;gap:8px;align-items:center}
+.C .top b{background:#3a2f26;border:2px solid #6b533a;padding:4px 12px;font-size:12px;letter-spacing:.12em;font-weight:400}.C .top span{background:#f1e6d0;color:#3a2f26;padding:4px 10px;border-radius:2px;font-size:13px}
+.C .rail{position:absolute;left:10px;top:54px;display:flex;flex-direction:column;gap:4px}
+.C .ic{background:#4d3e30;border:2px solid #6b533a;border-radius:4px}.C .ic.on{background:#8a6a43;border-color:#b08a58}
+.C .pan{position:absolute;right:10px;top:10px;bottom:10px;width:236px;background:#3a2f26;border:3px solid #6b533a;border-radius:6px;padding:10px}
+.C h3{margin:0;font-weight:400;font-size:19px;display:flex;justify-content:space-between;align-items:center}
+.C .tabs{display:flex;gap:5px;font-size:12px;margin-top:9px}.C .tabs span{background:#4d3e30;padding:3px 9px;border-radius:2px 2px 0 0}.C .tabs .on{background:#8a6a43}
+.C .card{background:#f1e6d0;color:#3a2f26;padding:8px 10px}.C .card>div{display:flex;justify-content:space-between;align-items:center}.C .card small{display:block;font-size:11px;color:#7a6a52}
+.C .btn{background:#8a6a43;padding:4px 12px;border-radius:2px;font-size:12px;float:right;margin-top:9px}
+.warn{font-size:11px;font-style:italic;margin-top:8px}
+/* téléphone */
+.p .rail{left:5px!important;top:5px!important;bottom:5px;flex-direction:column;justify-content:space-around;width:34px}
+.p .ic{width:28px;height:28px}
+.p .pan{top:5px;bottom:5px;right:5px;width:172px;padding:7px 9px}
+</style>
+<h1>AquaScape — direction artistique des fenêtres</h1>
+<p>Même fenêtre « Boutique » dans trois styles, sur ordinateur (en haut) et téléphone en paysage (en dessous). Tout est opaque : plus de flou, de halo, de dégradé ni de bordure dorée. Le bac est un décor simplifié.</p>
+
+<h2>A · Carnet de terrain</h2><p>Papier crème, encre, onglets soulignés, listes à pointillés. Le plus calme.</p>
+<div class="row">
+<div class="scr d A"><div class="tank" style="left:60px;top:44px;width:360px;height:230px"></div><div class="sand" style="left:60px;top:229px;width:360px;height:45px"></div><div class="rock" style="left:150px;top:160px;width:130px;height:69px"></div><div class="rock" style="left:300px;top:190px;width:80px;height:39px;background:#7a7566"></div><div class="f o" style="left:130px;top:120px"></div><div class="f b" style="left:260px;top:95px"></div><div class="f b" style="left:350px;top:140px"></div><div class="f o" style="left:200px;top:170px"></div>
+<div class="top"><span style="letter-spacing:.12em;font:11px system-ui">AQUASCAPE</span><span>2 653 €</span></div>
+<div class="rail"><div class="ic">Bac</div><div class="ic on">Shop</div><div class="ic">Livre</div><div class="ic">Web</div><div class="ic">Outils</div></div>
+<div class="pan"><h3>Boutique<small style="font:11px system-ui;color:#6b5d44">Fermer</small></h3><div class="tabs"><span class="on">Poissons</span><span>Plantes</span><span>Coraux</span><span>Sol</span></div>
+<div class="it">Néon bleu<i>Paracheirodon innesi · 3,5 cm · banc ≥ 8</i><div><span>3 € · 3 en stock</span><span class="btn">Ajouter</span></div></div>
+<div class="it">Guppy femelle<i>Poecilia reticulata · 4 cm</i><div><span>4 € · 12 en stock</span><span class="btn">Ajouter</span></div></div>
+<div class="warn" style="color:#8a3b2a">Le bac n'est pas encore rempli.</div></div></div>
+<div class="scr p A"><div class="tank" style="left:48px;top:20px;width:200px;height:150px"></div><div class="sand" style="left:48px;top:140px;width:200px;height:30px"></div><div class="rock" style="left:100px;top:100px;width:80px;height:40px"></div><div class="f o" style="left:90px;top:70px"></div><div class="f b" style="left:190px;top:60px"></div>
+<div class="rail"><div class="ic" style="width:28px;height:28px">Bac</div><div class="ic on" style="width:28px;height:28px">Shop</div><div class="ic" style="width:28px;height:28px">Livre</div><div class="ic" style="width:28px;height:28px">Web</div><div class="ic" style="width:28px;height:28px">Outils</div></div>
+<div class="pan"><h3 style="font-size:15px">Boutique<small style="font:10px system-ui;color:#6b5d44">Fermer</small></h3><div class="tabs" style="flex-wrap:wrap;gap:3px 8px;font-size:11px"><span class="on">Poissons</span><span>Plantes</span><span>Coraux</span><span>Sol</span><span>Matériel</span></div><div class="it" style="font-size:13px">Néon bleu<div style="font-size:11px"><span>3 € · 3 en stock</span><span class="btn" style="font-size:11px;padding:2px 7px">Ajouter</span></div></div></div></div>
+</div>
+
+<h2>B · Poste de commande</h2><p>Instrument de labo : tableaux denses, coins droits, une seule couleur d'accent. Le plus compact.</p>
+<div class="row">
+<div class="scr d B"><div class="tank" style="left:60px;top:44px;width:360px;height:230px"></div><div class="sand" style="left:60px;top:229px;width:360px;height:45px"></div><div class="rock" style="left:150px;top:160px;width:130px;height:69px"></div><div class="rock" style="left:300px;top:190px;width:80px;height:39px;background:#7a7566"></div><div class="f o" style="left:130px;top:120px"></div><div class="f b" style="left:260px;top:95px"></div><div class="f b" style="left:350px;top:140px"></div>
+<div class="top"><span style="letter-spacing:.1em">AQUASCAPE</span><span style="color:#7fb7b0">2 653 €</span><span style="color:#7f9ca2">25,1 °C · pH 7,32 · NO₃ 2,6</span></div>
+<div class="rail"><div class="ic" style="display:flex;align-items:center;justify-content:center;font-size:10px">Bac</div><div class="ic on" style="display:flex;align-items:center;justify-content:center;font-size:10px">Shop</div><div class="ic" style="display:flex;align-items:center;justify-content:center;font-size:10px">Livre</div><div class="ic" style="display:flex;align-items:center;justify-content:center;font-size:10px">Web</div></div>
+<div class="pan"><h3>BOUTIQUE<span style="color:#7f9ca2">✕</span></h3><div class="tabs"><span class="on">Poissons</span><span>Plantes</span><span>Coraux</span><span>Sol</span></div>
+<div class="g"><span class="h">Nom</span><span class="h">Stock</span><span class="h">Prix</span><span>Néon bleu</span><span>3</span><span>3 €</span><span>Guppy femelle</span><span>12</span><span>4 €</span><span>Corydoras</span><span>6</span><span>7 €</span><span>Poisson-clown</span><span>12</span><span>24 €</span></div>
+<div class="btn">AJOUTER AU PANIER</div><div class="warn" style="color:#e0a95c;font-style:normal">! Bac non rempli</div></div></div>
+<div class="scr p B"><div class="tank" style="left:40px;top:20px;width:210px;height:150px"></div><div class="sand" style="left:40px;top:140px;width:210px;height:30px"></div><div class="rock" style="left:100px;top:98px;width:80px;height:42px"></div><div class="f o" style="left:90px;top:70px"></div>
+<div class="rail" style="left:0!important;top:0!important;bottom:0;width:30px;padding:0;background:#1b2a30;border-right:1px solid #3d5862"><div class="ic" style="width:30px;font-size:9px;height:30px">Bac</div><div class="ic on" style="width:30px;font-size:9px;height:30px">Shop</div><div class="ic" style="width:30px;font-size:9px;height:30px">Livre</div><div class="ic" style="width:30px;font-size:9px;height:30px">Web</div></div>
+<div class="pan" style="top:0;bottom:0;right:0;width:185px"><h3 style="font-size:11px">BOUTIQUE<span>✕</span></h3><div class="tabs" style="flex-wrap:wrap;font-size:10px"><span class="on">Poissons</span><span>Plantes</span><span>Coraux</span><span>Sol</span></div><div class="g" style="font-size:10px;gap:4px 8px"><span>Néon bleu</span><span>3</span><span>3 €</span><span>Guppy f.</span><span>12</span><span>4 €</span><span>Corydoras</span><span>6</span><span>7 €</span></div></div></div>
+</div>
+
+<h2>C · Comptoir et étiquettes</h2><p>Bois sombre, étiquettes de prix en papier. Le plus chaleureux, le plus lié à l'univers.</p>
+<div class="row">
+<div class="scr d C"><div class="tank" style="left:60px;top:44px;width:360px;height:230px"></div><div class="sand" style="left:60px;top:229px;width:360px;height:45px"></div><div class="rock" style="left:150px;top:160px;width:130px;height:69px"></div><div class="rock" style="left:300px;top:190px;width:80px;height:39px;background:#7a7566"></div><div class="f o" style="left:130px;top:120px"></div><div class="f b" style="left:260px;top:95px"></div><div class="f b" style="left:350px;top:140px"></div>
+<div class="top"><b>AQUASCAPE</b><span>2 653 €</span></div>
+<div class="rail"><div class="ic">Bac</div><div class="ic on">Shop</div><div class="ic">Livre</div><div class="ic">Web</div><div class="ic">Outils</div></div>
+<div class="pan"><h3>Boutique<small style="font:11px system-ui;color:#c9b48c">Fermer</small></h3><div class="tabs"><span class="on">Poissons</span><span>Plantes</span><span>Coraux</span></div>
+<div class="card"><div style="border-bottom:1px dashed #b9a47c;padding-bottom:7px"><span>Néon bleu<small>3 en stock · banc ≥ 8</small></span><span style="font-size:17px">3 €</span></div><div style="padding-top:7px"><span>Guppy femelle<small>12 en stock</small></span><span style="font-size:17px">4 €</span></div></div>
+<span class="btn">Ajouter au panier</span><div class="warn" style="color:#e0a95c;clear:both">Le bac n'est pas encore rempli.</div></div></div>
+<div class="scr p C"><div class="tank" style="left:48px;top:20px;width:200px;height:150px"></div><div class="sand" style="left:48px;top:140px;width:200px;height:30px"></div><div class="rock" style="left:100px;top:100px;width:80px;height:40px"></div><div class="f o" style="left:90px;top:70px"></div>
+<div class="rail" style="background:#3a2f26;border:2px solid #6b533a;border-radius:4px;padding:0"><div class="ic" style="font-size:9px;border:0;background:none">Bac</div><div class="ic on" style="font-size:9px">Shop</div><div class="ic" style="font-size:9px;border:0;background:none">Livre</div><div class="ic" style="font-size:9px;border:0;background:none">Web</div></div>
+<div class="pan" style="border-width:2px"><h3 style="font-size:14px">Boutique<small style="font:10px system-ui;color:#c9b48c">Fermer</small></h3><div class="tabs" style="flex-wrap:wrap;gap:3px;font-size:10px"><span class="on">Poissons</span><span>Plantes</span><span>Coraux</span><span>Sol</span></div><div class="card" style="margin-top:3px"><div><span style="font-size:12px">Néon bleu<small style="font-size:10px">3 en stock</small></span><span style="font-size:14px">3 €</span></div></div></div></div>
+</div>
