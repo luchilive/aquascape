@@ -136,7 +136,7 @@ function updateFish(dt: number, t: number) {
 // ── Caméra ──
 const camera = new THREE.PerspectiveCamera(30, 1, 5, 4000);
 const controls = new OrbitControls(camera, canvas); controls.enableDamping = true; controls.dampingFactor = 0.06; controls.target.set(0, H * 0.46, 0); controls.maxPolarAngle = Math.PI * 0.62; controls.minDistance = 8; controls.maxDistance = 600; controls.enabled = false;
-let camMode: 'fixe' | 'libre' | 'suivi' | 'immersif' | 'cine' | 'bureau' | 'plein' = (qp.get('cam') as typeof camMode) || (S0.cam as typeof camMode) || 'fixe'; let followId = -1; if (!['fixe', 'libre', 'plein', 'bureau'].includes(camMode)) camMode = 'fixe';   // anciens réglages (suivi, immersion, cinéma) : ramenés à la vue classique
+let camMode: 'fixe' | 'libre' | 'suivi' | 'immersif' | 'cine' | 'bureau' | 'plein' = (qp.get('cam') as typeof camMode) || (S0.cam as typeof camMode) || 'fixe'; let followId = -1; let watchK = 1; if (!['fixe', 'libre', 'plein', 'bureau'].includes(camMode)) camMode = 'fixe';   // anciens réglages (suivi, immersion, cinéma) : ramenés à la vue classique
 function fitDist(mh = 1.3, ml = 1.08) { const vf = camera.fov * Math.PI / 180; const hf = 2 * Math.atan(Math.tan(vf / 2) * camera.aspect); return Math.max((H * mh) / 2 / Math.tan(vf / 2), (L * ml) / 2 / Math.tan(hf / 2)) ; }
 function updateGlass() { scene.traverse((o) => { if (o.userData.glass) o.visible = !(wall || camMode === 'plein'); }); }
 function setCam(m: typeof camMode) { camMode = m; updateGlass(); controls.enabled = m === 'libre'; if (m === 'libre') { controls.update(); } btnState(); if (!wall) persist(); }
@@ -156,7 +156,7 @@ function updateCamera(dt: number, t: number) {
   else if (camMode === 'bureau') { const p = new THREE.Vector3(0, H * 0.5, Dp / 2 + fitDist(1.04, 1.02)); camera.position.lerp(p, 1 - Math.exp(-dt * 3)); camera.lookAt(0, H * 0.5, 0); }   // vue frontale serrée : le bac remplit l'écran
   else if (camMode === 'libre') controls.update();
   else if (camMode === 'suivi') {
-    const e = fishMap.get(followId) ?? [...fishMap.values()][0]; if (e) { followId = e.f.id; const p = e.inst.group.position; const dir = tmpV.set(1, 0, 0).applyQuaternion(e.inst.group.quaternion); const want = new THREE.Vector3(p.x - dir.x * 22 + 6, p.y + 7, Math.min(Dp / 2 - 4, p.z + 24)); camera.position.lerp(want, 1 - Math.exp(-dt * 1.6)); const la = p.clone().add(dir.multiplyScalar(8)); controls.target.lerp(la, 1 - Math.exp(-dt * 3)); camera.lookAt(controls.target); }
+    const e = fishMap.get(followId) ?? [...fishMap.values()][0]; if (e) { followId = e.f.id; const p = e.inst.group.position; const dir = tmpV.set(1, 0, 0).applyQuaternion(e.inst.group.quaternion); const want = new THREE.Vector3(p.x - dir.x * 22 * watchK + 6 * watchK, p.y + 7 * watchK, Math.min(Dp / 2 - 4, p.z + 24 * watchK)); camera.position.lerp(want, 1 - Math.exp(-dt * 1.6)); const la = p.clone().add(dir.multiplyScalar(8 * watchK)); controls.target.lerp(la, 1 - Math.exp(-dt * 3)); camera.lookAt(controls.target); }
   } else if (camMode === 'immersif') {
     const x = Math.sin(t * 0.045) * L * 0.32; const want = new THREE.Vector3(x, H * 0.38 + Math.sin(t * 0.07) * 4, Dp * 0.38); camera.position.lerp(want, 1 - Math.exp(-dt * 2)); camera.lookAt(x * 0.5, H * 0.36, -Dp * 0.3);
   } else if (camMode === 'cine') {
@@ -330,6 +330,9 @@ let last = performance.now(), acc = 0, T = 0, fps = 60, frames = 0, fpsAcc = 0; 
 // La démonstration crée ses poissons « versés » à la surface : sans échauffement, ils mettent ~1 min à rejoindre leur zone de vie (corydoras au sol, néons à mi-hauteur).
 if (session.mode === 'demo' && !studio && !allStudio.length) { const e0 = envAt(Date.now(), true); for (let i = 0; i < 90; i++) stepMovement(g, tank, 1, e0); }
 syncFish(); btnState(); if (studio || allStudio.length) for (const e of fishMap.values()) e.inst.group.visible = false;
+// ?watch=espèce[&n=2] : vue de contrôle serrée sur un individu précis (caméra de suivi à l'échelle de sa taille), pour juger un modèle dans le décor sans que les plantes le cachent.
+const watchSp = qp.get('watch');
+if (watchSp && !studio && !allStudio.length) { const list = [...fishMap.values()].filter((e) => e.f.sp === watchSp); const e = list[Math.min(list.length - 1, Math.max(0, (+(qp.get('n') ?? 1) || 1) - 1))]; if (e) { followId = e.f.id; watchK = Math.max(0.12, Math.min(1, speciesById(watchSp).adult / 12)); setCam('suivi'); } }
 function loop(now: number) {
   if (now - last < 1000 / prof.fps - 2) { requestAnimationFrame(loop); return; }
   const dt = Math.min(0.1, (now - last) / 1000); last = now; T += dt; fpsAcc += dt; frames++;
