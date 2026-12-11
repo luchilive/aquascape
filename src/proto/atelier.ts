@@ -10,7 +10,7 @@ import { substrateLiters } from '../sim/tank';
 import { guideSteps } from './guide';
 import { installFromDepot } from '../sim/commerce';
 import { CORAL_FLAGS, coralById } from '../data/corals';
-import { coralIssues } from '../sim/corals';
+import { coralIssues, coralLevels } from '../sim/corals';
 import { coralEnvFor } from '../sim/step';
 import { hardById } from '../data/materials';
 import { diagnostic, repairOptions, sendToSav, warrantyOf } from '../sim/service';
@@ -138,6 +138,7 @@ export function makeAtelier(getG: () => Game, getTank: () => Tank, host: HTMLEle
       const state = c.dead ? ['squelette nu', 'bad'] : c.bleach > 0.5 ? ['blanchi', 'bad'] : c.health < 0.6 ? ['dépérit', 'bad'] : c.bleach > 0.15 || c.stress > 0.45 ? ['en souffrance', 'warn'] : issues.length ? ['à surveiller', 'warn'] : ['sain', 'ok'];
       return `<div class="it"><div class="nm">${def.fr}</div><div class="tags"><span class="tag ${state[1]}">${state[0]}</span><span class="tag">${def.latin}</span></div>
         <div class="ds">Taille : ${pct(c.size)} de la colonie adulte · tissu vivant : ${pct(c.health)}${def.photo > 0 ? ` · blanchiment : ${pct(c.bleach)}` : ''} · polypes ouverts : ${pct(c.open)}</div>
+        ${c.dead ? '' : (() => { const lv = coralLevels(c, def, env); const cls = (v: string) => v === 'correct' ? 'ok' : 'warn'; return `<div class="tags">${lv.light ? `<span class="tag ${cls(lv.light)}">lumière : ${lv.light}</span>` : '<span class="tag">lumière : sans objet</span>'}<span class="tag ${cls(lv.flow)}">courant : ${lv.flow}</span></div>`; })()}
         ${issues.length ? `<div class="ds">Pistes : ${issues.slice(0, 3).join(' ')}</div>` : c.dead ? '<div class="ds">Le tissu est perdu : un squelette ne repart pas. Retirez-le pour éviter qu’il ne pollue.</div>' : ''}
         <div class="buy"><button class="btn" data-cx="${c.uid}">Retirer</button></div></div>`;
     }).join('');

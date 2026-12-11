@@ -4,7 +4,7 @@ import { buildShowTank } from './preset';
 import { activeTank, addCoral, addEquipment, removeCoral, removeItem } from './game';
 import { stepTank } from './step';
 import { markDirty } from './tank';
-import { coralDiag, coralVisual } from './corals';
+import { coralDiag, coralVisual, coralLevels } from './corals';
 import { catalogue, placeOrder, installFromDepot } from './commerce';
 import { simulate } from './game';
 import { validateGame } from '../core/store';
@@ -110,5 +110,13 @@ describe('coraux : équilibrage', () => {
     expect(d(zo, zd.light[1] * 1.3, 4).light).toBeCloseTo(0.3 / (0.6 * 1.3), 3);
     expect(d(ac, 140, ad.flow[0] * 0.2).flow).toBeGreaterThan(d(zo, 80, zd.flow[0] * 0.2).flow);
     expect(d(zo, 80, 4).flow).toBe(0); expect(d(ac, 140, 6).light).toBe(0);
+  });
+  it('repère qualitatif : faible, correct ou fort selon l’espèce ; lumière sans objet pour la tubastrée', () => {
+    const { g, t } = mk(); addCoral(g, t, 'acropora', true); addCoral(g, t, 'tubastraea', true); const [ac, tu] = t.corals!; const ad = coralById('acropora');
+    const E = (par: number, fl: number) => ({ w: t.water, V: 400, hb: 1, parAt: () => par, flowAt: () => fl, food: 0.3, medTox: 0 });
+    expect(coralLevels(ac, ad, E(ad.light[0] * 0.5, ad.flow[0] * 0.5))).toEqual({ light: 'faible', flow: 'faible' });
+    expect(coralLevels(ac, ad, E((ad.light[0] + ad.light[1]) / 2, (ad.flow[0] + ad.flow[1]) / 2))).toEqual({ light: 'correct', flow: 'correct' });
+    expect(coralLevels(ac, ad, E(ad.light[1] * 1.5, ad.flow[1] * 1.5))).toEqual({ light: 'fort', flow: 'fort' });
+    expect(coralLevels(tu, coralById('tubastraea'), E(80, 4)).light).toBeNull();
   });
 });

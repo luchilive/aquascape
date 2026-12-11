@@ -81,3 +81,11 @@ export function coralIssues(c: Coral, d: CoralDef, e: CoralEnv): string[] {
   if (g.starve > 0.15) out.push([g.starve, d.photo > 0 ? 'Pas assez de lumière à cet endroit.' : 'Pas assez de nourriture en suspension (espèce non photosynthétique).']);
   return out.sort((a, b) => b[0] - a[0]).map((x) => x[1]);
 }
+
+export type Level = 'faible' | 'correct' | 'fort';
+/** Repère qualitatif de la lumière et du courant reçus par un corail, par rapport à ce que SON espèce demande (jamais un chiffre). La lumière est sans objet pour une espèce sans photosymbiontes. */
+export function coralLevels(c: Coral, d: CoralDef, e: CoralEnv): { light: Level | null; flow: Level } {
+  const par = e.parAt(c.x, c.y), fl = e.flowAt(c.x, c.y);
+  const lv = (v: number, r: Range): Level => v < r[0] ? 'faible' : v > r[1] ? 'fort' : 'correct';
+  return { light: d.photo > 0 ? lv(par, d.light) : null, flow: lv(fl, d.flow) };
+}
