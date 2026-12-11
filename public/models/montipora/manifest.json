@@ -1,0 +1,135 @@
+{
+  "version": 1,
+  "id": "montipora",
+  "category": "coral",
+  "kind": "montipora",
+  "taxon": "Montipora capricornis",
+  "units": "centimetres",
+  "axes": {
+    "up": "+Y",
+    "forward": "+Z"
+  },
+  "origin": "base of attachment",
+  "stages": {
+    "young": {
+      "footprintCm": 2.8989453039686253,
+      "lods": [
+        {
+          "lod": 0,
+          "file": "coral_montipora_young_lod0.glb",
+          "triangles": 3400,
+          "bytes": 396248,
+          "sha256": "41cb6e4915ce7bef9a8c5ece53863ed5b62ed06304c07884b0c933024c018165",
+          "textureSize": 512,
+          "materials": 1,
+          "fragPoints": 0
+        },
+        {
+          "lod": 1,
+          "file": "coral_montipora_young_lod1.glb",
+          "triangles": 1316,
+          "bytes": 358968,
+          "sha256": "93d8ae24ddfcd4c8c72d10b588c5f1c6f373673e69bc4a290a917e119d969cf1",
+          "textureSize": 512,
+          "materials": 1,
+          "fragPoints": 0
+        },
+        {
+          "lod": 2,
+          "file": "coral_montipora_young_lod2.glb",
+          "triangles": 368,
+          "bytes": 103204,
+          "sha256": "30622ca612b412c27dd5510cd3d19534422b6373e94408eb5db36fb1834c5e9a",
+          "textureSize": 256,
+          "materials": 1,
+          "fragPoints": 0
+        }
+      ]
+    },
+    "mature": {
+      "footprintCm": 9.78279749775392,
+      "lods": [
+        {
+          "lod": 0,
+          "file": "coral_montipora_mature_lod0.glb",
+          "triangles": 8832,
+          "bytes": 526892,
+          "sha256": "b20f35264536cc1945dee989da7031b2cea0a41d17c476f452437aab54548e40",
+          "textureSize": 512,
+          "materials": 1,
+          "fragPoints": 3
+        },
+        {
+          "lod": 1,
+          "file": "coral_montipora_mature_lod1.glb",
+          "triangles": 3252,
+          "bytes": 407428,
+          "sha256": "bc63f080a18d138513061f138417562605ba64e67f46d1fd095e748211d628f0",
+          "textureSize": 512,
+          "materials": 1,
+          "fragPoints": 3
+        },
+        {
+          "lod": 2,
+          "file": "coral_montipora_mature_lod2.glb",
+          "triangles": 1032,
+          "bytes": 116032,
+          "sha256": "55f8affb4cbc16a5c6b08de86435d4311c9911de823c55be8e13068f474fccfb",
+          "textureSize": 256,
+          "materials": 1,
+          "fragPoints": 3
+        }
+      ]
+    },
+    "dense": {
+      "footprintCm": 12.815824407094084,
+      "lods": [
+        {
+          "lod": 0,
+          "file": "coral_montipora_dense_lod0.glb",
+          "triangles": 11748,
+          "bytes": 590048,
+          "sha256": "215045482e7dd67330700727f46c264774ef2e4ef63307a03a22588fb986214f",
+          "textureSize": 512,
+          "materials": 1,
+          "fragPoints": 4
+        },
+        {
+          "lod": 1,
+          "file": "coral_montipora_dense_lod1.glb",
+          "triangles": 4316,
+          "bytes": 432100,
+          "sha256": "eef64d6e19ccc72e5c4ba4591a703d0d1eb29363c7dbf6a4997f1f3c91d9c788",
+          "textureSize": 512,
+          "materials": 1,
+          "fragPoints": 4
+        },
+        {
+          "lod": 2,
+          "file": "coral_montipora_dense_lod2.glb",
+          "triangles": 1364,
+          "bytes": 122376,
+          "sha256": "c5571bb1ef16681630f0edfd45289e5389011371cb8375cb8ed25290f90558bc",
+          "textureSize": 256,
+          "materials": 1,
+          "fragPoints": 4
+        }
+      ]
+    }
+  },
+  "totalGlbBytes": 3053296,
+  "texturePackaging": "embedded KTX2, autonomous GLB",
+  "attributes": {
+    "COLOR_0": {
+      "R": "sway weight, skeleton zero",
+      "G": "polyp mask",
+      "B": "normalized Y height"
+    },
+    "_POLYP_DELTA": "VEC3 FLOAT, open minus retracted in glTF cm; shader must apply before instancing"
+  },
+  "shader": "tools/models/coral-batch/shader.mjs",
+  "artisticValidation": "pending Lucas",
+  "provenance": "Original geometry and procedural PBR maps. Photographic references observed only; no external pixels.",
+  "biologicalStatus": "representative morphology, not a reconstruction certified by a taxonomist",
+  "dependencies": []
+}

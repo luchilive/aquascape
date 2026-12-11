@@ -21,6 +21,7 @@ import { buildSubstrate, buildRock, buildWood, buildPlant } from './scape';
 import { makeFish, type FishInstance } from './fish3d';
 import { floorAt } from '../sim/tank';
 import { initGLB, loadGLB, makeGLBFish, GLB_FILES, glbKey, type GlbFish } from './glbfish';
+import { preloadCorals, makeCoralView, type CoralView } from './corals3d';
 import { preloadDecor, makeGLBPlant, makeGLBProp, updateDecor } from './glbdecor';
 import { Post, MODES } from './post';
 import { U } from './shading';
@@ -88,6 +89,19 @@ function syncItems() {
   }
 }
 syncItems();
+// Coraux : un corail du moteur = une colonie 3D, posée sur sa roche (coordonnées du moteur : x en cm, y en cm depuis le fond du bac, z en fraction de la profondeur).
+const coralMap = new Map<string, { co: import('../core/types').Coral; v: CoralView }>();
+function syncCorals() {
+  const list = tank.corals ?? []; if (useGLB) preloadCorals(list.map((c) => c.def));
+  const seenC = new Set<string>();
+  for (const co of list) {
+    seenC.add(co.uid); let e = coralMap.get(co.uid);
+    if (!e) { const v = makeCoralView(co); if (!v) continue; v.group.position.set(co.x - L / 2, co.y, -Dp / 2 + co.z * Dp); world.root.add(v.group); e = { co, v }; coralMap.set(co.uid, e); }
+    e.co = co;
+  }
+  for (const [id, e] of coralMap) if (!seenC.has(id)) { world.root.remove(e.v.group); coralMap.delete(id); }
+}
+syncCorals(); if (qp.has('coraux')) { const w = window as unknown as { __corals?: unknown; __cam?: unknown; __ctl?: unknown }; w.__corals = coralMap; setTimeout(() => { w.__cam = camera; w.__ctl = controls; }, 0); }
 
 // ── Poissons : un individu simulé = un poisson affiché ──
 const fishMap = new Map<number, { inst: FishInstance; f: Fish; q: THREE.Quaternion; sw: number }>();
@@ -344,11 +358,11 @@ function loop(now: number) {
   acc += dt; if (acc > 3) acc = 3; let steps = 0;
   while (acc >= 1) { acc -= 1; if (!viewer) simulate(g, 1, Date.now() - 1000, true); steps++; if (steps === 1) { dash.update(); panels.tick(); quetes.update(); { const pe = document.getElementById('purse'); if (pe) { if (session.mode === 'partie' && !viewer) { const v = isFinite(g.money) ? Math.round(g.money).toLocaleString('fr-FR') + ' €' : 'budget illimité'; pe.style.display = ''; if (pe.textContent !== v) pe.textContent = v; } } } } }
   const env = envAt(Date.now(), true); stepMovement(g, tank, dt, env);
-  if (steps || ++slow % 60 === 0) { syncItems(); syncFish(); if (studio || allStudio.length) for (const e of fishMap.values()) e.inst.group.visible = false; }
+  if (steps || ++slow % 60 === 0) { syncItems(); syncCorals(); syncFish(); if (studio || allStudio.length) for (const e of fishMap.values()) e.inst.group.visible = false; }
   if (clockDay) { const d0 = new Date(); const hr = d0.getHours() + d0.getMinutes() / 60; const sm = (a: number, b: number, x: number) => clamp((x - a) / (b - a), 0, 1); dayTarget = sm(6, 8.5, hr) * (1 - sm(19, 21.5, hr)); }
   else if (autoDay) { const h = (T / 60) % 1; dayTarget = clamp(0.5 + 0.9 * Math.sin(h * Math.PI * 2 - Math.PI / 2) * -1, 0, 1) ; }
   day = lerp(day, dayTarget, 1 - Math.exp(-dt * 0.9)); world.setDay(day); { const sm = lampTint(tank); world.setTint(sm, day); } post.day = day; post.exposure = 0.95 + 0.25 * (1 - day) * 0 + 0.1 * day;
-  world.setWet(tank.filled); world.setWaterY(tank.filled ? waterHeight(tank) : 0); world.update(T, dt); updateFish(dt, T); nourrir.update(); drainEvents(); effets.update(dt); updateDecor(dt); { const gs = studio as GlbFish | null; if (gs && gs.tick) gs.tick(dt, { state: qp.get('state') ?? 'cruise', spd: +(qp.get('spd') ?? 0.35), dist: 60, sick: 0, shell: (window as unknown as { __shell?: string }).__shell, swaps: (window as unknown as { __swaps?: number }).__swaps }); /* ?state=flee|forage|dead & ?spd=0 : voir chaque animation en studio */ } updateCamera(dt, T);
+  world.setWet(tank.filled); world.setWaterY(tank.filled ? waterHeight(tank) : 0); world.update(T, dt); updateFish(dt, T); nourrir.update(); drainEvents(); effets.update(dt); updateDecor(dt); for (const e of coralMap.values()) e.v.update(e.co, T, camera.position.distanceTo(e.v.group.position), 0.3); { const gs = studio as GlbFish | null; if (gs && gs.tick) gs.tick(dt, { state: qp.get('state') ?? 'cruise', spd: +(qp.get('spd') ?? 0.35), dist: 60, sick: 0, shell: (window as unknown as { __shell?: string }).__shell, swaps: (window as unknown as { __swaps?: number }).__swaps }); /* ?state=flee|forage|dead & ?spd=0 : voir chaque animation en studio */ } updateCamera(dt, T);
   const mp = world.motes.material as THREE.ShaderMaterial; const px = renderer.domElement.height / 1080; (mp.uniforms.uPx as { value: number }).value = px * (post.mode.px === 1 ? 1 : 1 / Math.max(1, post.mode.px * 0.9) * 1.6);
   (world.bubbles.material as THREE.ShaderMaterial).uniforms.uPx.value = (mp.uniforms.uPx as { value: number }).value;
   post.render(scene, camera, T);

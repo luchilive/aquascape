@@ -1,0 +1,135 @@
+{
+  "version": 1,
+  "id": "acropora",
+  "category": "coral",
+  "kind": "acropora",
+  "taxon": "Acropora millepora",
+  "units": "centimetres",
+  "axes": {
+    "up": "+Y",
+    "forward": "+Z"
+  },
+  "origin": "base of attachment",
+  "stages": {
+    "young": {
+      "footprintCm": 0.8614635376585614,
+      "lods": [
+        {
+          "lod": 0,
+          "file": "coral_acropora_young_lod0.glb",
+          "triangles": 708,
+          "bytes": 335784,
+          "sha256": "ea31900be3c9a741f7d9fdd754148a07b41b3a00a5ba070fffde7c33376bd37e",
+          "textureSize": 512,
+          "materials": 1,
+          "fragPoints": 0
+        },
+        {
+          "lod": 1,
+          "file": "coral_acropora_young_lod1.glb",
+          "triangles": 276,
+          "bytes": 328960,
+          "sha256": "192a8113f18123ce5b29b0de8fc940ad2a25962ed70bee1016b7335bda1d9d0f",
+          "textureSize": 512,
+          "materials": 1,
+          "fragPoints": 0
+        },
+        {
+          "lod": 2,
+          "file": "coral_acropora_young_lod2.glb",
+          "triangles": 105,
+          "bytes": 99340,
+          "sha256": "d05772e3acde4a0a2df9d62b28202d4970b86115cb0df73e351781ce334bf6c0",
+          "textureSize": 256,
+          "materials": 1,
+          "fragPoints": 0
+        }
+      ]
+    },
+    "mature": {
+      "footprintCm": 6.423641736035495,
+      "lods": [
+        {
+          "lod": 0,
+          "file": "coral_acropora_mature_lod0.glb",
+          "triangles": 5760,
+          "bytes": 433756,
+          "sha256": "317e654a05387b729989271d7690fb1679e2ad559c52a734b805827b45f4da09",
+          "textureSize": 512,
+          "materials": 1,
+          "fragPoints": 3
+        },
+        {
+          "lod": 1,
+          "file": "coral_acropora_mature_lod1.glb",
+          "triangles": 2184,
+          "bytes": 377384,
+          "sha256": "3c4fbc4c48132a1b90c753374673c166932c1746520c3bbb8c37fc0b36965add",
+          "textureSize": 512,
+          "materials": 1,
+          "fragPoints": 3
+        },
+        {
+          "lod": 2,
+          "file": "coral_acropora_mature_lod2.glb",
+          "triangles": 754,
+          "bytes": 118524,
+          "sha256": "d707ab03cdee4ddf5ba6f906d6813d77bbbc69df625f0982bf65dac3a0c9debe",
+          "textureSize": 256,
+          "materials": 1,
+          "fragPoints": 3
+        }
+      ]
+    },
+    "dense": {
+      "footprintCm": 10.719879780759042,
+      "lods": [
+        {
+          "lod": 0,
+          "file": "coral_acropora_dense_lod0.glb",
+          "triangles": 11796,
+          "bytes": 549708,
+          "sha256": "f729c95753733c9c9e930ff610102cd47a480b8bca9b6a42cff9c1f7a86cbb05",
+          "textureSize": 512,
+          "materials": 1,
+          "fragPoints": 3
+        },
+        {
+          "lod": 1,
+          "file": "coral_acropora_dense_lod1.glb",
+          "triangles": 4356,
+          "bytes": 433520,
+          "sha256": "9ce2e91ed0dfd2731ebd02c72e7e359acffeff54f9ef7d1762a19713cee9037c",
+          "textureSize": 512,
+          "materials": 1,
+          "fragPoints": 3
+        },
+        {
+          "lod": 2,
+          "file": "coral_acropora_dense_lod2.glb",
+          "triangles": 1461,
+          "bytes": 140496,
+          "sha256": "2b481efa4366604654b0e57784f4ad1b2d43781603fd0ba5e2ac918bfb0e9efd",
+          "textureSize": 256,
+          "materials": 1,
+          "fragPoints": 3
+        }
+      ]
+    }
+  },
+  "totalGlbBytes": 2817472,
+  "texturePackaging": "embedded KTX2, autonomous GLB",
+  "attributes": {
+    "COLOR_0": {
+      "R": "sway weight, skeleton zero",
+      "G": "polyp mask",
+      "B": "normalized Y height"
+    },
+    "_POLYP_DELTA": "VEC3 FLOAT, open minus retracted in glTF cm; shader must apply before instancing"
+  },
+  "shader": "tools/models/coral-batch/shader.mjs",
+  "artisticValidation": "pending Lucas",
+  "provenance": "Original geometry and procedural PBR maps. Photographic references observed only; no external pixels.",
+  "biologicalStatus": "representative morphology, not a reconstruction certified by a taxonomist",
+  "dependencies": []
+}
