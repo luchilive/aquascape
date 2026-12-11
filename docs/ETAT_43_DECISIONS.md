@@ -270,3 +270,6 @@ Livraison Codex vérifiée (SHA256SUMS : 0 écart) : discus, piranha, oscar, clo
 ### Vue de contrôle `?watch=espèce[&n=2]`
 - Outil de test (aucun effet pour le joueur) : ouvre le bac et place la caméra de suivi, à l'échelle de la taille de l'espèce (adulte ÷ 12 cm, entre 0,12 et 1), sur le n-ième individu de l'espèce. Exemple : `/?demo&fish=neritina:8&watch=neritina&n=1`. Sert à juger un modèle dans le décor réel sans que les plantes le cachent.
 - Premier constat avec cette vue (néritine, jour, saturation 1,3) : la coquille posée sur le sable est vue en gros plan, éclairée par la lampe et les caustiques ; le jaune est franc et les rayures très contrastées, plus vifs que dans la vue studio. À juger par Lucas ; non évalué de nuit ni sur une roche. Les néritines se déplacent (vitesses 0,02 à 0,46) : la lecture de l'animation de marche n'a pas été capturée.
+
+### Montants du site Internet (ReefLand et autres)
+- Les montants étaient arrondis à l'euro dès 10 € (panier et tableau des commandes disaient « 49 € » pour 49,30 € réellement payés). Désormais : entier sans décimales (ex. 90 €), sinon deux décimales (49,30 €, 7,90 €). Vérifié dans le jeu : la commande ReefLand affiche « 49,30 € dont port 7,90 € ». Le panier utilise la même fonction (non capturé à l'écran). Livraison à l'écran toujours non testée (seul le moteur l'est).

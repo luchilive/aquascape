@@ -28,7 +28,8 @@ export const SITES: Site[] = [
   { id: 'aquaconnect', nom: 'AquaConnect', url: 'aquaconnect.fict', accroche: 'Concours et événements', etat: 'prevu', teinte: '#f0a8e8', fond: '#22112a', note: 'Source de gains futurs (concours).' },
 ];
 
-const eur = (v: number) => v.toLocaleString('fr-FR', { maximumFractionDigits: v < 10 ? 2 : 0 }) + ' €';
+// montants exacts : les centimes sont affichés dès qu'il y en a (le prix payé est celui du message de confirmation), jamais arrondis à l'euro
+const eur = (v: number) => v.toLocaleString('fr-FR', Number.isInteger(Math.round(v * 100) / 100) && Math.round(v * 100) % 100 === 0 ? { maximumFractionDigits: 0 } : { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
 const CONF: Record<string, string> = { high: 'haute', medium: 'moyenne', low: 'faible' };
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
 
