@@ -22,3 +22,18 @@ describe('canicule : événement extérieur rare, déterministe, sans double tir
     expect(g.log.filter((l) => /Canicule :/.test(l.msg)).length).toBe(1); expect(g.log.filter((l) => /canicule est terminée/.test(l.msg)).length).toBe(1); expect(t.heatwave).toBe(false);
   });
 });
+
+import { checkup, forecast } from './vacation';
+describe('canicule et mode vacances', () => {
+  it('le panneau prévient d’une canicule annoncée pendant l’absence, et seulement alors', () => {
+    let y = 2026; while (!days(y).length) y++; const g = buildShowTank('fresh'); const t = activeTank(g);
+    const wave = new Date(y, 0, days(y)[0].d - 1, 8).getTime(), calm = new Date(y, 0, 15, 8).getTime();
+    expect(checkup(g, t, 10, wave).some((f) => f.id === 'canicule')).toBe(true);
+    expect(checkup(g, t, 10, calm).some((f) => f.id === 'canicule')).toBe(false);
+  });
+  it('la prévision signale la température maximale pendant une canicule', () => {
+    setTimeScale('hybrid'); let y = 2026; while (!days(y).length) y++; const g = buildShowTank('fresh'); const t = activeTank(g);
+    const f = forecast(g, t, 10, 2, new Date(y, 0, days(y)[0].d - 1, 8).getTime());
+    const c = f.summary.find((x) => x.id === 'chaleur'); expect(c).toBeTruthy(); expect(f.runs[0].tempMax).toBeGreaterThan(26);
+  });
+});

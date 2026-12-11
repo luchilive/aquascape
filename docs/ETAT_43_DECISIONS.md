@@ -328,3 +328,9 @@ Livraison Codex vérifiée (SHA256SUMS : 0 écart) : discus, piranha, oscar, clo
 - Les valeurs sont des paramètres de conception (`COEFFICIENTS.md`). Je n'ai **pas** inventé de fréquence « réelle » ; tu peux la changer en une ligne (`HEATWAVE`).
 - Vérifié : 4 tests (233 au total), build ; une mesure sur le bac d'eau douce de démonstration (+2,9 °C, 12 poissons sur 12 vivants). **Non vérifié** : bac de mer sans refroidisseur (ma mesure a donné 0 poisson à cause d'une simulation à date artificielle, résultat écarté), effet sur un bac réel mal ventilé, affichage à l'écran, effet du mode vacances.
 - Reste dans la catégorie « événements » : fuite, poisson qui saute, produit ménager, rupture d'appareil à un moment critique.
+
+### Canicule : vérification et mode vacances (décision « vasy » de Lucas)
+- **Mode vacances** : le panneau signale maintenant « Canicule prévue » (constat d'avant-départ, car une météo annoncée est connue du joueur) et la prévision ajoute la température d'eau maximale atteinte (`tempMax`). 2 tests (235 au total).
+- **Température mesurée** (prévision de 10 jours, 3 simulations, bacs de démonstration sans soin) : eau douce 27,6 °C en canicule contre 25,2 °C au témoin ; mer 27,4 °C contre 25,2 °C. Soit **+2,2 à +2,4 °C d'eau pour +5 °C de pièce**.
+- **Effet sur les poissons : NON établi.** Le bac de démonstration laissé sans soin perd presque tous ses poissons en 10 jours même hors canicule (eau douce 34 → 4 à 5 par famine ; mer 15 → 0 par salinité et nitrites : réserve de l'osmolateur vide, distributeur non rempli). Ce sont des défauts de mon banc d'essai (l'autopilote remplit ces réserves en jeu normal), pas une mesure du jeu réel ; la différence canicule/témoin (3-5 contre 4-5 survivants) est dans le bruit. Je ne tire donc aucune conclusion sur la mortalité due à la chaleur.
+- À faire pour conclure : une prévision avec des réserves pleines (osmolateur, distributeur) sur un bac de mer sans refroidisseur.

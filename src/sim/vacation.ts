@@ -8,7 +8,7 @@ import { eqById } from '../data/equipment';
 import { foodById } from '../data/equipment';
 import { derive } from './tank';
 import { logAct } from './step';
-import { simulate } from './game';
+import { heatwaveAt, simulate } from './game';
 
 export type Sev = 'ok' | 'info' | 'warn' | 'bad';
 export interface Finding { id: string; label: string; sev: Sev; detail: string }
@@ -57,25 +57,28 @@ export function checkup(g: Game, t: Tank, days: number, now = Date.now()): Findi
   add('entretien', 'Changement d’eau', 'info', dWC == null ? 'Aucun changement d’eau enregistré.' : `Dernier changement d’eau il y a ${dWC.toFixed(1)} j (temps réel). Conseil général : partir avec une eau fraîche et un filtre propre.`);
   const tests = Object.entries(t.tests); const recent = tests.filter(([, v]) => now - v.t < 3 * DAY * 1000);
   add('entretien', 'Mesures', recent.length ? 'ok' : 'info', recent.length ? `${recent.length} test(s) de moins de 3 j.` : 'Aucun test récent : mesurez avant de partir (nitrates, pH…).');
+  // 4b. Canicule : les prévisions météo sont connues d'avance, le joueur peut donc être prévenu (événement déterministe par la date)
+  { let heat = false; for (let d = 0; d <= days; d++) if (heatwaveAt(now + d * 86400000) > 0) heat = true;
+    if (heat) add('canicule', 'Canicule prévue', 'warn', `Une canicule est annoncée pendant votre absence : la pièce sera plus chaude d'environ 5 °C. Sans ventilation ni refroidisseur, l'eau peut monter de plusieurs degrés ; vérifiez la température maximale supportée par vos poissons (ou coraux) et pensez à raccourcir l'éclairage.`); }
   // 5. Électricité
   add('courant', 'Courant de secours', 'warn', `Le jeu ne propose aucun onduleur : en cas de coupure (≈ 1 par mois, de 15 min à ~3 h simulées), filtration, chauffage et éclairage s'arrêtent. Rien ne l'empêche.`);
   void derive;
   return out;
 }
 
-export interface RunResult { alive0: number; alive: number; levelPct: number; tempMin: number; tempEnd: number; atoLeft: number | null; atoStart: number | null; feederLeft: number | null; outages: number; causes: Record<string, number> }
+export interface RunResult { alive0: number; alive: number; levelPct: number; tempMin: number; tempMax: number; tempEnd: number; atoLeft: number | null; atoStart: number | null; feederLeft: number | null; outages: number; causes: Record<string, number> }
 export interface Forecast { days: number; runs: RunResult[]; summary: Finding[] }
 
 function one(g: Game, t: Tank, days: number, now: number): RunResult {
   const c = JSON.parse(JSON.stringify(g)) as Game; const ct = c.tanks.find((x) => x.id === t.id)!;
   const alive0 = ct.fish.filter((f) => f.state !== 'dead').length; const logStart = c.log.length;
   const ato = eqOf(ct, 'ato')[0]; const fd = eqOf(ct, 'feeder')[0]; const atoStart = ato ? ato.eq!.stock ?? 0 : null;
-  let tempMin = ct.water.temp; const steps = Math.max(1, Math.round(days * 4));
-  for (let s = 0; s < steps; s++) { simulate(c, days * DAY / steps, now + (s * days * DAY / steps) * 1000, false); tempMin = Math.min(tempMin, ct.water.temp); }
+  let tempMin = ct.water.temp, tempMax = ct.water.temp; const steps = Math.max(1, Math.round(days * 4));
+  for (let s = 0; s < steps; s++) { simulate(c, days * DAY / steps, now + (s * days * DAY / steps) * 1000, false); tempMin = Math.min(tempMin, ct.water.temp); tempMax = Math.max(tempMax, ct.water.temp); }
   const causes: Record<string, number> = {};
   for (const e of c.log.slice(logStart)) { const m = / mort(?:e)? dans .+? : (.+)\.$/.exec(e.msg); if (m) causes[m[1]] = (causes[m[2]] ?? 0) + 1; }
   const D = derive(ct);
-  return { alive0, alive: ct.fish.filter((f) => f.state !== 'dead').length, levelPct: Math.round(ct.water.L / D.cap * 100), tempMin, tempEnd: ct.water.temp, atoLeft: ato ? ato.eq!.stock ?? 0 : null, atoStart, feederLeft: fd ? fd.eq!.stock ?? 0 : null, outages: c.log.slice(logStart).filter((e) => /Coupure de courant/.test(e.msg)).length, causes };
+  return { alive0, alive: ct.fish.filter((f) => f.state !== 'dead').length, levelPct: Math.round(ct.water.L / D.cap * 100), tempMin, tempMax, tempEnd: ct.water.temp, atoLeft: ato ? ato.eq!.stock ?? 0 : null, atoStart, feederLeft: fd ? fd.eq!.stock ?? 0 : null, outages: c.log.slice(logStart).filter((e) => /Coupure de courant/.test(e.msg)).length, causes };
 }
 
 /** Plusieurs simulations indépendantes (le moteur contient du hasard). Ne modifie pas `g`. */
@@ -91,6 +94,8 @@ export function forecast(g: Game, t: Tank, days: number, runs = 3, now = Date.no
   const lv = rs.map((r) => r.levelPct); out.push({ id: 'niveau', label: 'Niveau d’eau', sev: Math.min(...lv) >= 95 ? 'ok' : Math.min(...lv) >= 85 ? 'warn' : 'bad', detail: `${Math.min(...lv)} % du volume utile au retour (pire cas).` });
   const ato = rs.filter((r) => r.atoStart != null); if (ato.length) { const empty = ato.filter((r) => (r.atoLeft ?? 0) < 0.3).length; out.push({ id: 'osmo', label: 'Réserve d’osmolateur', sev: empty === 0 ? 'ok' : empty === ato.length ? 'bad' : 'warn', detail: empty ? `Vide avant la fin dans ${empty} simulation(s) sur ${ato.length}.` : `Suffisante : il en reste ${Math.min(...ato.map((r) => r.atoLeft ?? 0)).toFixed(1)} L au minimum.` }); }
   const fe = rs.filter((r) => r.feederLeft != null); if (fe.length) { const empty = fe.filter((r) => (r.feederLeft ?? 0) < 0.05).length; out.push({ id: 'distrib', label: 'Distributeur', sev: empty === 0 ? 'ok' : 'warn', detail: empty ? `Vide avant la fin dans ${empty} simulation(s) sur ${fe.length} : les poissons jeûnent le reste du temps.` : 'La réserve dure jusqu’au retour (cela ne dit pas que la ration suffit : regardez les pertes ci-dessus).' }); }
+  { let heat = false; for (let d = 0; d <= days; d++) if (heatwaveAt(now + d * 86400000) > 0) heat = true;
+    if (heat) out.push({ id: 'chaleur', label: 'Canicule', sev: 'warn', detail: `Température d'eau maximale atteinte selon les simulations : ${Math.max(...rs.map((r) => r.tempMax)).toFixed(1)} °C.` }); }
   const outs = rs.reduce((s, r) => s + r.outages, 0); out.push({ id: 'coupures', label: 'Coupures de courant', sev: outs ? 'warn' : 'info', detail: `${outs} coupure(s) au total sur ${runs} simulations (température minimale atteinte : ${Math.min(...rs.map((r) => r.tempMin)).toFixed(1)} °C).` });
   return { days, runs: rs, summary: out };
 }
