@@ -418,3 +418,9 @@ Livraison Codex vérifiée (SHA256SUMS : 0 écart) : discus, piranha, oscar, clo
 - À décider avec Lucas : faut-il que le moteur sature l'effet de la roche (au-delà d'un certain kg/L), ou limite le nombre de roches posables ? Non fait : pas de donnée sourcée.
 - **Effet moteur ajouté (demande de Lucas)** : saturation de la roche vivante au-delà de 0,24 kg/L (paramètre de conception, voir COEFFICIENTS.md). Test `roche.test.ts`. Non vérifié en partie longue : l'effet sur le cycle de l'azote d'un bac très chargé.
 - **Avertissement de roche en excès (demande de Lucas)** : au-delà de 0,3 kg/L (1,25 × 0,24, seuil de conception), la pose d'une roche affiche un ⚠ dans le message et écrit une ligne au journal ; l'étape « Poser de la roche » du guide repasse en conseil. Jamais bloquant. Non vérifié à l'écran.
+
+### Mort des bernards dans le bac de démonstration : cause trouvée (11 déc. 2026) — pas un défaut des bernards
+- Constat corrigé : ce ne sont pas seulement les bernards, **tous les poissons** du bac de démonstration meurent (15 sur 15) quand on laisse le temps passer sans intervenir. Ils meurent de **stress chronique dû à la salinité**.
+- Cause : l'évaporation (≈ 35 L par 6 jours physiques, soit ≈ 6 L par jour pour ce bac de 835 L avec vague) dépasse la réserve de l'osmolateur (20 L, vidée en ≈ 3 jours physiques, soit ≈ 13 h réelles en temps hybride ×6). Ensuite l'eau pure ne remplace plus l'eau évaporée : salinité 34,6 → 39,6 en 12 pas de 6 h, 41,6 au pas 16, mort de tout le monde vers le pas 12–16.
+- C'est cohérent avec le jeu : le joueur doit remplir la réserve (`refillAto`) ; le planificateur de vacances (`vacation.ts`) le dit déjà. Aucune correction de moteur faite.
+- Reste (décision de Lucas, déjà au carnet) : réserve plus grande / évaporation moindre / avertissement « réserve d'osmolateur presque vide » / temps hybride moins rapide. Non fait.
