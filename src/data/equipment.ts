@@ -83,6 +83,7 @@ export const CONSUMABLES: ConsDef[] = [
   { id: 'fert', fr: 'Engrais liquide', price: 11, qty: 20, unit: 'doses', group: 'engrais', water: 'fresh', lvl: 1, desc: 'Nitrates, phosphates et oligo-éléments pour plantes affamées.' },
   { id: 'med_ich', fr: 'Traitement anti-parasitaire', price: 16, qty: 5, unit: 'doses', group: 'soin', lvl: 1, desc: 'Contre les points blancs (Ichthyophthirius / Cryptocaryon). Ralentit aussi les bactéries : à utiliser en bac de soin.' },
   { id: 'med_bact', fr: 'Traitement antibactérien', price: 18, qty: 5, unit: 'doses', group: 'soin', lvl: 1, desc: 'Contre les infections bactériennes (pourriture des nageoires).' },
+  { id: 'shells', fr: 'Coquilles vides', price: 6, qty: 6, unit: 'coquilles', group: 'bio', water: 'salt', lvl: 2, desc: 'Coquilles de gastéropodes vides, de rechange pour les bernard-l’ermite. Une au moins par bernard-l’ermite.' },
   { id: 'rg_ph', fr: 'Réactifs pH', price: 7, qty: 30, unit: 'tests', group: 'test', lvl: 1, desc: 'Tests de pH.' },
   { id: 'rg_nh', fr: 'Réactifs ammoniaque', price: 9, qty: 30, unit: 'tests', group: 'test', lvl: 1, desc: 'Tests NH₃/NH₄⁺.' },
   { id: 'rg_no2', fr: 'Réactifs nitrites', price: 9, qty: 30, unit: 'tests', group: 'test', lvl: 1, desc: 'Tests NO₂⁻.' },

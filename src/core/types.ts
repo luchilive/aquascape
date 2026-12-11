@@ -130,6 +130,8 @@ export interface Tank {
   outage?: number;
   /** Coraux (eau de mer). Absent = aucun : les anciennes sauvegardes restent valides. */
   corals?: Coral[];
+  /** Coquilles vides de rechange posées dans le bac (bernard-l'ermite). */
+  shells?: number;
 }
 /** Corail posé sur une roche d'un bac d'eau de mer. `size` 0..1.15 = taille relative à la colonie adulte ; `health` = tissu vivant (1 sain, 0 squelette nu) ; `bleach` 0..1 ; `stress` = dernière contrainte combinée 0..1. */
 export interface Coral { uid: string; def: string; rock: string; x: number; y: number; z: number; size: number; health: number; bleach: number; stress: number; open: number; ageH: number; seed: number; dead?: boolean }

@@ -292,6 +292,15 @@ export function stepFishLife(g: Game, t: Tank, dtReal: number, hm: number, hb: n
       events++;
     }
   }
+  // — coquilles : sans coquille de rechange, un bernard-l'ermite peut tuer un gastéropode pour la sienne (comportement connu ; fréquence = paramètre de conception)
+  const hermits = alive.filter((f) => f.state !== 'dead' && f.health > 0 && speciesById(f.sp).shellSeeker);
+  if (hermits.length) {
+    const spare = Math.max(0, t.shells ?? 0), lack = 1 - Math.min(1, spare / hermits.length);
+    if (lack > 0) {
+      const snails = alive.filter((q) => q.state !== 'dead' && q.health > 0 && speciesById(q.sp).shelled);
+      if (snails.length && Math.random() < 1 - Math.exp(-hb * 0.004 * lack * hermits.length)) { const q = pick(snails); q.health = 0; q.state = 'dead'; q.cause = 'tué pour sa coquille (bernard-l’ermite)'; q.deadH = 999; R.deaths.push(q); }
+    }
+  }
   // — territorialité / agressivité
   for (const a of alive) {
     const sa = speciesById(a.sp);

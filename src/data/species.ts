@@ -42,6 +42,10 @@ export interface SpeciesDef {
   suscept: number; hardy: number; graze: number; minL: number;
   /** Invertébré : insensible aux maladies de poissons, détruit par les médicaments, ne nage pas en banc. */
   invert?: boolean;
+  /** Gastéropode à coquille : proie des bernard-l'ermite qui manquent de coquilles de rechange. */
+  shelled?: boolean;
+  /** Cherche une coquille vide (bernard-l'ermite) ; sans coquille de rechange dans le bac, il peut tuer un gastéropode pour la sienne. */
+  shellSeeker?: boolean;
   repro: Repro; look: Look; desc: string; tips: string[];
 }
 
@@ -269,7 +273,7 @@ export const SPECIES: SpeciesDef[] = [
     tips: ['Très sensible aux médicaments, au cuivre et aux écarts de qualité d’eau.', 'Tous les poissons dont la bouche dépasse 1 cm la mangent : cachettes (mousse, plantes) indispensables.', 'Eau stable, cycle de l’azote établi.'],
   },
   {
-    id: 'neritina', fr: 'Néritine', latin: 'Neritina natalensis', water: 'fresh', family: 'Neritidés', origin: 'Afrique de l’Est', invert: true,
+    id: 'neritina', fr: 'Néritine', latin: 'Neritina natalensis', water: 'fresh', family: 'Neritidés', origin: 'Afrique de l’Est', invert: true, shelled: true,
     lvl: 1, price: 4, adult: 2.5, juv: 1, life: 2, growDays: 300, ma: 0.045,
     temp: [22, 26, 28], ph: [7.2, 8.4], gh: [8, 20], o2min: 3, nh3: 0.05, no2: 0.3, no3: 80,
     herb: 1, eats: ['nori', 'wafer'], mouth: 0, predator: false, zone: [0.9, 0.08], school: 1, aggr: 0, terr: 0,
@@ -290,6 +294,17 @@ export const SPECIES: SpeciesDef[] = [
       pat: [{ t: 'hstripe', y: 0.0, w: 0.1, c: '#c43a24', a: 0.05, b: 0.95 }] },
     desc: 'Crevette rayée rouge et blanc qui picore les débris et nettoie les poissons de leurs parasites. Craint les médicaments et les variations de salinité.',
     tips: ['Ne supporte ni cuivre ni médicaments, et très mal les écarts de salinité.', 'Les grosses poissons carnivores la mangent.', 'Les larves ne sont pas élevables en bac : pas de reproduction.'],
+  },
+  {
+    id: 'paguristes', fr: 'Bernard-l’ermite écarlate', latin: 'Paguristes cadenati', water: 'salt', family: 'Diogénidés', origin: 'Caraïbes', invert: true, shellSeeker: true,
+    lvl: 2, price: 6, adult: 3, juv: 1.2, life: 4, growDays: 270, ma: 0.02,
+    temp: [23, 25.5, 27], ph: [8.0, 8.4], sal: [33, 36], o2min: 4, nh3: 0.03, no2: 0.15, no3: 30,
+    herb: 0.5, eats: ['flakes', 'pellets', 'frozen', 'nori'], mouth: 0, predator: false, zone: [0.92, 0.06], school: 1, aggr: 0.1, terr: 0,
+    noct: 0.55, speed: 0.4, hide: 0.5, flow: 0.15, suscept: 0, hardy: 0.4, graze: 0.7, minL: 80,
+    repro: { type: 'none', matDays: 500, implemented: false },
+    look: { hgt: 0.5, belly: 0.5, head: 0.4, back: 0.7, flat: true, tail: { type: 'round', len: 0.05, span: 0.1 }, cols: { top: '#b8452c', mid: '#cf5a3a', low: '#e3a089', fin: 'rgba(200,100,70,0.5)', eye: '#101010' } },
+    desc: 'Petit bernard-l’ermite de récif qui nettoie les algues filamenteuses et les restes. Il vit dans une coquille vide qu’il change en grandissant.',
+    tips: ['Prévoir des coquilles vides de rechange (une par bernard-l’ermite au moins) : à court de coquilles, il peut tuer un escargot pour prendre la sienne.', 'Très sensible au cuivre et aux médicaments.', 'Pas de reproduction en bac.'],
   },
 ];
 

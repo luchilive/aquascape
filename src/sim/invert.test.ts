@@ -10,9 +10,9 @@ afterEach(() => { Math.random = realRandom; Date.now = realNow; });
 const DAY = 86400;
 
 describe('invertébrés', () => {
-  it('3 invertébrés jouables, aucun ne nage en banc ni n’est prédateur', () => {
+  it('4 invertébrés jouables, aucun ne nage en banc ni n’est prédateur', () => {
     const inv = SPECIES.filter((s) => s.invert);
-    expect(inv.map((s) => s.id).sort()).toEqual(['lysmata', 'neocaridina', 'neritina']);
+    expect(inv.map((s) => s.id).sort()).toEqual(['lysmata', 'neocaridina', 'neritina', 'paguristes']);
     for (const s of inv) { expect(s.predator).toBe(false); expect(s.school).toBe(1); }
   });
   it('les crevettes cerises se reproduisent, restent bornées à 60 et ne contractent jamais l’ich', () => {
@@ -34,4 +34,22 @@ describe('invertébrés', () => {
     for (let d = 0; d < 2; d++) { const r = simulateWithCare(g, DAY, now, true); now += DAY * 1000; killed += r.events.filter((e) => e.msg.includes('Crevette cerise') && e.msg.includes('traitement')).length; }
     expect(killed).toBeGreaterThan(0);
   }, 30_000);
+});
+
+describe('bernard-l’ermite (moteur)', () => {
+  const mkReef = () => { const g = buildShowTank('salt'); const t = g.tanks[0]; g.money = 1e6; t.fish = []; return { g, t }; };
+  it('espèce d’eau de mer, vendue au catalogue, sans reproduction, sensible aux médicaments comme les autres invertébrés', () => {
+    const s = SPECIES.find((x) => x.id === 'paguristes')!; expect(s.water).toBe('salt'); expect(s.invert).toBe(true); expect(s.shellSeeker).toBe(true); expect(s.repro.implemented).toBe(false);
+    const { g, t } = mkReef(); expect(buyFish(g, t, 'paguristes', 2, true).ok).toBe(true);
+    expect(buyFish(buildShowTank('fresh'), buildShowTank('fresh').tanks[0], 'paguristes', 1, true).ok).toBe(false);
+  });
+  it('sans coquille de rechange, il finit par tuer une néritine ; avec assez de coquilles vides, jamais', () => {
+    const sp = SPECIES.find((x) => x.id === 'lysmata')!; const was = sp.shelled; sp.shelled = true;   // gastéropode fictif : crevette marine marquée « à coquille » pour ce test
+    try {
+      const trial = (shells: number) => { const g = buildShowTank('salt'); const t = g.tanks[0]; g.money = 1e6; t.fish = []; t.shells = shells; buyFish(g, t, 'paguristes', 3, true); buyFish(g, t, 'lysmata', 4, true);
+        let now = Date.now(); for (let d = 0; d < 10; d += 2) { simulateWithCare(g, 2 * DAY, now, true); now += 2 * DAY * 1000; }
+        return t.fish.filter((f) => f.sp === 'lysmata' && f.state !== 'dead').length; };
+      const without = trial(0), withShells = trial(3); expect(without).toBeLessThan(4); expect(withShells).toBe(4);
+    } finally { sp.shelled = was; }
+  }, 120_000);
 });

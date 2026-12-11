@@ -499,6 +499,7 @@ function dose0(g: Game, t: Tank, id: string, n: number): Res {
   const D = derive(t); const w = t.water; const V = systemVolume(t); const per100 = V / 100;
   g.inv[id] -= n;
   switch (id) {
+    case 'shells': t.shells = (t.shells ?? 0) + n; break;
     case 'conditioner': w.chlorine = Math.max(0, w.chlorine - n * 0.5 / per100 * 5); break;
     case 'khup': w.alk += n * 1.0 / per100; break;
     case 'ghup': w.ca += n * 7 / per100; w.mg += n * 1.6 / per100; break;

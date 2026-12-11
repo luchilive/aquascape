@@ -50,6 +50,7 @@ export const SPECIES_META: SpeciesMeta[] = [
   { id: 'bluetang', taxon: 'Paracanthurus hepatus', synonyms: [], status: 'provisional', evidence: [REF('13', 'estimation de départ')] },
   { id: 'neocaridina', taxon: 'Neocaridina davidi', synonyms: ['Neocaridina heteropoda'], status: 'provisional', evidence: [REF('12', 'invertébré ajouté le 9 déc. 2026', 'Valeurs indicatives, aucune source consultée.')] },
   { id: 'neritina', taxon: 'Neritina natalensis', synonyms: [], status: 'provisional', evidence: [REF('12', 'invertébré ajouté le 9 déc. 2026', 'Valeurs indicatives, aucune source consultée.')] },
+  { id: 'paguristes', taxon: 'Paguristes cadenati', synonyms: [], status: 'provisional', evidence: [REF('13', 'invertébré ajouté le 11 déc. 2026', 'Valeurs indicatives, aucune source consultée.')] },
   { id: 'lysmata', taxon: 'Lysmata amboinensis', synonyms: [], status: 'provisional', evidence: [REF('13', 'invertébré ajouté le 9 déc. 2026', 'Valeurs indicatives, aucune source consultée.')] },
 ];
 
@@ -122,7 +123,6 @@ const ROWS: Row[] = [
   ['alpheus', 'Alpheus spp.', 'Crevette pistolet', 'invertebrate', 'salt', null, null, 'Terrier, symbiose avec certains gobies.'],
   ['trochus', 'Trochus spp.', 'Troque', 'invertebrate', 'salt', null, null, 'Brouteur.'],
   ['nassarius', 'Nassarius spp.', 'Nassarius', 'invertebrate', 'salt', null, null, 'Charognard du sable.'],
-  ['paguristes', 'Paguristes spp.', 'Bernard-l’ermite', 'invertebrate', 'salt', null, null, 'Besoin de coquilles.'],
   ['mespilia', 'Mespilia globulus', 'Oursin globuleux', 'invertebrate', 'salt', null, null, 'Algues, déplace les objets.'],
   ['tridacna', 'Tridacna spp.', 'Bénitier', 'invertebrate', 'salt', null, null, 'Photosymbiose, calcification.'],
   ['entacmaea', 'Entacmaea quadricolor', 'Anémone bulle', 'invertebrate', 'salt', null, null, 'Mobile, urticante.'],
