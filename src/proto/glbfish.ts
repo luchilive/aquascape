@@ -29,7 +29,7 @@ export const GLB_FILES: Record<string, { adultCm: number; file: (lod: number) =>
   neocaridina: { adultCm: 3, invert: true, file: (l) => `models/neocaridina/invert_neocaridina_lod${l}.glb` },
   // Gastéropode (18 os, clips crawl/idle_retracted/feed/dead ; origine = contact avec le support ; coquille de 2,5 cm apex–bord de l'ouverture) — pilote validé par Lucas le 2026-12-11 :
   neritina: { adultCm: 2.5, invert: true, kind: 'snail', file: (l) => `models/neritina/invert_neritina_lod${l}.glb` },
-  // Bernard-l'ermite (animal commun à 54 os + deux coquilles interchangeables ; 6 clips walk/idle/retract/feed/shell_swap/dead ; la coquille suit la matrice monde du nœud shell_socket) — pilote de Codex, EN ATTENTE de validation de Lucas :
+  // Bernard-l'ermite (animal commun à 54 os + deux coquilles interchangeables ; 6 clips walk/idle/retract/feed/shell_swap/dead ; la coquille suit la matrice monde du nœud shell_socket) — pilote de Codex, validé par Lucas le 2026-12-11 :
   paguristes: { adultCm: 3, invert: true, kind: 'hermit', file: (l) => `models/paguristes/invert_paguristes_lod${l}.glb`,
     shells: { turbinated: (l) => `models/paguristes/shell_turbinated_lod${l}.glb`, conical: (l) => `models/paguristes/shell_conical_lod${l}.glb` } },
   bluetang: { adultCm: 30, file: (l) => `models/bluetang/fish_paracanthurus-hepatus_lod${l}.glb` },
