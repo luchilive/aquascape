@@ -636,7 +636,7 @@ export function testWater(g: Game, t: Tank, p: string): Res & { v?: number } {
 export function acclimTemp(): number { return 24; }
 /** Part de la charge d'agent qu'apporte encore un porteur sain ayant fini sa quarantaine (paramètre de conception). */
 export const QUARANTINE_RESIDUAL = 0.3;
-function buyFish0(g: Game, t: Tank, spId: string, n: number, acclimate: boolean, prepaid = false, used?: { carrier?: boolean; lenFrac?: number }): Res {
+function buyFish0(g: Game, t: Tank, spId: string, n: number, acclimate: boolean, prepaid = false, used?: { carrier?: boolean; lenFrac?: number; carrierMul?: number }): Res {
   const s = speciesById(spId);
   if (!hasUnlocked(g, s.lvl)) return no(`Débloqué au niveau ${s.lvl}.`);
   if (s.water !== t.waterType) return no(`${s.fr} vit en eau ${s.water === 'salt' ? 'de mer' : 'douce'} — ${t.name} est en eau ${t.waterType === 'salt' ? 'de mer' : 'douce'}. (Le jeu ne l’interdit pas… mais les poissons ne survivraient pas : mettez un autre bac en eau adaptée.)`);
@@ -646,10 +646,10 @@ function buyFish0(g: Game, t: Tank, spId: string, n: number, acclimate: boolean,
   const w = t.water;
   const shock = Math.abs(w.temp - 24) * 4 + Math.abs(w.ph - 7.4) * 18 + Math.abs(w.sal - (s.water === 'salt' ? 35 : 0.3)) * 1.5;
   // Contamination à l'achat : PARAMÈTRE DE CONCEPTION (aucune prévalence réelle connue, référentiel des incidents §17 : ND). 22 % par poisson si l'espèce est très sensible (> 0,7), sinon 9 %,
-  // quels que soit le vendeur et l'état du bac. Écart connu (docs/ANALYSE_REFERENTIEL_INCIDENTS.md §4) : ni la provenance ni la quarantaine du bac ne modifient cette probabilité.
+  // selon le vendeur (multiplicateur `carrierMul` des fournisseurs en ligne, commerce.ts, aussi paramètre de conception) mais pas l'état du bac. Écart connu (docs/ANALYSE_REFERENTIEL_INCIDENTS.md §4) : ni la provenance ni la quarantaine du bac ne modifient cette probabilité.
   const carrierP = s.suscept > 0.7 ? 0.22 : 0.09;
   for (let i = 0; i < n; i++) {
-    const f = makeFish(g, t, spId, { carrier: used?.carrier ?? Math.random() < carrierP, ...(used?.lenFrac ? { len: s.adult * used.lenFrac } : {}) });
+    const f = makeFish(g, t, spId, { carrier: used?.carrier ?? Math.random() < carrierP * (used?.carrierMul ?? 1), ...(used?.lenFrac ? { len: s.adult * used.lenFrac } : {}) });
     f.stress = 28 + shock * (acclimate ? 0.22 : 1);
     f.y = s.invert ? floorAt(t, f.z) + 1.5 : waterHeight(t) - 4; f.state = 'cruise';   // les invertébrés sont posés au fond
     if (s.invert) f.home.y = f.y;

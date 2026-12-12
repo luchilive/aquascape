@@ -24,12 +24,14 @@ export const SUPPLIER = 'fishland';
 /** Fournisseurs fictifs. Même catalogue de données, mais assortiment, prix, frais, délais et jour d'arrivage propres.
  *  ⚠ Tous ces chiffres sont des PARAMÈTRES DE CONCEPTION (pas des observations de marché) : leur but est de créer un vrai choix
  *  (le spécialiste est moins cher et mieux approvisionné sur son métier, mais plus lent et plus cher au port), à équilibrer. */
-export interface Supplier { id: string; name: string; kinds: OrderLine['kind'][]; waters?: ('fresh' | 'salt')[]; subIds?: string[]; eqKinds?: string[]; consGroups?: string[]; price: Partial<Record<OrderLine['kind'], number>>; fee: number; freeOver: number; extraH: number; arrivalDow: number; arrivalKinds: OrderLine['kind'][]; prefix: string }
+export interface Supplier { id: string; name: string; kinds: OrderLine['kind'][]; waters?: ('fresh' | 'salt')[]; subIds?: string[]; eqKinds?: string[]; consGroups?: string[]; price: Partial<Record<OrderLine['kind'], number>>; fee: number; freeOver: number; extraH: number; arrivalDow: number; arrivalKinds: OrderLine['kind'][]; prefix: string;
+  /** Provenance sanitaire des poissons vendus : multiplicateur de la probabilité qu'un poisson soit porteur d'un agent pathogène (1 = référence du jeu). PARAMÈTRE DE CONCEPTION, aucune donnée de marché. */
+  carrier?: number; health?: string }
 export const SUPPLIERS: Supplier[] = [
-  { id: 'fishland', name: 'FishLand', kinds: ['fish', 'food', 'consumable', 'equip', 'part', 'plant', 'hard', 'substrate'], price: {}, fee: 4.9, freeOver: 60, extraH: 0, arrivalDow: 4, arrivalKinds: ['fish'], prefix: '' },
+  { id: 'fishland', name: 'FishLand', carrier: 1, health: 'Grossiste généraliste : arrivages directs, aucun isolement particulier avant la vente.', kinds: ['fish', 'food', 'consumable', 'equip', 'part', 'plant', 'hard', 'substrate'], price: {}, fee: 4.9, freeOver: 60, extraH: 0, arrivalDow: 4, arrivalKinds: ['fish'], prefix: '' },
   { id: 'plantfish', name: 'PlantFish', kinds: ['plant', 'hard', 'equip', 'consumable', 'substrate'], subIds: ['quartz', 'gravel', 'aquasoil'], eqKinds: ['light', 'co2'], consGroups: ['engrais'], price: { plant: 0.9, hard: 0.95, equip: 1, consumable: 0.95, substrate: 0.95 }, fee: 6.9, freeOver: 45, extraH: 1, arrivalDow: 2, arrivalKinds: ['plant'], prefix: 'pf:' },
   // ReefLand : spécialiste de l'eau de mer (poissons, sel, tests, écumeur, éclairage récif…). Pas de coraux : ils n'existent pas encore dans le jeu.
-  { id: 'reefland', name: 'ReefLand', kinds: ['fish', 'food', 'consumable', 'equip', 'substrate', 'coral'], waters: ['salt'], subIds: ['aragonite', 'coral'], eqKinds: ['skimmer', 'light', 'chiller', 'pump', 'probe', 'ato', 'ro', 'uv'], price: { fish: 0.92, consumable: 0.95, food: 1.05, equip: 1.03, substrate: 0.97, coral: 1 }, fee: 7.9, freeOver: 90, extraH: 2, arrivalDow: 5, arrivalKinds: ['fish', 'coral'], prefix: 'rl:' },
+  { id: 'reefland', name: 'ReefLand', carrier: 0.6, health: 'Spécialiste de l’eau de mer : les poissons passent par un bac d’isolement avant la vente (moins de porteurs, mais jamais zéro).', kinds: ['fish', 'food', 'consumable', 'equip', 'substrate', 'coral'], waters: ['salt'], subIds: ['aragonite', 'coral'], eqKinds: ['skimmer', 'light', 'chiller', 'pump', 'probe', 'ato', 'ro', 'uv'], price: { fish: 0.92, consumable: 0.95, food: 1.05, equip: 1.03, substrate: 0.97, coral: 1 }, fee: 7.9, freeOver: 90, extraH: 2, arrivalDow: 5, arrivalKinds: ['fish', 'coral'], prefix: 'rl:' },
   // LeBonFish : petites annonces entre particuliers (occasion). Annonces du jour, une seule pièce chacune, vendu en l'état, sans retour.
   { id: 'lebonfish', name: 'LeBonFish', kinds: ['fish', 'equip'], price: {}, fee: 5.5, freeOver: 1e9, extraH: 8, arrivalDow: -1, arrivalKinds: [], prefix: 'lb:' },
 ];
@@ -170,7 +172,7 @@ export function processOrders(g: Game, now: number) {
     const t = g.tanks.find((x) => x.id === o.tank); const notes: string[] = []; let returned = 0;
     for (const l of o.lines) {
       if (l.kind === 'fish') {
-        const r = t && t.filled ? buyFish(g, t, l.defId, l.qty, o.acclimate !== false, true, l.used ? { carrier: l.used.carrier, lenFrac: l.used.lenFrac } : undefined) : { ok: false, msg: t ? `« ${t.name} » n’est pas rempli d’eau` : 'aquarium introuvable' };
+        const r = t && t.filled ? buyFish(g, t, l.defId, l.qty, o.acclimate !== false, true, l.used ? { carrier: l.used.carrier, lenFrac: l.used.lenFrac } : { carrierMul: supplierById(o.supplier).carrier ?? 1 }) : { ok: false, msg: t ? `« ${t.name} » n’est pas rempli d’eau` : 'aquarium introuvable' };
         if (!r.ok) { const v = l.unit * l.qty; refund(g, v); returned += v; notes.push(`${l.qty} × ${l.name} renvoyé(s) au fournisseur et remboursé(s) (${r.msg.replace(/\.$/, '')})`); }
       } else if (l.kind === 'equip' || l.kind === 'plant' || l.kind === 'hard' || l.kind === 'part' || l.kind === 'coral') {
         const d = (g.depot = g.depot ?? []); const ex = l.used ? undefined : d.find((x) => !x.used && x.kind === l.kind && x.defId === l.defId && x.size === l.size);
