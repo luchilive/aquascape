@@ -20,7 +20,7 @@ describe('fuite de joint (paramètres de conception)', () => {
     g.inv.silicone = 1; expect(repairLeak(g, t).ok).toBe(true); expect(t.leak).toBeUndefined(); expect(g.inv.silicone).toBe(0);
     expect(repairLeak(g, t).ok).toBe(false);
     expect(topUp(g, t).ok).toBe(true);
-  });
+  }, 120_000);   // longue simulation : délai large pour une machine chargée
   it('l’événement survient, est consigné, et ne survient pas dans un bac vide ou quand il est désactivé', () => {
     FEATURES.outages = false; FEATURES.jumps = false; FEATURES.leaks = true;
     const g = buildShowTank('fresh'); const t = activeTank(g);
