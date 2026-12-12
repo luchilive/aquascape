@@ -1,0 +1,395 @@
+{
+  "version": 1,
+  "assetId": "mangrove",
+  "id": "mangrove",
+  "category": "wood",
+  "units": "centimetres",
+  "axes": {
+    "up": "+Y",
+    "forward": "+Z"
+  },
+  "origin": "base contact, local Y=0; XZ centred",
+  "license": "UNLICENSED",
+  "provenance": "Original AquaScape geometry and PBR maps; no external model or texture.",
+  "variants": {
+    "0": {
+      "form": 0,
+      "textureSets": {
+        "512": {
+          "baseColor": {
+            "bytes": 58972,
+            "sha256": "5d25275a1ffbfd68d81cb64d83a32b0b23143cca81a7168610591e41e50f1055"
+          },
+          "normal": {
+            "bytes": 207626,
+            "sha256": "9a0e80feb2bf725d891ea2d5bc44ce2d31d413ac059695755416901ed55cd183"
+          },
+          "ORM": {
+            "bytes": 46043,
+            "sha256": "7872499002f121716dd796139111a4cf63885431cb60091db571674aef07ec56"
+          }
+        },
+        "2048": {
+          "baseColor": {
+            "bytes": 479188,
+            "sha256": "ef3094b21646bd5611b138e386ceeb5094f5868ceef568f413f795ba31d4c97b"
+          },
+          "normal": {
+            "bytes": 1956565,
+            "sha256": "e5811b73c2381ccde9e8fcef11894e41a1d01223b878a5cc89ec924e5f8e25a1"
+          },
+          "ORM": {
+            "bytes": 484320,
+            "sha256": "a73121dc9954d1747b95d9f889ca8ff80393a0ada5e9dc7311e40e152a6d8a6e"
+          }
+        }
+      },
+      "lods": [
+        {
+          "file": "wood_mangrove_0_1_lod0.glb",
+          "lod": 0,
+          "size": 1,
+          "dimensionsCm": [
+            44,
+            30,
+            24
+          ],
+          "triangles": 9800,
+          "bytes": 3062128,
+          "sha256": "7362c0291fe7badcfc52b223ac102ec01de91f0b8da380346ac314a257705112",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/mangrove/0/wood_mangrove_0_2_lod0.blend"
+        },
+        {
+          "file": "wood_mangrove_0_2_lod0.glb",
+          "lod": 0,
+          "size": 2,
+          "dimensionsCm": [
+            76,
+            48,
+            34
+          ],
+          "triangles": 9800,
+          "bytes": 3066556,
+          "sha256": "f730541a53548f95f5f01019663d731caaa4b1f8ba6fcc5e85c5a06dd514824c",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/mangrove/0/wood_mangrove_0_2_lod0.blend"
+        },
+        {
+          "file": "wood_mangrove_0_1_lod1.glb",
+          "lod": 1,
+          "size": 1,
+          "dimensionsCm": [
+            44,
+            30,
+            24
+          ],
+          "triangles": 3976,
+          "bytes": 2994144,
+          "sha256": "d33de7b15e6fc4635c29b6183a9073ccd43b6874e380ae2382a530eda737d173",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/mangrove/0/wood_mangrove_0_2_lod1.blend"
+        },
+        {
+          "file": "wood_mangrove_0_2_lod1.glb",
+          "lod": 1,
+          "size": 2,
+          "dimensionsCm": [
+            76,
+            48,
+            34
+          ],
+          "triangles": 3976,
+          "bytes": 2996272,
+          "sha256": "c27e1c19b13c3b9140e70df2bf7fb3934e5045b4461853164096aaf182258a1f",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/mangrove/0/wood_mangrove_0_2_lod1.blend"
+        },
+        {
+          "file": "wood_mangrove_0_1_lod2.glb",
+          "lod": 2,
+          "size": 1,
+          "dimensionsCm": [
+            44,
+            30,
+            24
+          ],
+          "triangles": 1176,
+          "bytes": 338512,
+          "sha256": "e24ad750f800d4dc0e8f329ef897c979caf332a7c4c59301b496fc01e4c40c67",
+          "textureSize": 512,
+          "source": "tools/models/decors/hardscape/mangrove/0/wood_mangrove_0_2_lod2.blend"
+        },
+        {
+          "file": "wood_mangrove_0_2_lod2.glb",
+          "lod": 2,
+          "size": 2,
+          "dimensionsCm": [
+            76,
+            48,
+            34
+          ],
+          "triangles": 1176,
+          "bytes": 339252,
+          "sha256": "ce6c0a980d602db5139eb0e00af359862a9cc4a9ea8f16319b8913e9505e544d",
+          "textureSize": 512,
+          "source": "tools/models/decors/hardscape/mangrove/0/wood_mangrove_0_2_lod2.blend"
+        }
+      ]
+    },
+    "1": {
+      "form": 1,
+      "textureSets": {
+        "512": {
+          "baseColor": {
+            "bytes": 59785,
+            "sha256": "8462bdfe9cce4566bd5d38cfb5ff8a180759baef6ca0aea941ba135e48a0826f"
+          },
+          "normal": {
+            "bytes": 202511,
+            "sha256": "67139352b64a98f070e2a0d2c1e5b5680071befe3ecb6169e734c38e871580fe"
+          },
+          "ORM": {
+            "bytes": 46255,
+            "sha256": "098a27093a857f9ca3361caf212b257d90bebd3ae45f4cab5b2965a5c0e0808d"
+          }
+        },
+        "2048": {
+          "baseColor": {
+            "bytes": 489186,
+            "sha256": "a17715681e06aac030d7b7cc2b34f31eec0f231df35d95f899a6814945554125"
+          },
+          "normal": {
+            "bytes": 1830842,
+            "sha256": "262ae07dd4efdd93b5ecc555e6ba60f7a3dce387213133b6decc03da5c679d41"
+          },
+          "ORM": {
+            "bytes": 466562,
+            "sha256": "617a65c399296f7e160d52504fd6b016a8e7e061e452759941d688960783719b"
+          }
+        }
+      },
+      "lods": [
+        {
+          "file": "wood_mangrove_1_1_lod0.glb",
+          "lod": 0,
+          "size": 1,
+          "dimensionsCm": [
+            44,
+            30,
+            24
+          ],
+          "triangles": 9800,
+          "bytes": 2936828,
+          "sha256": "5a0777eb643bd75c03bf22cb6ce898ea94d1c40b0451d8863e0d7205f7bba205",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/mangrove/1/wood_mangrove_1_2_lod0.blend"
+        },
+        {
+          "file": "wood_mangrove_1_2_lod0.glb",
+          "lod": 0,
+          "size": 2,
+          "dimensionsCm": [
+            76,
+            48,
+            34
+          ],
+          "triangles": 9800,
+          "bytes": 2942020,
+          "sha256": "2ab271e0b1b19ed8eeb83c24cae24d3f54f4cf07b88412fdbacb31a826209454",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/mangrove/1/wood_mangrove_1_2_lod0.blend"
+        },
+        {
+          "file": "wood_mangrove_1_1_lod1.glb",
+          "lod": 1,
+          "size": 1,
+          "dimensionsCm": [
+            44,
+            30,
+            24
+          ],
+          "triangles": 3976,
+          "bytes": 2865856,
+          "sha256": "517504e3a045b008b5406801099b6f18c9a4c7389ecc219f8553d05eddfab299",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/mangrove/1/wood_mangrove_1_2_lod1.blend"
+        },
+        {
+          "file": "wood_mangrove_1_2_lod1.glb",
+          "lod": 1,
+          "size": 2,
+          "dimensionsCm": [
+            76,
+            48,
+            34
+          ],
+          "triangles": 3976,
+          "bytes": 2868652,
+          "sha256": "c5a7c617a93e3a1e7d4a325f0af74c19567a5e1375b51724bc5d75eb82923654",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/mangrove/1/wood_mangrove_1_2_lod1.blend"
+        },
+        {
+          "file": "wood_mangrove_1_1_lod2.glb",
+          "lod": 2,
+          "size": 1,
+          "dimensionsCm": [
+            44,
+            30,
+            24
+          ],
+          "triangles": 1176,
+          "bytes": 335856,
+          "sha256": "1da95a812d858d39b3a901d1ab6e9196a6df09f2f6424b233730d12d71393a53",
+          "textureSize": 512,
+          "source": "tools/models/decors/hardscape/mangrove/1/wood_mangrove_1_2_lod2.blend"
+        },
+        {
+          "file": "wood_mangrove_1_2_lod2.glb",
+          "lod": 2,
+          "size": 2,
+          "dimensionsCm": [
+            76,
+            48,
+            34
+          ],
+          "triangles": 1176,
+          "bytes": 336696,
+          "sha256": "1ea183cfaa6d8909d89d2648c0d7c7b64d52b8e5a505546e51feea87adbea86a",
+          "textureSize": 512,
+          "source": "tools/models/decors/hardscape/mangrove/1/wood_mangrove_1_2_lod2.blend"
+        }
+      ]
+    },
+    "2": {
+      "form": 2,
+      "textureSets": {
+        "512": {
+          "baseColor": {
+            "bytes": 59739,
+            "sha256": "e96db6d5cdbebae9c324a7dbaa83c615cb0b56e2bede908e41a1bd0aaec72764"
+          },
+          "normal": {
+            "bytes": 199737,
+            "sha256": "b439ec6883e87af0795ed4cb43cf54b270fa074c9e70316644fe93ed9c4a660a"
+          },
+          "ORM": {
+            "bytes": 45899,
+            "sha256": "0c02379fefdc8ff7d72074e5f915c381e8e5a0afd70fc6a3523acaee9f4a02b0"
+          }
+        },
+        "2048": {
+          "baseColor": {
+            "bytes": 486677,
+            "sha256": "9883350b2340ac64df2edec4eb0edc81f4f560fb6396f34ab062f973744d3b0f"
+          },
+          "normal": {
+            "bytes": 1810907,
+            "sha256": "ee4e53454c3fed615e740ec45bf0bf58da9e789bbb6314cde4cd4a261fd3c346"
+          },
+          "ORM": {
+            "bytes": 465229,
+            "sha256": "ac217db7df728e744c48f2ed322e0433b2895c6fa42602c8540ea0ce159743a4"
+          }
+        }
+      },
+      "lods": [
+        {
+          "file": "wood_mangrove_2_1_lod0.glb",
+          "lod": 0,
+          "size": 1,
+          "dimensionsCm": [
+            44,
+            30,
+            24
+          ],
+          "triangles": 9800,
+          "bytes": 2912044,
+          "sha256": "f36c335f05e78eecdde2da1390a9353cc3dfdb6831fc3e83dace52183064a595",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/mangrove/2/wood_mangrove_2_2_lod0.blend"
+        },
+        {
+          "file": "wood_mangrove_2_2_lod0.glb",
+          "lod": 0,
+          "size": 2,
+          "dimensionsCm": [
+            76,
+            48,
+            34
+          ],
+          "triangles": 9800,
+          "bytes": 2917428,
+          "sha256": "05ca4e49c29c7c60fd6af7f5bfed315305cae3ae4149f09bdc052f368e082d0f",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/mangrove/2/wood_mangrove_2_2_lod0.blend"
+        },
+        {
+          "file": "wood_mangrove_2_1_lod1.glb",
+          "lod": 1,
+          "size": 1,
+          "dimensionsCm": [
+            44,
+            30,
+            24
+          ],
+          "triangles": 3976,
+          "bytes": 2841088,
+          "sha256": "e073c02e06bc61bec8ec46b17f62dbf78373e43f1b10570b710ab4246b6a6915",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/mangrove/2/wood_mangrove_2_2_lod1.blend"
+        },
+        {
+          "file": "wood_mangrove_2_2_lod1.glb",
+          "lod": 1,
+          "size": 2,
+          "dimensionsCm": [
+            76,
+            48,
+            34
+          ],
+          "triangles": 3976,
+          "bytes": 2843884,
+          "sha256": "550cac5eeed0f5b129043b88c306aa6365f6bc598a70103e83cda9b3f0aeb4ae",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/mangrove/2/wood_mangrove_2_2_lod1.blend"
+        },
+        {
+          "file": "wood_mangrove_2_1_lod2.glb",
+          "lod": 2,
+          "size": 1,
+          "dimensionsCm": [
+            44,
+            30,
+            24
+          ],
+          "triangles": 1176,
+          "bytes": 333160,
+          "sha256": "3acdce7deab0d40c19d01d2289d44cbe240c5ac00c6aa236e46c534f8e98edc2",
+          "textureSize": 512,
+          "source": "tools/models/decors/hardscape/mangrove/2/wood_mangrove_2_2_lod2.blend"
+        },
+        {
+          "file": "wood_mangrove_2_2_lod2.glb",
+          "lod": 2,
+          "size": 2,
+          "dimensionsCm": [
+            76,
+            48,
+            34
+          ],
+          "triangles": 1176,
+          "bytes": 334104,
+          "sha256": "7e6ba18359aed52c7822764ec8c9647e886668c2c755763e7cd64e4260f911af",
+          "textureSize": 512,
+          "source": "tools/models/decors/hardscape/mangrove/2/wood_mangrove_2_2_lod2.blend"
+        }
+      ]
+    }
+  },
+  "newVariantsProvenance": "Original AquaScape sculpt/geometry/maps; reference photographs observed only, no external pixels or models.",
+  "artisticStatus": "pending Lucas",
+  "texturePackaging": "embedded KTX2 + Meshopt",
+  "totalNewGlbBytes": 37264480
+}

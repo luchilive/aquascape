@@ -1,0 +1,395 @@
+{
+  "version": 1,
+  "assetId": "dryrock",
+  "id": "dryrock",
+  "category": "rock",
+  "units": "centimetres",
+  "axes": {
+    "up": "+Y",
+    "forward": "+Z"
+  },
+  "origin": "base contact, local Y=0; XZ centred",
+  "license": "UNLICENSED",
+  "provenance": "Original AquaScape geometry and PBR maps; no external model or texture.",
+  "variants": {
+    "0": {
+      "form": 0,
+      "textureSets": {
+        "512": {
+          "baseColor": {
+            "bytes": 58799,
+            "sha256": "c931d86ea7bc5333d6f54a443f9a98e7c94a3e52e8e9e57f4b872550d4a8e286"
+          },
+          "normal": {
+            "bytes": 211264,
+            "sha256": "d330c539ae7f3754434ef7184d88ea8a4075561675b7aa8bb44de26dacd80bf7"
+          },
+          "ORM": {
+            "bytes": 47455,
+            "sha256": "df0fee6cf8b2e137ef67246499da277ecb8d2735edc7fe44a25cb9446fc12859"
+          }
+        },
+        "2048": {
+          "baseColor": {
+            "bytes": 447423,
+            "sha256": "988c90f5412dbb1567dbc62170ec31ceb49c22bdd038a970c007eb525b958581"
+          },
+          "normal": {
+            "bytes": 2332551,
+            "sha256": "1899be1371afa306e5f3862ac809be65222306409e5207cef81ac438e4887a93"
+          },
+          "ORM": {
+            "bytes": 504939,
+            "sha256": "b85631183ff928e2e9b1057d9c12a478c05838d9460d8b92667093d7b0bdbb4a"
+          }
+        }
+      },
+      "lods": [
+        {
+          "file": "rock_dryrock_0_1_lod0.glb",
+          "lod": 0,
+          "size": 1,
+          "dimensionsCm": [
+            34,
+            26,
+            22
+          ],
+          "triangles": 9800,
+          "bytes": 3414788,
+          "sha256": "413c4f523e594326cb230a2ebdbfdb5e4c696e55cf3b9cfd8dacb484b98da813",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/dryrock/0/rock_dryrock_0_2_lod0.blend"
+        },
+        {
+          "file": "rock_dryrock_0_2_lod0.glb",
+          "lod": 0,
+          "size": 2,
+          "dimensionsCm": [
+            52,
+            38,
+            30
+          ],
+          "triangles": 9800,
+          "bytes": 3418960,
+          "sha256": "b005424de12e3d118b5ee6d604a2e6ee9028a016542fa6b84e9fae688b1960ce",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/dryrock/0/rock_dryrock_0_2_lod0.blend"
+        },
+        {
+          "file": "rock_dryrock_0_1_lod1.glb",
+          "lod": 1,
+          "size": 1,
+          "dimensionsCm": [
+            34,
+            26,
+            22
+          ],
+          "triangles": 3976,
+          "bytes": 3353352,
+          "sha256": "1aaa90247c16f1ad181a417ca4f9cf524ce511dac480c5caa74969d6810fdea0",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/dryrock/0/rock_dryrock_0_2_lod1.blend"
+        },
+        {
+          "file": "rock_dryrock_0_2_lod1.glb",
+          "lod": 1,
+          "size": 2,
+          "dimensionsCm": [
+            52,
+            38,
+            30
+          ],
+          "triangles": 3976,
+          "bytes": 3355652,
+          "sha256": "e6bc082e2d894ca700fc5de03e5f4c30decef4e1d36253e5273a1603d44662b9",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/dryrock/0/rock_dryrock_0_2_lod1.blend"
+        },
+        {
+          "file": "rock_dryrock_0_1_lod2.glb",
+          "lod": 2,
+          "size": 1,
+          "dimensionsCm": [
+            34,
+            26,
+            22
+          ],
+          "triangles": 1176,
+          "bytes": 348108,
+          "sha256": "742701471499e2ad38400ae8d3567182470f289de641cd330b0878a02945709f",
+          "textureSize": 512,
+          "source": "tools/models/decors/hardscape/dryrock/0/rock_dryrock_0_2_lod2.blend"
+        },
+        {
+          "file": "rock_dryrock_0_2_lod2.glb",
+          "lod": 2,
+          "size": 2,
+          "dimensionsCm": [
+            52,
+            38,
+            30
+          ],
+          "triangles": 1176,
+          "bytes": 349088,
+          "sha256": "1ec0de243cf679610248b3f9b2b30b215d413feba473e9c55af50d0fdc0b6319",
+          "textureSize": 512,
+          "source": "tools/models/decors/hardscape/dryrock/0/rock_dryrock_0_2_lod2.blend"
+        }
+      ]
+    },
+    "1": {
+      "form": 1,
+      "textureSets": {
+        "512": {
+          "baseColor": {
+            "bytes": 57618,
+            "sha256": "6119387b6689e5170a7ab3a5cea131014e4dd0aeb97559352a3ced72176feaed"
+          },
+          "normal": {
+            "bytes": 217315,
+            "sha256": "fe41a6413e3e9589f82a34ba0321a0438c0905412273ba48aa6ab725efd30f75"
+          },
+          "ORM": {
+            "bytes": 44678,
+            "sha256": "e974330188027cb7e5f9f05e292d53f895bafdbe951003e862c6b85a9cf9521f"
+          }
+        },
+        "2048": {
+          "baseColor": {
+            "bytes": 437639,
+            "sha256": "a677d36a4468703ada8fbb93fe468a07e6d6e130aad98b9e492952f47185ee24"
+          },
+          "normal": {
+            "bytes": 2229378,
+            "sha256": "52781d115ce5985231730e628f5b222da777ae60007cb2ff48899ec917b4fb3f"
+          },
+          "ORM": {
+            "bytes": 427395,
+            "sha256": "91ddc6b31d8a37ade7cb14d68f8f1f8d18a2a19048d367d998bd3b63012f4592"
+          }
+        }
+      },
+      "lods": [
+        {
+          "file": "rock_dryrock_1_1_lod0.glb",
+          "lod": 0,
+          "size": 1,
+          "dimensionsCm": [
+            34,
+            26,
+            22
+          ],
+          "triangles": 9797,
+          "bytes": 3290008,
+          "sha256": "ab2daee86ed79071c3721dc709cc0dffeb7cc0b1be956e592c883effa5cf8f4f",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/dryrock/1/rock_dryrock_1_2_lod0.blend"
+        },
+        {
+          "file": "rock_dryrock_1_2_lod0.glb",
+          "lod": 0,
+          "size": 2,
+          "dimensionsCm": [
+            52,
+            38,
+            30
+          ],
+          "triangles": 9797,
+          "bytes": 3294332,
+          "sha256": "9c2d1bbc2fa6df27b171e79e8e834c2cf300e3f00306c30faea41599d8247878",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/dryrock/1/rock_dryrock_1_2_lod0.blend"
+        },
+        {
+          "file": "rock_dryrock_1_1_lod1.glb",
+          "lod": 1,
+          "size": 1,
+          "dimensionsCm": [
+            34,
+            26,
+            22
+          ],
+          "triangles": 3975,
+          "bytes": 3204340,
+          "sha256": "d10c9bdf16bb5ad21e95b56a7f35c1f3fb53fcdbf9c64449aea7fade3e8ca9a0",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/dryrock/1/rock_dryrock_1_2_lod1.blend"
+        },
+        {
+          "file": "rock_dryrock_1_2_lod1.glb",
+          "lod": 1,
+          "size": 2,
+          "dimensionsCm": [
+            52,
+            38,
+            30
+          ],
+          "triangles": 3975,
+          "bytes": 3206844,
+          "sha256": "349274a0b0f2d8ff5cc37ae1731e74b74a53e2cd4cf3e8dc95ac989cf7d37752",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/dryrock/1/rock_dryrock_1_2_lod1.blend"
+        },
+        {
+          "file": "rock_dryrock_1_1_lod2.glb",
+          "lod": 2,
+          "size": 1,
+          "dimensionsCm": [
+            34,
+            26,
+            22
+          ],
+          "triangles": 1175,
+          "bytes": 357488,
+          "sha256": "e4cbfcbd5109d0038c67d4bff42f98ea9b87f8f6c41c06084815f1ebe0f941d2",
+          "textureSize": 512,
+          "source": "tools/models/decors/hardscape/dryrock/1/rock_dryrock_1_2_lod2.blend"
+        },
+        {
+          "file": "rock_dryrock_1_2_lod2.glb",
+          "lod": 2,
+          "size": 2,
+          "dimensionsCm": [
+            52,
+            38,
+            30
+          ],
+          "triangles": 1175,
+          "bytes": 358248,
+          "sha256": "0660b0cb8b4a53957f1d4c2d8eb98f540729f232ddc9cab08d4442a2569771a4",
+          "textureSize": 512,
+          "source": "tools/models/decors/hardscape/dryrock/1/rock_dryrock_1_2_lod2.blend"
+        }
+      ]
+    },
+    "2": {
+      "form": 2,
+      "textureSets": {
+        "512": {
+          "baseColor": {
+            "bytes": 56747,
+            "sha256": "7cdccfab25f116e79cc0a173326260aa69286a2c445db4cc13add1bdf362f2e6"
+          },
+          "normal": {
+            "bytes": 225113,
+            "sha256": "4f13e5b39d2e538c7be8c616eb24b9a7f7b07b4674508ff02693797a7fab0185"
+          },
+          "ORM": {
+            "bytes": 44541,
+            "sha256": "30914bcf3278dd926710ee8a14be380602e08c4d4990d47ec96a4b859765115e"
+          }
+        },
+        "2048": {
+          "baseColor": {
+            "bytes": 433287,
+            "sha256": "b979201c3399fb63f85ed05ca5bddb87d80e0b86477a71c8c000605a64b733b4"
+          },
+          "normal": {
+            "bytes": 2470230,
+            "sha256": "2d22e7696049dd2e3e8c66ffe6720d7a6af707fee624b78c8ef3711c4274852c"
+          },
+          "ORM": {
+            "bytes": 462561,
+            "sha256": "b35cbb24a30483c1e7ed22110249f9bd99aebe1a96203d2bc83f492b8895b1b2"
+          }
+        }
+      },
+      "lods": [
+        {
+          "file": "rock_dryrock_2_1_lod0.glb",
+          "lod": 0,
+          "size": 1,
+          "dimensionsCm": [
+            34,
+            26,
+            22
+          ],
+          "triangles": 9794,
+          "bytes": 3534520,
+          "sha256": "af7fc2bd410e35a139f382aac6681c182804e859208c6e39d150b93de451453c",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/dryrock/2/rock_dryrock_2_2_lod0.blend"
+        },
+        {
+          "file": "rock_dryrock_2_2_lod0.glb",
+          "lod": 0,
+          "size": 2,
+          "dimensionsCm": [
+            52,
+            38,
+            30
+          ],
+          "triangles": 9794,
+          "bytes": 3539932,
+          "sha256": "108e080e005633d2ffbe15b4458969996ca83b4d91f836395b6dc2de16e9b82d",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/dryrock/2/rock_dryrock_2_2_lod0.blend"
+        },
+        {
+          "file": "rock_dryrock_2_1_lod1.glb",
+          "lod": 1,
+          "size": 1,
+          "dimensionsCm": [
+            34,
+            26,
+            22
+          ],
+          "triangles": 3974,
+          "bytes": 3462120,
+          "sha256": "700b881598b56fbb5e29b231120790b0905a60120e2c8fe02ac14bc0a691ee9a",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/dryrock/2/rock_dryrock_2_2_lod1.blend"
+        },
+        {
+          "file": "rock_dryrock_2_2_lod1.glb",
+          "lod": 1,
+          "size": 2,
+          "dimensionsCm": [
+            52,
+            38,
+            30
+          ],
+          "triangles": 3974,
+          "bytes": 3465232,
+          "sha256": "8357c689a4267dbe6d3c60831a9c0012114d0995e7d54e7813f7fce157082c1e",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/dryrock/2/rock_dryrock_2_2_lod1.blend"
+        },
+        {
+          "file": "rock_dryrock_2_1_lod2.glb",
+          "lod": 2,
+          "size": 1,
+          "dimensionsCm": [
+            34,
+            26,
+            22
+          ],
+          "triangles": 1174,
+          "bytes": 360684,
+          "sha256": "7a31460df0d27cdaa6f896d4d9f07ecd469736af11e419f6fba42d91cb40b30b",
+          "textureSize": 512,
+          "source": "tools/models/decors/hardscape/dryrock/2/rock_dryrock_2_2_lod2.blend"
+        },
+        {
+          "file": "rock_dryrock_2_2_lod2.glb",
+          "lod": 2,
+          "size": 2,
+          "dimensionsCm": [
+            52,
+            38,
+            30
+          ],
+          "triangles": 1174,
+          "bytes": 361736,
+          "sha256": "c72380de99b36a3fae2384ed892c194f8a48a8135bb6b5e1788d519552351597",
+          "textureSize": 512,
+          "source": "tools/models/decors/hardscape/dryrock/2/rock_dryrock_2_2_lod2.blend"
+        }
+      ]
+    }
+  },
+  "newVariantsProvenance": "Original AquaScape sculpt/geometry/maps; reference photographs observed only, no external pixels or models.",
+  "artisticStatus": "pending Lucas",
+  "texturePackaging": "embedded KTX2 + Meshopt",
+  "totalNewGlbBytes": 42675432
+}

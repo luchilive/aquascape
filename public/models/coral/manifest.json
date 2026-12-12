@@ -1,0 +1,340 @@
+{
+  "version": 1,
+  "assetId": "coral",
+  "id": "coral",
+  "category": "substrate",
+  "units": "centimetres",
+  "axes": {
+    "up": "+Y",
+    "forward": "+Z"
+  },
+  "origin": "base contact, local Y=0; XZ centred",
+  "license": "UNLICENSED",
+  "provenance": "Original AquaScape geometry and PBR maps; no external model or texture.",
+  "variants": {
+    "0": {
+      "form": 0,
+      "textureSets": {
+        "512": {
+          "baseColor": {
+            "bytes": 42396,
+            "sha256": "4215e532e60ba96dce4a16db1816625a94f73ba8b0089ac39e9f56dc6ceeaca3"
+          },
+          "normal": {
+            "bytes": 320150,
+            "sha256": "d5ce1cdce8a99ae59c0672328b02d8d8b1882c2d98021f4dd6115f80281f13de"
+          },
+          "ORM": {
+            "bytes": 60789,
+            "sha256": "f4cc8e8c72c5867beaeac1568b9a2cb3444f3066dc7e7d855e9407b002f3aeac"
+          }
+        },
+        "2048": {
+          "baseColor": {
+            "bytes": 413415,
+            "sha256": "7e94c7b384e452f4c9c684b609d1d7f438717406327ce2a3eaff77fa78e02253"
+          },
+          "normal": {
+            "bytes": 3908224,
+            "sha256": "e45fbef44cb978b51bf770b19d97c28604da3794c22b2eb77ee8a502f357f430"
+          },
+          "ORM": {
+            "bytes": 594979,
+            "sha256": "5cb35bc114f0d66ed37a21f7fb54f3eff1ae49a571f306d29d06dafff3cfd221"
+          }
+        }
+      },
+      "lods": [
+        {
+          "file": "substrate_coral_0_lod0.glb",
+          "lod": 0,
+          "size": 0,
+          "dimensionsCm": [
+            32,
+            4.251989364624023,
+            32
+          ],
+          "triangles": 9218,
+          "bytes": 4995792,
+          "sha256": "0eb67078b93be42dc33f6b2b1e4ee72a7b85587ec0b390e74855b455abdfafed",
+          "textureSize": 2048,
+          "source": "tools/models/decors/soils/coral/0/substrate_coral_0_lod0.blend"
+        },
+        {
+          "file": "substrate_coral_0_lod1.glb",
+          "lod": 1,
+          "size": 0,
+          "dimensionsCm": [
+            32,
+            4.251989364624023,
+            32
+          ],
+          "triangles": 2562,
+          "bytes": 4949060,
+          "sha256": "aa004d2700d84b7cb0dec153ce853026fefc10741bcf36dd7e255bd5e9acf546",
+          "textureSize": 2048,
+          "source": "tools/models/decors/soils/coral/0/substrate_coral_0_lod1.blend"
+        },
+        {
+          "file": "substrate_coral_0_lod2.glb",
+          "lod": 2,
+          "size": 0,
+          "dimensionsCm": [
+            32,
+            4.251914978027344,
+            32
+          ],
+          "triangles": 770,
+          "bytes": 438976,
+          "sha256": "0d02436848d38544999dde2660824e1cc55d6a764f322ac68f882ea7c85ef71c",
+          "textureSize": 512,
+          "source": "tools/models/decors/soils/coral/0/substrate_coral_0_lod2.blend"
+        }
+      ]
+    },
+    "1": {
+      "form": 1,
+      "textureSets": {
+        "512": {
+          "baseColor": {
+            "bytes": 42315,
+            "sha256": "ee27125530c345bc7e9747abf0f34364078936c92d2307696241bd338476b673"
+          },
+          "normal": {
+            "bytes": 320002,
+            "sha256": "fc5a1f31753a1e9bc7f26fe5f460f078c8059523f78447e0452dea74f0631571"
+          },
+          "ORM": {
+            "bytes": 60806,
+            "sha256": "b9b0237226422d770014bab5ba3f3fc592aa51e1a5f908864c1ae6bbbc918290"
+          }
+        },
+        "2048": {
+          "baseColor": {
+            "bytes": 412622,
+            "sha256": "a773ac1720758a3bb0d155aa10792622b680486a010afd6730b168acbd6cb0b1"
+          },
+          "normal": {
+            "bytes": 3896359,
+            "sha256": "b9ee21b9484375256d400cafabe47e0c7dfe44fb3e43f2e66fa25a0b0afd4fca"
+          },
+          "ORM": {
+            "bytes": 592811,
+            "sha256": "af55808a47264b6bcc8a38011833cdc03a4c9cea50a1d4c8d1dbf72ef3602f65"
+          }
+        }
+      },
+      "lods": [
+        {
+          "file": "substrate_coral_1_lod0.glb",
+          "lod": 0,
+          "size": 0,
+          "dimensionsCm": [
+            32,
+            4.251984596252441,
+            32
+          ],
+          "triangles": 9218,
+          "bytes": 4981188,
+          "sha256": "6cc00203dfe53282369215adaeda58710736d2f9b74fde9358dd4b7705486666",
+          "textureSize": 2048,
+          "source": "tools/models/decors/soils/coral/1/substrate_coral_1_lod0.blend"
+        },
+        {
+          "file": "substrate_coral_1_lod1.glb",
+          "lod": 1,
+          "size": 0,
+          "dimensionsCm": [
+            32,
+            4.251779556274414,
+            32
+          ],
+          "triangles": 2562,
+          "bytes": 4934296,
+          "sha256": "4687189b6c60bad2760aaabd3a069513a5ff35f817c9edd60e623bdf5b3b1d72",
+          "textureSize": 2048,
+          "source": "tools/models/decors/soils/coral/1/substrate_coral_1_lod1.blend"
+        },
+        {
+          "file": "substrate_coral_1_lod2.glb",
+          "lod": 2,
+          "size": 0,
+          "dimensionsCm": [
+            32,
+            4.251266956329346,
+            32
+          ],
+          "triangles": 770,
+          "bytes": 438768,
+          "sha256": "96d4ce443f5028d7f7ca4993b5a6fdd7d7421b2e5ae9027769eb30e2f16272cb",
+          "textureSize": 512,
+          "source": "tools/models/decors/soils/coral/1/substrate_coral_1_lod2.blend"
+        }
+      ]
+    },
+    "2": {
+      "form": 2,
+      "textureSets": {
+        "512": {
+          "baseColor": {
+            "bytes": 42440,
+            "sha256": "7c0ead9524162f597f6d67cf9599a013f5866866a4e310967325ff57a8cbdf39"
+          },
+          "normal": {
+            "bytes": 319921,
+            "sha256": "fd0a33a94d96f608ef69db19e1c68e29c069087acf9de3abfbb8227bf3d2b187"
+          },
+          "ORM": {
+            "bytes": 60488,
+            "sha256": "eb6c707614cb3c682ec3fec48eeaca62e5b9343247d0e83335da9601f4864711"
+          }
+        },
+        "2048": {
+          "baseColor": {
+            "bytes": 413817,
+            "sha256": "74e2a695486ca77ce3572bb76667bdfa02a7901ff3d129a6ca26218f5bce2481"
+          },
+          "normal": {
+            "bytes": 3889460,
+            "sha256": "c65ffe01619522fe719144c67bdea56607f38e25f145481a43f7993d0b4c48ba"
+          },
+          "ORM": {
+            "bytes": 592404,
+            "sha256": "ea877790e249eadb0f26dca2009433b02b221d1c6178ad6bc3a462d6a691a33e"
+          }
+        }
+      },
+      "lods": [
+        {
+          "file": "substrate_coral_2_lod0.glb",
+          "lod": 0,
+          "size": 0,
+          "dimensionsCm": [
+            32,
+            4.2519731521606445,
+            32
+          ],
+          "triangles": 9218,
+          "bytes": 4975072,
+          "sha256": "86ac2ae24c5e0a7620770ea393bb24f649bd02ff0f0a4b1413cd5885871c9a42",
+          "textureSize": 2048,
+          "source": "tools/models/decors/soils/coral/2/substrate_coral_2_lod0.blend"
+        },
+        {
+          "file": "substrate_coral_2_lod1.glb",
+          "lod": 1,
+          "size": 0,
+          "dimensionsCm": [
+            32,
+            4.2519731521606445,
+            32
+          ],
+          "triangles": 2562,
+          "bytes": 4928368,
+          "sha256": "ea17f687e2d68cdf4728e7bcc5ff1a3acf809af73da434b7a1e6c9ac94810161",
+          "textureSize": 2048,
+          "source": "tools/models/decors/soils/coral/2/substrate_coral_2_lod1.blend"
+        },
+        {
+          "file": "substrate_coral_2_lod2.glb",
+          "lod": 2,
+          "size": 0,
+          "dimensionsCm": [
+            32,
+            4.250766277313232,
+            32
+          ],
+          "triangles": 770,
+          "bytes": 438448,
+          "sha256": "d2150b1c8816283162b46bde4f0ad10115f3aa5ba8bc08b063bc111fe7707376",
+          "textureSize": 512,
+          "source": "tools/models/decors/soils/coral/2/substrate_coral_2_lod2.blend"
+        }
+      ]
+    },
+    "3": {
+      "form": 3,
+      "textureSets": {
+        "512": {
+          "baseColor": {
+            "bytes": 42362,
+            "sha256": "899171fb29fbba8a16af98bdb4c182e1a64c6e696de926b744bf16091479f182"
+          },
+          "normal": {
+            "bytes": 319537,
+            "sha256": "44800cd57c0e5a8a4c7f04591afc39859e53508c29ebfd720063535aefa1a819"
+          },
+          "ORM": {
+            "bytes": 60785,
+            "sha256": "ff53b2c9420e98602465e529f1dca9d272a736f7f720ebe09afee5e40896cb3f"
+          }
+        },
+        "2048": {
+          "baseColor": {
+            "bytes": 412111,
+            "sha256": "b516baff976ae61343daf23ced85d2dda3db4d19725f16e7f4fe1ad50ad87351"
+          },
+          "normal": {
+            "bytes": 3886263,
+            "sha256": "01e73f42235ec904eb55e40b34925dc1221c51d6582e49a3e7c78168229164d4"
+          },
+          "ORM": {
+            "bytes": 591218,
+            "sha256": "639303aa1e290e2b12df460e1ccfd495c7cfac223f0df5cbc88a8a7a0f3e3362"
+          }
+        }
+      },
+      "lods": [
+        {
+          "file": "substrate_coral_3_lod0.glb",
+          "lod": 0,
+          "size": 0,
+          "dimensionsCm": [
+            32,
+            4.251896381378174,
+            32
+          ],
+          "triangles": 9218,
+          "bytes": 4968944,
+          "sha256": "35b91ca5d33306fc66a3eb99b64e14484d5c27c63723cbf68d562ea70d2ffa52",
+          "textureSize": 2048,
+          "source": "tools/models/decors/soils/coral/3/substrate_coral_3_lod0.blend"
+        },
+        {
+          "file": "substrate_coral_3_lod1.glb",
+          "lod": 1,
+          "size": 0,
+          "dimensionsCm": [
+            32,
+            4.251896381378174,
+            32
+          ],
+          "triangles": 2562,
+          "bytes": 4922008,
+          "sha256": "bc9538f6b5525450ec51d794ffecfb86e336ad2ad263175d7f1f32b219a5346a",
+          "textureSize": 2048,
+          "source": "tools/models/decors/soils/coral/3/substrate_coral_3_lod1.blend"
+        },
+        {
+          "file": "substrate_coral_3_lod2.glb",
+          "lod": 2,
+          "size": 0,
+          "dimensionsCm": [
+            32,
+            4.251063823699951,
+            32
+          ],
+          "triangles": 770,
+          "bytes": 438312,
+          "sha256": "3b6432372e5547490a9bb2f30b000764cce813c435af6725716823a848875f7b",
+          "textureSize": 512,
+          "source": "tools/models/decors/soils/coral/3/substrate_coral_3_lod2.blend"
+        }
+      ]
+    }
+  },
+  "newVariantsProvenance": "Original AquaScape sculpt/geometry/maps; reference photographs observed only, no external pixels or models.",
+  "artisticStatus": "pending Lucas",
+  "texturePackaging": "embedded KTX2 + Meshopt",
+  "totalNewGlbBytes": 41409232
+}

@@ -1,0 +1,395 @@
+{
+  "version": 1,
+  "assetId": "driftwood",
+  "id": "driftwood",
+  "category": "wood",
+  "units": "centimetres",
+  "axes": {
+    "up": "+Y",
+    "forward": "+Z"
+  },
+  "origin": "base contact, local Y=0; XZ centred",
+  "license": "UNLICENSED",
+  "provenance": "Original AquaScape geometry and PBR maps; no external model or texture.",
+  "variants": {
+    "0": {
+      "form": 0,
+      "textureSets": {
+        "512": {
+          "baseColor": {
+            "bytes": 51502,
+            "sha256": "f5530ad0031d68fb451e38018b6662a4e74e68a40dd89219dd5fff1645154a72"
+          },
+          "normal": {
+            "bytes": 212685,
+            "sha256": "2633ccc5e336dc5d786241b5fa88caba86e66c58a213ba63f888f7670385173d"
+          },
+          "ORM": {
+            "bytes": 43289,
+            "sha256": "b72f4fce71fd1305c3be7e3f7288a0151dcac688fe5b51eaa007904a598ae10d"
+          }
+        },
+        "2048": {
+          "baseColor": {
+            "bytes": 446641,
+            "sha256": "d8440486fb183525d7baae389b0505b82d46bf5742e559142662e3d1ee2ea4f6"
+          },
+          "normal": {
+            "bytes": 2388880,
+            "sha256": "7d501f547e7b3a7625499e8f4357e8cffa7699ce5ed7c615fbc096e72b0d584d"
+          },
+          "ORM": {
+            "bytes": 517483,
+            "sha256": "e1b666afb60be14ac4204d46c98f904b59b20dc795381b45b553adf401eee7f1"
+          }
+        }
+      },
+      "lods": [
+        {
+          "file": "wood_driftwood_0_1_lod0.glb",
+          "lod": 0,
+          "size": 1,
+          "dimensionsCm": [
+            50,
+            22,
+            16
+          ],
+          "triangles": 9800,
+          "bytes": 3475660,
+          "sha256": "dcbb7d4ef3b09cf62d9b41907710fab4b78db3092b02f4cfa774f1554b606494",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/driftwood/0/wood_driftwood_0_2_lod0.blend"
+        },
+        {
+          "file": "wood_driftwood_0_2_lod0.glb",
+          "lod": 0,
+          "size": 2,
+          "dimensionsCm": [
+            90,
+            34,
+            24
+          ],
+          "triangles": 9800,
+          "bytes": 3478820,
+          "sha256": "e94617db545f032541be4673a8e23550aafca797e197a91736f684dffb3f5358",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/driftwood/0/wood_driftwood_0_2_lod0.blend"
+        },
+        {
+          "file": "wood_driftwood_0_1_lod1.glb",
+          "lod": 1,
+          "size": 1,
+          "dimensionsCm": [
+            50,
+            22,
+            16
+          ],
+          "triangles": 3976,
+          "bytes": 3419284,
+          "sha256": "fae4f1c98e361a814a54be63fed3725a83472fb2a28b05f500449dfb9671876c",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/driftwood/0/wood_driftwood_0_2_lod1.blend"
+        },
+        {
+          "file": "wood_driftwood_0_2_lod1.glb",
+          "lod": 1,
+          "size": 2,
+          "dimensionsCm": [
+            90,
+            34,
+            24
+          ],
+          "triangles": 3976,
+          "bytes": 3421064,
+          "sha256": "e75cef54b1f0cd6dc2a31a0fd94877d2234797f81d9d146477cf0a06251a67d7",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/driftwood/0/wood_driftwood_0_2_lod1.blend"
+        },
+        {
+          "file": "wood_driftwood_0_1_lod2.glb",
+          "lod": 2,
+          "size": 1,
+          "dimensionsCm": [
+            50,
+            22,
+            16
+          ],
+          "triangles": 1176,
+          "bytes": 329776,
+          "sha256": "03ff895e71f85100182d64fe0789e4ef9370e5ded9f1a90592af81e37472cbf4",
+          "textureSize": 512,
+          "source": "tools/models/decors/hardscape/driftwood/0/wood_driftwood_0_2_lod2.blend"
+        },
+        {
+          "file": "wood_driftwood_0_2_lod2.glb",
+          "lod": 2,
+          "size": 2,
+          "dimensionsCm": [
+            90,
+            34,
+            24
+          ],
+          "triangles": 1176,
+          "bytes": 330324,
+          "sha256": "a542f5ba084f3d7196ac2e09b7c815a605f4c731846316b6dd58513c8e1a6925",
+          "textureSize": 512,
+          "source": "tools/models/decors/hardscape/driftwood/0/wood_driftwood_0_2_lod2.blend"
+        }
+      ]
+    },
+    "1": {
+      "form": 1,
+      "textureSets": {
+        "512": {
+          "baseColor": {
+            "bytes": 54581,
+            "sha256": "d8880f43c2aa5464162e0e97612e5b664be5601503cdb4874095c9324e474437"
+          },
+          "normal": {
+            "bytes": 202971,
+            "sha256": "f201484339a07be135b28f982903c76960bbab1597acfd6198914ec304d429f1"
+          },
+          "ORM": {
+            "bytes": 44273,
+            "sha256": "38d1ebc21108ebe07d1bf923a1c8eb09f12e340bf7eae3e5b66fcfc3bb677b8d"
+          }
+        },
+        "2048": {
+          "baseColor": {
+            "bytes": 462143,
+            "sha256": "d53cf797143abcf24bd5191dd336c62415952631812d015b906a94e75b29a74e"
+          },
+          "normal": {
+            "bytes": 2082436,
+            "sha256": "ff5d00fb25e8c7f8179a2efe959c7c00e58c1edc91a757d1f5a516f7b8827c00"
+          },
+          "ORM": {
+            "bytes": 482539,
+            "sha256": "0fabb300dbb2fcc7c9b280e1ad32cf6b261b1c367c048c4dbcb5e7fb091ea59f"
+          }
+        }
+      },
+      "lods": [
+        {
+          "file": "wood_driftwood_1_1_lod0.glb",
+          "lod": 0,
+          "size": 1,
+          "dimensionsCm": [
+            50,
+            22,
+            16
+          ],
+          "triangles": 9800,
+          "bytes": 3158316,
+          "sha256": "370933a408fca7d0a85b40818cc2bb945b2bfc03abe461cb1292d27d5a30a7d2",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/driftwood/1/wood_driftwood_1_2_lod0.blend"
+        },
+        {
+          "file": "wood_driftwood_1_2_lod0.glb",
+          "lod": 0,
+          "size": 2,
+          "dimensionsCm": [
+            90,
+            34,
+            24
+          ],
+          "triangles": 9800,
+          "bytes": 3162124,
+          "sha256": "5cfc057b53c91e6a588ffbc924a4273b610019a8763d7db4f885ce5a33c166af",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/driftwood/1/wood_driftwood_1_2_lod0.blend"
+        },
+        {
+          "file": "wood_driftwood_1_1_lod1.glb",
+          "lod": 1,
+          "size": 1,
+          "dimensionsCm": [
+            50,
+            22,
+            16
+          ],
+          "triangles": 3976,
+          "bytes": 3100104,
+          "sha256": "db458c415c128f6b22977dcb7482ee2cb694923d7d89317c34bc4c6b668cd4b0",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/driftwood/1/wood_driftwood_1_2_lod1.blend"
+        },
+        {
+          "file": "wood_driftwood_1_2_lod1.glb",
+          "lod": 1,
+          "size": 2,
+          "dimensionsCm": [
+            90,
+            34,
+            24
+          ],
+          "triangles": 3976,
+          "bytes": 3102088,
+          "sha256": "28849be061c4419f5701b23e6895c77fc0a4a644ba54770f76671d9c644fe8ac",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/driftwood/1/wood_driftwood_1_2_lod1.blend"
+        },
+        {
+          "file": "wood_driftwood_1_1_lod2.glb",
+          "lod": 2,
+          "size": 1,
+          "dimensionsCm": [
+            50,
+            22,
+            16
+          ],
+          "triangles": 1176,
+          "bytes": 326040,
+          "sha256": "51500fc646a8019fa7014796af3fa95cf7954a4a14c132cf5c27dd8305b2da54",
+          "textureSize": 512,
+          "source": "tools/models/decors/hardscape/driftwood/1/wood_driftwood_1_2_lod2.blend"
+        },
+        {
+          "file": "wood_driftwood_1_2_lod2.glb",
+          "lod": 2,
+          "size": 2,
+          "dimensionsCm": [
+            90,
+            34,
+            24
+          ],
+          "triangles": 1176,
+          "bytes": 326712,
+          "sha256": "222070a00ee56bcf4de0e55e5adfac20edbd74ee4377f06334ed3e9d9edcc81c",
+          "textureSize": 512,
+          "source": "tools/models/decors/hardscape/driftwood/1/wood_driftwood_1_2_lod2.blend"
+        }
+      ]
+    },
+    "2": {
+      "form": 2,
+      "textureSets": {
+        "512": {
+          "baseColor": {
+            "bytes": 52451,
+            "sha256": "1f9321b1220e775738d4793fe430a1970c693b3868de1c51722c1f679d359607"
+          },
+          "normal": {
+            "bytes": 221427,
+            "sha256": "ca80bf364297ed7df2633b83599bc124a15fd46567fde8abb91b17dc437cfc1d"
+          },
+          "ORM": {
+            "bytes": 45068,
+            "sha256": "f01cfb996eda9c00782428025cf5cbf304a1db620ef0f58c0fdada18b283f19b"
+          }
+        },
+        "2048": {
+          "baseColor": {
+            "bytes": 449220,
+            "sha256": "f70a65ea8597f9fa931e3bf2d34746666e5640c7f31369e8a44758fe1869c29d"
+          },
+          "normal": {
+            "bytes": 2532727,
+            "sha256": "db84084b7eeca7fc966e504b33472463a808aa2a50957561a3fd633f45331dd2"
+          },
+          "ORM": {
+            "bytes": 541171,
+            "sha256": "48dad7fa581e3783870ffc4e11ce816326f650ece1a1ac4a7df2f06cfaa62a35"
+          }
+        }
+      },
+      "lods": [
+        {
+          "file": "wood_driftwood_2_1_lod0.glb",
+          "lod": 0,
+          "size": 1,
+          "dimensionsCm": [
+            50,
+            22,
+            16
+          ],
+          "triangles": 9800,
+          "bytes": 3643888,
+          "sha256": "b5e3bfc4bc7d1f45f681248d7bb7c04252228db47ebc3171d825684ebdcca1a0",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/driftwood/2/wood_driftwood_2_2_lod0.blend"
+        },
+        {
+          "file": "wood_driftwood_2_2_lod0.glb",
+          "lod": 0,
+          "size": 2,
+          "dimensionsCm": [
+            90,
+            34,
+            24
+          ],
+          "triangles": 9800,
+          "bytes": 3646584,
+          "sha256": "81b16764072e4d11820c67971e524d5a9af7208ace5e1b57927ef9f26396300c",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/driftwood/2/wood_driftwood_2_2_lod0.blend"
+        },
+        {
+          "file": "wood_driftwood_2_1_lod1.glb",
+          "lod": 1,
+          "size": 1,
+          "dimensionsCm": [
+            50,
+            22,
+            16
+          ],
+          "triangles": 3976,
+          "bytes": 3587508,
+          "sha256": "e8b85b50836174b010c9404c4c7c95d386749caed3d9342b9ceac55aed838435",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/driftwood/2/wood_driftwood_2_2_lod1.blend"
+        },
+        {
+          "file": "wood_driftwood_2_2_lod1.glb",
+          "lod": 1,
+          "size": 2,
+          "dimensionsCm": [
+            90,
+            34,
+            24
+          ],
+          "triangles": 3976,
+          "bytes": 3589004,
+          "sha256": "97e8ae57695d7cce8ca451bf0627a1690046f045b5542a85ffb1b3d7d3612264",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/driftwood/2/wood_driftwood_2_2_lod1.blend"
+        },
+        {
+          "file": "wood_driftwood_2_1_lod2.glb",
+          "lod": 2,
+          "size": 1,
+          "dimensionsCm": [
+            50,
+            22,
+            16
+          ],
+          "triangles": 1176,
+          "bytes": 341956,
+          "sha256": "7d7713ff1795325edaeb8f45f0b95085be5e244302a1ecc782c1efdfb5ebbae2",
+          "textureSize": 512,
+          "source": "tools/models/decors/hardscape/driftwood/2/wood_driftwood_2_2_lod2.blend"
+        },
+        {
+          "file": "wood_driftwood_2_2_lod2.glb",
+          "lod": 2,
+          "size": 2,
+          "dimensionsCm": [
+            90,
+            34,
+            24
+          ],
+          "triangles": 1176,
+          "bytes": 342548,
+          "sha256": "f3f6ec69c2e064ee257dd4f3232a94a7ea5718fad0eeceede4ac285625c9e3c3",
+          "textureSize": 512,
+          "source": "tools/models/decors/hardscape/driftwood/2/wood_driftwood_2_2_lod2.blend"
+        }
+      ]
+    }
+  },
+  "newVariantsProvenance": "Original AquaScape sculpt/geometry/maps; reference photographs observed only, no external pixels or models.",
+  "artisticStatus": "pending Lucas",
+  "texturePackaging": "embedded KTX2 + Meshopt",
+  "totalNewGlbBytes": 42781800
+}

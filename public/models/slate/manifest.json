@@ -1,0 +1,395 @@
+{
+  "version": 1,
+  "assetId": "slate",
+  "id": "slate",
+  "category": "rock",
+  "units": "centimetres",
+  "axes": {
+    "up": "+Y",
+    "forward": "+Z"
+  },
+  "origin": "base contact, local Y=0; XZ centred",
+  "license": "UNLICENSED",
+  "provenance": "Original AquaScape geometry and PBR maps; no external model or texture.",
+  "variants": {
+    "0": {
+      "form": 0,
+      "textureSets": {
+        "512": {
+          "baseColor": {
+            "bytes": 33671,
+            "sha256": "792b77d45069459c4ec18c378d3533a0e621374bdc7170587a8f45d2947de51e"
+          },
+          "normal": {
+            "bytes": 230406,
+            "sha256": "06c94b10b73ff4af6b8fc0fc2ba26efc7cfd556c270b5315b1b84923ec12dc42"
+          },
+          "ORM": {
+            "bytes": 30313,
+            "sha256": "3670e8f017aa61f83986b35e38b991c2df5ea011363e61cf9420cea7fdf58966"
+          }
+        },
+        "2048": {
+          "baseColor": {
+            "bytes": 292503,
+            "sha256": "f8afa50f54dfd883f7b7b2280eee8b2a1835d1023aa12009a70e70ca4f09d928"
+          },
+          "normal": {
+            "bytes": 3308732,
+            "sha256": "b312608577b00b7c7785b2f0d051784ca2c1f52fbe4d20d2b48be62c9c5e6e4c"
+          },
+          "ORM": {
+            "bytes": 516859,
+            "sha256": "2b778b2f2b73fc3975d7b9d8fe546cf7e208d4eddda7bd633c294ea981b713f8"
+          }
+        }
+      },
+      "lods": [
+        {
+          "file": "rock_slate_0_1_lod0.glb",
+          "lod": 0,
+          "size": 1,
+          "dimensionsCm": [
+            28,
+            18,
+            6
+          ],
+          "triangles": 9800,
+          "bytes": 4217248,
+          "sha256": "7b5004d7e4cee1ea52e693dbbbab73b339de36fe421e844ea3676bb4606d481f",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/slate/0/rock_slate_0_2_lod0.blend"
+        },
+        {
+          "file": "rock_slate_0_2_lod0.glb",
+          "lod": 0,
+          "size": 2,
+          "dimensionsCm": [
+            44,
+            28,
+            8
+          ],
+          "triangles": 9800,
+          "bytes": 4220484,
+          "sha256": "30c36a3ace3e7646b5ad018abb5db5a6597489dca337d78c8765c909b1363b0f",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/slate/0/rock_slate_0_2_lod0.blend"
+        },
+        {
+          "file": "rock_slate_0_1_lod1.glb",
+          "lod": 1,
+          "size": 1,
+          "dimensionsCm": [
+            28,
+            18,
+            6
+          ],
+          "triangles": 3976,
+          "bytes": 4167700,
+          "sha256": "82b34ee6c43051572fdb19ce81d79f61ef368e9913278166c7514b2e93fe1a9a",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/slate/0/rock_slate_0_2_lod1.blend"
+        },
+        {
+          "file": "rock_slate_0_2_lod1.glb",
+          "lod": 1,
+          "size": 2,
+          "dimensionsCm": [
+            44,
+            28,
+            8
+          ],
+          "triangles": 3976,
+          "bytes": 4169440,
+          "sha256": "9dcc8a6c95ee199254296b038db75d131d52ef8972cc05427391556039984e9e",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/slate/0/rock_slate_0_2_lod1.blend"
+        },
+        {
+          "file": "rock_slate_0_1_lod2.glb",
+          "lod": 2,
+          "size": 1,
+          "dimensionsCm": [
+            28,
+            18,
+            6
+          ],
+          "triangles": 1176,
+          "bytes": 313456,
+          "sha256": "ad11fee0800db5a1010bd7dc04f61ffb0a608669f2081dddc937b99f18ed4ed5",
+          "textureSize": 512,
+          "source": "tools/models/decors/hardscape/slate/0/rock_slate_0_2_lod2.blend"
+        },
+        {
+          "file": "rock_slate_0_2_lod2.glb",
+          "lod": 2,
+          "size": 2,
+          "dimensionsCm": [
+            44,
+            28,
+            8
+          ],
+          "triangles": 1176,
+          "bytes": 313984,
+          "sha256": "62508dcdd51ecd4da54592570be0137e2fe07d78d320e9e9f1ec52a3425e1aa7",
+          "textureSize": 512,
+          "source": "tools/models/decors/hardscape/slate/0/rock_slate_0_2_lod2.blend"
+        }
+      ]
+    },
+    "1": {
+      "form": 1,
+      "textureSets": {
+        "512": {
+          "baseColor": {
+            "bytes": 27930,
+            "sha256": "24a4058e0a597aa5a79a1628fc4a7733a58b25bf6694f7cdc68e3bc56cf94af8"
+          },
+          "normal": {
+            "bytes": 193769,
+            "sha256": "3eec2bb41ac54ed265c160fcf3d2dd03fe37e5553f7af3c71dfae016c73ee7e4"
+          },
+          "ORM": {
+            "bytes": 24782,
+            "sha256": "8ecd686280c90ef65dcd08d854e548882aace9814f49827d875eb29d6d8bf86d"
+          }
+        },
+        "2048": {
+          "baseColor": {
+            "bytes": 221035,
+            "sha256": "58a905aede432d3af7ef3775aa6622d16b306e703ba004a02ab14c396e60a8b8"
+          },
+          "normal": {
+            "bytes": 2836812,
+            "sha256": "b5365d29bb65e5e5bc77cef2f971b4721fcbf9bd4c5313ae2ae97d58394580d9"
+          },
+          "ORM": {
+            "bytes": 434414,
+            "sha256": "bc0dd2d51d86e297e3448105bb486515afd77c1ec44bc8cfe2de6c1ef302bb47"
+          }
+        }
+      },
+      "lods": [
+        {
+          "file": "rock_slate_1_1_lod0.glb",
+          "lod": 0,
+          "size": 1,
+          "dimensionsCm": [
+            28,
+            18,
+            6
+          ],
+          "triangles": 9800,
+          "bytes": 3583140,
+          "sha256": "14cf4bddceb1ff2ab90b9fe756a19773b2312bc81f519f4a602f6e2ebc8e4412",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/slate/1/rock_slate_1_2_lod0.blend"
+        },
+        {
+          "file": "rock_slate_1_2_lod0.glb",
+          "lod": 0,
+          "size": 2,
+          "dimensionsCm": [
+            44,
+            28,
+            8
+          ],
+          "triangles": 9800,
+          "bytes": 3585816,
+          "sha256": "ebae45692b514abfe3381ec47696f1a9e371bcbd238da1581ced6f7f9363e288",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/slate/1/rock_slate_1_2_lod0.blend"
+        },
+        {
+          "file": "rock_slate_1_1_lod1.glb",
+          "lod": 1,
+          "size": 1,
+          "dimensionsCm": [
+            28,
+            18,
+            6
+          ],
+          "triangles": 3976,
+          "bytes": 3537060,
+          "sha256": "30103eafec44f5118a7733846c0433995c32bf04a98650657b2d95c632b10535",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/slate/1/rock_slate_1_2_lod1.blend"
+        },
+        {
+          "file": "rock_slate_1_2_lod1.glb",
+          "lod": 1,
+          "size": 2,
+          "dimensionsCm": [
+            44,
+            28,
+            8
+          ],
+          "triangles": 3976,
+          "bytes": 3538420,
+          "sha256": "c4b4e926fdbf7a2c3b51190922029b0dbe6dc1f8459be823481c6f4059ffafcc",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/slate/1/rock_slate_1_2_lod1.blend"
+        },
+        {
+          "file": "rock_slate_1_1_lod2.glb",
+          "lod": 2,
+          "size": 1,
+          "dimensionsCm": [
+            28,
+            18,
+            6
+          ],
+          "triangles": 1176,
+          "bytes": 264780,
+          "sha256": "929e169658bf797f5dd0439df5e17e8b1fb8a52e4110f4e18e34556e7ce280c2",
+          "textureSize": 512,
+          "source": "tools/models/decors/hardscape/slate/1/rock_slate_1_2_lod2.blend"
+        },
+        {
+          "file": "rock_slate_1_2_lod2.glb",
+          "lod": 2,
+          "size": 2,
+          "dimensionsCm": [
+            44,
+            28,
+            8
+          ],
+          "triangles": 1176,
+          "bytes": 265204,
+          "sha256": "43ec7484ea4e0ac53fcf4dce6cf7d263387be6a0c57699af7a8e55a9009fd733",
+          "textureSize": 512,
+          "source": "tools/models/decors/hardscape/slate/1/rock_slate_1_2_lod2.blend"
+        }
+      ]
+    },
+    "2": {
+      "form": 2,
+      "textureSets": {
+        "512": {
+          "baseColor": {
+            "bytes": 25050,
+            "sha256": "45d9b2a07179af4a6c735e2496d7db6c52fb821565d90b43be8f7fbb027e457d"
+          },
+          "normal": {
+            "bytes": 180755,
+            "sha256": "b3c98717885cb8fe1781c6f44ed2773e48f28f848cad4874989fcc762c2c25fc"
+          },
+          "ORM": {
+            "bytes": 22323,
+            "sha256": "f3adc6c885e1281acc04f17954a05304801df7f2ead0d4c9615e4b229ff0943f"
+          }
+        },
+        "2048": {
+          "baseColor": {
+            "bytes": 200782,
+            "sha256": "7176aacda37495046e322171b3a018c9dd76ab26de523a30ba88885bfeae1332"
+          },
+          "normal": {
+            "bytes": 2672547,
+            "sha256": "f68513191ff24667dc9d8f6c287a3a4e1308a0eee62527447e4d6fdda949e033"
+          },
+          "ORM": {
+            "bytes": 409661,
+            "sha256": "fb8c4f867b3acb728183a7738d2c24e1a46b76b1d6e88a349bc9430e06336f83"
+          }
+        }
+      },
+      "lods": [
+        {
+          "file": "rock_slate_2_1_lod0.glb",
+          "lod": 0,
+          "size": 1,
+          "dimensionsCm": [
+            28,
+            18,
+            6
+          ],
+          "triangles": 9800,
+          "bytes": 3373224,
+          "sha256": "758afe3f31de99d133914ed15344de52df6e9fa0dfa15920b5e19597628424a3",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/slate/2/rock_slate_2_2_lod0.blend"
+        },
+        {
+          "file": "rock_slate_2_2_lod0.glb",
+          "lod": 0,
+          "size": 2,
+          "dimensionsCm": [
+            44,
+            28,
+            8
+          ],
+          "triangles": 9800,
+          "bytes": 3376000,
+          "sha256": "41012b35776b006d840ebae5a7110289260b396dce9ba10db3657db4c5459e8e",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/slate/2/rock_slate_2_2_lod0.blend"
+        },
+        {
+          "file": "rock_slate_2_1_lod1.glb",
+          "lod": 1,
+          "size": 1,
+          "dimensionsCm": [
+            28,
+            18,
+            6
+          ],
+          "triangles": 3976,
+          "bytes": 3327336,
+          "sha256": "3931d045a6ed58d0638b32b0c995464811146510e33988efdb71fa6b0f386e15",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/slate/2/rock_slate_2_2_lod1.blend"
+        },
+        {
+          "file": "rock_slate_2_2_lod1.glb",
+          "lod": 1,
+          "size": 2,
+          "dimensionsCm": [
+            44,
+            28,
+            8
+          ],
+          "triangles": 3976,
+          "bytes": 3328552,
+          "sha256": "565febaae68a686d189dfdfe002cb08dd8069c8d8d443e3616e4a5a9845b7f2b",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/slate/2/rock_slate_2_2_lod1.blend"
+        },
+        {
+          "file": "rock_slate_2_1_lod2.glb",
+          "lod": 2,
+          "size": 1,
+          "dimensionsCm": [
+            28,
+            18,
+            6
+          ],
+          "triangles": 1176,
+          "bytes": 245680,
+          "sha256": "2f8c8808bc14e0bbeb127e4c5af6169fb5bea18d48f1c5ce0fd0fd9d7509b78d",
+          "textureSize": 512,
+          "source": "tools/models/decors/hardscape/slate/2/rock_slate_2_2_lod2.blend"
+        },
+        {
+          "file": "rock_slate_2_2_lod2.glb",
+          "lod": 2,
+          "size": 2,
+          "dimensionsCm": [
+            44,
+            28,
+            8
+          ],
+          "triangles": 1176,
+          "bytes": 246144,
+          "sha256": "c7a3a67f420444ff44c452ff246b8df036e1ef9cf20caebeabbcece0b2f8c02f",
+          "textureSize": 512,
+          "source": "tools/models/decors/hardscape/slate/2/rock_slate_2_2_lod2.blend"
+        }
+      ]
+    }
+  },
+  "newVariantsProvenance": "Original AquaScape sculpt/geometry/maps; reference photographs observed only, no external pixels or models.",
+  "artisticStatus": "pending Lucas",
+  "texturePackaging": "embedded KTX2 + Meshopt",
+  "totalNewGlbBytes": 46073668
+}

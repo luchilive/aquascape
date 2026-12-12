@@ -1,0 +1,530 @@
+{
+  "version": 1,
+  "assetId": "limestone",
+  "id": "limestone",
+  "category": "rock",
+  "units": "centimetres",
+  "axes": {
+    "up": "+Y",
+    "forward": "+Z"
+  },
+  "origin": "base contact, local Y=0; XZ centred",
+  "license": "UNLICENSED",
+  "provenance": "Original AquaScape geometry and PBR maps; no external model or texture.",
+  "variants": {
+    "0": {
+      "form": 0,
+      "textureSets": {
+        "512": {
+          "baseColor": {
+            "bytes": 48628,
+            "sha256": "9272d3bb8889d5f19102f0670b057b92463ba16629514772399137673a5f962a"
+          },
+          "normal": {
+            "bytes": 218757,
+            "sha256": "4538e671a14f38dddc12db2cdec1f6e1e9a59b88c3fe7bd94f531b756b68bb06"
+          },
+          "ORM": {
+            "bytes": 42805,
+            "sha256": "0f7ab50088675c3a9ad6b4659b324e6f1b04842db40de98e68e20d80a2936f2e"
+          }
+        },
+        "2048": {
+          "baseColor": {
+            "bytes": 367644,
+            "sha256": "93211d9a433e6c4a81cc714bdc3a1817269bdd55726d12c4700363457534124b"
+          },
+          "normal": {
+            "bytes": 2793033,
+            "sha256": "e5ae77f4232c43e738cc95e3740fd126f5c5d9f9050b054e719c8c2e6ff1ab28"
+          },
+          "ORM": {
+            "bytes": 528077,
+            "sha256": "6a4b8d868977f68ae8a91c6c7b3e6ffc97310e6a1723e580b8f31babf1db91eb"
+          }
+        }
+      },
+      "lods": [
+        {
+          "file": "rock_limestone_0_1_lod0.glb",
+          "lod": 0,
+          "size": 1,
+          "dimensionsCm": [
+            18,
+            13,
+            12
+          ],
+          "triangles": 9800,
+          "bytes": 3798348,
+          "sha256": "7d201f88358ee007653f491100860107c058cf23ad016bfae4e9e9930febc7a0",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/limestone/0/rock_limestone_0_2_lod0.blend"
+        },
+        {
+          "file": "rock_limestone_0_2_lod0.glb",
+          "lod": 0,
+          "size": 2,
+          "dimensionsCm": [
+            32,
+            22,
+            20
+          ],
+          "triangles": 9800,
+          "bytes": 3799416,
+          "sha256": "ea915cd2edc712aa8956a0b5689297ed215ae808bafbb75a74bcfb0352b8a314",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/limestone/0/rock_limestone_0_2_lod0.blend"
+        },
+        {
+          "file": "rock_limestone_0_3_lod0.glb",
+          "lod": 0,
+          "size": 3,
+          "dimensionsCm": [
+            50,
+            34,
+            30
+          ],
+          "triangles": 9800,
+          "bytes": 3802996,
+          "sha256": "c1f361cdad7198ffee2c983891d62a406c231ea956077f7677647c11ad152e44",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/limestone/0/rock_limestone_0_2_lod0.blend"
+        },
+        {
+          "file": "rock_limestone_0_1_lod1.glb",
+          "lod": 1,
+          "size": 1,
+          "dimensionsCm": [
+            18,
+            13,
+            12
+          ],
+          "triangles": 3976,
+          "bytes": 3745624,
+          "sha256": "63c1b5321892caa308c8d5746602711175f96ae87881ca76bad2c1a7bbee6a95",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/limestone/0/rock_limestone_0_2_lod1.blend"
+        },
+        {
+          "file": "rock_limestone_0_2_lod1.glb",
+          "lod": 1,
+          "size": 2,
+          "dimensionsCm": [
+            32,
+            22,
+            20
+          ],
+          "triangles": 3976,
+          "bytes": 3746272,
+          "sha256": "f2af1a5047e90b8f69d99fd68d871a0b98f89c8e76848263d140cbd6c98af073",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/limestone/0/rock_limestone_0_2_lod1.blend"
+        },
+        {
+          "file": "rock_limestone_0_3_lod1.glb",
+          "lod": 1,
+          "size": 3,
+          "dimensionsCm": [
+            50,
+            34,
+            30
+          ],
+          "triangles": 3976,
+          "bytes": 3748044,
+          "sha256": "ae41d3367345a2deb02cf2eaa935b913366679050469e8d3de730a3ae93f4822",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/limestone/0/rock_limestone_0_2_lod1.blend"
+        },
+        {
+          "file": "rock_limestone_0_1_lod2.glb",
+          "lod": 2,
+          "size": 1,
+          "dimensionsCm": [
+            18,
+            13,
+            12
+          ],
+          "triangles": 1176,
+          "bytes": 334944,
+          "sha256": "d1c0f106cdf3af31855ff9233680d4984d519ca07136b55262a7f34a18cdae26",
+          "textureSize": 512,
+          "source": "tools/models/decors/hardscape/limestone/0/rock_limestone_0_2_lod2.blend"
+        },
+        {
+          "file": "rock_limestone_0_2_lod2.glb",
+          "lod": 2,
+          "size": 2,
+          "dimensionsCm": [
+            32,
+            22,
+            20
+          ],
+          "triangles": 1176,
+          "bytes": 335196,
+          "sha256": "432b72bac8c1644ab41b514aec38fa396188c27e0b29a7805fd2ab14704831e0",
+          "textureSize": 512,
+          "source": "tools/models/decors/hardscape/limestone/0/rock_limestone_0_2_lod2.blend"
+        },
+        {
+          "file": "rock_limestone_0_3_lod2.glb",
+          "lod": 2,
+          "size": 3,
+          "dimensionsCm": [
+            50,
+            34,
+            30
+          ],
+          "triangles": 1176,
+          "bytes": 335940,
+          "sha256": "e409c2c3e446a15f2d1c20cedb026961c691a28b7a387c9a2413586c6735bc96",
+          "textureSize": 512,
+          "source": "tools/models/decors/hardscape/limestone/0/rock_limestone_0_2_lod2.blend"
+        }
+      ]
+    },
+    "1": {
+      "form": 1,
+      "textureSets": {
+        "512": {
+          "baseColor": {
+            "bytes": 50765,
+            "sha256": "9f96973b4a81f6b01a2a00ecd41178cedcc3e10d258e2eb985e8d5f8e379de89"
+          },
+          "normal": {
+            "bytes": 225548,
+            "sha256": "1a0894543c04b80a5b3765c10a7fb81e92bc957e3196a84b9bec71dc377d7d1d"
+          },
+          "ORM": {
+            "bytes": 42756,
+            "sha256": "573a20ece20d08e1a535dc8dc3e0555a8135f5aa02284c547ccac4151b3bd4d1"
+          }
+        },
+        "2048": {
+          "baseColor": {
+            "bytes": 388624,
+            "sha256": "8860e2129816641e75fe1c9a8d3b87f6629e1fd6b78ff63727cded94e27094da"
+          },
+          "normal": {
+            "bytes": 2827680,
+            "sha256": "70557f60fa525ab66c5e42db5c499befacd55ef6164139fc96f11b02fb02594a"
+          },
+          "ORM": {
+            "bytes": 540182,
+            "sha256": "40159688bb13e7a1ef44e1d90235494cf719a17ce3c702238cced9db6cddc8cc"
+          }
+        }
+      },
+      "lods": [
+        {
+          "file": "rock_limestone_1_1_lod0.glb",
+          "lod": 0,
+          "size": 1,
+          "dimensionsCm": [
+            18,
+            13,
+            12
+          ],
+          "triangles": 9800,
+          "bytes": 3870772,
+          "sha256": "3fff82140ac37752868580d8f92d3815ed90f2481d9fd47211613c9cd9c48512",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/limestone/1/rock_limestone_1_2_lod0.blend"
+        },
+        {
+          "file": "rock_limestone_1_2_lod0.glb",
+          "lod": 0,
+          "size": 2,
+          "dimensionsCm": [
+            32,
+            22,
+            20
+          ],
+          "triangles": 9800,
+          "bytes": 3872484,
+          "sha256": "4e385430f46752439eed0bffd046919d025c764d1d75f507526c794a04e80119",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/limestone/1/rock_limestone_1_2_lod0.blend"
+        },
+        {
+          "file": "rock_limestone_1_3_lod0.glb",
+          "lod": 0,
+          "size": 3,
+          "dimensionsCm": [
+            50,
+            34,
+            30
+          ],
+          "triangles": 9800,
+          "bytes": 3876140,
+          "sha256": "cacc7947aa2a7b290fbc0dd0afd44a98f49af25f390399b96628a894e7442ce1",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/limestone/1/rock_limestone_1_2_lod0.blend"
+        },
+        {
+          "file": "rock_limestone_1_1_lod1.glb",
+          "lod": 1,
+          "size": 1,
+          "dimensionsCm": [
+            18,
+            13,
+            12
+          ],
+          "triangles": 3976,
+          "bytes": 3814924,
+          "sha256": "82ce878ee5355cb008bcb2267a1c52edbb9a4b89171aa07f23176c42c648000f",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/limestone/1/rock_limestone_1_2_lod1.blend"
+        },
+        {
+          "file": "rock_limestone_1_2_lod1.glb",
+          "lod": 1,
+          "size": 2,
+          "dimensionsCm": [
+            32,
+            22,
+            20
+          ],
+          "triangles": 3976,
+          "bytes": 3815964,
+          "sha256": "908703e7295bf5abcb7b48cc454841f457e4d760b768b69e87075d4e1dea26c1",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/limestone/1/rock_limestone_1_2_lod1.blend"
+        },
+        {
+          "file": "rock_limestone_1_3_lod1.glb",
+          "lod": 1,
+          "size": 3,
+          "dimensionsCm": [
+            50,
+            34,
+            30
+          ],
+          "triangles": 3976,
+          "bytes": 3817564,
+          "sha256": "1cfd0772f55c3cf82d190e79bbe1c697c7f3a3eeabf4941dd7147ada3cec3b88",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/limestone/1/rock_limestone_1_2_lod1.blend"
+        },
+        {
+          "file": "rock_limestone_1_1_lod2.glb",
+          "lod": 2,
+          "size": 1,
+          "dimensionsCm": [
+            18,
+            13,
+            12
+          ],
+          "triangles": 1176,
+          "bytes": 344172,
+          "sha256": "e7e509c668330c35364830c288f3de8aeb8ee693886b35d3ebc896269cb5fcd1",
+          "textureSize": 512,
+          "source": "tools/models/decors/hardscape/limestone/1/rock_limestone_1_2_lod2.blend"
+        },
+        {
+          "file": "rock_limestone_1_2_lod2.glb",
+          "lod": 2,
+          "size": 2,
+          "dimensionsCm": [
+            32,
+            22,
+            20
+          ],
+          "triangles": 1176,
+          "bytes": 344552,
+          "sha256": "6f281d8fef374ec42cffc7e7de96ae32ec19e5c953d60db90a12c42f7074d434",
+          "textureSize": 512,
+          "source": "tools/models/decors/hardscape/limestone/1/rock_limestone_1_2_lod2.blend"
+        },
+        {
+          "file": "rock_limestone_1_3_lod2.glb",
+          "lod": 2,
+          "size": 3,
+          "dimensionsCm": [
+            50,
+            34,
+            30
+          ],
+          "triangles": 1176,
+          "bytes": 345216,
+          "sha256": "1e5b13d8fdb866f7e2893f6779b47c13d4bf9be9868b383a927bc4d9736f1997",
+          "textureSize": 512,
+          "source": "tools/models/decors/hardscape/limestone/1/rock_limestone_1_2_lod2.blend"
+        }
+      ]
+    },
+    "2": {
+      "form": 2,
+      "textureSets": {
+        "512": {
+          "baseColor": {
+            "bytes": 46721,
+            "sha256": "4e999c1bfde5f9288b339436d7f7a098af137b080d33e7ad742ddbf03b565dda"
+          },
+          "normal": {
+            "bytes": 227012,
+            "sha256": "9ade7c705f31fade089d8bd06bf7dbbb84626f09cbdd18d67389b0a59ae5f326"
+          },
+          "ORM": {
+            "bytes": 41122,
+            "sha256": "11c6bc756e65576b35f178f1e01d19ca588fde386bd39c3669224fe3978f190b"
+          }
+        },
+        "2048": {
+          "baseColor": {
+            "bytes": 351525,
+            "sha256": "ee6f3d963822bce0487757ab37b028882fc312029b4f81a5d95790e27080e56b"
+          },
+          "normal": {
+            "bytes": 2973012,
+            "sha256": "03ec6a1cd59d35d9208c8a3b2a0ddbb221e9b31ef4ba59020ebfe80896b08e46"
+          },
+          "ORM": {
+            "bytes": 544492,
+            "sha256": "c67718887aebd479ca9c756691fb62aaa524635deb698a4c2219e924aa6f835c"
+          }
+        }
+      },
+      "lods": [
+        {
+          "file": "rock_limestone_2_1_lod0.glb",
+          "lod": 0,
+          "size": 1,
+          "dimensionsCm": [
+            18,
+            13,
+            12
+          ],
+          "triangles": 9800,
+          "bytes": 3976304,
+          "sha256": "055cc618ef4b3cf94c8887d5be5e3dffaaf5336841572b1087d4aa7247797397",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/limestone/2/rock_limestone_2_2_lod0.blend"
+        },
+        {
+          "file": "rock_limestone_2_2_lod0.glb",
+          "lod": 0,
+          "size": 2,
+          "dimensionsCm": [
+            32,
+            22,
+            20
+          ],
+          "triangles": 9800,
+          "bytes": 3977460,
+          "sha256": "da77251fa7ffddf6247469ee0d1e72ebd8a6b7634dda26d9337d0d6f07b83c7d",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/limestone/2/rock_limestone_2_2_lod0.blend"
+        },
+        {
+          "file": "rock_limestone_2_3_lod0.glb",
+          "lod": 0,
+          "size": 3,
+          "dimensionsCm": [
+            50,
+            34,
+            30
+          ],
+          "triangles": 9800,
+          "bytes": 3980556,
+          "sha256": "ba0ce290b74d13d5c31628b697b80ede0b565520d6ef45294e4570842ec350af",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/limestone/2/rock_limestone_2_2_lod0.blend"
+        },
+        {
+          "file": "rock_limestone_2_1_lod1.glb",
+          "lod": 1,
+          "size": 1,
+          "dimensionsCm": [
+            18,
+            13,
+            12
+          ],
+          "triangles": 3976,
+          "bytes": 3923008,
+          "sha256": "411d30749baa82b2a63e212fd4f580ae9e322fcf0b8b59a1df50888a922a7c21",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/limestone/2/rock_limestone_2_2_lod1.blend"
+        },
+        {
+          "file": "rock_limestone_2_2_lod1.glb",
+          "lod": 1,
+          "size": 2,
+          "dimensionsCm": [
+            32,
+            22,
+            20
+          ],
+          "triangles": 3976,
+          "bytes": 3923556,
+          "sha256": "4ade78658ca01a6a4783e3bb6c1c875aa623c8add3c99b56b4cebb462ea47804",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/limestone/2/rock_limestone_2_2_lod1.blend"
+        },
+        {
+          "file": "rock_limestone_2_3_lod1.glb",
+          "lod": 1,
+          "size": 3,
+          "dimensionsCm": [
+            50,
+            34,
+            30
+          ],
+          "triangles": 3976,
+          "bytes": 3925084,
+          "sha256": "376bcbedf8ff8849934798568ea540e18d183b359722dd68eded6849f46c31ad",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/limestone/2/rock_limestone_2_2_lod1.blend"
+        },
+        {
+          "file": "rock_limestone_2_1_lod2.glb",
+          "lod": 2,
+          "size": 1,
+          "dimensionsCm": [
+            18,
+            13,
+            12
+          ],
+          "triangles": 1176,
+          "bytes": 338740,
+          "sha256": "494f9f37b76ff4cb5011f54c416f22d6b3d572bd31e0ee6b22e5d2b99512e126",
+          "textureSize": 512,
+          "source": "tools/models/decors/hardscape/limestone/2/rock_limestone_2_2_lod2.blend"
+        },
+        {
+          "file": "rock_limestone_2_2_lod2.glb",
+          "lod": 2,
+          "size": 2,
+          "dimensionsCm": [
+            32,
+            22,
+            20
+          ],
+          "triangles": 1176,
+          "bytes": 338972,
+          "sha256": "8d7b919d57e44ddad0c5697564b38d4c5418b2393bd5e9c0e8ebf8830f53fba2",
+          "textureSize": 512,
+          "source": "tools/models/decors/hardscape/limestone/2/rock_limestone_2_2_lod2.blend"
+        },
+        {
+          "file": "rock_limestone_2_3_lod2.glb",
+          "lod": 2,
+          "size": 3,
+          "dimensionsCm": [
+            50,
+            34,
+            30
+          ],
+          "triangles": 1176,
+          "bytes": 339596,
+          "sha256": "9a8fd3793cebd67c74967027e773ea8fcf5d4ca8100ce0e7610106eea9fc5b62",
+          "textureSize": 512,
+          "source": "tools/models/decors/hardscape/limestone/2/rock_limestone_2_2_lod2.blend"
+        }
+      ]
+    }
+  },
+  "newVariantsProvenance": "Original AquaScape sculpt/geometry/maps; reference photographs observed only, no external pixels or models.",
+  "artisticStatus": "pending Lucas",
+  "texturePackaging": "embedded KTX2 + Meshopt",
+  "totalNewGlbBytes": 72471844
+}

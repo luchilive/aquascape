@@ -1,0 +1,530 @@
+{
+  "version": 1,
+  "assetId": "lava",
+  "id": "lava",
+  "category": "rock",
+  "units": "centimetres",
+  "axes": {
+    "up": "+Y",
+    "forward": "+Z"
+  },
+  "origin": "base contact, local Y=0; XZ centred",
+  "license": "UNLICENSED",
+  "provenance": "Original AquaScape geometry and PBR maps; no external model or texture.",
+  "variants": {
+    "0": {
+      "form": 0,
+      "textureSets": {
+        "512": {
+          "baseColor": {
+            "bytes": 60966,
+            "sha256": "7c077625e6a14afa3881de8cb78fe37212fe0aaed17c4525f741cb14fecce79d"
+          },
+          "normal": {
+            "bytes": 211240,
+            "sha256": "ed158b36788e498a1306cab6a767827862d41fe38bbefd3b664a9116b8751842"
+          },
+          "ORM": {
+            "bytes": 47869,
+            "sha256": "cf74621a90ad11fc5162e71f722813ca3e8f26e24cc727295ad45e2876471068"
+          }
+        },
+        "2048": {
+          "baseColor": {
+            "bytes": 479674,
+            "sha256": "6fe2bea16e1358baf1f7f5cc7aab68b5c655886c77e16bb0e7a68d28dec166bf"
+          },
+          "normal": {
+            "bytes": 1874064,
+            "sha256": "bb4241e149bce2d92b40bdf7b3cba3df3426fd5a93913ddad41790c0956aa5d4"
+          },
+          "ORM": {
+            "bytes": 466159,
+            "sha256": "084fe359497302e3c1691410663d156c96757c98a8294803726ca5d22e79e45e"
+          }
+        }
+      },
+      "lods": [
+        {
+          "file": "rock_lava_0_1_lod0.glb",
+          "lod": 0,
+          "size": 1,
+          "dimensionsCm": [
+            16,
+            12,
+            12
+          ],
+          "triangles": 9800,
+          "bytes": 2978692,
+          "sha256": "af4d9c0f9f38c12ed6b22e58c0dadedfbe4e56a88ade2543722085df42b73d3d",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/lava/0/rock_lava_0_2_lod0.blend"
+        },
+        {
+          "file": "rock_lava_0_2_lod0.glb",
+          "lod": 0,
+          "size": 2,
+          "dimensionsCm": [
+            30,
+            22,
+            20
+          ],
+          "triangles": 9800,
+          "bytes": 2981088,
+          "sha256": "6aec6ffca67be04e3fa5a23e61afcd88c53b98d5ce20dda5c7d05eb3eb260f26",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/lava/0/rock_lava_0_2_lod0.blend"
+        },
+        {
+          "file": "rock_lava_0_3_lod0.glb",
+          "lod": 0,
+          "size": 3,
+          "dimensionsCm": [
+            46,
+            34,
+            30
+          ],
+          "triangles": 9800,
+          "bytes": 2985988,
+          "sha256": "287773d92c31b0a5e7fff82cb8d89eddcfd4bbaa538b7fb12e8e0af5ebc36b53",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/lava/0/rock_lava_0_2_lod0.blend"
+        },
+        {
+          "file": "rock_lava_0_1_lod1.glb",
+          "lod": 1,
+          "size": 1,
+          "dimensionsCm": [
+            16,
+            12,
+            12
+          ],
+          "triangles": 3976,
+          "bytes": 2906940,
+          "sha256": "c49311e76619f895f32c446ade0557dbd58b5159c8b743be97e6b04de207206c",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/lava/0/rock_lava_0_2_lod1.blend"
+        },
+        {
+          "file": "rock_lava_0_2_lod1.glb",
+          "lod": 1,
+          "size": 2,
+          "dimensionsCm": [
+            30,
+            22,
+            20
+          ],
+          "triangles": 3976,
+          "bytes": 2908308,
+          "sha256": "79028d4901ff522253aed6e14837b4ae37ecb3a13ffa977a1843cef0c7e96011",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/lava/0/rock_lava_0_2_lod1.blend"
+        },
+        {
+          "file": "rock_lava_0_3_lod1.glb",
+          "lod": 1,
+          "size": 3,
+          "dimensionsCm": [
+            46,
+            34,
+            30
+          ],
+          "triangles": 3976,
+          "bytes": 2910888,
+          "sha256": "d093d36c522d9acaa1661c244013efc7efab53d55c856215b9422deb6b36f038",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/lava/0/rock_lava_0_2_lod1.blend"
+        },
+        {
+          "file": "rock_lava_0_1_lod2.glb",
+          "lod": 2,
+          "size": 1,
+          "dimensionsCm": [
+            16,
+            12,
+            12
+          ],
+          "triangles": 1176,
+          "bytes": 354980,
+          "sha256": "41213a6a11ddb7f0527a2ef760236c174b96ead571c4af03ed414f7d3871a158",
+          "textureSize": 512,
+          "source": "tools/models/decors/hardscape/lava/0/rock_lava_0_2_lod2.blend"
+        },
+        {
+          "file": "rock_lava_0_2_lod2.glb",
+          "lod": 2,
+          "size": 2,
+          "dimensionsCm": [
+            30,
+            22,
+            20
+          ],
+          "triangles": 1176,
+          "bytes": 355504,
+          "sha256": "ee22e59a6e9b13f713957f646f087c91696d5f1bd291b76091a45b7a8c257ed2",
+          "textureSize": 512,
+          "source": "tools/models/decors/hardscape/lava/0/rock_lava_0_2_lod2.blend"
+        },
+        {
+          "file": "rock_lava_0_3_lod2.glb",
+          "lod": 2,
+          "size": 3,
+          "dimensionsCm": [
+            46,
+            34,
+            30
+          ],
+          "triangles": 1176,
+          "bytes": 356476,
+          "sha256": "35afde5cc5eb295bf2ac8671af33d3d98ad814d25a27868ed90faf3a50ae49ef",
+          "textureSize": 512,
+          "source": "tools/models/decors/hardscape/lava/0/rock_lava_0_2_lod2.blend"
+        }
+      ]
+    },
+    "1": {
+      "form": 1,
+      "textureSets": {
+        "512": {
+          "baseColor": {
+            "bytes": 61315,
+            "sha256": "bbe1c916882aa9b62e5895e1e94eb66bd459c7cd7b90ed8c009cb8fa80e4d312"
+          },
+          "normal": {
+            "bytes": 212691,
+            "sha256": "594c441c37defc2edaadfdb91670122a8e4a616949029d99138dfcbb41a6eaee"
+          },
+          "ORM": {
+            "bytes": 48890,
+            "sha256": "218d287933dea4c813ac09d55f36d690a2cfe77dcf6d44901de59e87244c3023"
+          }
+        },
+        "2048": {
+          "baseColor": {
+            "bytes": 476144,
+            "sha256": "f8c709f82984522b3fd12c0bf97fdd0d270e3f2f402b1885613119fe439308cf"
+          },
+          "normal": {
+            "bytes": 1922899,
+            "sha256": "f11dd72a30521eb833511fad25e0c41e29b8fb5b531a60b95b233994dbf31e6f"
+          },
+          "ORM": {
+            "bytes": 471017,
+            "sha256": "0ab74816390bffb9aa16b37f012066c96c7079f48a8e306bc4d4d899207b8202"
+          }
+        }
+      },
+      "lods": [
+        {
+          "file": "rock_lava_1_1_lod0.glb",
+          "lod": 0,
+          "size": 1,
+          "dimensionsCm": [
+            16,
+            12,
+            12
+          ],
+          "triangles": 9800,
+          "bytes": 3027400,
+          "sha256": "2e58080dc47b6cd6a6243dadd3d01885be5aaad570affd0c193b3b8818015fa4",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/lava/1/rock_lava_1_2_lod0.blend"
+        },
+        {
+          "file": "rock_lava_1_2_lod0.glb",
+          "lod": 0,
+          "size": 2,
+          "dimensionsCm": [
+            30,
+            22,
+            20
+          ],
+          "triangles": 9800,
+          "bytes": 3030028,
+          "sha256": "a9c22401dd24b9bb41ec712805292616dcface748c57bb3bf701e0b27e43f5ba",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/lava/1/rock_lava_1_2_lod0.blend"
+        },
+        {
+          "file": "rock_lava_1_3_lod0.glb",
+          "lod": 0,
+          "size": 3,
+          "dimensionsCm": [
+            46,
+            34,
+            30
+          ],
+          "triangles": 9800,
+          "bytes": 3034032,
+          "sha256": "134287cb11c4949158e63dc9ccc789ddff291dabc0257829b035f63ee6d0ab57",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/lava/1/rock_lava_1_2_lod0.blend"
+        },
+        {
+          "file": "rock_lava_1_1_lod1.glb",
+          "lod": 1,
+          "size": 1,
+          "dimensionsCm": [
+            16,
+            12,
+            12
+          ],
+          "triangles": 3976,
+          "bytes": 2957728,
+          "sha256": "13f6fc838891084e7e845a80d663e0758099d48e6b32a43e41106dc1da641c96",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/lava/1/rock_lava_1_2_lod1.blend"
+        },
+        {
+          "file": "rock_lava_1_2_lod1.glb",
+          "lod": 1,
+          "size": 2,
+          "dimensionsCm": [
+            30,
+            22,
+            20
+          ],
+          "triangles": 3976,
+          "bytes": 2959252,
+          "sha256": "310174b42b4d8f4f1eb64f9fb1077497adb8add9757f22b50341f1f41feb0eaa",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/lava/1/rock_lava_1_2_lod1.blend"
+        },
+        {
+          "file": "rock_lava_1_3_lod1.glb",
+          "lod": 1,
+          "size": 3,
+          "dimensionsCm": [
+            46,
+            34,
+            30
+          ],
+          "triangles": 3976,
+          "bytes": 2961576,
+          "sha256": "c451f381b3a54e3838e7262246a9c4dbda318e96de8a79fa5d7dd69817091f32",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/lava/1/rock_lava_1_2_lod1.blend"
+        },
+        {
+          "file": "rock_lava_1_1_lod2.glb",
+          "lod": 2,
+          "size": 1,
+          "dimensionsCm": [
+            16,
+            12,
+            12
+          ],
+          "triangles": 1176,
+          "bytes": 357320,
+          "sha256": "a80bda0cb418d707ac14bf01a9d1d63a0d0574b7e024ab48e817fd9c617ed2b7",
+          "textureSize": 512,
+          "source": "tools/models/decors/hardscape/lava/1/rock_lava_1_2_lod2.blend"
+        },
+        {
+          "file": "rock_lava_1_2_lod2.glb",
+          "lod": 2,
+          "size": 2,
+          "dimensionsCm": [
+            30,
+            22,
+            20
+          ],
+          "triangles": 1176,
+          "bytes": 357836,
+          "sha256": "7b4ee53e92878537390898792ea2e18611e2a84c30e18382651370243bd749fd",
+          "textureSize": 512,
+          "source": "tools/models/decors/hardscape/lava/1/rock_lava_1_2_lod2.blend"
+        },
+        {
+          "file": "rock_lava_1_3_lod2.glb",
+          "lod": 2,
+          "size": 3,
+          "dimensionsCm": [
+            46,
+            34,
+            30
+          ],
+          "triangles": 1176,
+          "bytes": 358760,
+          "sha256": "4015b19f585a5966be266f966a60f95eb93b4a15dd617a5171502f26d9da52c2",
+          "textureSize": 512,
+          "source": "tools/models/decors/hardscape/lava/1/rock_lava_1_2_lod2.blend"
+        }
+      ]
+    },
+    "2": {
+      "form": 2,
+      "textureSets": {
+        "512": {
+          "baseColor": {
+            "bytes": 61678,
+            "sha256": "01f01de74e8c6cddefb87c647000238ed08e9f2816d7c88c6bd73189d5d1b784"
+          },
+          "normal": {
+            "bytes": 210440,
+            "sha256": "2e1a7ca463f763fb315718426eb67e4bff31ad406b7a54607c8cb32091cfc685"
+          },
+          "ORM": {
+            "bytes": 48072,
+            "sha256": "0517d22e907d0f847f654dbabc95ee32612fae06962b952f9f8273f32c7b2302"
+          }
+        },
+        "2048": {
+          "baseColor": {
+            "bytes": 475157,
+            "sha256": "3f1eb2aed84fc3c1c85b000ef235ed1f239c363de4cf00c6b5c187b804d0eb52"
+          },
+          "normal": {
+            "bytes": 1871507,
+            "sha256": "c2d06e329d260d3aa825323a9cca6ca83fc18190459f7329d58030f0370bff96"
+          },
+          "ORM": {
+            "bytes": 463718,
+            "sha256": "302694819a08ef9fea9e415aa046b949c93718cdfb02a13a666a4d6fb2aa8e1b"
+          }
+        }
+      },
+      "lods": [
+        {
+          "file": "rock_lava_2_1_lod0.glb",
+          "lod": 0,
+          "size": 1,
+          "dimensionsCm": [
+            16,
+            12,
+            12
+          ],
+          "triangles": 9800,
+          "bytes": 2968296,
+          "sha256": "c1d04990258110e019211e6f4eee200bc77513b7c92305403cb23f35ff0e1235",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/lava/2/rock_lava_2_2_lod0.blend"
+        },
+        {
+          "file": "rock_lava_2_2_lod0.glb",
+          "lod": 0,
+          "size": 2,
+          "dimensionsCm": [
+            30,
+            22,
+            20
+          ],
+          "triangles": 9800,
+          "bytes": 2970496,
+          "sha256": "7ca030cb064d463ae50cd9a88552fa16ceda53dcb4bad04987543e0ee743b95d",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/lava/2/rock_lava_2_2_lod0.blend"
+        },
+        {
+          "file": "rock_lava_2_3_lod0.glb",
+          "lod": 0,
+          "size": 3,
+          "dimensionsCm": [
+            46,
+            34,
+            30
+          ],
+          "triangles": 9800,
+          "bytes": 2975252,
+          "sha256": "f7322d4467da7ed325d9c8970231b9f0a19b69d8f1ad9128d005c2a9ed30c460",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/lava/2/rock_lava_2_2_lod0.blend"
+        },
+        {
+          "file": "rock_lava_2_1_lod1.glb",
+          "lod": 1,
+          "size": 1,
+          "dimensionsCm": [
+            16,
+            12,
+            12
+          ],
+          "triangles": 3976,
+          "bytes": 2897864,
+          "sha256": "d04bec3d72eb071195413a6afc4fa0a84d4cb598518d85a3d695d2d145ad13d5",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/lava/2/rock_lava_2_2_lod1.blend"
+        },
+        {
+          "file": "rock_lava_2_2_lod1.glb",
+          "lod": 1,
+          "size": 2,
+          "dimensionsCm": [
+            30,
+            22,
+            20
+          ],
+          "triangles": 3976,
+          "bytes": 2899076,
+          "sha256": "3ad92f652049f10500f8e48d00b8c1b6b934930198ff0d5efc9255eb0045d2bc",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/lava/2/rock_lava_2_2_lod1.blend"
+        },
+        {
+          "file": "rock_lava_2_3_lod1.glb",
+          "lod": 1,
+          "size": 3,
+          "dimensionsCm": [
+            46,
+            34,
+            30
+          ],
+          "triangles": 3976,
+          "bytes": 2901912,
+          "sha256": "cb07aba4746529544d364aac5c7e52d09e81b9b7ea6f8182b58112db75c890c8",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/lava/2/rock_lava_2_2_lod1.blend"
+        },
+        {
+          "file": "rock_lava_2_1_lod2.glb",
+          "lod": 2,
+          "size": 1,
+          "dimensionsCm": [
+            16,
+            12,
+            12
+          ],
+          "triangles": 1176,
+          "bytes": 354640,
+          "sha256": "c32913255f58a35574dd4008b0fb2b116c9ffd2d9a6b3e2b6df69b083c7ace0a",
+          "textureSize": 512,
+          "source": "tools/models/decors/hardscape/lava/2/rock_lava_2_2_lod2.blend"
+        },
+        {
+          "file": "rock_lava_2_2_lod2.glb",
+          "lod": 2,
+          "size": 2,
+          "dimensionsCm": [
+            30,
+            22,
+            20
+          ],
+          "triangles": 1176,
+          "bytes": 355116,
+          "sha256": "195895b8303c06fdfa800c27f653d4f5a6732e2422afa77965a44dc8a83cfef6",
+          "textureSize": 512,
+          "source": "tools/models/decors/hardscape/lava/2/rock_lava_2_2_lod2.blend"
+        },
+        {
+          "file": "rock_lava_2_3_lod2.glb",
+          "lod": 2,
+          "size": 3,
+          "dimensionsCm": [
+            46,
+            34,
+            30
+          ],
+          "triangles": 1176,
+          "bytes": 356168,
+          "sha256": "e75b174cf9225192b2b1ab107ac0406cc26ba881816d91fc73c4c723eedc2cbc",
+          "textureSize": 512,
+          "source": "tools/models/decors/hardscape/lava/2/rock_lava_2_2_lod2.blend"
+        }
+      ]
+    }
+  },
+  "newVariantsProvenance": "Original AquaScape sculpt/geometry/maps; reference photographs observed only, no external pixels or models.",
+  "artisticStatus": "pending Lucas",
+  "texturePackaging": "embedded KTX2 + Meshopt",
+  "totalNewGlbBytes": 56461616
+}

@@ -1,1 +1,966 @@
-{"version":1,"category":"wood","id":"mopani","assetId":"mopani","latin":"Racine de mopani — matériau commercial","axes":{"up":"+Y","forward":"+Z"},"units":"centimetres","origin":"base contact, local Y=0","license":"UNLICENSED","provenance":"Original AquaScape model and maps; no third-party model or texture","sizes":[1,2,3],"shape":0,"totalBytes":22855860,"variationMask":{"texture":"ORM","channel":"alpha","sourceAttribute":null,"range":[0,1]},"lods":[{"id":"mopani","lod":0,"file":"wood_mopani_0_1_lod0.glb","triangles":8899,"budget":10000,"bones":0,"materials":1,"meshes":["prop"],"animations":[],"source":"tools/models/mopani/wood_mopani_0_1_lod0.blend","axes":"glTF +Y up, +Z forward","texture_size":2048,"measuredBlenderBoundsCm":[[-14,-6.000000476837158,0],[14,6.000000476837158,18]],"size":1,"shape":0,"height_cm":18,"bytes":3649648,"sha256":"d8f324e7f3fed675306106ba0366879e8ec27896a7114e7c48acf2333c5e750e","textureFormat":"KTX2 / Basis ETC1S + UASTC normal","textures":{"baseColor":{"size":2048,"bytes":487138,"sha256":"c1103400b850e363d250af8b5ee3a01590b479da118e34a584d653fcb7e0ea05","mipLevels":12},"normal":{"size":2048,"bytes":2380863,"sha256":"2fa5edf024f1663d4b1e77598c9f3855ae0520e9e1eb4b68c3c23ca3765c65d1","mipLevels":12},"ORM":{"size":2048,"bytes":635229,"sha256":"1d17ac7c548b23fc810a2af207a32a71cb3967c948b5252ec7953fc74ae42b9c","mipLevels":12}},"validation":{"errors":0,"warnings":6,"infos":5,"codes":["UNSUPPORTED_EXTENSION","VALUE_NOT_IN_LIST","UNUSED_OBJECT","IMAGE_UNRECOGNIZED_FORMAT"]}},{"id":"mopani","lod":1,"file":"wood_mopani_0_1_lod1.glb","triangles":3975,"budget":4000,"bones":0,"materials":1,"meshes":["prop"],"animations":[],"source":"tools/models/mopani/wood_mopani_0_1_lod1.blend","axes":"glTF +Y up, +Z forward","texture_size":2048,"measuredBlenderBoundsCm":[[-14.005088806152344,-5.980216979980469,0],[13.996676445007324,6.002273082733154,18.008180618286133]],"size":1,"shape":0,"height_cm":18,"bytes":3587376,"sha256":"4b225150829c607e621ef62c527800fea6f80ad91d6eb51d40fbaa6dfe4b8413","textureFormat":"KTX2 / Basis ETC1S + UASTC normal","textures":{"baseColor":{"size":2048,"bytes":487138,"sha256":"c1103400b850e363d250af8b5ee3a01590b479da118e34a584d653fcb7e0ea05","mipLevels":12},"normal":{"size":2048,"bytes":2380863,"sha256":"2fa5edf024f1663d4b1e77598c9f3855ae0520e9e1eb4b68c3c23ca3765c65d1","mipLevels":12},"ORM":{"size":2048,"bytes":635229,"sha256":"1d17ac7c548b23fc810a2af207a32a71cb3967c948b5252ec7953fc74ae42b9c","mipLevels":12}},"validation":{"errors":0,"warnings":6,"infos":5,"codes":["UNSUPPORTED_EXTENSION","VALUE_NOT_IN_LIST","UNUSED_OBJECT","IMAGE_UNRECOGNIZED_FORMAT"]}},{"id":"mopani","lod":2,"file":"wood_mopani_0_1_lod2.glb","triangles":1175,"budget":1200,"bones":0,"materials":1,"meshes":["prop"],"animations":[],"source":"tools/models/mopani/wood_mopani_0_1_lod2.blend","axes":"glTF +Y up, +Z forward","texture_size":512,"measuredBlenderBoundsCm":[[-14.003917694091797,-6.01684045791626,0],[14.012907028198242,6.056529998779297,17.97510528564453]],"size":1,"shape":0,"height_cm":18,"bytes":380272,"sha256":"840c1a4b48a31954660647573cb6dcf7319296ce044616868f0577f0011df3c1","textureFormat":"KTX2 / Basis ETC1S + UASTC normal","textures":{"baseColor":{"size":512,"bytes":60245,"sha256":"ebbf9d345118f2d9332d8137e0cffa5f04501ea302186c64a93be153913be840","mipLevels":10},"normal":{"size":512,"bytes":231880,"sha256":"a02496ff6daadeefa26a44d11ff497cda0872b73a9ac30bfbcc7d7689bba7794","mipLevels":10},"ORM":{"size":512,"bytes":60151,"sha256":"9655907443f8cbcde428d1ee3da3460dfc48ec832c81b156200550b3a7eb750a","mipLevels":10}},"validation":{"errors":0,"warnings":6,"infos":5,"codes":["UNSUPPORTED_EXTENSION","VALUE_NOT_IN_LIST","UNUSED_OBJECT","IMAGE_UNRECOGNIZED_FORMAT"]}},{"id":"mopani","lod":0,"file":"wood_mopani_0_2_lod0.glb","triangles":8899,"budget":10000,"bones":0,"materials":1,"meshes":["prop"],"animations":[],"source":"tools/models/mopani/wood_mopani_0_2_lod0.blend","axes":"glTF +Y up, +Z forward","texture_size":2048,"measuredBlenderBoundsCm":[[-24,-10,0],[24,10,28]],"size":2,"shape":0,"height_cm":28,"bytes":3650580,"sha256":"1ee6dff64c7f32da9b08c72d4a95c75fe86ed51a5898f575558446410d3a32f5","textureFormat":"KTX2 / Basis ETC1S + UASTC normal","textures":{"baseColor":{"size":2048,"bytes":487138,"sha256":"c1103400b850e363d250af8b5ee3a01590b479da118e34a584d653fcb7e0ea05","mipLevels":12},"normal":{"size":2048,"bytes":2380863,"sha256":"2fa5edf024f1663d4b1e77598c9f3855ae0520e9e1eb4b68c3c23ca3765c65d1","mipLevels":12},"ORM":{"size":2048,"bytes":635229,"sha256":"1d17ac7c548b23fc810a2af207a32a71cb3967c948b5252ec7953fc74ae42b9c","mipLevels":12}},"validation":{"errors":0,"warnings":6,"infos":5,"codes":["UNSUPPORTED_EXTENSION","VALUE_NOT_IN_LIST","UNUSED_OBJECT","IMAGE_UNRECOGNIZED_FORMAT"]}},{"id":"mopani","lod":1,"file":"wood_mopani_0_2_lod1.glb","triangles":3975,"budget":4000,"bones":0,"materials":1,"meshes":["prop"],"animations":[],"source":"tools/models/mopani/wood_mopani_0_2_lod1.blend","axes":"glTF +Y up, +Z forward","texture_size":2048,"measuredBlenderBoundsCm":[[-24.008724212646484,-9.967028617858887,0],[23.994300842285156,10.003787994384766,28.012723922729492]],"size":2,"shape":0,"height_cm":28,"bytes":3587656,"sha256":"087fb14b3c6804b6e8b3f7f31ba07916ae677b37dfe9095147e8dc9ffad2b78e","textureFormat":"KTX2 / Basis ETC1S + UASTC normal","textures":{"baseColor":{"size":2048,"bytes":487138,"sha256":"c1103400b850e363d250af8b5ee3a01590b479da118e34a584d653fcb7e0ea05","mipLevels":12},"normal":{"size":2048,"bytes":2380863,"sha256":"2fa5edf024f1663d4b1e77598c9f3855ae0520e9e1eb4b68c3c23ca3765c65d1","mipLevels":12},"ORM":{"size":2048,"bytes":635229,"sha256":"1d17ac7c548b23fc810a2af207a32a71cb3967c948b5252ec7953fc74ae42b9c","mipLevels":12}},"validation":{"errors":0,"warnings":6,"infos":5,"codes":["UNSUPPORTED_EXTENSION","VALUE_NOT_IN_LIST","UNUSED_OBJECT","IMAGE_UNRECOGNIZED_FORMAT"]}},{"id":"mopani","lod":2,"file":"wood_mopani_0_2_lod2.glb","triangles":1175,"budget":1200,"bones":0,"materials":1,"meshes":["prop"],"animations":[],"source":"tools/models/mopani/wood_mopani_0_2_lod2.blend","axes":"glTF +Y up, +Z forward","texture_size":512,"measuredBlenderBoundsCm":[[-24.006715774536133,-10.028066635131836,0],[24.022127151489258,10.094216346740723,27.961275100708008]],"size":2,"shape":0,"height_cm":28,"bytes":380284,"sha256":"70f50616c4556b200e26a83bfc9bc420808583e29bbe1888f4b70fdf55374dad","textureFormat":"KTX2 / Basis ETC1S + UASTC normal","textures":{"baseColor":{"size":512,"bytes":60245,"sha256":"ebbf9d345118f2d9332d8137e0cffa5f04501ea302186c64a93be153913be840","mipLevels":10},"normal":{"size":512,"bytes":231880,"sha256":"a02496ff6daadeefa26a44d11ff497cda0872b73a9ac30bfbcc7d7689bba7794","mipLevels":10},"ORM":{"size":512,"bytes":60151,"sha256":"9655907443f8cbcde428d1ee3da3460dfc48ec832c81b156200550b3a7eb750a","mipLevels":10}},"validation":{"errors":0,"warnings":6,"infos":5,"codes":["UNSUPPORTED_EXTENSION","VALUE_NOT_IN_LIST","UNUSED_OBJECT","IMAGE_UNRECOGNIZED_FORMAT"]}},{"id":"mopani","lod":0,"file":"wood_mopani_0_3_lod0.glb","triangles":8899,"budget":10000,"bones":0,"materials":1,"meshes":["prop"],"animations":[],"source":"tools/models/mopani/wood_mopani_0_3_lod0.blend","axes":"glTF +Y up, +Z forward","texture_size":2048,"measuredBlenderBoundsCm":[[-40,-14.000000953674316,0],[40,14.000000953674316,44]],"size":3,"shape":0,"height_cm":44,"bytes":3651336,"sha256":"bcdae9e961af40436df9b20449cda88730021a5b1a58f6213d1f58e9da1dcfe8","textureFormat":"KTX2 / Basis ETC1S + UASTC normal","textures":{"baseColor":{"size":2048,"bytes":487138,"sha256":"c1103400b850e363d250af8b5ee3a01590b479da118e34a584d653fcb7e0ea05","mipLevels":12},"normal":{"size":2048,"bytes":2380863,"sha256":"2fa5edf024f1663d4b1e77598c9f3855ae0520e9e1eb4b68c3c23ca3765c65d1","mipLevels":12},"ORM":{"size":2048,"bytes":635229,"sha256":"1d17ac7c548b23fc810a2af207a32a71cb3967c948b5252ec7953fc74ae42b9c","mipLevels":12}},"validation":{"errors":0,"warnings":6,"infos":5,"codes":["UNSUPPORTED_EXTENSION","VALUE_NOT_IN_LIST","UNUSED_OBJECT","IMAGE_UNRECOGNIZED_FORMAT"]}},{"id":"mopani","lod":1,"file":"wood_mopani_0_3_lod1.glb","triangles":3975,"budget":4000,"bones":0,"materials":1,"meshes":["prop"],"animations":[],"source":"tools/models/mopani/wood_mopani_0_3_lod1.blend","axes":"glTF +Y up, +Z forward","texture_size":2048,"measuredBlenderBoundsCm":[[-40.01454162597656,-13.953839302062988,0],[39.990501403808594,14.005303382873535,44.01999282836914]],"size":3,"shape":0,"height_cm":44,"bytes":3588276,"sha256":"e2c04efad82f9eff8c5874b88cc9a9fa9bb1ac442b3c189f493d29a05336096d","textureFormat":"KTX2 / Basis ETC1S + UASTC normal","textures":{"baseColor":{"size":2048,"bytes":487138,"sha256":"c1103400b850e363d250af8b5ee3a01590b479da118e34a584d653fcb7e0ea05","mipLevels":12},"normal":{"size":2048,"bytes":2380863,"sha256":"2fa5edf024f1663d4b1e77598c9f3855ae0520e9e1eb4b68c3c23ca3765c65d1","mipLevels":12},"ORM":{"size":2048,"bytes":635229,"sha256":"1d17ac7c548b23fc810a2af207a32a71cb3967c948b5252ec7953fc74ae42b9c","mipLevels":12}},"validation":{"errors":0,"warnings":6,"infos":5,"codes":["UNSUPPORTED_EXTENSION","VALUE_NOT_IN_LIST","UNUSED_OBJECT","IMAGE_UNRECOGNIZED_FORMAT"]}},{"id":"mopani","lod":2,"file":"wood_mopani_0_3_lod2.glb","triangles":1175,"budget":1200,"bones":0,"materials":1,"meshes":["prop"],"animations":[],"source":"tools/models/mopani/wood_mopani_0_3_lod2.blend","axes":"glTF +Y up, +Z forward","texture_size":512,"measuredBlenderBoundsCm":[[-40.011192321777344,-14.039294242858887,0],[40.0368766784668,14.131902694702148,43.93914794921875]],"size":3,"shape":0,"height_cm":44,"bytes":380432,"sha256":"e163c16954272408ba77f05339a06c0c9425c7eb85a6c561596d0d51b15fe227","textureFormat":"KTX2 / Basis ETC1S + UASTC normal","textures":{"baseColor":{"size":512,"bytes":60245,"sha256":"ebbf9d345118f2d9332d8137e0cffa5f04501ea302186c64a93be153913be840","mipLevels":10},"normal":{"size":512,"bytes":231880,"sha256":"a02496ff6daadeefa26a44d11ff497cda0872b73a9ac30bfbcc7d7689bba7794","mipLevels":10},"ORM":{"size":512,"bytes":60151,"sha256":"9655907443f8cbcde428d1ee3da3460dfc48ec832c81b156200550b3a7eb750a","mipLevels":10}},"validation":{"errors":0,"warnings":6,"infos":5,"codes":["UNSUPPORTED_EXTENSION","VALUE_NOT_IN_LIST","UNUSED_OBJECT","IMAGE_UNRECOGNIZED_FORMAT"]}}]}
+{
+  "version": 1,
+  "assetId": "mopani",
+  "category": "wood",
+  "id": "mopani",
+  "latin": "Racine de mopani — matériau commercial",
+  "axes": {
+    "up": "+Y",
+    "forward": "+Z"
+  },
+  "units": "centimetres",
+  "origin": "base contact, local Y=0",
+  "license": "UNLICENSED",
+  "provenance": "Original AquaScape model and maps; no third-party model or texture",
+  "sizes": [
+    1,
+    2,
+    3
+  ],
+  "shape": 0,
+  "totalBytes": 22855860,
+  "variationMask": {
+    "texture": "ORM",
+    "channel": "alpha",
+    "sourceAttribute": null,
+    "range": [
+      0,
+      1
+    ]
+  },
+  "lods": [
+    {
+      "id": "mopani",
+      "lod": 0,
+      "file": "wood_mopani_0_1_lod0.glb",
+      "triangles": 8899,
+      "budget": 10000,
+      "bones": 0,
+      "materials": 1,
+      "meshes": [
+        "prop"
+      ],
+      "animations": [],
+      "source": "tools/models/mopani/wood_mopani_0_1_lod0.blend",
+      "axes": "glTF +Y up, +Z forward",
+      "texture_size": 2048,
+      "measuredBlenderBoundsCm": [
+        [
+          -14,
+          -6.000000476837158,
+          0
+        ],
+        [
+          14,
+          6.000000476837158,
+          18
+        ]
+      ],
+      "size": 1,
+      "shape": 0,
+      "height_cm": 18,
+      "bytes": 3649648,
+      "sha256": "d8f324e7f3fed675306106ba0366879e8ec27896a7114e7c48acf2333c5e750e",
+      "textureFormat": "KTX2 / Basis ETC1S + UASTC normal",
+      "textures": {
+        "baseColor": {
+          "size": 2048,
+          "bytes": 487138,
+          "sha256": "c1103400b850e363d250af8b5ee3a01590b479da118e34a584d653fcb7e0ea05",
+          "mipLevels": 12
+        },
+        "normal": {
+          "size": 2048,
+          "bytes": 2380863,
+          "sha256": "2fa5edf024f1663d4b1e77598c9f3855ae0520e9e1eb4b68c3c23ca3765c65d1",
+          "mipLevels": 12
+        },
+        "ORM": {
+          "size": 2048,
+          "bytes": 635229,
+          "sha256": "1d17ac7c548b23fc810a2af207a32a71cb3967c948b5252ec7953fc74ae42b9c",
+          "mipLevels": 12
+        }
+      },
+      "validation": {
+        "errors": 0,
+        "warnings": 6,
+        "infos": 5,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      }
+    },
+    {
+      "id": "mopani",
+      "lod": 1,
+      "file": "wood_mopani_0_1_lod1.glb",
+      "triangles": 3975,
+      "budget": 4000,
+      "bones": 0,
+      "materials": 1,
+      "meshes": [
+        "prop"
+      ],
+      "animations": [],
+      "source": "tools/models/mopani/wood_mopani_0_1_lod1.blend",
+      "axes": "glTF +Y up, +Z forward",
+      "texture_size": 2048,
+      "measuredBlenderBoundsCm": [
+        [
+          -14.005088806152344,
+          -5.980216979980469,
+          0
+        ],
+        [
+          13.996676445007324,
+          6.002273082733154,
+          18.008180618286133
+        ]
+      ],
+      "size": 1,
+      "shape": 0,
+      "height_cm": 18,
+      "bytes": 3587376,
+      "sha256": "4b225150829c607e621ef62c527800fea6f80ad91d6eb51d40fbaa6dfe4b8413",
+      "textureFormat": "KTX2 / Basis ETC1S + UASTC normal",
+      "textures": {
+        "baseColor": {
+          "size": 2048,
+          "bytes": 487138,
+          "sha256": "c1103400b850e363d250af8b5ee3a01590b479da118e34a584d653fcb7e0ea05",
+          "mipLevels": 12
+        },
+        "normal": {
+          "size": 2048,
+          "bytes": 2380863,
+          "sha256": "2fa5edf024f1663d4b1e77598c9f3855ae0520e9e1eb4b68c3c23ca3765c65d1",
+          "mipLevels": 12
+        },
+        "ORM": {
+          "size": 2048,
+          "bytes": 635229,
+          "sha256": "1d17ac7c548b23fc810a2af207a32a71cb3967c948b5252ec7953fc74ae42b9c",
+          "mipLevels": 12
+        }
+      },
+      "validation": {
+        "errors": 0,
+        "warnings": 6,
+        "infos": 5,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      }
+    },
+    {
+      "id": "mopani",
+      "lod": 2,
+      "file": "wood_mopani_0_1_lod2.glb",
+      "triangles": 1175,
+      "budget": 1200,
+      "bones": 0,
+      "materials": 1,
+      "meshes": [
+        "prop"
+      ],
+      "animations": [],
+      "source": "tools/models/mopani/wood_mopani_0_1_lod2.blend",
+      "axes": "glTF +Y up, +Z forward",
+      "texture_size": 512,
+      "measuredBlenderBoundsCm": [
+        [
+          -14.003917694091797,
+          -6.01684045791626,
+          0
+        ],
+        [
+          14.012907028198242,
+          6.056529998779297,
+          17.97510528564453
+        ]
+      ],
+      "size": 1,
+      "shape": 0,
+      "height_cm": 18,
+      "bytes": 380272,
+      "sha256": "840c1a4b48a31954660647573cb6dcf7319296ce044616868f0577f0011df3c1",
+      "textureFormat": "KTX2 / Basis ETC1S + UASTC normal",
+      "textures": {
+        "baseColor": {
+          "size": 512,
+          "bytes": 60245,
+          "sha256": "ebbf9d345118f2d9332d8137e0cffa5f04501ea302186c64a93be153913be840",
+          "mipLevels": 10
+        },
+        "normal": {
+          "size": 512,
+          "bytes": 231880,
+          "sha256": "a02496ff6daadeefa26a44d11ff497cda0872b73a9ac30bfbcc7d7689bba7794",
+          "mipLevels": 10
+        },
+        "ORM": {
+          "size": 512,
+          "bytes": 60151,
+          "sha256": "9655907443f8cbcde428d1ee3da3460dfc48ec832c81b156200550b3a7eb750a",
+          "mipLevels": 10
+        }
+      },
+      "validation": {
+        "errors": 0,
+        "warnings": 6,
+        "infos": 5,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      }
+    },
+    {
+      "id": "mopani",
+      "lod": 0,
+      "file": "wood_mopani_0_2_lod0.glb",
+      "triangles": 8899,
+      "budget": 10000,
+      "bones": 0,
+      "materials": 1,
+      "meshes": [
+        "prop"
+      ],
+      "animations": [],
+      "source": "tools/models/mopani/wood_mopani_0_2_lod0.blend",
+      "axes": "glTF +Y up, +Z forward",
+      "texture_size": 2048,
+      "measuredBlenderBoundsCm": [
+        [
+          -24,
+          -10,
+          0
+        ],
+        [
+          24,
+          10,
+          28
+        ]
+      ],
+      "size": 2,
+      "shape": 0,
+      "height_cm": 28,
+      "bytes": 3650580,
+      "sha256": "1ee6dff64c7f32da9b08c72d4a95c75fe86ed51a5898f575558446410d3a32f5",
+      "textureFormat": "KTX2 / Basis ETC1S + UASTC normal",
+      "textures": {
+        "baseColor": {
+          "size": 2048,
+          "bytes": 487138,
+          "sha256": "c1103400b850e363d250af8b5ee3a01590b479da118e34a584d653fcb7e0ea05",
+          "mipLevels": 12
+        },
+        "normal": {
+          "size": 2048,
+          "bytes": 2380863,
+          "sha256": "2fa5edf024f1663d4b1e77598c9f3855ae0520e9e1eb4b68c3c23ca3765c65d1",
+          "mipLevels": 12
+        },
+        "ORM": {
+          "size": 2048,
+          "bytes": 635229,
+          "sha256": "1d17ac7c548b23fc810a2af207a32a71cb3967c948b5252ec7953fc74ae42b9c",
+          "mipLevels": 12
+        }
+      },
+      "validation": {
+        "errors": 0,
+        "warnings": 6,
+        "infos": 5,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      }
+    },
+    {
+      "id": "mopani",
+      "lod": 1,
+      "file": "wood_mopani_0_2_lod1.glb",
+      "triangles": 3975,
+      "budget": 4000,
+      "bones": 0,
+      "materials": 1,
+      "meshes": [
+        "prop"
+      ],
+      "animations": [],
+      "source": "tools/models/mopani/wood_mopani_0_2_lod1.blend",
+      "axes": "glTF +Y up, +Z forward",
+      "texture_size": 2048,
+      "measuredBlenderBoundsCm": [
+        [
+          -24.008724212646484,
+          -9.967028617858887,
+          0
+        ],
+        [
+          23.994300842285156,
+          10.003787994384766,
+          28.012723922729492
+        ]
+      ],
+      "size": 2,
+      "shape": 0,
+      "height_cm": 28,
+      "bytes": 3587656,
+      "sha256": "087fb14b3c6804b6e8b3f7f31ba07916ae677b37dfe9095147e8dc9ffad2b78e",
+      "textureFormat": "KTX2 / Basis ETC1S + UASTC normal",
+      "textures": {
+        "baseColor": {
+          "size": 2048,
+          "bytes": 487138,
+          "sha256": "c1103400b850e363d250af8b5ee3a01590b479da118e34a584d653fcb7e0ea05",
+          "mipLevels": 12
+        },
+        "normal": {
+          "size": 2048,
+          "bytes": 2380863,
+          "sha256": "2fa5edf024f1663d4b1e77598c9f3855ae0520e9e1eb4b68c3c23ca3765c65d1",
+          "mipLevels": 12
+        },
+        "ORM": {
+          "size": 2048,
+          "bytes": 635229,
+          "sha256": "1d17ac7c548b23fc810a2af207a32a71cb3967c948b5252ec7953fc74ae42b9c",
+          "mipLevels": 12
+        }
+      },
+      "validation": {
+        "errors": 0,
+        "warnings": 6,
+        "infos": 5,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      }
+    },
+    {
+      "id": "mopani",
+      "lod": 2,
+      "file": "wood_mopani_0_2_lod2.glb",
+      "triangles": 1175,
+      "budget": 1200,
+      "bones": 0,
+      "materials": 1,
+      "meshes": [
+        "prop"
+      ],
+      "animations": [],
+      "source": "tools/models/mopani/wood_mopani_0_2_lod2.blend",
+      "axes": "glTF +Y up, +Z forward",
+      "texture_size": 512,
+      "measuredBlenderBoundsCm": [
+        [
+          -24.006715774536133,
+          -10.028066635131836,
+          0
+        ],
+        [
+          24.022127151489258,
+          10.094216346740723,
+          27.961275100708008
+        ]
+      ],
+      "size": 2,
+      "shape": 0,
+      "height_cm": 28,
+      "bytes": 380284,
+      "sha256": "70f50616c4556b200e26a83bfc9bc420808583e29bbe1888f4b70fdf55374dad",
+      "textureFormat": "KTX2 / Basis ETC1S + UASTC normal",
+      "textures": {
+        "baseColor": {
+          "size": 512,
+          "bytes": 60245,
+          "sha256": "ebbf9d345118f2d9332d8137e0cffa5f04501ea302186c64a93be153913be840",
+          "mipLevels": 10
+        },
+        "normal": {
+          "size": 512,
+          "bytes": 231880,
+          "sha256": "a02496ff6daadeefa26a44d11ff497cda0872b73a9ac30bfbcc7d7689bba7794",
+          "mipLevels": 10
+        },
+        "ORM": {
+          "size": 512,
+          "bytes": 60151,
+          "sha256": "9655907443f8cbcde428d1ee3da3460dfc48ec832c81b156200550b3a7eb750a",
+          "mipLevels": 10
+        }
+      },
+      "validation": {
+        "errors": 0,
+        "warnings": 6,
+        "infos": 5,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      }
+    },
+    {
+      "id": "mopani",
+      "lod": 0,
+      "file": "wood_mopani_0_3_lod0.glb",
+      "triangles": 8899,
+      "budget": 10000,
+      "bones": 0,
+      "materials": 1,
+      "meshes": [
+        "prop"
+      ],
+      "animations": [],
+      "source": "tools/models/mopani/wood_mopani_0_3_lod0.blend",
+      "axes": "glTF +Y up, +Z forward",
+      "texture_size": 2048,
+      "measuredBlenderBoundsCm": [
+        [
+          -40,
+          -14.000000953674316,
+          0
+        ],
+        [
+          40,
+          14.000000953674316,
+          44
+        ]
+      ],
+      "size": 3,
+      "shape": 0,
+      "height_cm": 44,
+      "bytes": 3651336,
+      "sha256": "bcdae9e961af40436df9b20449cda88730021a5b1a58f6213d1f58e9da1dcfe8",
+      "textureFormat": "KTX2 / Basis ETC1S + UASTC normal",
+      "textures": {
+        "baseColor": {
+          "size": 2048,
+          "bytes": 487138,
+          "sha256": "c1103400b850e363d250af8b5ee3a01590b479da118e34a584d653fcb7e0ea05",
+          "mipLevels": 12
+        },
+        "normal": {
+          "size": 2048,
+          "bytes": 2380863,
+          "sha256": "2fa5edf024f1663d4b1e77598c9f3855ae0520e9e1eb4b68c3c23ca3765c65d1",
+          "mipLevels": 12
+        },
+        "ORM": {
+          "size": 2048,
+          "bytes": 635229,
+          "sha256": "1d17ac7c548b23fc810a2af207a32a71cb3967c948b5252ec7953fc74ae42b9c",
+          "mipLevels": 12
+        }
+      },
+      "validation": {
+        "errors": 0,
+        "warnings": 6,
+        "infos": 5,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      }
+    },
+    {
+      "id": "mopani",
+      "lod": 1,
+      "file": "wood_mopani_0_3_lod1.glb",
+      "triangles": 3975,
+      "budget": 4000,
+      "bones": 0,
+      "materials": 1,
+      "meshes": [
+        "prop"
+      ],
+      "animations": [],
+      "source": "tools/models/mopani/wood_mopani_0_3_lod1.blend",
+      "axes": "glTF +Y up, +Z forward",
+      "texture_size": 2048,
+      "measuredBlenderBoundsCm": [
+        [
+          -40.01454162597656,
+          -13.953839302062988,
+          0
+        ],
+        [
+          39.990501403808594,
+          14.005303382873535,
+          44.01999282836914
+        ]
+      ],
+      "size": 3,
+      "shape": 0,
+      "height_cm": 44,
+      "bytes": 3588276,
+      "sha256": "e2c04efad82f9eff8c5874b88cc9a9fa9bb1ac442b3c189f493d29a05336096d",
+      "textureFormat": "KTX2 / Basis ETC1S + UASTC normal",
+      "textures": {
+        "baseColor": {
+          "size": 2048,
+          "bytes": 487138,
+          "sha256": "c1103400b850e363d250af8b5ee3a01590b479da118e34a584d653fcb7e0ea05",
+          "mipLevels": 12
+        },
+        "normal": {
+          "size": 2048,
+          "bytes": 2380863,
+          "sha256": "2fa5edf024f1663d4b1e77598c9f3855ae0520e9e1eb4b68c3c23ca3765c65d1",
+          "mipLevels": 12
+        },
+        "ORM": {
+          "size": 2048,
+          "bytes": 635229,
+          "sha256": "1d17ac7c548b23fc810a2af207a32a71cb3967c948b5252ec7953fc74ae42b9c",
+          "mipLevels": 12
+        }
+      },
+      "validation": {
+        "errors": 0,
+        "warnings": 6,
+        "infos": 5,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      }
+    },
+    {
+      "id": "mopani",
+      "lod": 2,
+      "file": "wood_mopani_0_3_lod2.glb",
+      "triangles": 1175,
+      "budget": 1200,
+      "bones": 0,
+      "materials": 1,
+      "meshes": [
+        "prop"
+      ],
+      "animations": [],
+      "source": "tools/models/mopani/wood_mopani_0_3_lod2.blend",
+      "axes": "glTF +Y up, +Z forward",
+      "texture_size": 512,
+      "measuredBlenderBoundsCm": [
+        [
+          -40.011192321777344,
+          -14.039294242858887,
+          0
+        ],
+        [
+          40.0368766784668,
+          14.131902694702148,
+          43.93914794921875
+        ]
+      ],
+      "size": 3,
+      "shape": 0,
+      "height_cm": 44,
+      "bytes": 380432,
+      "sha256": "e163c16954272408ba77f05339a06c0c9425c7eb85a6c561596d0d51b15fe227",
+      "textureFormat": "KTX2 / Basis ETC1S + UASTC normal",
+      "textures": {
+        "baseColor": {
+          "size": 512,
+          "bytes": 60245,
+          "sha256": "ebbf9d345118f2d9332d8137e0cffa5f04501ea302186c64a93be153913be840",
+          "mipLevels": 10
+        },
+        "normal": {
+          "size": 512,
+          "bytes": 231880,
+          "sha256": "a02496ff6daadeefa26a44d11ff497cda0872b73a9ac30bfbcc7d7689bba7794",
+          "mipLevels": 10
+        },
+        "ORM": {
+          "size": 512,
+          "bytes": 60151,
+          "sha256": "9655907443f8cbcde428d1ee3da3460dfc48ec832c81b156200550b3a7eb750a",
+          "mipLevels": 10
+        }
+      },
+      "validation": {
+        "errors": 0,
+        "warnings": 6,
+        "infos": 5,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      }
+    }
+  ],
+  "variants": {
+    "1": {
+      "form": 1,
+      "textureSets": {
+        "512": {
+          "baseColor": {
+            "bytes": 59571,
+            "sha256": "ebcd34af2a6c35fe51d112bdc37d5671020c0eada46f2533a71f76b6d42f8ba5"
+          },
+          "normal": {
+            "bytes": 222734,
+            "sha256": "6ee15b4b9d9f8a665a0c2135a1f00a45db46b62c61b658750c8083a9ccff0bf2"
+          },
+          "ORM": {
+            "bytes": 47060,
+            "sha256": "2ba8a9130c61bf7ae7e446971667e7567ad848e820823931b875912c0a964120"
+          }
+        },
+        "2048": {
+          "baseColor": {
+            "bytes": 498590,
+            "sha256": "3497cbae4adfab057db18249df5289fdb5309976b595b7f1bd7d36a208e953de"
+          },
+          "normal": {
+            "bytes": 2216668,
+            "sha256": "6d338a440935e3a580d915d6fb4ffa221f0a73d279711d19ae83c0bb39bdf2a0"
+          },
+          "ORM": {
+            "bytes": 532652,
+            "sha256": "60c194fb2d953749b348a7d0f0cf1478a736b1e32497eec0bca1dcecf8420ae5"
+          }
+        }
+      },
+      "lods": [
+        {
+          "file": "wood_mopani_1_1_lod0.glb",
+          "lod": 0,
+          "size": 1,
+          "dimensionsCm": [
+            28,
+            18,
+            12
+          ],
+          "triangles": 9800,
+          "bytes": 3383884,
+          "sha256": "078d4e93dfa5d63c1264f9a2161701edb7ab772c0114be29eeae5856c1862ac5",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/mopani/1/wood_mopani_1_2_lod0.blend"
+        },
+        {
+          "file": "wood_mopani_1_2_lod0.glb",
+          "lod": 0,
+          "size": 2,
+          "dimensionsCm": [
+            48,
+            28,
+            20
+          ],
+          "triangles": 9800,
+          "bytes": 3389136,
+          "sha256": "4e87474b7e3a79de4b0fb836d4e2bc15beadce8bbb749cfa487cf12f09dc0dab",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/mopani/1/wood_mopani_1_2_lod0.blend"
+        },
+        {
+          "file": "wood_mopani_1_3_lod0.glb",
+          "lod": 0,
+          "size": 3,
+          "dimensionsCm": [
+            80,
+            44,
+            28
+          ],
+          "triangles": 9800,
+          "bytes": 3393940,
+          "sha256": "5b0b50b844b2b26c7e13ee03895204f7c5aad6395ea2e36a296e1d4e8cf3876f",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/mopani/1/wood_mopani_1_2_lod0.blend"
+        },
+        {
+          "file": "wood_mopani_1_1_lod1.glb",
+          "lod": 1,
+          "size": 1,
+          "dimensionsCm": [
+            28,
+            18,
+            12
+          ],
+          "triangles": 3976,
+          "bytes": 3316960,
+          "sha256": "4f640e1acc7e28b5a7f8e1e4d7646b2778b9995de45baba9206dbd9b712e0e93",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/mopani/1/wood_mopani_1_2_lod1.blend"
+        },
+        {
+          "file": "wood_mopani_1_2_lod1.glb",
+          "lod": 1,
+          "size": 2,
+          "dimensionsCm": [
+            48,
+            28,
+            20
+          ],
+          "triangles": 3976,
+          "bytes": 3319560,
+          "sha256": "339583f9a36b8b4d87c301847eb631cd8619bc806e7b6b4f2d9b8e870c781614",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/mopani/1/wood_mopani_1_2_lod1.blend"
+        },
+        {
+          "file": "wood_mopani_1_3_lod1.glb",
+          "lod": 1,
+          "size": 3,
+          "dimensionsCm": [
+            80,
+            44,
+            28
+          ],
+          "triangles": 3976,
+          "bytes": 3322092,
+          "sha256": "7764dca98af241f48730f66bbe53b5c7c44b396634838a58676e9d1c7f943005",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/mopani/1/wood_mopani_1_2_lod1.blend"
+        },
+        {
+          "file": "wood_mopani_1_1_lod2.glb",
+          "lod": 2,
+          "size": 1,
+          "dimensionsCm": [
+            28,
+            18,
+            12
+          ],
+          "triangles": 1176,
+          "bytes": 350008,
+          "sha256": "ffa5b41579fdb8e0b091dfd77a69f611bb1d501628d523381064bdcb609a266a",
+          "textureSize": 512,
+          "source": "tools/models/decors/hardscape/mopani/1/wood_mopani_1_2_lod2.blend"
+        },
+        {
+          "file": "wood_mopani_1_2_lod2.glb",
+          "lod": 2,
+          "size": 2,
+          "dimensionsCm": [
+            48,
+            28,
+            20
+          ],
+          "triangles": 1176,
+          "bytes": 350640,
+          "sha256": "7add1a7b3ead042b8f3b438b0ac7c21c7f033fc128011d903399fa8697271cd5",
+          "textureSize": 512,
+          "source": "tools/models/decors/hardscape/mopani/1/wood_mopani_1_2_lod2.blend"
+        },
+        {
+          "file": "wood_mopani_1_3_lod2.glb",
+          "lod": 2,
+          "size": 3,
+          "dimensionsCm": [
+            80,
+            44,
+            28
+          ],
+          "triangles": 1176,
+          "bytes": 351252,
+          "sha256": "544eebd7f230ad0bb71853bbb8e14685eda9c13be08cf5ab50d5fb60cd538103",
+          "textureSize": 512,
+          "source": "tools/models/decors/hardscape/mopani/1/wood_mopani_1_2_lod2.blend"
+        }
+      ]
+    },
+    "2": {
+      "form": 2,
+      "textureSets": {
+        "512": {
+          "baseColor": {
+            "bytes": 61947,
+            "sha256": "7baf1e4a663e1e11fedcbdc389c8832c94efb034445553b5a8cc12324f44b895"
+          },
+          "normal": {
+            "bytes": 217273,
+            "sha256": "669eb7cfe4ed7be49bb826a386c048a4dff1a6aadd9f647076f5902654d465f4"
+          },
+          "ORM": {
+            "bytes": 46750,
+            "sha256": "42a37aab62e4a8bf6e26af0773fc258df34199dbe77695d8572abc15cf9ddeff"
+          }
+        },
+        "2048": {
+          "baseColor": {
+            "bytes": 517424,
+            "sha256": "94f08e24c8df644d7befbf712f7d8fb297b8e43a952e9b99221bc3e23f2dcde6"
+          },
+          "normal": {
+            "bytes": 2038095,
+            "sha256": "6474bb97b6cb9c7fa5a55d5f0669a6cb197e32d99e8d9378f9fb6ff7658b0129"
+          },
+          "ORM": {
+            "bytes": 499992,
+            "sha256": "24017808af1b699774af559fc7ea9b92bd3ba8c97fd95a18cace388e6a5bb4ed"
+          }
+        }
+      },
+      "lods": [
+        {
+          "file": "wood_mopani_2_1_lod0.glb",
+          "lod": 0,
+          "size": 1,
+          "dimensionsCm": [
+            28,
+            18,
+            12
+          ],
+          "triangles": 9800,
+          "bytes": 3200152,
+          "sha256": "4069994bbd13cb810a9a912b6efa3b0afa282a2adec278f846e082ab61591e9e",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/mopani/2/wood_mopani_2_2_lod0.blend"
+        },
+        {
+          "file": "wood_mopani_2_2_lod0.glb",
+          "lod": 0,
+          "size": 2,
+          "dimensionsCm": [
+            48,
+            28,
+            20
+          ],
+          "triangles": 9800,
+          "bytes": 3205192,
+          "sha256": "9f608456240b05818f9300373bd6724d6aed86afdf81b039886818f0f99c951a",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/mopani/2/wood_mopani_2_2_lod0.blend"
+        },
+        {
+          "file": "wood_mopani_2_3_lod0.glb",
+          "lod": 0,
+          "size": 3,
+          "dimensionsCm": [
+            80,
+            44,
+            28
+          ],
+          "triangles": 9800,
+          "bytes": 3210640,
+          "sha256": "1b257a8dc08d424e7e57312aafe2becd979cd2b6be4b294edec9437c845c26da",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/mopani/2/wood_mopani_2_2_lod0.blend"
+        },
+        {
+          "file": "wood_mopani_2_1_lod1.glb",
+          "lod": 1,
+          "size": 1,
+          "dimensionsCm": [
+            28,
+            18,
+            12
+          ],
+          "triangles": 3976,
+          "bytes": 3132632,
+          "sha256": "11f7ca7bbdf4e2cd6d3c0cd520bcb8e2fb381bc52f3053c23d1ac1ba3a3bb008",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/mopani/2/wood_mopani_2_2_lod1.blend"
+        },
+        {
+          "file": "wood_mopani_2_2_lod1.glb",
+          "lod": 1,
+          "size": 2,
+          "dimensionsCm": [
+            48,
+            28,
+            20
+          ],
+          "triangles": 3976,
+          "bytes": 3135264,
+          "sha256": "e9ce2a4432af690e2e305d13a00e34c35557b5199173de7b843e50f3191f157d",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/mopani/2/wood_mopani_2_2_lod1.blend"
+        },
+        {
+          "file": "wood_mopani_2_3_lod1.glb",
+          "lod": 1,
+          "size": 3,
+          "dimensionsCm": [
+            80,
+            44,
+            28
+          ],
+          "triangles": 3976,
+          "bytes": 3138168,
+          "sha256": "74bf9f8c5c1b5c97f3232538d9e404852a23eb27449d96cfa43d7c32893aceab",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/mopani/2/wood_mopani_2_2_lod1.blend"
+        },
+        {
+          "file": "wood_mopani_2_1_lod2.glb",
+          "lod": 2,
+          "size": 1,
+          "dimensionsCm": [
+            28,
+            18,
+            12
+          ],
+          "triangles": 1176,
+          "bytes": 348108,
+          "sha256": "338ec659044b087157b7e5dc27a7a9d60335d643fafa2a21a04d030901cb402b",
+          "textureSize": 512,
+          "source": "tools/models/decors/hardscape/mopani/2/wood_mopani_2_2_lod2.blend"
+        },
+        {
+          "file": "wood_mopani_2_2_lod2.glb",
+          "lod": 2,
+          "size": 2,
+          "dimensionsCm": [
+            48,
+            28,
+            20
+          ],
+          "triangles": 1176,
+          "bytes": 348752,
+          "sha256": "8bc269df0ab6557f98c9b892fe59be7598d340ea026ccc2a2c78fdbf12a8a2fe",
+          "textureSize": 512,
+          "source": "tools/models/decors/hardscape/mopani/2/wood_mopani_2_2_lod2.blend"
+        },
+        {
+          "file": "wood_mopani_2_3_lod2.glb",
+          "lod": 2,
+          "size": 3,
+          "dimensionsCm": [
+            80,
+            44,
+            28
+          ],
+          "triangles": 1176,
+          "bytes": 349452,
+          "sha256": "06e00149abeaeeaee44060cb1271d6d25640e3385148c072eaff82d2d298a127",
+          "textureSize": 512,
+          "source": "tools/models/decors/hardscape/mopani/2/wood_mopani_2_2_lod2.blend"
+        }
+      ]
+    }
+  },
+  "shape0Preserved": true,
+  "legacyManifestScope": "Original top-level lods/totalBytes describe shape 0; variants describe the new shapes.",
+  "newVariantsProvenance": "Original AquaScape sculpt/geometry/maps; reference photographs observed only, no external pixels or models.",
+  "artisticStatus": "pending Lucas",
+  "texturePackaging": "embedded KTX2 + Meshopt",
+  "totalNewGlbBytes": 41245832
+}

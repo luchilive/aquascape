@@ -1,0 +1,530 @@
+{
+  "version": 1,
+  "assetId": "liverock",
+  "id": "liverock",
+  "category": "rock",
+  "units": "centimetres",
+  "axes": {
+    "up": "+Y",
+    "forward": "+Z"
+  },
+  "origin": "base contact, local Y=0; XZ centred",
+  "license": "UNLICENSED",
+  "provenance": "Original AquaScape geometry and PBR maps; no external model or texture.",
+  "variants": {
+    "0": {
+      "form": 0,
+      "textureSets": {
+        "512": {
+          "baseColor": {
+            "bytes": 63470,
+            "sha256": "69436f9c4fc710b436e693c6b3faeda283fe59a65f89bdd5525d61ac47991f6c"
+          },
+          "normal": {
+            "bytes": 203168,
+            "sha256": "0d11e8ef62ca5eb39486ded7e45c8d71ed26b95e346103ccdf1b9d7689236849"
+          },
+          "ORM": {
+            "bytes": 47037,
+            "sha256": "f11f664fa868f059df78584156f5c64d8f6c3fed4f14cc02b8d7e91f11d60389"
+          }
+        },
+        "2048": {
+          "baseColor": {
+            "bytes": 544737,
+            "sha256": "0d60966e622ecdac90f11cea3e600d8a5c03908ca1a1e6aaedecca97a255e684"
+          },
+          "normal": {
+            "bytes": 2155636,
+            "sha256": "193bdce51b9f2f24d68b95affc0339bc779925bd57880b64367a5c233f9b4366"
+          },
+          "ORM": {
+            "bytes": 493440,
+            "sha256": "42ad8f2deb268fea8057bcbde5565574b8aad71109eb1f5f0bee107cdcb48bb0"
+          }
+        }
+      },
+      "lods": [
+        {
+          "file": "rock_liverock_0_1_lod0.glb",
+          "lod": 0,
+          "size": 1,
+          "dimensionsCm": [
+            20,
+            16,
+            14
+          ],
+          "triangles": 9800,
+          "bytes": 3327532,
+          "sha256": "d258dfaccd26c842f2e70e80fa30fe99be4a5ab4a2f6cdd7812fa80c576fd02c",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/liverock/0/rock_liverock_0_2_lod0.blend"
+        },
+        {
+          "file": "rock_liverock_0_2_lod0.glb",
+          "lod": 0,
+          "size": 2,
+          "dimensionsCm": [
+            34,
+            26,
+            22
+          ],
+          "triangles": 9800,
+          "bytes": 3330412,
+          "sha256": "0e485bc3842ec82926a35bebfeb0a34ab2b788a1735d67b9f1d0d51ca0706eb6",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/liverock/0/rock_liverock_0_2_lod0.blend"
+        },
+        {
+          "file": "rock_liverock_0_3_lod0.glb",
+          "lod": 0,
+          "size": 3,
+          "dimensionsCm": [
+            50,
+            36,
+            30
+          ],
+          "triangles": 9800,
+          "bytes": 3334284,
+          "sha256": "f125a7f2ee8be465159ba692a006b190bac29d8f99a8fd07bce4c619da76f4b0",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/liverock/0/rock_liverock_0_2_lod0.blend"
+        },
+        {
+          "file": "rock_liverock_0_1_lod1.glb",
+          "lod": 1,
+          "size": 1,
+          "dimensionsCm": [
+            20,
+            16,
+            14
+          ],
+          "triangles": 3976,
+          "bytes": 3266312,
+          "sha256": "b687d16a96b38778050692d8e4cc7b61d3ad2fedeb028ae9eda8381ceb30c0a5",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/liverock/0/rock_liverock_0_2_lod1.blend"
+        },
+        {
+          "file": "rock_liverock_0_2_lod1.glb",
+          "lod": 1,
+          "size": 2,
+          "dimensionsCm": [
+            34,
+            26,
+            22
+          ],
+          "triangles": 3976,
+          "bytes": 3267836,
+          "sha256": "f009bf5b48ab38e398fdec7a25a4e991006284648e32acf6eea217a7968a1d9f",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/liverock/0/rock_liverock_0_2_lod1.blend"
+        },
+        {
+          "file": "rock_liverock_0_3_lod1.glb",
+          "lod": 1,
+          "size": 3,
+          "dimensionsCm": [
+            50,
+            36,
+            30
+          ],
+          "triangles": 3976,
+          "bytes": 3270100,
+          "sha256": "8b8f258fce598fc4e9e6a2035354e4e7fc1f47c69abd6b70f543f0b6db91c352",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/liverock/0/rock_liverock_0_2_lod1.blend"
+        },
+        {
+          "file": "rock_liverock_0_1_lod2.glb",
+          "lod": 2,
+          "size": 1,
+          "dimensionsCm": [
+            20,
+            16,
+            14
+          ],
+          "triangles": 1176,
+          "bytes": 346660,
+          "sha256": "4b19fe24fd3f1c76fe47282c1a78fa7c67458a1b4b5c1736d9ed0e43448f8578",
+          "textureSize": 512,
+          "source": "tools/models/decors/hardscape/liverock/0/rock_liverock_0_2_lod2.blend"
+        },
+        {
+          "file": "rock_liverock_0_2_lod2.glb",
+          "lod": 2,
+          "size": 2,
+          "dimensionsCm": [
+            34,
+            26,
+            22
+          ],
+          "triangles": 1176,
+          "bytes": 347360,
+          "sha256": "c465b1a8912f79b727ecba183cc84cc68970285428dd43f333ba50f19c882ac3",
+          "textureSize": 512,
+          "source": "tools/models/decors/hardscape/liverock/0/rock_liverock_0_2_lod2.blend"
+        },
+        {
+          "file": "rock_liverock_0_3_lod2.glb",
+          "lod": 2,
+          "size": 3,
+          "dimensionsCm": [
+            50,
+            36,
+            30
+          ],
+          "triangles": 1176,
+          "bytes": 348280,
+          "sha256": "9657dd807d4ff0cc11f9d51c18db11943d3b8adcbbd01202c1a323d1a2a7bc30",
+          "textureSize": 512,
+          "source": "tools/models/decors/hardscape/liverock/0/rock_liverock_0_2_lod2.blend"
+        }
+      ]
+    },
+    "1": {
+      "form": 1,
+      "textureSets": {
+        "512": {
+          "baseColor": {
+            "bytes": 61964,
+            "sha256": "7891010c4020c6559dcf1762d6dfebb1eb1d796782f60c9f3c078e4ece20a6a2"
+          },
+          "normal": {
+            "bytes": 218118,
+            "sha256": "c7e1bca182624c6c6fb06a52e7bc4fb5e1332d3524be5c11b5e1a83304f35191"
+          },
+          "ORM": {
+            "bytes": 45151,
+            "sha256": "820ad5b64b2c6b2dcb6a0753d8349f4b9a8ca44f86a9c7e6a9d40409f6cc8217"
+          }
+        },
+        "2048": {
+          "baseColor": {
+            "bytes": 510420,
+            "sha256": "b5fd3088d53a639bc4895dd6223ce5ff6d6fac938b723b94d9b814e313574291"
+          },
+          "normal": {
+            "bytes": 2282292,
+            "sha256": "2d215030e5cce126e177028a07ab104e3819eeb9a07c7e5167c91152f534a9ed"
+          },
+          "ORM": {
+            "bytes": 434711,
+            "sha256": "83d292f02ddf7fc9e07d01ab08c56d00b5846dd5d9cea623c3fb38290761246a"
+          }
+        }
+      },
+      "lods": [
+        {
+          "file": "rock_liverock_1_1_lod0.glb",
+          "lod": 0,
+          "size": 1,
+          "dimensionsCm": [
+            20,
+            16,
+            14
+          ],
+          "triangles": 9797,
+          "bytes": 3416416,
+          "sha256": "2d66ff24f894ebda97391df7b4b6ddb9ad33ff04a47740ff04a7690d18765155",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/liverock/1/rock_liverock_1_2_lod0.blend"
+        },
+        {
+          "file": "rock_liverock_1_2_lod0.glb",
+          "lod": 0,
+          "size": 2,
+          "dimensionsCm": [
+            34,
+            26,
+            22
+          ],
+          "triangles": 9797,
+          "bytes": 3422104,
+          "sha256": "12e3da263347158b336637dbaa2bec23aba424469e08032f5b30ae04da5d02b1",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/liverock/1/rock_liverock_1_2_lod0.blend"
+        },
+        {
+          "file": "rock_liverock_1_3_lod0.glb",
+          "lod": 0,
+          "size": 3,
+          "dimensionsCm": [
+            50,
+            36,
+            30
+          ],
+          "triangles": 9797,
+          "bytes": 3426000,
+          "sha256": "4bf98a9551913f9796ddca893bef27240aa6dc492836c0fcf672f3f8a526f5a2",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/liverock/1/rock_liverock_1_2_lod0.blend"
+        },
+        {
+          "file": "rock_liverock_1_1_lod1.glb",
+          "lod": 1,
+          "size": 1,
+          "dimensionsCm": [
+            20,
+            16,
+            14
+          ],
+          "triangles": 3975,
+          "bytes": 3333208,
+          "sha256": "6a2bdc34af0c5222beaf44f48bce228333a9239f2a1dc3942a311b0b79b73557",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/liverock/1/rock_liverock_1_2_lod1.blend"
+        },
+        {
+          "file": "rock_liverock_1_2_lod1.glb",
+          "lod": 1,
+          "size": 2,
+          "dimensionsCm": [
+            34,
+            26,
+            22
+          ],
+          "triangles": 3975,
+          "bytes": 3336596,
+          "sha256": "b3f6dda801d81fbff65d176eda798b68476d8296d2552fce61379504417ffe5c",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/liverock/1/rock_liverock_1_2_lod1.blend"
+        },
+        {
+          "file": "rock_liverock_1_3_lod1.glb",
+          "lod": 1,
+          "size": 3,
+          "dimensionsCm": [
+            50,
+            36,
+            30
+          ],
+          "triangles": 3975,
+          "bytes": 3338560,
+          "sha256": "0ac9af9ee3e7e5235ce57163c314f3a24e7a2a808c0322f3f9fd1f38ae8905b2",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/liverock/1/rock_liverock_1_2_lod1.blend"
+        },
+        {
+          "file": "rock_liverock_1_1_lod2.glb",
+          "lod": 2,
+          "size": 1,
+          "dimensionsCm": [
+            20,
+            16,
+            14
+          ],
+          "triangles": 1175,
+          "bytes": 361556,
+          "sha256": "83d0ff52bbe18a46a47a033aeb4b0c974a7b50b01bfa9a41475c9b688e9088ae",
+          "textureSize": 512,
+          "source": "tools/models/decors/hardscape/liverock/1/rock_liverock_1_2_lod2.blend"
+        },
+        {
+          "file": "rock_liverock_1_2_lod2.glb",
+          "lod": 2,
+          "size": 2,
+          "dimensionsCm": [
+            34,
+            26,
+            22
+          ],
+          "triangles": 1175,
+          "bytes": 362740,
+          "sha256": "9d9f8f241eca5cb370a86b5e8b8f27f11ea08bfcdb6c4350c877c90ee802343d",
+          "textureSize": 512,
+          "source": "tools/models/decors/hardscape/liverock/1/rock_liverock_1_2_lod2.blend"
+        },
+        {
+          "file": "rock_liverock_1_3_lod2.glb",
+          "lod": 2,
+          "size": 3,
+          "dimensionsCm": [
+            50,
+            36,
+            30
+          ],
+          "triangles": 1175,
+          "bytes": 363404,
+          "sha256": "de9f55f088ea833588cf1db1bbb1af3a059a7e47fce837f81c915f8969c70e3e",
+          "textureSize": 512,
+          "source": "tools/models/decors/hardscape/liverock/1/rock_liverock_1_2_lod2.blend"
+        }
+      ]
+    },
+    "2": {
+      "form": 2,
+      "textureSets": {
+        "512": {
+          "baseColor": {
+            "bytes": 60884,
+            "sha256": "943141150300d3bef85f7ebe19922bd3698e3d265bdfaf5ffac02d0da8045484"
+          },
+          "normal": {
+            "bytes": 222862,
+            "sha256": "5871bc209142e76b6e9473659ba4444158a6f14f7793f61f52120ce509afa774"
+          },
+          "ORM": {
+            "bytes": 44144,
+            "sha256": "cabd0927763b5ca10c94ada35ad1464eec87eaaa38041d09b192bb091a628f7b"
+          }
+        },
+        "2048": {
+          "baseColor": {
+            "bytes": 520888,
+            "sha256": "13e6614d3c6d2fdd916855834a94327c7b36cd15474e51a2b6bf8dfc1ae3f1d1"
+          },
+          "normal": {
+            "bytes": 2473650,
+            "sha256": "af7c8b01bd68ad4f6f1a2c1b23fd48e7c1a7df0114bae9f83bb4728f1290b92f"
+          },
+          "ORM": {
+            "bytes": 458509,
+            "sha256": "877dbd078b6aa1e3d260c275682de72b2633b39e2bb761cd139fc0dfc304c6e7"
+          }
+        }
+      },
+      "lods": [
+        {
+          "file": "rock_liverock_2_1_lod0.glb",
+          "lod": 0,
+          "size": 1,
+          "dimensionsCm": [
+            20,
+            16,
+            14
+          ],
+          "triangles": 9796,
+          "bytes": 3617888,
+          "sha256": "1ee5e664b2afb322c81efa9154f0a44f51cb3e58ce0e954c50bec7fd3413420f",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/liverock/2/rock_liverock_2_2_lod0.blend"
+        },
+        {
+          "file": "rock_liverock_2_2_lod0.glb",
+          "lod": 0,
+          "size": 2,
+          "dimensionsCm": [
+            34,
+            26,
+            22
+          ],
+          "triangles": 9796,
+          "bytes": 3622192,
+          "sha256": "97d1a4a09f3c253851c05ddc969a8cf47d041f6d12743f65cb31e2e3c84a873a",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/liverock/2/rock_liverock_2_2_lod0.blend"
+        },
+        {
+          "file": "rock_liverock_2_3_lod0.glb",
+          "lod": 0,
+          "size": 3,
+          "dimensionsCm": [
+            50,
+            36,
+            30
+          ],
+          "triangles": 9796,
+          "bytes": 3626716,
+          "sha256": "cc20c214ba2945d06839cfec06363875904369a109274c2b086f7e0a1a808870",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/liverock/2/rock_liverock_2_2_lod0.blend"
+        },
+        {
+          "file": "rock_liverock_2_1_lod1.glb",
+          "lod": 1,
+          "size": 1,
+          "dimensionsCm": [
+            20,
+            16,
+            14
+          ],
+          "triangles": 3976,
+          "bytes": 3547360,
+          "sha256": "aa2191cfbd49d7dc46bff7a87c7aea92cb412ca52b29d15b8fc37b7e9e037bdb",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/liverock/2/rock_liverock_2_2_lod1.blend"
+        },
+        {
+          "file": "rock_liverock_2_2_lod1.glb",
+          "lod": 1,
+          "size": 2,
+          "dimensionsCm": [
+            34,
+            26,
+            22
+          ],
+          "triangles": 3976,
+          "bytes": 3549760,
+          "sha256": "b97840535366bb8b0ce16d51932b39b6f6e3d1b42c596690057331dde0e17a6b",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/liverock/2/rock_liverock_2_2_lod1.blend"
+        },
+        {
+          "file": "rock_liverock_2_3_lod1.glb",
+          "lod": 1,
+          "size": 3,
+          "dimensionsCm": [
+            50,
+            36,
+            30
+          ],
+          "triangles": 3976,
+          "bytes": 3552280,
+          "sha256": "c92ea1409610cf5275a2453708b024f4d4dc5943f6c0550df814348949fdac48",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/liverock/2/rock_liverock_2_2_lod1.blend"
+        },
+        {
+          "file": "rock_liverock_2_1_lod2.glb",
+          "lod": 2,
+          "size": 1,
+          "dimensionsCm": [
+            20,
+            16,
+            14
+          ],
+          "triangles": 1176,
+          "bytes": 361860,
+          "sha256": "96dc869ec9c72714a23aa4c663bc6c720fff6df46a374e5d3756063a122a1a80",
+          "textureSize": 512,
+          "source": "tools/models/decors/hardscape/liverock/2/rock_liverock_2_2_lod2.blend"
+        },
+        {
+          "file": "rock_liverock_2_2_lod2.glb",
+          "lod": 2,
+          "size": 2,
+          "dimensionsCm": [
+            34,
+            26,
+            22
+          ],
+          "triangles": 1176,
+          "bytes": 362876,
+          "sha256": "ca15ab777f5f7efd5e872f5a157b0ddc1c477ab3c856766b13c4260fc098a15e",
+          "textureSize": 512,
+          "source": "tools/models/decors/hardscape/liverock/2/rock_liverock_2_2_lod2.blend"
+        },
+        {
+          "file": "rock_liverock_2_3_lod2.glb",
+          "lod": 2,
+          "size": 3,
+          "dimensionsCm": [
+            50,
+            36,
+            30
+          ],
+          "triangles": 1176,
+          "bytes": 363680,
+          "sha256": "d8f5a20dd804aa90812c86031e9427e0b7f4dd7ae04464efb1b9487456a94e84",
+          "textureSize": 512,
+          "source": "tools/models/decors/hardscape/liverock/2/rock_liverock_2_2_lod2.blend"
+        }
+      ]
+    }
+  },
+  "newVariantsProvenance": "Original AquaScape sculpt/geometry/maps; reference photographs observed only, no external pixels or models.",
+  "artisticStatus": "pending Lucas",
+  "texturePackaging": "embedded KTX2 + Meshopt",
+  "totalNewGlbBytes": 64803972
+}

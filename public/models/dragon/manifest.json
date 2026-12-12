@@ -1,0 +1,530 @@
+{
+  "version": 1,
+  "assetId": "dragon",
+  "id": "dragon",
+  "category": "rock",
+  "units": "centimetres",
+  "axes": {
+    "up": "+Y",
+    "forward": "+Z"
+  },
+  "origin": "base contact, local Y=0; XZ centred",
+  "license": "UNLICENSED",
+  "provenance": "Original AquaScape geometry and PBR maps; no external model or texture.",
+  "variants": {
+    "0": {
+      "form": 0,
+      "textureSets": {
+        "512": {
+          "baseColor": {
+            "bytes": 63757,
+            "sha256": "a1868c290210dcbbb7dee9946408345e77c78597e5d2f0d97dedfdbad2da3998"
+          },
+          "normal": {
+            "bytes": 211849,
+            "sha256": "396463502d1c4c453cb89326795830505a55842243826519a66e1c5d08708ba8"
+          },
+          "ORM": {
+            "bytes": 48309,
+            "sha256": "d7839054313654704cf5b629e9cc5f8b1b511377c22613a2e744b9a195bb4c6d"
+          }
+        },
+        "2048": {
+          "baseColor": {
+            "bytes": 510498,
+            "sha256": "3c2d0ad88e7d227ae0d401cce038e5143d1b2a69b5e1ac0c94bc9c2c04abd5fd"
+          },
+          "normal": {
+            "bytes": 1811994,
+            "sha256": "b2a3234a61e25cb02f3bdf7caea10c80d385c7b07ab186d053ff90e3031695d6"
+          },
+          "ORM": {
+            "bytes": 444690,
+            "sha256": "c676e9d5233f42350ea53de7da1f7a386428e6562244eb46412cf44f9b96a795"
+          }
+        }
+      },
+      "lods": [
+        {
+          "file": "rock_dragon_0_1_lod0.glb",
+          "lod": 0,
+          "size": 1,
+          "dimensionsCm": [
+            18,
+            14,
+            12
+          ],
+          "triangles": 9800,
+          "bytes": 2933172,
+          "sha256": "f41c41f1382ebdfa513ad0a1daf5dd2e4fa42fe268f266a7b140fde760764630",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/dragon/0/rock_dragon_0_2_lod0.blend"
+        },
+        {
+          "file": "rock_dragon_0_2_lod0.glb",
+          "lod": 0,
+          "size": 2,
+          "dimensionsCm": [
+            32,
+            24,
+            20
+          ],
+          "triangles": 9800,
+          "bytes": 2936056,
+          "sha256": "d3e8e6f1e21315a3056a9280683a5f2bd04d9af8ed46f4832cca31f4706e0de1",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/dragon/0/rock_dragon_0_2_lod0.blend"
+        },
+        {
+          "file": "rock_dragon_0_3_lod0.glb",
+          "lod": 0,
+          "size": 3,
+          "dimensionsCm": [
+            52,
+            38,
+            30
+          ],
+          "triangles": 9800,
+          "bytes": 2942228,
+          "sha256": "442e2f3228e080e9bdf182344fb0f2c568f6cf13e5eb4f40f931484d3d7e8982",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/dragon/0/rock_dragon_0_2_lod0.blend"
+        },
+        {
+          "file": "rock_dragon_0_1_lod1.glb",
+          "lod": 1,
+          "size": 1,
+          "dimensionsCm": [
+            18,
+            14,
+            12
+          ],
+          "triangles": 3976,
+          "bytes": 2857248,
+          "sha256": "a5b94c343b16269de1c9262d8b7b993ecc3c7153abfec162657b7486300d937c",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/dragon/0/rock_dragon_0_2_lod1.blend"
+        },
+        {
+          "file": "rock_dragon_0_2_lod1.glb",
+          "lod": 1,
+          "size": 2,
+          "dimensionsCm": [
+            32,
+            24,
+            20
+          ],
+          "triangles": 3976,
+          "bytes": 2858800,
+          "sha256": "c0083ed64328acc8944ada5f772221697913cd31045e92890a7543a7f5aceeb5",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/dragon/0/rock_dragon_0_2_lod1.blend"
+        },
+        {
+          "file": "rock_dragon_0_3_lod1.glb",
+          "lod": 1,
+          "size": 3,
+          "dimensionsCm": [
+            52,
+            38,
+            30
+          ],
+          "triangles": 3976,
+          "bytes": 2862432,
+          "sha256": "cd79428ed339b19a278c3174ddfdc01062df9534f6af291c00e226fbe2da0251",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/dragon/0/rock_dragon_0_2_lod1.blend"
+        },
+        {
+          "file": "rock_dragon_0_1_lod2.glb",
+          "lod": 2,
+          "size": 1,
+          "dimensionsCm": [
+            18,
+            14,
+            12
+          ],
+          "triangles": 1176,
+          "bytes": 360684,
+          "sha256": "fd3590736ef61a5b7bf6b213582e152bac0f02b4295ada5b573aa13198dc9b38",
+          "textureSize": 512,
+          "source": "tools/models/decors/hardscape/dragon/0/rock_dragon_0_2_lod2.blend"
+        },
+        {
+          "file": "rock_dragon_0_2_lod2.glb",
+          "lod": 2,
+          "size": 2,
+          "dimensionsCm": [
+            32,
+            24,
+            20
+          ],
+          "triangles": 1176,
+          "bytes": 361340,
+          "sha256": "f31d55925b44731adef164aaab2275970bc92d9fe98fd2f0ed9a95795c490d47",
+          "textureSize": 512,
+          "source": "tools/models/decors/hardscape/dragon/0/rock_dragon_0_2_lod2.blend"
+        },
+        {
+          "file": "rock_dragon_0_3_lod2.glb",
+          "lod": 2,
+          "size": 3,
+          "dimensionsCm": [
+            52,
+            38,
+            30
+          ],
+          "triangles": 1176,
+          "bytes": 362692,
+          "sha256": "4cc2be15ae55cffe9c42eeadf1b9e2b18a444e8f5e9c2e65a46127f9b0949197",
+          "textureSize": 512,
+          "source": "tools/models/decors/hardscape/dragon/0/rock_dragon_0_2_lod2.blend"
+        }
+      ]
+    },
+    "1": {
+      "form": 1,
+      "textureSets": {
+        "512": {
+          "baseColor": {
+            "bytes": 64083,
+            "sha256": "fc5161d2b03536bf0f8650477ef00944207e85835b753159fc2b259ea3deefee"
+          },
+          "normal": {
+            "bytes": 213177,
+            "sha256": "437701e4f52781159e5657171c1a11c331aa8f906080e0d43ea8efabcb866187"
+          },
+          "ORM": {
+            "bytes": 48617,
+            "sha256": "67ec4e9c5ddcf8fb3b9f7f637eac5c002f9257cf21253d2532de04ff90083f33"
+          }
+        },
+        "2048": {
+          "baseColor": {
+            "bytes": 514740,
+            "sha256": "58b6ee8b58a71e92f0af102df79500ac20ace1c74799ab8776643f6c538a9ab9"
+          },
+          "normal": {
+            "bytes": 1838235,
+            "sha256": "6924d09f62d8963fd11c34b9cce63e8ce01bd6dfe333e21bb982620414e8c9cf"
+          },
+          "ORM": {
+            "bytes": 460098,
+            "sha256": "9adf8073ba7f3b1ebe2ce248545d888cb800406ffb57b2f006fe939de9b48dae"
+          }
+        }
+      },
+      "lods": [
+        {
+          "file": "rock_dragon_1_1_lod0.glb",
+          "lod": 0,
+          "size": 1,
+          "dimensionsCm": [
+            18,
+            14,
+            12
+          ],
+          "triangles": 9800,
+          "bytes": 2978704,
+          "sha256": "768d9a30792ab7498a5cd42989f53e2fc397df00832ba939b0b18b4ea39dba32",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/dragon/1/rock_dragon_1_2_lod0.blend"
+        },
+        {
+          "file": "rock_dragon_1_2_lod0.glb",
+          "lod": 0,
+          "size": 2,
+          "dimensionsCm": [
+            32,
+            24,
+            20
+          ],
+          "triangles": 9800,
+          "bytes": 2981696,
+          "sha256": "3598dafb6cf7ec61205e5a6c111bae7b015e31d14933595235d5d9b63891cf06",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/dragon/1/rock_dragon_1_2_lod0.blend"
+        },
+        {
+          "file": "rock_dragon_1_3_lod0.glb",
+          "lod": 0,
+          "size": 3,
+          "dimensionsCm": [
+            52,
+            38,
+            30
+          ],
+          "triangles": 9800,
+          "bytes": 2987880,
+          "sha256": "72405fced3a2a97f1664ac9690f177d43c6d71921cd40382991ac0d8ba841d3e",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/dragon/1/rock_dragon_1_2_lod0.blend"
+        },
+        {
+          "file": "rock_dragon_1_1_lod1.glb",
+          "lod": 1,
+          "size": 1,
+          "dimensionsCm": [
+            18,
+            14,
+            12
+          ],
+          "triangles": 3976,
+          "bytes": 2903868,
+          "sha256": "ecab4b759850bdcf4760eeabf1f9351569151a123bb22809c7b7c1847b972f37",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/dragon/1/rock_dragon_1_2_lod1.blend"
+        },
+        {
+          "file": "rock_dragon_1_2_lod1.glb",
+          "lod": 1,
+          "size": 2,
+          "dimensionsCm": [
+            32,
+            24,
+            20
+          ],
+          "triangles": 3976,
+          "bytes": 2905436,
+          "sha256": "ce00608aebf1def5c1246ef20970183f4f5688bc24528970edce6e9d879d8eab",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/dragon/1/rock_dragon_1_2_lod1.blend"
+        },
+        {
+          "file": "rock_dragon_1_3_lod1.glb",
+          "lod": 1,
+          "size": 3,
+          "dimensionsCm": [
+            52,
+            38,
+            30
+          ],
+          "triangles": 3976,
+          "bytes": 2908852,
+          "sha256": "0fd4a62aaa1c3568725ca37bc8d96e62796a8871cc6f49dd603ab07df11999bc",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/dragon/1/rock_dragon_1_2_lod1.blend"
+        },
+        {
+          "file": "rock_dragon_1_1_lod2.glb",
+          "lod": 2,
+          "size": 1,
+          "dimensionsCm": [
+            18,
+            14,
+            12
+          ],
+          "triangles": 1176,
+          "bytes": 363344,
+          "sha256": "60a75cac041bbb897977e59aee8af42c517ce0646322b302a8c9c2cebbb42b3c",
+          "textureSize": 512,
+          "source": "tools/models/decors/hardscape/dragon/1/rock_dragon_1_2_lod2.blend"
+        },
+        {
+          "file": "rock_dragon_1_2_lod2.glb",
+          "lod": 2,
+          "size": 2,
+          "dimensionsCm": [
+            32,
+            24,
+            20
+          ],
+          "triangles": 1176,
+          "bytes": 364000,
+          "sha256": "44f3597113d8a3728c10d32d85b6657cd07a3f3690676067ab39fec01ca7c23b",
+          "textureSize": 512,
+          "source": "tools/models/decors/hardscape/dragon/1/rock_dragon_1_2_lod2.blend"
+        },
+        {
+          "file": "rock_dragon_1_3_lod2.glb",
+          "lod": 2,
+          "size": 3,
+          "dimensionsCm": [
+            52,
+            38,
+            30
+          ],
+          "triangles": 1176,
+          "bytes": 365368,
+          "sha256": "596f4001f93019961b91b9f800db1a01514f1e20b59971a583c9bdcd1286db05",
+          "textureSize": 512,
+          "source": "tools/models/decors/hardscape/dragon/1/rock_dragon_1_2_lod2.blend"
+        }
+      ]
+    },
+    "2": {
+      "form": 2,
+      "textureSets": {
+        "512": {
+          "baseColor": {
+            "bytes": 64770,
+            "sha256": "7cc6fdf7f0aea480d242c02b86bd46bb5e5a87dc7e141352451d34b0b7056865"
+          },
+          "normal": {
+            "bytes": 217723,
+            "sha256": "4d005f54614b5be26771804e0ed1893d6f426c463850deea4a5ed972de4387c9"
+          },
+          "ORM": {
+            "bytes": 49230,
+            "sha256": "230c6bbc8e3618d31cfdd166ce7f21fc3cbfadb00fefe9d15e8e76ec0eab17cd"
+          }
+        },
+        "2048": {
+          "baseColor": {
+            "bytes": 520629,
+            "sha256": "5d35af7581737a300ec31a86ac43dbb483632db442a2d52e90a7a2a269b39aed"
+          },
+          "normal": {
+            "bytes": 1848197,
+            "sha256": "02f425132e3bc6ffe1cd3ae7291ddec392cb717c65bd61f655f60bfb2c5333e1"
+          },
+          "ORM": {
+            "bytes": 461658,
+            "sha256": "8e7c94ae2fa30d3772765ff73b00dd4125cef249f7db2bd5f6cc7ae0ec8202bf"
+          }
+        }
+      },
+      "lods": [
+        {
+          "file": "rock_dragon_2_1_lod0.glb",
+          "lod": 0,
+          "size": 1,
+          "dimensionsCm": [
+            18,
+            14,
+            12
+          ],
+          "triangles": 9800,
+          "bytes": 2998572,
+          "sha256": "eb46d61d5a8364f70ec27c84ead1e6945b590ab0a1e6a1d090af89fbf93c6b6b",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/dragon/2/rock_dragon_2_2_lod0.blend"
+        },
+        {
+          "file": "rock_dragon_2_2_lod0.glb",
+          "lod": 0,
+          "size": 2,
+          "dimensionsCm": [
+            32,
+            24,
+            20
+          ],
+          "triangles": 9800,
+          "bytes": 3001752,
+          "sha256": "be66b39092cc88e59263f71ba6a4a5f8fc1691750c0f7e11d6413c9e3fff6e2e",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/dragon/2/rock_dragon_2_2_lod0.blend"
+        },
+        {
+          "file": "rock_dragon_2_3_lod0.glb",
+          "lod": 0,
+          "size": 3,
+          "dimensionsCm": [
+            52,
+            38,
+            30
+          ],
+          "triangles": 9800,
+          "bytes": 3008140,
+          "sha256": "3b03987525aa624fa941721d8f52548508bd0cbbd73a7f9662296c9371985b89",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/dragon/2/rock_dragon_2_2_lod0.blend"
+        },
+        {
+          "file": "rock_dragon_2_1_lod1.glb",
+          "lod": 1,
+          "size": 1,
+          "dimensionsCm": [
+            18,
+            14,
+            12
+          ],
+          "triangles": 3976,
+          "bytes": 2920968,
+          "sha256": "04b381ebc046b230391a39efb39417ce87da1d96c3ba2d7e73eedc18a01096a4",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/dragon/2/rock_dragon_2_2_lod1.blend"
+        },
+        {
+          "file": "rock_dragon_2_2_lod1.glb",
+          "lod": 1,
+          "size": 2,
+          "dimensionsCm": [
+            32,
+            24,
+            20
+          ],
+          "triangles": 3976,
+          "bytes": 2922676,
+          "sha256": "f77ad03dcb03c73baa865827c3cfa0625c8857dcd44406676d3b64a33389b3f7",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/dragon/2/rock_dragon_2_2_lod1.blend"
+        },
+        {
+          "file": "rock_dragon_2_3_lod1.glb",
+          "lod": 1,
+          "size": 3,
+          "dimensionsCm": [
+            52,
+            38,
+            30
+          ],
+          "triangles": 3976,
+          "bytes": 2926240,
+          "sha256": "6a8a00fc7b168f764df7b4cf4da6d6fc26f0d94200c343d754f35287f875d68d",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/dragon/2/rock_dragon_2_2_lod1.blend"
+        },
+        {
+          "file": "rock_dragon_2_1_lod2.glb",
+          "lod": 2,
+          "size": 1,
+          "dimensionsCm": [
+            18,
+            14,
+            12
+          ],
+          "triangles": 1176,
+          "bytes": 369516,
+          "sha256": "06bce5640f594e98c62d7449b9da78a4e576ada883444134bd8268747d1f9812",
+          "textureSize": 512,
+          "source": "tools/models/decors/hardscape/dragon/2/rock_dragon_2_2_lod2.blend"
+        },
+        {
+          "file": "rock_dragon_2_2_lod2.glb",
+          "lod": 2,
+          "size": 2,
+          "dimensionsCm": [
+            32,
+            24,
+            20
+          ],
+          "triangles": 1176,
+          "bytes": 370296,
+          "sha256": "3d804ae2cc02a3b1a275f56d34a98ecda3426b5d77b494785aa7a78b45b76d5e",
+          "textureSize": 512,
+          "source": "tools/models/decors/hardscape/dragon/2/rock_dragon_2_2_lod2.blend"
+        },
+        {
+          "file": "rock_dragon_2_3_lod2.glb",
+          "lod": 2,
+          "size": 3,
+          "dimensionsCm": [
+            52,
+            38,
+            30
+          ],
+          "triangles": 1176,
+          "bytes": 371712,
+          "sha256": "d393306b8af8e6bc240edac6a36713cc3c922038b1393c966c78bbecc40b30a8",
+          "textureSize": 512,
+          "source": "tools/models/decors/hardscape/dragon/2/rock_dragon_2_2_lod2.blend"
+        }
+      ]
+    }
+  },
+  "newVariantsProvenance": "Original AquaScape sculpt/geometry/maps; reference photographs observed only, no external pixels or models.",
+  "artisticStatus": "pending Lucas",
+  "texturePackaging": "embedded KTX2 + Meshopt",
+  "totalNewGlbBytes": 56123672
+}

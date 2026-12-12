@@ -1,1 +1,966 @@
-{"version":1,"category":"rock","id":"seiryu","assetId":"seiryu","latin":"Pierre Seiryu — matériau commercial","axes":{"up":"+Y","forward":"+Z"},"units":"centimetres","origin":"base contact, local Y=0","license":"UNLICENSED","provenance":"Original AquaScape model and maps; no third-party model or texture","sizes":[1,2,3],"shape":0,"totalBytes":23747300,"variationMask":{"texture":"ORM","channel":"alpha","sourceAttribute":null,"range":[0,1]},"lods":[{"id":"seiryu","lod":0,"file":"rock_seiryu_0_1_lod0.glb","triangles":8900,"budget":10000,"bones":0,"materials":1,"meshes":["prop"],"animations":[],"source":"tools/models/seiryu/rock_seiryu_0_1_lod0.blend","axes":"glTF +Y up, +Z forward","texture_size":2048,"measuredBlenderBoundsCm":[[-8,-5,0],[8,5,13.999999046325684]],"size":1,"shape":0,"height_cm":14,"bytes":3802784,"sha256":"82dd14a21081966d0e50b3566a8b929abefe76f040953f470ceef746c3b53618","textureFormat":"KTX2 / Basis ETC1S + UASTC normal","textures":{"baseColor":{"size":2048,"bytes":427637,"sha256":"e51c04c724f32fec3009c6654a57de5cbd91f8a37da05a693a0f2723479633e7","mipLevels":12},"normal":{"size":2048,"bytes":2619013,"sha256":"108a5cf48f51109a85e8105f4c79dc9c900182c37d60cbe7c03f8a2ebc56f82c","mipLevels":12},"ORM":{"size":2048,"bytes":625197,"sha256":"dbd16de43b321f50cc8309ad5f42a34e7d1e4a6b3b30f42baba747438c7871a4","mipLevels":12}},"validation":{"errors":0,"warnings":6,"infos":5,"codes":["UNSUPPORTED_EXTENSION","VALUE_NOT_IN_LIST","UNUSED_OBJECT","IMAGE_UNRECOGNIZED_FORMAT"]}},{"id":"seiryu","lod":1,"file":"rock_seiryu_0_1_lod1.glb","triangles":3976,"budget":4000,"bones":0,"materials":1,"meshes":["prop"],"animations":[],"source":"tools/models/seiryu/rock_seiryu_0_1_lod1.blend","axes":"glTF +Y up, +Z forward","texture_size":2048,"measuredBlenderBoundsCm":[[-7.989540100097656,-5.007846355438232,0],[7.982844352722168,5,14.011102676391602]],"size":1,"shape":0,"height_cm":14,"bytes":3745684,"sha256":"6289f0dfefd3567ae18d77291753debbcafa3df8a78f18ac8628b1136e4bac35","textureFormat":"KTX2 / Basis ETC1S + UASTC normal","textures":{"baseColor":{"size":2048,"bytes":427637,"sha256":"e51c04c724f32fec3009c6654a57de5cbd91f8a37da05a693a0f2723479633e7","mipLevels":12},"normal":{"size":2048,"bytes":2619013,"sha256":"108a5cf48f51109a85e8105f4c79dc9c900182c37d60cbe7c03f8a2ebc56f82c","mipLevels":12},"ORM":{"size":2048,"bytes":625197,"sha256":"dbd16de43b321f50cc8309ad5f42a34e7d1e4a6b3b30f42baba747438c7871a4","mipLevels":12}},"validation":{"errors":0,"warnings":6,"infos":5,"codes":["UNSUPPORTED_EXTENSION","VALUE_NOT_IN_LIST","UNUSED_OBJECT","IMAGE_UNRECOGNIZED_FORMAT"]}},{"id":"seiryu","lod":2,"file":"rock_seiryu_0_1_lod2.glb","triangles":1176,"budget":1200,"bones":0,"materials":1,"meshes":["prop"],"animations":[],"source":"tools/models/seiryu/rock_seiryu_0_1_lod2.blend","axes":"glTF +Y up, +Z forward","texture_size":512,"measuredBlenderBoundsCm":[[-7.967156410217285,-4.9954986572265625,0],[7.9995927810668945,4.983180522918701,14.005813598632812]],"size":1,"shape":0,"height_cm":14,"bytes":365184,"sha256":"388f6e26f3610b7ab7185779e9c5c1a67e7bb8f03156f492252d62a42657b86f","textureFormat":"KTX2 / Basis ETC1S + UASTC normal","textures":{"baseColor":{"size":512,"bytes":55290,"sha256":"fc30146fd2aae2d4818e248a96b45aa0fd59a285860a6435769f5279b23bef52","mipLevels":10},"normal":{"size":512,"bytes":223533,"sha256":"9c002c2ac9477043e5238246590bd955108b55f02f63671e8a033fd314c3f428","mipLevels":10},"ORM":{"size":512,"bytes":57392,"sha256":"c675b73db8a7978cdd9daf0313345a917b1650786c1248e0bdff371ba61e66a3","mipLevels":10}},"validation":{"errors":0,"warnings":6,"infos":5,"codes":["UNSUPPORTED_EXTENSION","VALUE_NOT_IN_LIST","UNUSED_OBJECT","IMAGE_UNRECOGNIZED_FORMAT"]}},{"id":"seiryu","lod":0,"file":"rock_seiryu_0_2_lod0.glb","triangles":8900,"budget":10000,"bones":0,"materials":1,"meshes":["prop"],"animations":[],"source":"tools/models/seiryu/rock_seiryu_0_2_lod0.blend","axes":"glTF +Y up, +Z forward","texture_size":2048,"measuredBlenderBoundsCm":[[-15,-9,0],[15,9,25.999998092651367]],"size":2,"shape":0,"height_cm":26,"bytes":3804348,"sha256":"1523b7818eeacd3f386bafe0d0f6bf06109d08b0c000a3b715be51c44543a875","textureFormat":"KTX2 / Basis ETC1S + UASTC normal","textures":{"baseColor":{"size":2048,"bytes":427637,"sha256":"e51c04c724f32fec3009c6654a57de5cbd91f8a37da05a693a0f2723479633e7","mipLevels":12},"normal":{"size":2048,"bytes":2619013,"sha256":"108a5cf48f51109a85e8105f4c79dc9c900182c37d60cbe7c03f8a2ebc56f82c","mipLevels":12},"ORM":{"size":2048,"bytes":625197,"sha256":"dbd16de43b321f50cc8309ad5f42a34e7d1e4a6b3b30f42baba747438c7871a4","mipLevels":12}},"validation":{"errors":0,"warnings":6,"infos":5,"codes":["UNSUPPORTED_EXTENSION","VALUE_NOT_IN_LIST","UNUSED_OBJECT","IMAGE_UNRECOGNIZED_FORMAT"]}},{"id":"seiryu","lod":1,"file":"rock_seiryu_0_2_lod1.glb","triangles":3976,"budget":4000,"bones":0,"materials":1,"meshes":["prop"],"animations":[],"source":"tools/models/seiryu/rock_seiryu_0_2_lod1.blend","axes":"glTF +Y up, +Z forward","texture_size":2048,"measuredBlenderBoundsCm":[[-14.980387687683105,-9.01412296295166,0],[14.967833518981934,9,26.020618438720703]],"size":2,"shape":0,"height_cm":26,"bytes":3746428,"sha256":"c48fb20fdb7fa99f20659b123af3dce5d4df2d8377f5219a561a9601cc656a6c","textureFormat":"KTX2 / Basis ETC1S + UASTC normal","textures":{"baseColor":{"size":2048,"bytes":427637,"sha256":"e51c04c724f32fec3009c6654a57de5cbd91f8a37da05a693a0f2723479633e7","mipLevels":12},"normal":{"size":2048,"bytes":2619013,"sha256":"108a5cf48f51109a85e8105f4c79dc9c900182c37d60cbe7c03f8a2ebc56f82c","mipLevels":12},"ORM":{"size":2048,"bytes":625197,"sha256":"dbd16de43b321f50cc8309ad5f42a34e7d1e4a6b3b30f42baba747438c7871a4","mipLevels":12}},"validation":{"errors":0,"warnings":6,"infos":5,"codes":["UNSUPPORTED_EXTENSION","VALUE_NOT_IN_LIST","UNUSED_OBJECT","IMAGE_UNRECOGNIZED_FORMAT"]}},{"id":"seiryu","lod":2,"file":"rock_seiryu_0_2_lod2.glb","triangles":1176,"budget":1200,"bones":0,"materials":1,"meshes":["prop"],"animations":[],"source":"tools/models/seiryu/rock_seiryu_0_2_lod2.blend","axes":"glTF +Y up, +Z forward","texture_size":512,"measuredBlenderBoundsCm":[[-14.9384183883667,-8.991897583007812,0],[14.999236106872559,8.969724655151367,26.01079559326172]],"size":2,"shape":0,"height_cm":26,"bytes":365400,"sha256":"44adeb8450f06847c9c1bcf231ff939d42f7dbbd1e4e60424accf9beb9abaea1","textureFormat":"KTX2 / Basis ETC1S + UASTC normal","textures":{"baseColor":{"size":512,"bytes":55290,"sha256":"fc30146fd2aae2d4818e248a96b45aa0fd59a285860a6435769f5279b23bef52","mipLevels":10},"normal":{"size":512,"bytes":223533,"sha256":"9c002c2ac9477043e5238246590bd955108b55f02f63671e8a033fd314c3f428","mipLevels":10},"ORM":{"size":512,"bytes":57392,"sha256":"c675b73db8a7978cdd9daf0313345a917b1650786c1248e0bdff371ba61e66a3","mipLevels":10}},"validation":{"errors":0,"warnings":6,"infos":5,"codes":["UNSUPPORTED_EXTENSION","VALUE_NOT_IN_LIST","UNUSED_OBJECT","IMAGE_UNRECOGNIZED_FORMAT"]}},{"id":"seiryu","lod":0,"file":"rock_seiryu_0_3_lod0.glb","triangles":8900,"budget":10000,"bones":0,"materials":1,"meshes":["prop"],"animations":[],"source":"tools/models/seiryu/rock_seiryu_0_3_lod0.blend","axes":"glTF +Y up, +Z forward","texture_size":2048,"measuredBlenderBoundsCm":[[-23,-13,0],[23,13,40]],"size":3,"shape":0,"height_cm":40,"bytes":3805052,"sha256":"aae35cdb4ac496f70cc77b8225e28df154dc23880b966bebd854ee406a9cc4f9","textureFormat":"KTX2 / Basis ETC1S + UASTC normal","textures":{"baseColor":{"size":2048,"bytes":427637,"sha256":"e51c04c724f32fec3009c6654a57de5cbd91f8a37da05a693a0f2723479633e7","mipLevels":12},"normal":{"size":2048,"bytes":2619013,"sha256":"108a5cf48f51109a85e8105f4c79dc9c900182c37d60cbe7c03f8a2ebc56f82c","mipLevels":12},"ORM":{"size":2048,"bytes":625197,"sha256":"dbd16de43b321f50cc8309ad5f42a34e7d1e4a6b3b30f42baba747438c7871a4","mipLevels":12}},"validation":{"errors":0,"warnings":6,"infos":5,"codes":["UNSUPPORTED_EXTENSION","VALUE_NOT_IN_LIST","UNUSED_OBJECT","IMAGE_UNRECOGNIZED_FORMAT"]}},{"id":"seiryu","lod":1,"file":"rock_seiryu_0_3_lod1.glb","triangles":3976,"budget":4000,"bones":0,"materials":1,"meshes":["prop"],"animations":[],"source":"tools/models/seiryu/rock_seiryu_0_3_lod1.blend","axes":"glTF +Y up, +Z forward","texture_size":2048,"measuredBlenderBoundsCm":[[-22.969928741455078,-13.020400047302246,0],[22.9506778717041,13,40.03171920776367]],"size":3,"shape":0,"height_cm":40,"bytes":3746852,"sha256":"f5c1b20d2644236cd2245ebd545c4479bc42d522954e38ed4f9cf69c1b6ce15a","textureFormat":"KTX2 / Basis ETC1S + UASTC normal","textures":{"baseColor":{"size":2048,"bytes":427637,"sha256":"e51c04c724f32fec3009c6654a57de5cbd91f8a37da05a693a0f2723479633e7","mipLevels":12},"normal":{"size":2048,"bytes":2619013,"sha256":"108a5cf48f51109a85e8105f4c79dc9c900182c37d60cbe7c03f8a2ebc56f82c","mipLevels":12},"ORM":{"size":2048,"bytes":625197,"sha256":"dbd16de43b321f50cc8309ad5f42a34e7d1e4a6b3b30f42baba747438c7871a4","mipLevels":12}},"validation":{"errors":0,"warnings":6,"infos":5,"codes":["UNSUPPORTED_EXTENSION","VALUE_NOT_IN_LIST","UNUSED_OBJECT","IMAGE_UNRECOGNIZED_FORMAT"]}},{"id":"seiryu","lod":2,"file":"rock_seiryu_0_3_lod2.glb","triangles":1176,"budget":1200,"bones":0,"materials":1,"meshes":["prop"],"animations":[],"source":"tools/models/seiryu/rock_seiryu_0_3_lod2.blend","axes":"glTF +Y up, +Z forward","texture_size":512,"measuredBlenderBoundsCm":[[-22.905574798583984,-12.988296508789062,0],[22.998828887939453,12.956269264221191,40.01660919189453]],"size":3,"shape":0,"height_cm":40,"bytes":365568,"sha256":"19f1d886bea4cb53e2099cf810b03e8f678e14fb08fc3c517de54583e7bd15c8","textureFormat":"KTX2 / Basis ETC1S + UASTC normal","textures":{"baseColor":{"size":512,"bytes":55290,"sha256":"fc30146fd2aae2d4818e248a96b45aa0fd59a285860a6435769f5279b23bef52","mipLevels":10},"normal":{"size":512,"bytes":223533,"sha256":"9c002c2ac9477043e5238246590bd955108b55f02f63671e8a033fd314c3f428","mipLevels":10},"ORM":{"size":512,"bytes":57392,"sha256":"c675b73db8a7978cdd9daf0313345a917b1650786c1248e0bdff371ba61e66a3","mipLevels":10}},"validation":{"errors":0,"warnings":6,"infos":5,"codes":["UNSUPPORTED_EXTENSION","VALUE_NOT_IN_LIST","UNUSED_OBJECT","IMAGE_UNRECOGNIZED_FORMAT"]}}]}
+{
+  "version": 1,
+  "assetId": "seiryu",
+  "category": "rock",
+  "id": "seiryu",
+  "latin": "Pierre Seiryu — matériau commercial",
+  "axes": {
+    "up": "+Y",
+    "forward": "+Z"
+  },
+  "units": "centimetres",
+  "origin": "base contact, local Y=0",
+  "license": "UNLICENSED",
+  "provenance": "Original AquaScape model and maps; no third-party model or texture",
+  "sizes": [
+    1,
+    2,
+    3
+  ],
+  "shape": 0,
+  "totalBytes": 23747300,
+  "variationMask": {
+    "texture": "ORM",
+    "channel": "alpha",
+    "sourceAttribute": null,
+    "range": [
+      0,
+      1
+    ]
+  },
+  "lods": [
+    {
+      "id": "seiryu",
+      "lod": 0,
+      "file": "rock_seiryu_0_1_lod0.glb",
+      "triangles": 8900,
+      "budget": 10000,
+      "bones": 0,
+      "materials": 1,
+      "meshes": [
+        "prop"
+      ],
+      "animations": [],
+      "source": "tools/models/seiryu/rock_seiryu_0_1_lod0.blend",
+      "axes": "glTF +Y up, +Z forward",
+      "texture_size": 2048,
+      "measuredBlenderBoundsCm": [
+        [
+          -8,
+          -5,
+          0
+        ],
+        [
+          8,
+          5,
+          13.999999046325684
+        ]
+      ],
+      "size": 1,
+      "shape": 0,
+      "height_cm": 14,
+      "bytes": 3802784,
+      "sha256": "82dd14a21081966d0e50b3566a8b929abefe76f040953f470ceef746c3b53618",
+      "textureFormat": "KTX2 / Basis ETC1S + UASTC normal",
+      "textures": {
+        "baseColor": {
+          "size": 2048,
+          "bytes": 427637,
+          "sha256": "e51c04c724f32fec3009c6654a57de5cbd91f8a37da05a693a0f2723479633e7",
+          "mipLevels": 12
+        },
+        "normal": {
+          "size": 2048,
+          "bytes": 2619013,
+          "sha256": "108a5cf48f51109a85e8105f4c79dc9c900182c37d60cbe7c03f8a2ebc56f82c",
+          "mipLevels": 12
+        },
+        "ORM": {
+          "size": 2048,
+          "bytes": 625197,
+          "sha256": "dbd16de43b321f50cc8309ad5f42a34e7d1e4a6b3b30f42baba747438c7871a4",
+          "mipLevels": 12
+        }
+      },
+      "validation": {
+        "errors": 0,
+        "warnings": 6,
+        "infos": 5,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      }
+    },
+    {
+      "id": "seiryu",
+      "lod": 1,
+      "file": "rock_seiryu_0_1_lod1.glb",
+      "triangles": 3976,
+      "budget": 4000,
+      "bones": 0,
+      "materials": 1,
+      "meshes": [
+        "prop"
+      ],
+      "animations": [],
+      "source": "tools/models/seiryu/rock_seiryu_0_1_lod1.blend",
+      "axes": "glTF +Y up, +Z forward",
+      "texture_size": 2048,
+      "measuredBlenderBoundsCm": [
+        [
+          -7.989540100097656,
+          -5.007846355438232,
+          0
+        ],
+        [
+          7.982844352722168,
+          5,
+          14.011102676391602
+        ]
+      ],
+      "size": 1,
+      "shape": 0,
+      "height_cm": 14,
+      "bytes": 3745684,
+      "sha256": "6289f0dfefd3567ae18d77291753debbcafa3df8a78f18ac8628b1136e4bac35",
+      "textureFormat": "KTX2 / Basis ETC1S + UASTC normal",
+      "textures": {
+        "baseColor": {
+          "size": 2048,
+          "bytes": 427637,
+          "sha256": "e51c04c724f32fec3009c6654a57de5cbd91f8a37da05a693a0f2723479633e7",
+          "mipLevels": 12
+        },
+        "normal": {
+          "size": 2048,
+          "bytes": 2619013,
+          "sha256": "108a5cf48f51109a85e8105f4c79dc9c900182c37d60cbe7c03f8a2ebc56f82c",
+          "mipLevels": 12
+        },
+        "ORM": {
+          "size": 2048,
+          "bytes": 625197,
+          "sha256": "dbd16de43b321f50cc8309ad5f42a34e7d1e4a6b3b30f42baba747438c7871a4",
+          "mipLevels": 12
+        }
+      },
+      "validation": {
+        "errors": 0,
+        "warnings": 6,
+        "infos": 5,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      }
+    },
+    {
+      "id": "seiryu",
+      "lod": 2,
+      "file": "rock_seiryu_0_1_lod2.glb",
+      "triangles": 1176,
+      "budget": 1200,
+      "bones": 0,
+      "materials": 1,
+      "meshes": [
+        "prop"
+      ],
+      "animations": [],
+      "source": "tools/models/seiryu/rock_seiryu_0_1_lod2.blend",
+      "axes": "glTF +Y up, +Z forward",
+      "texture_size": 512,
+      "measuredBlenderBoundsCm": [
+        [
+          -7.967156410217285,
+          -4.9954986572265625,
+          0
+        ],
+        [
+          7.9995927810668945,
+          4.983180522918701,
+          14.005813598632812
+        ]
+      ],
+      "size": 1,
+      "shape": 0,
+      "height_cm": 14,
+      "bytes": 365184,
+      "sha256": "388f6e26f3610b7ab7185779e9c5c1a67e7bb8f03156f492252d62a42657b86f",
+      "textureFormat": "KTX2 / Basis ETC1S + UASTC normal",
+      "textures": {
+        "baseColor": {
+          "size": 512,
+          "bytes": 55290,
+          "sha256": "fc30146fd2aae2d4818e248a96b45aa0fd59a285860a6435769f5279b23bef52",
+          "mipLevels": 10
+        },
+        "normal": {
+          "size": 512,
+          "bytes": 223533,
+          "sha256": "9c002c2ac9477043e5238246590bd955108b55f02f63671e8a033fd314c3f428",
+          "mipLevels": 10
+        },
+        "ORM": {
+          "size": 512,
+          "bytes": 57392,
+          "sha256": "c675b73db8a7978cdd9daf0313345a917b1650786c1248e0bdff371ba61e66a3",
+          "mipLevels": 10
+        }
+      },
+      "validation": {
+        "errors": 0,
+        "warnings": 6,
+        "infos": 5,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      }
+    },
+    {
+      "id": "seiryu",
+      "lod": 0,
+      "file": "rock_seiryu_0_2_lod0.glb",
+      "triangles": 8900,
+      "budget": 10000,
+      "bones": 0,
+      "materials": 1,
+      "meshes": [
+        "prop"
+      ],
+      "animations": [],
+      "source": "tools/models/seiryu/rock_seiryu_0_2_lod0.blend",
+      "axes": "glTF +Y up, +Z forward",
+      "texture_size": 2048,
+      "measuredBlenderBoundsCm": [
+        [
+          -15,
+          -9,
+          0
+        ],
+        [
+          15,
+          9,
+          25.999998092651367
+        ]
+      ],
+      "size": 2,
+      "shape": 0,
+      "height_cm": 26,
+      "bytes": 3804348,
+      "sha256": "1523b7818eeacd3f386bafe0d0f6bf06109d08b0c000a3b715be51c44543a875",
+      "textureFormat": "KTX2 / Basis ETC1S + UASTC normal",
+      "textures": {
+        "baseColor": {
+          "size": 2048,
+          "bytes": 427637,
+          "sha256": "e51c04c724f32fec3009c6654a57de5cbd91f8a37da05a693a0f2723479633e7",
+          "mipLevels": 12
+        },
+        "normal": {
+          "size": 2048,
+          "bytes": 2619013,
+          "sha256": "108a5cf48f51109a85e8105f4c79dc9c900182c37d60cbe7c03f8a2ebc56f82c",
+          "mipLevels": 12
+        },
+        "ORM": {
+          "size": 2048,
+          "bytes": 625197,
+          "sha256": "dbd16de43b321f50cc8309ad5f42a34e7d1e4a6b3b30f42baba747438c7871a4",
+          "mipLevels": 12
+        }
+      },
+      "validation": {
+        "errors": 0,
+        "warnings": 6,
+        "infos": 5,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      }
+    },
+    {
+      "id": "seiryu",
+      "lod": 1,
+      "file": "rock_seiryu_0_2_lod1.glb",
+      "triangles": 3976,
+      "budget": 4000,
+      "bones": 0,
+      "materials": 1,
+      "meshes": [
+        "prop"
+      ],
+      "animations": [],
+      "source": "tools/models/seiryu/rock_seiryu_0_2_lod1.blend",
+      "axes": "glTF +Y up, +Z forward",
+      "texture_size": 2048,
+      "measuredBlenderBoundsCm": [
+        [
+          -14.980387687683105,
+          -9.01412296295166,
+          0
+        ],
+        [
+          14.967833518981934,
+          9,
+          26.020618438720703
+        ]
+      ],
+      "size": 2,
+      "shape": 0,
+      "height_cm": 26,
+      "bytes": 3746428,
+      "sha256": "c48fb20fdb7fa99f20659b123af3dce5d4df2d8377f5219a561a9601cc656a6c",
+      "textureFormat": "KTX2 / Basis ETC1S + UASTC normal",
+      "textures": {
+        "baseColor": {
+          "size": 2048,
+          "bytes": 427637,
+          "sha256": "e51c04c724f32fec3009c6654a57de5cbd91f8a37da05a693a0f2723479633e7",
+          "mipLevels": 12
+        },
+        "normal": {
+          "size": 2048,
+          "bytes": 2619013,
+          "sha256": "108a5cf48f51109a85e8105f4c79dc9c900182c37d60cbe7c03f8a2ebc56f82c",
+          "mipLevels": 12
+        },
+        "ORM": {
+          "size": 2048,
+          "bytes": 625197,
+          "sha256": "dbd16de43b321f50cc8309ad5f42a34e7d1e4a6b3b30f42baba747438c7871a4",
+          "mipLevels": 12
+        }
+      },
+      "validation": {
+        "errors": 0,
+        "warnings": 6,
+        "infos": 5,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      }
+    },
+    {
+      "id": "seiryu",
+      "lod": 2,
+      "file": "rock_seiryu_0_2_lod2.glb",
+      "triangles": 1176,
+      "budget": 1200,
+      "bones": 0,
+      "materials": 1,
+      "meshes": [
+        "prop"
+      ],
+      "animations": [],
+      "source": "tools/models/seiryu/rock_seiryu_0_2_lod2.blend",
+      "axes": "glTF +Y up, +Z forward",
+      "texture_size": 512,
+      "measuredBlenderBoundsCm": [
+        [
+          -14.9384183883667,
+          -8.991897583007812,
+          0
+        ],
+        [
+          14.999236106872559,
+          8.969724655151367,
+          26.01079559326172
+        ]
+      ],
+      "size": 2,
+      "shape": 0,
+      "height_cm": 26,
+      "bytes": 365400,
+      "sha256": "44adeb8450f06847c9c1bcf231ff939d42f7dbbd1e4e60424accf9beb9abaea1",
+      "textureFormat": "KTX2 / Basis ETC1S + UASTC normal",
+      "textures": {
+        "baseColor": {
+          "size": 512,
+          "bytes": 55290,
+          "sha256": "fc30146fd2aae2d4818e248a96b45aa0fd59a285860a6435769f5279b23bef52",
+          "mipLevels": 10
+        },
+        "normal": {
+          "size": 512,
+          "bytes": 223533,
+          "sha256": "9c002c2ac9477043e5238246590bd955108b55f02f63671e8a033fd314c3f428",
+          "mipLevels": 10
+        },
+        "ORM": {
+          "size": 512,
+          "bytes": 57392,
+          "sha256": "c675b73db8a7978cdd9daf0313345a917b1650786c1248e0bdff371ba61e66a3",
+          "mipLevels": 10
+        }
+      },
+      "validation": {
+        "errors": 0,
+        "warnings": 6,
+        "infos": 5,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      }
+    },
+    {
+      "id": "seiryu",
+      "lod": 0,
+      "file": "rock_seiryu_0_3_lod0.glb",
+      "triangles": 8900,
+      "budget": 10000,
+      "bones": 0,
+      "materials": 1,
+      "meshes": [
+        "prop"
+      ],
+      "animations": [],
+      "source": "tools/models/seiryu/rock_seiryu_0_3_lod0.blend",
+      "axes": "glTF +Y up, +Z forward",
+      "texture_size": 2048,
+      "measuredBlenderBoundsCm": [
+        [
+          -23,
+          -13,
+          0
+        ],
+        [
+          23,
+          13,
+          40
+        ]
+      ],
+      "size": 3,
+      "shape": 0,
+      "height_cm": 40,
+      "bytes": 3805052,
+      "sha256": "aae35cdb4ac496f70cc77b8225e28df154dc23880b966bebd854ee406a9cc4f9",
+      "textureFormat": "KTX2 / Basis ETC1S + UASTC normal",
+      "textures": {
+        "baseColor": {
+          "size": 2048,
+          "bytes": 427637,
+          "sha256": "e51c04c724f32fec3009c6654a57de5cbd91f8a37da05a693a0f2723479633e7",
+          "mipLevels": 12
+        },
+        "normal": {
+          "size": 2048,
+          "bytes": 2619013,
+          "sha256": "108a5cf48f51109a85e8105f4c79dc9c900182c37d60cbe7c03f8a2ebc56f82c",
+          "mipLevels": 12
+        },
+        "ORM": {
+          "size": 2048,
+          "bytes": 625197,
+          "sha256": "dbd16de43b321f50cc8309ad5f42a34e7d1e4a6b3b30f42baba747438c7871a4",
+          "mipLevels": 12
+        }
+      },
+      "validation": {
+        "errors": 0,
+        "warnings": 6,
+        "infos": 5,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      }
+    },
+    {
+      "id": "seiryu",
+      "lod": 1,
+      "file": "rock_seiryu_0_3_lod1.glb",
+      "triangles": 3976,
+      "budget": 4000,
+      "bones": 0,
+      "materials": 1,
+      "meshes": [
+        "prop"
+      ],
+      "animations": [],
+      "source": "tools/models/seiryu/rock_seiryu_0_3_lod1.blend",
+      "axes": "glTF +Y up, +Z forward",
+      "texture_size": 2048,
+      "measuredBlenderBoundsCm": [
+        [
+          -22.969928741455078,
+          -13.020400047302246,
+          0
+        ],
+        [
+          22.9506778717041,
+          13,
+          40.03171920776367
+        ]
+      ],
+      "size": 3,
+      "shape": 0,
+      "height_cm": 40,
+      "bytes": 3746852,
+      "sha256": "f5c1b20d2644236cd2245ebd545c4479bc42d522954e38ed4f9cf69c1b6ce15a",
+      "textureFormat": "KTX2 / Basis ETC1S + UASTC normal",
+      "textures": {
+        "baseColor": {
+          "size": 2048,
+          "bytes": 427637,
+          "sha256": "e51c04c724f32fec3009c6654a57de5cbd91f8a37da05a693a0f2723479633e7",
+          "mipLevels": 12
+        },
+        "normal": {
+          "size": 2048,
+          "bytes": 2619013,
+          "sha256": "108a5cf48f51109a85e8105f4c79dc9c900182c37d60cbe7c03f8a2ebc56f82c",
+          "mipLevels": 12
+        },
+        "ORM": {
+          "size": 2048,
+          "bytes": 625197,
+          "sha256": "dbd16de43b321f50cc8309ad5f42a34e7d1e4a6b3b30f42baba747438c7871a4",
+          "mipLevels": 12
+        }
+      },
+      "validation": {
+        "errors": 0,
+        "warnings": 6,
+        "infos": 5,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      }
+    },
+    {
+      "id": "seiryu",
+      "lod": 2,
+      "file": "rock_seiryu_0_3_lod2.glb",
+      "triangles": 1176,
+      "budget": 1200,
+      "bones": 0,
+      "materials": 1,
+      "meshes": [
+        "prop"
+      ],
+      "animations": [],
+      "source": "tools/models/seiryu/rock_seiryu_0_3_lod2.blend",
+      "axes": "glTF +Y up, +Z forward",
+      "texture_size": 512,
+      "measuredBlenderBoundsCm": [
+        [
+          -22.905574798583984,
+          -12.988296508789062,
+          0
+        ],
+        [
+          22.998828887939453,
+          12.956269264221191,
+          40.01660919189453
+        ]
+      ],
+      "size": 3,
+      "shape": 0,
+      "height_cm": 40,
+      "bytes": 365568,
+      "sha256": "19f1d886bea4cb53e2099cf810b03e8f678e14fb08fc3c517de54583e7bd15c8",
+      "textureFormat": "KTX2 / Basis ETC1S + UASTC normal",
+      "textures": {
+        "baseColor": {
+          "size": 512,
+          "bytes": 55290,
+          "sha256": "fc30146fd2aae2d4818e248a96b45aa0fd59a285860a6435769f5279b23bef52",
+          "mipLevels": 10
+        },
+        "normal": {
+          "size": 512,
+          "bytes": 223533,
+          "sha256": "9c002c2ac9477043e5238246590bd955108b55f02f63671e8a033fd314c3f428",
+          "mipLevels": 10
+        },
+        "ORM": {
+          "size": 512,
+          "bytes": 57392,
+          "sha256": "c675b73db8a7978cdd9daf0313345a917b1650786c1248e0bdff371ba61e66a3",
+          "mipLevels": 10
+        }
+      },
+      "validation": {
+        "errors": 0,
+        "warnings": 6,
+        "infos": 5,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      }
+    }
+  ],
+  "variants": {
+    "1": {
+      "form": 1,
+      "textureSets": {
+        "512": {
+          "baseColor": {
+            "bytes": 58439,
+            "sha256": "d666bababafde686b718507c879f408cb5535ca43e843cd671da0bec1d6152eb"
+          },
+          "normal": {
+            "bytes": 214012,
+            "sha256": "c146a60556809a384eaf6d8e67eb128fa32bca4c503d61092359a2ecb45f9349"
+          },
+          "ORM": {
+            "bytes": 45655,
+            "sha256": "b091a928f3a6de38f96c82e198a0481f7130a57fb938c09a350e7ccc1d6e598c"
+          }
+        },
+        "2048": {
+          "baseColor": {
+            "bytes": 453668,
+            "sha256": "528b38edc756b616791faa0f40efbd01f2506db181f690b8ce5b1be67093a9eb"
+          },
+          "normal": {
+            "bytes": 2333845,
+            "sha256": "3b3c69093364c415393edab17f667dadc967bc076ce208cb94620f9135d39e84"
+          },
+          "ORM": {
+            "bytes": 496428,
+            "sha256": "d3430b5503a12c044c944bd975225065fc4a02fc3f9ff52dd5f0f1a1ed557190"
+          }
+        }
+      },
+      "lods": [
+        {
+          "file": "rock_seiryu_1_1_lod0.glb",
+          "lod": 0,
+          "size": 1,
+          "dimensionsCm": [
+            16,
+            14,
+            10
+          ],
+          "triangles": 9800,
+          "bytes": 3409512,
+          "sha256": "a59689d649b0e49e83f5b4268cdb4041e44e20b7ccfa1e86ae9739e964d35b89",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/seiryu/1/rock_seiryu_1_2_lod0.blend"
+        },
+        {
+          "file": "rock_seiryu_1_2_lod0.glb",
+          "lod": 0,
+          "size": 2,
+          "dimensionsCm": [
+            30,
+            26,
+            18
+          ],
+          "triangles": 9800,
+          "bytes": 3411928,
+          "sha256": "a17154610433a12883a5c3417b486eee7551a7648fcb5df84a2f45d074b0391a",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/seiryu/1/rock_seiryu_1_2_lod0.blend"
+        },
+        {
+          "file": "rock_seiryu_1_3_lod0.glb",
+          "lod": 0,
+          "size": 3,
+          "dimensionsCm": [
+            46,
+            40,
+            26
+          ],
+          "triangles": 9800,
+          "bytes": 3416100,
+          "sha256": "254b6c51f3e5c0bf6ee3ccdaa4a3c69872c9a5ba345176e8cd75a32f16ec4c85",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/seiryu/1/rock_seiryu_1_2_lod0.blend"
+        },
+        {
+          "file": "rock_seiryu_1_1_lod1.glb",
+          "lod": 1,
+          "size": 1,
+          "dimensionsCm": [
+            16,
+            14,
+            10
+          ],
+          "triangles": 3976,
+          "bytes": 3349648,
+          "sha256": "f5e13d6e767892b0fb43b7bdafc8952c353bc31667127733ecea05892d27388b",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/seiryu/1/rock_seiryu_1_2_lod1.blend"
+        },
+        {
+          "file": "rock_seiryu_1_2_lod1.glb",
+          "lod": 1,
+          "size": 2,
+          "dimensionsCm": [
+            30,
+            26,
+            18
+          ],
+          "triangles": 3976,
+          "bytes": 3350952,
+          "sha256": "20eae5450c620ffb53e85bd353c179feff478a4cd749cdf2b81c1631b624b3d5",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/seiryu/1/rock_seiryu_1_2_lod1.blend"
+        },
+        {
+          "file": "rock_seiryu_1_3_lod1.glb",
+          "lod": 1,
+          "size": 3,
+          "dimensionsCm": [
+            46,
+            40,
+            26
+          ],
+          "triangles": 3976,
+          "bytes": 3353004,
+          "sha256": "7ae022433b0634e5f06c86c83d8335086acb8fdaaba8483a96642cb5b7f273de",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/seiryu/1/rock_seiryu_1_2_lod1.blend"
+        },
+        {
+          "file": "rock_seiryu_1_1_lod2.glb",
+          "lod": 2,
+          "size": 1,
+          "dimensionsCm": [
+            16,
+            14,
+            10
+          ],
+          "triangles": 1176,
+          "bytes": 344532,
+          "sha256": "7468b2f44098a437a84ff485412c4ddaae2d24b1b5274f83b964b81503ff0bdb",
+          "textureSize": 512,
+          "source": "tools/models/decors/hardscape/seiryu/1/rock_seiryu_1_2_lod2.blend"
+        },
+        {
+          "file": "rock_seiryu_1_2_lod2.glb",
+          "lod": 2,
+          "size": 2,
+          "dimensionsCm": [
+            30,
+            26,
+            18
+          ],
+          "triangles": 1176,
+          "bytes": 345012,
+          "sha256": "29d515070e74729bdee51ddd361cacee84f5b4c12a5aaa5e269b696a13d2c4d9",
+          "textureSize": 512,
+          "source": "tools/models/decors/hardscape/seiryu/1/rock_seiryu_1_2_lod2.blend"
+        },
+        {
+          "file": "rock_seiryu_1_3_lod2.glb",
+          "lod": 2,
+          "size": 3,
+          "dimensionsCm": [
+            46,
+            40,
+            26
+          ],
+          "triangles": 1176,
+          "bytes": 345820,
+          "sha256": "61f153ec29525d17ab4707abf67498b1eed81b7971786e36c7cd00ab57843869",
+          "textureSize": 512,
+          "source": "tools/models/decors/hardscape/seiryu/1/rock_seiryu_1_2_lod2.blend"
+        }
+      ]
+    },
+    "2": {
+      "form": 2,
+      "textureSets": {
+        "512": {
+          "baseColor": {
+            "bytes": 58340,
+            "sha256": "e028fd086ccae8bc2c841dfe385410e6b439b72bcc5135b5e5212d46752d57cf"
+          },
+          "normal": {
+            "bytes": 211654,
+            "sha256": "181782f7fe952d7fe07a05304f51d10d20f556ebfa86beaa62abb787a92c312e"
+          },
+          "ORM": {
+            "bytes": 45811,
+            "sha256": "f293626fba8cb2c315a27fcbb6f2aa00b75905f11da59b587a6e9609cc57e0af"
+          }
+        },
+        "2048": {
+          "baseColor": {
+            "bytes": 456761,
+            "sha256": "34f953b94ac98a5820c942d0146105e00df8be839a4bf56d168bedb9c02973ff"
+          },
+          "normal": {
+            "bytes": 2285712,
+            "sha256": "c17ec3d5492d5d1b448f07e745d6f91f73c06ddbaa54c43c7ce79c4ab8a90bfa"
+          },
+          "ORM": {
+            "bytes": 493630,
+            "sha256": "d3d5c5fb7a23b9221be859685457370f9286231926434da899d0a612c974d224"
+          }
+        }
+      },
+      "lods": [
+        {
+          "file": "rock_seiryu_2_1_lod0.glb",
+          "lod": 0,
+          "size": 1,
+          "dimensionsCm": [
+            16,
+            14,
+            10
+          ],
+          "triangles": 9799,
+          "bytes": 3362836,
+          "sha256": "e658529b8b3d8b0e92c4a63a836ad62881f05a4e0f303317b355737ab6559952",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/seiryu/2/rock_seiryu_2_2_lod0.blend"
+        },
+        {
+          "file": "rock_seiryu_2_2_lod0.glb",
+          "lod": 0,
+          "size": 2,
+          "dimensionsCm": [
+            30,
+            26,
+            18
+          ],
+          "triangles": 9799,
+          "bytes": 3365128,
+          "sha256": "c7bd6cc18eddada5e45bf4885e143bdd399d1414e74bc12407e7979e710130c0",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/seiryu/2/rock_seiryu_2_2_lod0.blend"
+        },
+        {
+          "file": "rock_seiryu_2_3_lod0.glb",
+          "lod": 0,
+          "size": 3,
+          "dimensionsCm": [
+            46,
+            40,
+            26
+          ],
+          "triangles": 9799,
+          "bytes": 3369420,
+          "sha256": "360f9cb4a557fc5520d25015e4ddee8fc5b71fe09689add9138bddd7502dc9c3",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/seiryu/2/rock_seiryu_2_2_lod0.blend"
+        },
+        {
+          "file": "rock_seiryu_2_1_lod1.glb",
+          "lod": 1,
+          "size": 1,
+          "dimensionsCm": [
+            16,
+            14,
+            10
+          ],
+          "triangles": 3975,
+          "bytes": 3301752,
+          "sha256": "a523ef37d5809b732c44add51f1daa2607692cda0bc3864bd0e3588762b06e0f",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/seiryu/2/rock_seiryu_2_2_lod1.blend"
+        },
+        {
+          "file": "rock_seiryu_2_2_lod1.glb",
+          "lod": 1,
+          "size": 2,
+          "dimensionsCm": [
+            30,
+            26,
+            18
+          ],
+          "triangles": 3975,
+          "bytes": 3303104,
+          "sha256": "160f9b94e64b3979c01563ac3fa9890f741b464652ec5ec7615b40f2e0624055",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/seiryu/2/rock_seiryu_2_2_lod1.blend"
+        },
+        {
+          "file": "rock_seiryu_2_3_lod1.glb",
+          "lod": 1,
+          "size": 3,
+          "dimensionsCm": [
+            46,
+            40,
+            26
+          ],
+          "triangles": 3975,
+          "bytes": 3305276,
+          "sha256": "18e8b5653c5ba0acff568e9f251820e2986d36186bd7203fc5cf0f2fcbaec896",
+          "textureSize": 2048,
+          "source": "tools/models/decors/hardscape/seiryu/2/rock_seiryu_2_2_lod1.blend"
+        },
+        {
+          "file": "rock_seiryu_2_1_lod2.glb",
+          "lod": 2,
+          "size": 1,
+          "dimensionsCm": [
+            16,
+            14,
+            10
+          ],
+          "triangles": 1175,
+          "bytes": 342312,
+          "sha256": "0a7783c9502c79e62b35a947d3bfdf81da00f11211572b1fd5ec3994af4f8538",
+          "textureSize": 512,
+          "source": "tools/models/decors/hardscape/seiryu/2/rock_seiryu_2_2_lod2.blend"
+        },
+        {
+          "file": "rock_seiryu_2_2_lod2.glb",
+          "lod": 2,
+          "size": 2,
+          "dimensionsCm": [
+            30,
+            26,
+            18
+          ],
+          "triangles": 1175,
+          "bytes": 342804,
+          "sha256": "da8fb95785b17766ae30fde0635164ac21c979a60b3a3f98dad06a704118a583",
+          "textureSize": 512,
+          "source": "tools/models/decors/hardscape/seiryu/2/rock_seiryu_2_2_lod2.blend"
+        },
+        {
+          "file": "rock_seiryu_2_3_lod2.glb",
+          "lod": 2,
+          "size": 3,
+          "dimensionsCm": [
+            46,
+            40,
+            26
+          ],
+          "triangles": 1175,
+          "bytes": 343696,
+          "sha256": "68c363d8d84f0889290e9ab58aaa15b5978129ebf68b024b75b1a7ce2bc4a80c",
+          "textureSize": 512,
+          "source": "tools/models/decors/hardscape/seiryu/2/rock_seiryu_2_2_lod2.blend"
+        }
+      ]
+    }
+  },
+  "shape0Preserved": true,
+  "legacyManifestScope": "Original top-level lods/totalBytes describe shape 0; variants describe the new shapes.",
+  "newVariantsProvenance": "Original AquaScape sculpt/geometry/maps; reference photographs observed only, no external pixels or models.",
+  "artisticStatus": "pending Lucas",
+  "texturePackaging": "embedded KTX2 + Meshopt",
+  "totalNewGlbBytes": 42362836
+}
