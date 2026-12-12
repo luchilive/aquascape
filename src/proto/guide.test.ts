@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { newGameEmpty, buyTank, installSubstrate, addEquipment, fillTank, testWater, buyStock, activeTank } from '../sim/game';
 import { guideSteps, purchaseAdvice } from './guide';
+import { lessons } from './lessons';
+import { addHardscape } from '../sim/game';
+import { bacteriaCapacity } from '../sim/step';
 
 describe('construction assistée', () => {
   it('suit l’état réel du bac et ne bloque rien', () => {
@@ -36,5 +39,15 @@ describe('conseil de roche en eau de mer', () => {
     expect(step!.etat).toBe(d.rockKg / Math.max(10, d.innerLiters - d.disp) >= 0.06 ? 'fait' : 'conseil');
     ts.items = ts.items.filter((i) => i.kind !== 'rock'); markDirty(ts); expect(guideSteps(gs, ts).find((x) => x.id === 'roche')!.etat).toBe('conseil');
     expect(guideSteps(buildShowTank('fresh'), activeTank(buildShowTank('fresh'))).some((x) => x.id === 'roche')).toBe(false);
+  });
+  it('en eau de mer : pas de filtre exigé, brassage + écumeur + roche', () => {
+    const g = newGameEmpty({ capital: 9000 }); buyTank(g, { model: 'std120', name: 'M', waterType: 'salt' }); const t = activeTank(g);
+    let st = Object.fromEntries(guideSteps(g, t).map((s) => [s.id, s]));
+    expect(st.filtre.titre).toMatch(/brassage|écumeur/i); expect(st.filtre.etat).toBe('a_faire');
+    addEquipment(g, t, 'pump2000'); addEquipment(g, t, 'skimmer'); addHardscape(g, t, 'liverock', 2);
+    st = Object.fromEntries(guideSteps(g, t).map((s) => [s.id, s]));
+    expect(st.filtre.etat).toBe('fait');                                  // sans aucun filtre externe
+    const bases = lessons(g, t).find((l) => l.id === 'l_bases')!; expect(bases.d).toMatch(/brassage/); expect(bases.v).toBe(1);
+    expect(bacteriaCapacity(t)).toBeGreaterThan(0);                       // la roche porte les bactéries sans filtre
   });
 });

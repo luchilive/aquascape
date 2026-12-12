@@ -20,7 +20,9 @@ export function guideSteps(): Step[] {
   return [
     { id: 'sub', label: 'Choisir un substrat', done: !!t.substrate, go: () => openShop('sub') },
     { id: 'hard', label: 'Poser roches / racines', done: t.items.some((i) => i.kind === 'rock' || i.kind === 'wood'), go: () => openShop('hard') },
-    { id: 'eq', label: 'Installer filtre, chauffage et lumière', done: has('filter') && has('heater') && has('light'), go: () => openShop('eq') },
+    t.waterType === 'salt'
+      ? { id: 'eq', label: 'Installer brassage, écumeur, chauffage et lumière', done: has('pump') && has('skimmer') && has('heater') && has('light'), go: () => openShop('eq') }
+      : { id: 'eq', label: 'Installer filtre, chauffage et lumière', done: has('filter') && has('heater') && has('light'), go: () => openShop('eq') },
     { id: 'fill', label: 'Remplir et conditionner l’eau', done: t.filled, go: () => openWater() },
     { id: 'plant', label: 'Planter (optionnel mais conseillé)', done: t.items.some((i) => i.kind === 'plant'), go: () => openShop('plant') },
     { id: 'cycle', label: 'Lancer le cycle de l’azote (bactéries + source d’ammoniaque)', done: t.stats.cycled, go: () => openShop('cons') },

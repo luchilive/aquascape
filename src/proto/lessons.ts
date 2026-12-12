@@ -9,6 +9,7 @@ import { speciesById } from '../data/species';
 export interface Lesson { id: string; t: string; d: string; apprend: string; v: number; goal: number; xp: number; eur: number; unit?: string }
 
 export function lessons(g: Game, t: Tank): Lesson[] {
+  const salt = t.waterType === 'salt';
   const equip = t.items.filter((i) => i.kind === 'equip');
   const kinds = new Set(equip.map((i) => eqById(i.def).kind));
   const on = (k: string) => equip.some((i) => eqById(i.def).kind === k && i.eq?.on);
@@ -19,8 +20,12 @@ export function lessons(g: Game, t: Tank): Lesson[] {
   const school = alive.some((f) => { const s = speciesById(f.sp); return s.school >= 4 && alive.filter((x) => x.sp === f.sp).length >= s.school; });
   const L = (id: string, t_: string, d: string, apprend: string, v: number, goal: number, xp: number, eur: number, unit?: string): Lesson => ({ id: 'l_' + id, t: t_, d, apprend, v: Math.min(v, goal), goal, xp, eur, unit });
   return [
-    L('bases', 'Poser les bases', 'Installer une filtration et remplir le bac d’eau.', 'Pourquoi on équipe avant de peupler, et ce que font filtre et conditionneur.', (kinds.has('filter') ? 1 : 0) + (t.filled ? 1 : 0), 2, 20, 10),
-    L('marche', 'Tout mettre en marche', 'Faire tourner le filtre dans un bac rempli.', 'Un filtre arrêté étouffe ses bactéries.', t.filled && on('filter') ? 1 : 0, 1, 10, 5),
+    salt
+      ? L('bases', 'Poser les bases', 'Installer brassage et écumeur, puis remplir le bac d’eau de mer.', 'Pourquoi on équipe avant de peupler : en mer, la roche filtre, l’écumeur épure et les pompes brassent.', (kinds.has('pump') && kinds.has('skimmer') ? 1 : 0) + (t.filled ? 1 : 0), 2, 20, 10)
+      : L('bases', 'Poser les bases', 'Installer une filtration et remplir le bac d’eau.', 'Pourquoi on équipe avant de peupler, et ce que font filtre et conditionneur.', (kinds.has('filter') ? 1 : 0) + (t.filled ? 1 : 0), 2, 20, 10),
+    salt
+      ? L('marche', 'Tout mettre en marche', 'Faire tourner pompes et écumeur dans un bac rempli.', 'Sans brassage, l’eau stagne et la roche s’étouffe.', t.filled && on('pump') && on('skimmer') ? 1 : 0, 1, 10, 5)
+      : L('marche', 'Tout mettre en marche', 'Faire tourner le filtre dans un bac rempli.', 'Un filtre arrêté étouffe ses bactéries.', t.filled && on('filter') ? 1 : 0, 1, 10, 5),
     L('mesures', 'Premières mesures', 'Mesurer pH, ammoniac, nitrites et nitrates avec vos tests.', 'Ce qu’on ne voit pas ne se corrige pas : seuls vos tests montrent l’état chimique.', ['ph', 'nh', 'no2', 'no3'].filter((k) => tests.includes(k)).length, 4, 30, 15),
     L('mature', 'Un bac prêt à accueillir', 'Obtenir, par vos mesures, ammoniac et nitrites bas et des nitrates présents.', 'Le cycle de l’azote : aucune durée fixe, c’est la mesure qui décide.', mature ? 1 : 0, 1, 60, 40),
     L('banc', 'Un banc au complet', 'Faire vivre ensemble le nombre minimal d’individus d’une espèce de banc.', 'Les poissons grégaires se stressent quand ils sont trop peu.', school ? 1 : 0, 1, 40, 25),

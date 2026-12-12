@@ -486,3 +486,9 @@ Livraison Codex vérifiée (SHA256SUMS : 0 écart) : discus, piranha, oscar, clo
 ## Boutique : poids des pierres et du bois (12 déc.)
 - Les boutons de taille (boutique 3D, boutique 2D, boutiques Internet) affichent maintenant le poids : « Moyenne · 12 kg · 24 € ». La fiche affiche aussi dimensions et prix au kilo. Les poids viennent des données existantes (`mass`), aucune valeur inventée.
 - **Constat à traiter (non corrigé)** : `cyano.test.ts` (bac d'eau douce de démonstration, 3 jours) échoue si le bac démarre entre ≈ 6 h et 12 h (cyanobactéries jusqu'à 25 %), et passe le reste de la journée. Il passait jusqu'ici parce que je le lançais l'après-midi/le soir. J'ai figé l'horloge du test à 00 h pour qu'il soit déterministe ; la cause n'est pas établie. Hypothèse non vérifiée : le décalage entre le passage du soin automatique (toutes les 6 h depuis l'heure de départ) et les heures du nourrisseur laisse plus de détritus au sol certains jours. Le modèle de cyanobactéries (step.ts) dépend de la lumière et du détritus par litre, pas directement de l'heure.
+
+## Eau de mer : plus de filtre exigé (12 déc.)
+- Retour de Lucas : en eau de mer, le jeu demandait d'installer une filtration alors qu'un filtre externe est déconseillé en récif.
+- Corrigé : l'assistant de construction, les leçons (« Poser les bases », « Tout mettre en marche »), les diagnostics du tableau de bord et la liste de départ de l'ancienne interface demandent en mer brassage + écumeur (la roche fournit la biologie). L'eau douce est inchangée.
+- Le moteur n'exigeait déjà pas de filtre : la capacité bactérienne compte la surface de la roche et de la roche vivante (`bacteriaCapacity`). Un filtre reste achetable en mer (non interdit).
+- Non vérifié : rendu à l'écran du guide en partie neuve d'eau de mer (testé par tests unitaires seulement) ; pas de simulation longue d'un bac de mer sans filtre avec poissons.

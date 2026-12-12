@@ -23,7 +23,9 @@ export function guideSteps(g: Game, t: Tank): Step[] {
     S.push({ id, titre, etat: ok ? 'fait' : conseil ? 'conseil' : 'a_faire', pourquoi, ou });
   add('bac', 'Choisir l’aquarium', true, 'Le volume conditionne tout : plus il est grand, plus l’eau est stable et pardonne les erreurs.', 'aucun');
   add('sol', 'Installer un sol', !!t.substrate, 'Le sol héberge des bactéries, porte les plantes et définit l’allure du décor. Un bac sans sol est possible mais rare ; le sol se pose avant l’eau.', 'sol', true);
-  add('filtre', 'Installer une filtration', has(t, 'filter'), 'Le filtre fait circuler l’eau et loge les bactéries qui transforment l’ammoniac des poissons en substances moins toxiques.', 'mat');
+  if (salt) add('filtre', 'Installer le brassage et l’écumeur', has(t, 'pump') && has(t, 'skimmer'),
+    'En eau de mer, la filtration biologique est assurée par la roche (voir plus bas) ; on ne met pas de filtre externe classique, qui retient les déchets et fait monter les nitrates. L’écumeur retire les matières organiques avant qu’elles ne se décomposent, et les pompes de brassage font circuler l’eau dans la roche et empêchent les zones mortes.', 'mat');
+  else add('filtre', 'Installer une filtration', has(t, 'filter'), 'Le filtre fait circuler l’eau et loge les bactéries qui transforment l’ammoniac des poissons en substances moins toxiques.', 'mat');
   add('chauffage', salt ? 'Installer un chauffage (récif tropical)' : 'Installer un chauffage (espèces tropicales)', has(t, 'heater'), 'La plupart des espèces vendues demandent une eau tempérée stable. Un chauffage est inutile pour des espèces d’eau fraîche : tout dépend de ce que vous voulez y mettre.', 'mat', true);
   if (salt) {   // Règle empirique des aquariophiles marins (forums, non scientifique) : environ 1 à 2 livres de roche par gallon US, soit ≈ 0,12 à 0,24 kg par litre ; les aquascapes ouverts d'aujourd'hui en mettent moins, ≈ 0,06 kg/L au minimum.
     const d = derive(t), L = Math.max(10, d.innerLiters - d.disp), kgL = d.rockKg / L;
@@ -32,7 +34,8 @@ export function guideSteps(g: Game, t: Tank): Step[] {
   }
   add('lumiere', 'Installer un éclairage', has(t, 'light'), 'La lumière rythme le jour et la nuit ; elle est indispensable aux plantes et aux coraux, et favorise les algues si elle est trop longue.', 'mat', true);
   add('eau', 'Remplir le bac et traiter l’eau', t.filled, 'L’eau du robinet contient du chlore : un conditionneur est nécessaire. Remplissez doucement pour ne pas bouleverser le sol.', 'eau');
-  add('marche', 'Mettre le matériel en marche', t.filled && has(t, 'filter') && running(t, 'filter'), 'Un filtre arrêté étouffe ses bactéries. Vérifiez que chaque appareil est bien allumé.', 'mat');
+  add('marche', 'Mettre le matériel en marche', salt ? t.filled && has(t, 'pump') && running(t, 'pump') && (!has(t, 'skimmer') || running(t, 'skimmer')) : t.filled && has(t, 'filter') && running(t, 'filter'),
+    salt ? 'Sans brassage, l’eau stagne et la roche s’étouffe. Vérifiez que pompes et écumeur sont bien allumés.' : 'Un filtre arrêté étouffe ses bactéries. Vérifiez que chaque appareil est bien allumé.', 'mat');
   add('mesure', 'Mesurer l’eau (ammoniac, nitrites, nitrates)', measured(t, 'nh') && measured(t, 'no2') && measured(t, 'no3'), 'Vous ne pouvez pas voir l’état chimique de l’eau : seuls vos tests le montrent. Mesurez avant d’introduire des animaux, puis régulièrement.', 'eau');
   const nh = t.tests.nh?.v, no2 = t.tests.no2?.v;
   const calm = nh !== undefined && no2 !== undefined && nh <= 0.1 && no2 <= 0.1;
