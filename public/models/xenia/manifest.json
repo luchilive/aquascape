@@ -12,14 +12,14 @@
   "origin": "base of attachment",
   "stages": {
     "young": {
-      "footprintCm": 1.8676771969534036,
+      "footprintCm": 1.7886645771312557,
       "lods": [
         {
           "lod": 0,
           "file": "coral_xenia_young_lod0.glb",
-          "triangles": 708,
-          "bytes": 175688,
-          "sha256": "7feb5f8458a3bce62ef5e09708fef8c27ae0860bcfa5ae5dfe678ffe81877692",
+          "triangles": 936,
+          "bytes": 236896,
+          "sha256": "65d0a46be4c65b9b886bcf462fbd3f11207aa59c698369869264e59305e3a8be",
           "textureSize": 512,
           "materials": 1,
           "fragPoints": 0
@@ -27,9 +27,9 @@
         {
           "lod": 1,
           "file": "coral_xenia_young_lod1.glb",
-          "triangles": 282,
-          "bytes": 160636,
-          "sha256": "41e671dc3bb00206a16ebfc7939a579d9c8436c8d464c1f5603671bef4be0a89",
+          "triangles": 368,
+          "bytes": 225176,
+          "sha256": "65be834ca88a19b3ee2354e9b05b3e1b4d9ee2cb8d50f148ede0b77b6ec34179",
           "textureSize": 512,
           "materials": 1,
           "fragPoints": 0
@@ -37,9 +37,9 @@
         {
           "lod": 2,
           "file": "coral_xenia_young_lod2.glb",
-          "triangles": 83,
-          "bytes": 48020,
-          "sha256": "eaa7bd4ecee961020559cee779f30fca5dd2843db1225f3971c68eea42dbb7df",
+          "triangles": 118,
+          "bytes": 76940,
+          "sha256": "d798b0cebfeed75599e8b3bcdd4607ea7f2fe0f34eb941c60884682d4719b67d",
           "textureSize": 256,
           "materials": 1,
           "fragPoints": 0
@@ -47,14 +47,14 @@
       ]
     },
     "mature": {
-      "footprintCm": 4.267562436391874,
+      "footprintCm": 4.480321173191942,
       "lods": [
         {
           "lod": 0,
           "file": "coral_xenia_mature_lod0.glb",
-          "triangles": 4336,
-          "bytes": 297720,
-          "sha256": "de91f9db286b221ba2b7675f30f9c9386cc5957cb7762f156fb4dd5641a71583",
+          "triangles": 4536,
+          "bytes": 315640,
+          "sha256": "88a1f670c22aafb6b15b9b51a4ce9b7f6f13417a4603d02a2e334f8f2341c6af",
           "textureSize": 512,
           "materials": 1,
           "fragPoints": 3
@@ -62,9 +62,9 @@
         {
           "lod": 1,
           "file": "coral_xenia_mature_lod1.glb",
-          "triangles": 1762,
-          "bytes": 208080,
-          "sha256": "7cdf62b5411299adfea63c5dfd46e2822895c3e534c6da5e1ae2b67aefe59627",
+          "triangles": 1744,
+          "bytes": 257488,
+          "sha256": "fbbe15ea4c0410325b4fb9c86bfa16c883a953a3ed1fc91ba9da61c38142d327",
           "textureSize": 512,
           "materials": 1,
           "fragPoints": 3
@@ -72,9 +72,9 @@
         {
           "lod": 2,
           "file": "coral_xenia_mature_lod2.glb",
-          "triangles": 531,
-          "bytes": 61564,
-          "sha256": "1baaa69f34efaa8d633120b4f4b6b4a6e78232223294eb256043a404e156607f",
+          "triangles": 554,
+          "bytes": 93896,
+          "sha256": "9410616c3e3402cb7155e16ff68253ccf554b3995695b9679c4e708a5d33084a",
           "textureSize": 256,
           "materials": 1,
           "fragPoints": 3
@@ -82,14 +82,14 @@
       ]
     },
     "dense": {
-      "footprintCm": 7.015867030607332,
+      "footprintCm": 7.177946434454145,
       "lods": [
         {
           "lod": 0,
           "file": "coral_xenia_dense_lod0.glb",
-          "triangles": 11552,
-          "bytes": 548208,
-          "sha256": "ad6795e9cb82aea03c06052f6eebc46e5d595c402eefbc2ae87ad21c9738e954",
+          "triangles": 11736,
+          "bytes": 469208,
+          "sha256": "66127164a5efef02e089a68322be7f818050bd24643f1a2165f765c29b976fa8",
           "textureSize": 512,
           "materials": 1,
           "fragPoints": 3
@@ -97,9 +97,9 @@
         {
           "lod": 1,
           "file": "coral_xenia_dense_lod1.glb",
-          "triangles": 4490,
-          "bytes": 301028,
-          "sha256": "afdbdea64cb6d2193918d0957430521e033c82a29489a913f5ff0d276455c5cf",
+          "triangles": 4496,
+          "bytes": 320692,
+          "sha256": "e34fa6537a394d46617f6fcc61dfcb2e10f8e0b69bf016022ec88cf29b3518ad",
           "textureSize": 512,
           "materials": 1,
           "fragPoints": 3
@@ -107,9 +107,9 @@
         {
           "lod": 2,
           "file": "coral_xenia_dense_lod2.glb",
-          "triangles": 1213,
-          "bytes": 85296,
-          "sha256": "b68e6a67eefca57142499f9780fab0d80ddee6b76084ffe7b729afd8fb387045",
+          "triangles": 1426,
+          "bytes": 126980,
+          "sha256": "36315b7870b427657a947d9e96587ba3e915e77bd1dc5a9377239e9689aa0611",
           "textureSize": 256,
           "materials": 1,
           "fragPoints": 3
@@ -117,7 +117,7 @@
       ]
     }
   },
-  "totalGlbBytes": 1886240,
+  "totalGlbBytes": 2122916,
   "texturePackaging": "embedded KTX2, autonomous GLB",
   "attributes": {
     "COLOR_0": {
@@ -129,6 +129,7 @@
     "COLOR_0_ALPHA": "head anchor height, constant per retractile head; hash supplies Xenia pulse phase"
   },
   "shader": "tools/models/coral-batch/shader.mjs",
+  "technique": "cambered fronds with analytic binary pinnule cutouts; requires reference shader v3",
   "artisticValidation": "pending Lucas",
   "provenance": "Original geometry and procedural PBR maps. Photographic references observed only; no external pixels.",
   "biologicalStatus": "representative morphology, not a reconstruction certified by a taxonomist",

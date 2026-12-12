@@ -492,3 +492,9 @@ Livraison Codex vérifiée (SHA256SUMS : 0 écart) : discus, piranha, oscar, clo
 - Corrigé : l'assistant de construction, les leçons (« Poser les bases », « Tout mettre en marche »), les diagnostics du tableau de bord et la liste de départ de l'ancienne interface demandent en mer brassage + écumeur (la roche fournit la biologie). L'eau douce est inchangée.
 - Le moteur n'exigeait déjà pas de filtre : la capacité bactérienne compte la surface de la roche et de la roche vivante (`bacteriaCapacity`). Un filtre reste achetable en mer (non interdit).
 - Non vérifié : rendu à l'écran du guide en partie neuve d'eau de mer (testé par tests unitaires seulement) ; pas de simulation longue d'un bac de mer sans filtre avec poissons.
+
+## Coraux mous, révision 2 de Codex (12 déc.) — NON mise en production
+- Livraison : `outputs/coraux-mous-revision2` (27 GLB Sarcophyton / Xenia / Zoanthus, 3 stades × 3 LOD, patch de 30 fichiers publics, shader soft v3). Elle se déclare elle-même « validation artistique en attente de Lucas ».
+- Intégré sur la branche `coraux-mous-r2` seulement (pas sur `main`, donc pas en production) : patch appliqué (30 fichiers, tous sous `public/models/{sarcophyton,xenia,zoanthus}`), `coralshader.ts` passé à la branche soft v3 (drapeau `featherCutout` pour les pinnules de Xenia, brun des tissus oraux du Zoanthus, clé de cache `aquascape-soft-corals-v3`).
+- Vérifié : tests 275/275, build OK, les 27 GLB se chargent dans le jeu, la clé de cache v3 est active, l'extra `featherCutout` est bien lu (vrai pour Xenia, faux pour les deux autres).
+- Non vérifié : rendu dans un bac de mer jugé à l'œil sur la caméra normale du joueur ; animation (pulsation, fermeture) ; performance ; lampe marine ; téléphone. Mes captures en vue rapprochée dans un bac de test montrent des colonies sombres et peu lisibles, avec l'ancienne version aussi : à juger par Lucas dans un vrai bac.

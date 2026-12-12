@@ -12,14 +12,14 @@
   "origin": "base of attachment",
   "stages": {
     "young": {
-      "footprintCm": 1.8595599026195302,
+      "footprintCm": 1.3359043598175049,
       "lods": [
         {
           "lod": 0,
           "file": "coral_zoanthus_young_lod0.glb",
-          "triangles": 1032,
-          "bytes": 216428,
-          "sha256": "90827cee243090910e80f1895187380b302e76c4f47e3e0c9dde8d2c82076108",
+          "triangles": 2372,
+          "bytes": 282680,
+          "sha256": "00dc478c48a1a0691f08478fcbc2be8d37c3737be6cc9e06b10e02c087336726",
           "textureSize": 512,
           "materials": 1,
           "fragPoints": 0
@@ -27,9 +27,9 @@
         {
           "lod": 1,
           "file": "coral_zoanthus_young_lod1.glb",
-          "triangles": 456,
-          "bytes": 199060,
-          "sha256": "37b27d682531af4083e33adeac5f017d8ccd982ffa2fff515fa10945d97d6248",
+          "triangles": 898,
+          "bytes": 253932,
+          "sha256": "d239120cd504539bbe190d4d98b5b7b70639862648683dcd05c5af9716495373",
           "textureSize": 512,
           "materials": 1,
           "fragPoints": 0
@@ -37,9 +37,9 @@
         {
           "lod": 2,
           "file": "coral_zoanthus_young_lod2.glb",
-          "triangles": 139,
-          "bytes": 60104,
-          "sha256": "1e2b88b44eccce2526ed731dcb122ab3c0178255f774c87de339a56339451234",
+          "triangles": 162,
+          "bytes": 83512,
+          "sha256": "139329d60244a1e0f24f6e0aa9c0fe4d7b6f6b1f3ae2431135c79540750d6619",
           "textureSize": 256,
           "materials": 1,
           "fragPoints": 0
@@ -47,14 +47,14 @@
       ]
     },
     "mature": {
-      "footprintCm": 3.2308554585980866,
+      "footprintCm": 3.2203094959259033,
       "lods": [
         {
           "lod": 0,
           "file": "coral_zoanthus_mature_lod0.glb",
-          "triangles": 4492,
-          "bytes": 313864,
-          "sha256": "a9c81c3a7e1e925c81b2ae3f6770e371063d72682af6e0db75479f019bc5d250",
+          "triangles": 5792,
+          "bytes": 379564,
+          "sha256": "6dc454f19330f50b118e714467b8105877d37d2dc0833c031d5a6e66f1116b58",
           "textureSize": 512,
           "materials": 1,
           "fragPoints": 3
@@ -62,9 +62,9 @@
         {
           "lod": 1,
           "file": "coral_zoanthus_mature_lod1.glb",
-          "triangles": 1996,
-          "bytes": 239192,
-          "sha256": "7dadea77195eaec14c37c745a5507494f6c5dcf62012eed4609b2dbe51ae8a1d",
+          "triangles": 2248,
+          "bytes": 285200,
+          "sha256": "586e6fb175abbd3e48ae3cd90209fa5b0ca14efad564b5521bfb2cd17637598f",
           "textureSize": 512,
           "materials": 1,
           "fragPoints": 3
@@ -72,9 +72,9 @@
         {
           "lod": 2,
           "file": "coral_zoanthus_mature_lod2.glb",
-          "triangles": 609,
-          "bytes": 68332,
-          "sha256": "cd0e0306543fbcd8f51cf31357acbf938428f826f8905256cd0325d3b0565b24",
+          "triangles": 432,
+          "bytes": 88820,
+          "sha256": "0d80ede5252663bc20909a9804deabad148af8324e35667c9b70d78d0d09fc59",
           "textureSize": 256,
           "materials": 1,
           "fragPoints": 3
@@ -82,14 +82,14 @@
       ]
     },
     "dense": {
-      "footprintCm": 5.399049347543708,
+      "footprintCm": 5.3227763175964355,
       "lods": [
         {
           "lod": 0,
           "file": "coral_zoanthus_dense_lod0.glb",
-          "triangles": 10720,
-          "bytes": 487400,
-          "sha256": "ae9f57035b28620f8e7bfa70d4c9706a808ec185dcbf6bebaf62772ae6ca956f",
+          "triangles": 11492,
+          "bytes": 539832,
+          "sha256": "4629cb7f9822f4e4e6aef344914f24dcab36c5ebad5349722b414fed30cab462",
           "textureSize": 512,
           "materials": 1,
           "fragPoints": 3
@@ -97,9 +97,9 @@
         {
           "lod": 1,
           "file": "coral_zoanthus_dense_lod1.glb",
-          "triangles": 4768,
-          "bytes": 309760,
-          "sha256": "e550408320fd2311e5c9fd268580da7749016ed7ff0d207bc2df326489da99bb",
+          "triangles": 4498,
+          "bytes": 336672,
+          "sha256": "f9fe493f1da1b1c54cbe3aae2bd7a99522affd43fd6e3248cd52b18756698879",
           "textureSize": 512,
           "materials": 1,
           "fragPoints": 3
@@ -107,9 +107,9 @@
         {
           "lod": 2,
           "file": "coral_zoanthus_dense_lod2.glb",
-          "triangles": 1455,
-          "bytes": 82340,
-          "sha256": "d76994db10b91c9937bd05e06dd81cf0a7ded814ca11b74d97e63bc85b8dec7b",
+          "triangles": 882,
+          "bytes": 97380,
+          "sha256": "ebf6619c101a0857031da7b298fdf0a254e2a00fdc481592bc6a694823c7bd75",
           "textureSize": 256,
           "materials": 1,
           "fragPoints": 3
@@ -117,7 +117,7 @@
       ]
     }
   },
-  "totalGlbBytes": 1976480,
+  "totalGlbBytes": 2347592,
   "texturePackaging": "embedded KTX2, autonomous GLB",
   "attributes": {
     "COLOR_0": {
@@ -129,6 +129,7 @@
     "COLOR_0_ALPHA": "head anchor height, constant per retractile head; hash supplies Xenia pulse phase"
   },
   "shader": "tools/models/coral-batch/shader.mjs",
+  "technique": "authored geometry and original PBR maps",
   "artisticValidation": "pending Lucas",
   "provenance": "Original geometry and procedural PBR maps. Photographic references observed only; no external pixels.",
   "biologicalStatus": "representative morphology, not a reconstruction certified by a taxonomist",

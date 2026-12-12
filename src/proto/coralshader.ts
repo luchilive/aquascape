@@ -78,7 +78,7 @@ export function growthStages(growth: number){const g=Math.min(1,Math.max(0,growt
 /* Coraux mous (lot Sarcophyton / Xenia / Zoanthus de Codex) : branche « soft » de shader.mjs, copiée telle quelle hors typage. Repli sur le shader dur si l'id n'est pas mou. */
 function attachSoft(material: THREE.MeshStandardMaterial, visual: Record<string, number> = {}){
  const meta=(material.userData.aquascape||{}) as Record<string, any>,id=meta.softCoralKind||material.name.replace('_pbr',''),kind=({sarcophyton:1,xenia:2,zoanthus:3} as Record<string, number>)[id];if(!kind)return attachHard(material,visual);
- const state: Record<string, number>={polypOpen:1,bleach:0,tissueLoss:0,flow:.3,time:0,variation:0,fade:1,fadeSide:0,pulse:kind===2?1:0,kind,heightCm:meta.heightCm||10,swayCm:meta.swayCm||.4,...visual},u: Record<string, { value: number }>={};for(const[k,v]of Object.entries(state))u[k]={value:v};material.vertexColors=true;material.userData.coralUniforms=u;
+ const state: Record<string, number>={polypOpen:1,bleach:0,tissueLoss:0,flow:.3,time:0,variation:0,fade:1,fadeSide:0,pulse:kind===2?1:0,featherCutout:meta.featherCutout?1:0,kind,heightCm:meta.heightCm||10,swayCm:meta.swayCm||.4,...visual},u: Record<string, { value: number }>={};for(const[k,v]of Object.entries(state))u[k]={value:v};material.vertexColors=true;material.userData.coralUniforms=u;
  material.onBeforeCompile=(shader: any)=>{
   for(const[k,v]of Object.entries(u))shader.uniforms['uCoral_'+k]=v;
   const common=`
@@ -123,12 +123,20 @@ transformed.z+=amplitude*sy*0.65*cos(uCoral_time*3.14159265359)*weight;
 `);
   shader.fragmentShader=shader.fragmentShader.replace('#include <common>',`#include <common>
 varying vec3 vCoralMask;varying vec4 vCoralVisual;varying float vCoralVariation;
-uniform float uCoral_fade,uCoral_fadeSide;
+uniform float uCoral_fade,uCoral_fadeSide,uCoral_kind,uCoral_featherCutout;
 float softLiving(float b,float loss){if(loss<0.00001)return 1.0;if(loss>0.99999)return 0.0;return 1.0-smoothstep(1.0-loss-0.006,1.0-loss+0.006,b);}
 `);
-  shader.fragmentShader=shader.fragmentShader.replace('#include <color_fragment>',`float living=softLiving(vCoralMask.b,vCoralVisual.z);
+  shader.fragmentShader=shader.fragmentShader.replace('#include <color_fragment>',`// Analytic pinnule cutouts on cambered double-row fronds. Material remains
+// OPAQUE, base alpha stays 1; no blending, extra texture or extra draw call.
+if(uCoral_featherCutout>0.5&&uCoral_kind>1.5&&uCoral_kind<2.5&&vCoralMask.g>0.5&&vMapUv.x>0.35&&vMapUv.x<0.65){
+ float across=abs((vMapUv.x-0.5)/0.145);float along=(vMapUv.y-0.06)/0.88;
+ float rib=abs(fract(along*20.0-across*0.65)-0.5);float width=mix(0.36,0.14,clamp(across,0.0,1.0));
+ if(across>0.075&&rib>width)discard;
+}
+float living=softLiving(vCoralMask.b,vCoralVisual.z);
 float variationMask=texture2D(roughnessMap,vRoughnessMapUv).a;
 vec3 tissueColor=diffuseColor.rgb+vec3(-0.2,0.38,0.12)*vCoralVariation*variationMask;
+if(uCoral_kind>2.5){float folded=smoothstep(0.08,0.85,vCoralVisual.x);tissueColor=mix(tissueColor,mix(vec3(0.052,0.023,0.012),tissueColor,folded),vCoralMask.g);}
 float bleach=pow(clamp(vCoralVisual.y,0.0,1.0),1.5);float grey=dot(tissueColor,vec3(0.2126,0.7152,0.0722));
 tissueColor=mix(tissueColor,vec3(grey),bleach*0.85);tissueColor=mix(tissueColor,vec3(0.57,0.53,0.46),bleach*0.64);
 vec3 necrotic=vec3(0.055,0.050,0.046)*(0.86+0.14*texture2D(roughnessMap,vRoughnessMapUv).r);
@@ -139,7 +147,7 @@ if(uCoral_fadeSide<0.5){if(noise>uCoral_fade)discard;}else{if(noise<1.0-uCoral_f
   shader.fragmentShader=shader.fragmentShader.replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
 roughnessFactor=mix(0.94,roughnessFactor,softLiving(vCoralMask.b,vCoralVisual.z));`);
  };
- material.customProgramCacheKey=()=> 'aquascape-soft-corals-v1';material.needsUpdate=true;return{set(values: Record<string, number>){for(const[k,v]of Object.entries(values))if(u[k])u[k].value=v;},uniforms:u};
+ material.customProgramCacheKey=()=> 'aquascape-soft-corals-v3';material.needsUpdate=true;return{set(values: Record<string, number>){for(const[k,v]of Object.entries(values))if(u[k])u[k].value=v;},uniforms:u};
 }
 
 export function attachCoralShader(material: THREE.MeshStandardMaterial, visual: Record<string, number> = {}) { return attachSoft(material, visual); }
