@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "chiller",
+  "category": "equipment",
+  "units": "centimetres",
+  "axes": {
+    "up": "+Y",
+    "forward": "+Z"
+  },
+  "origin": "base Y=0, centred XZ; named mount_point for installation",
+  "static": true,
+  "artisticStatus": "pending Lucas",
+  "provenance": "Original generic hardware, real photo references observed only. No logos or copied texture/model. Main bodies match actual equipment code bounds; accessory dimensions explicitly proposed.",
+  "assemblies": {
+    "body": {
+      "dimensionsCm": [
+        40,
+        40,
+        32
+      ],
+      "dimensionSource": "src/data/equipment.ts",
+      "lods": [
+        {
+          "file": "equipment_chiller_lod0.glb",
+          "lod": 0,
+          "triangles": 7128,
+          "bytes": 299648,
+          "sha256": "2a03367d841d6f8baa1738a64ab6906c322f71b06e3e39873b451bdde4c4a4c0",
+          "source": "tools/models/equipment/models/chiller/equipment_chiller_lod0.blend",
+          "anchors": [
+            "water_inlet_port",
+            "water_outlet_port",
+            "mount_point",
+            "wire_exit"
+          ],
+          "textureSize": 1024
+        },
+        {
+          "file": "equipment_chiller_lod1.glb",
+          "lod": 1,
+          "triangles": 3976,
+          "bytes": 224556,
+          "sha256": "15b34c7d6137ac5dd5039e7a74d3bb80334fd492e64281950a608d1da63e476e",
+          "source": "tools/models/equipment/models/chiller/equipment_chiller_lod1.blend",
+          "anchors": [
+            "water_inlet_port",
+            "water_outlet_port",
+            "mount_point",
+            "wire_exit"
+          ],
+          "textureSize": 1024
+        },
+        {
+          "file": "equipment_chiller_lod2.glb",
+          "lod": 2,
+          "triangles": 1159,
+          "bytes": 56588,
+          "sha256": "049c94886e688f94772e15754d0d5aa4b2debaf020cc086277b034dc199a78b7",
+          "source": "tools/models/equipment/models/chiller/equipment_chiller_lod2.blend",
+          "anchors": [
+            "water_inlet_port",
+            "water_outlet_port",
+            "mount_point",
+            "wire_exit"
+          ],
+          "textureSize": 256
+        }
+      ]
+    }
+  },
+  "totalGlbBytes": 580792,
+  "integration": "Proposed assets, engine not modified; glass requires transmission/volume/IOR. Not an equipment simulation."
+}

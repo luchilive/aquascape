@@ -1,0 +1,131 @@
+{
+  "version": 1,
+  "id": "canister700",
+  "category": "equipment",
+  "units": "centimetres",
+  "axes": {
+    "up": "+Y",
+    "forward": "+Z"
+  },
+  "origin": "base Y=0, centred XZ; named mount_point for installation",
+  "static": true,
+  "artisticStatus": "pending Lucas",
+  "provenance": "Original generic hardware, real photo references observed only. No logos or copied texture/model. Main bodies match actual equipment code bounds; accessory dimensions explicitly proposed.",
+  "assemblies": {
+    "body": {
+      "dimensionsCm": [
+        24,
+        40,
+        24
+      ],
+      "dimensionSource": "src/data/equipment.ts",
+      "lods": [
+        {
+          "file": "equipment_canister700_lod0.glb",
+          "lod": 0,
+          "triangles": 7296,
+          "bytes": 306660,
+          "sha256": "dcc314c975d6ea74176b53be96402a00e8c2b91a60fa3391959b8dd42d7ce9c1",
+          "source": "tools/models/equipment/models/canister700/equipment_canister700_lod0.blend",
+          "anchors": [
+            "water_inlet_port",
+            "water_outlet_port",
+            "wire_exit",
+            "mount_point"
+          ],
+          "textureSize": 1024
+        },
+        {
+          "file": "equipment_canister700_lod1.glb",
+          "lod": 1,
+          "triangles": 3980,
+          "bytes": 233268,
+          "sha256": "69ba1e97897245540bdaf3e23175b0f2fe2075af3a4d7ad00dfe4d8b1e20dba2",
+          "source": "tools/models/equipment/models/canister700/equipment_canister700_lod1.blend",
+          "anchors": [
+            "water_inlet_port",
+            "water_outlet_port",
+            "wire_exit",
+            "mount_point"
+          ],
+          "textureSize": 1024
+        },
+        {
+          "file": "equipment_canister700_lod2.glb",
+          "lod": 2,
+          "triangles": 1176,
+          "bytes": 62020,
+          "sha256": "a03848d5fd566192aed55a118af4b511c9c78ff67144b6d1198d05d39933c4ab",
+          "source": "tools/models/equipment/models/canister700/equipment_canister700_lod2.blend",
+          "anchors": [
+            "water_inlet_port",
+            "water_outlet_port",
+            "wire_exit",
+            "mount_point"
+          ],
+          "textureSize": 256
+        }
+      ]
+    },
+    "wet": {
+      "dimensionsCm": [
+        18,
+        28,
+        6
+      ],
+      "dimensionSource": "Original accessory proposal; not the cabinet body dimensions in code.",
+      "lods": [
+        {
+          "file": "equipment_canister700_wet_lod0.glb",
+          "lod": 0,
+          "triangles": 2660,
+          "bytes": 179308,
+          "sha256": "d99f0da86b58b24da06da671f5d5ffdff06fac34afeff78fa513caf99c92a17a",
+          "source": "tools/models/equipment/models/canister700-wet/equipment_canister700_wet_lod0.blend",
+          "anchors": [
+            "mount_point",
+            "water_inlet",
+            "water_outlet",
+            "hose_inlet",
+            "hose_outlet"
+          ],
+          "textureSize": 1024
+        },
+        {
+          "file": "equipment_canister700_wet_lod1.glb",
+          "lod": 1,
+          "triangles": 2660,
+          "bytes": 179308,
+          "sha256": "98a195fbdbc732c83a52c552df9db60d373f55b40681ef65f386fe37bd7d6a0b",
+          "source": "tools/models/equipment/models/canister700-wet/equipment_canister700_wet_lod1.blend",
+          "anchors": [
+            "mount_point",
+            "water_inlet",
+            "water_outlet",
+            "hose_inlet",
+            "hose_outlet"
+          ],
+          "textureSize": 1024
+        },
+        {
+          "file": "equipment_canister700_wet_lod2.glb",
+          "lod": 2,
+          "triangles": 1169,
+          "bytes": 51108,
+          "sha256": "c1aef9a426334317f9f1abb9e49dcb47092a0da6d86d1b5c9ce8e17bf0d61da9",
+          "source": "tools/models/equipment/models/canister700-wet/equipment_canister700_wet_lod2.blend",
+          "anchors": [
+            "mount_point",
+            "water_inlet",
+            "water_outlet",
+            "hose_inlet",
+            "hose_outlet"
+          ],
+          "textureSize": 256
+        }
+      ]
+    }
+  },
+  "totalGlbBytes": 1011672,
+  "integration": "Proposed assets, engine not modified; glass requires transmission/volume/IOR. Not an equipment simulation."
+}

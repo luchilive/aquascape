@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "id": "led_smart_marine100",
+  "category": "equipment",
+  "units": "centimetres",
+  "axes": {
+    "up": "+Y",
+    "forward": "+Z"
+  },
+  "origin": "base Y=0, centred XZ; named mount_point for installation",
+  "static": true,
+  "artisticStatus": "pending Lucas",
+  "provenance": "Original generic hardware, real photo references observed only. No logos or copied texture/model. Main bodies match actual equipment code bounds; accessory dimensions explicitly proposed.",
+  "assemblies": {
+    "body": {
+      "dimensionsCm": [
+        100,
+        4,
+        8
+      ],
+      "dimensionSource": "src/data/equipment.ts",
+      "lods": [
+        {
+          "file": "equipment_led_smart_marine100_lod0.glb",
+          "lod": 0,
+          "triangles": 9978,
+          "bytes": 473556,
+          "sha256": "80d6b80f767a517845b960a57ad202b998fd99ec94471fb6aa96dea1c35b63c9",
+          "source": "tools/models/equipment/models/led_smart_marine100/equipment_led_smart_marine100_lod0.blend",
+          "anchors": [
+            "mount_point",
+            "wire_exit",
+            "light_axis"
+          ],
+          "textureSize": 1024
+        },
+        {
+          "file": "equipment_led_smart_marine100_lod1.glb",
+          "lod": 1,
+          "triangles": 3978,
+          "bytes": 289352,
+          "sha256": "53718df5db982d2dae9703d36011a24dfa40570905203847331df86d26d1f491",
+          "source": "tools/models/equipment/models/led_smart_marine100/equipment_led_smart_marine100_lod1.blend",
+          "anchors": [
+            "mount_point",
+            "wire_exit",
+            "light_axis"
+          ],
+          "textureSize": 1024
+        },
+        {
+          "file": "equipment_led_smart_marine100_lod2.glb",
+          "lod": 2,
+          "triangles": 1095,
+          "bytes": 67120,
+          "sha256": "467b6f72247a0e4304f99f98d38fb6e036e6a9a2bb7505b180efba47139128e8",
+          "source": "tools/models/equipment/models/led_smart_marine100/equipment_led_smart_marine100_lod2.blend",
+          "anchors": [
+            "mount_point",
+            "wire_exit",
+            "light_axis"
+          ],
+          "textureSize": 256
+        }
+      ]
+    }
+  },
+  "totalGlbBytes": 830028,
+  "integration": "Proposed assets, engine not modified; glass requires transmission/volume/IOR. Not an equipment simulation."
+}

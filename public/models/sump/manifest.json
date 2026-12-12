@@ -1,0 +1,134 @@
+{
+  "version": 1,
+  "id": "sump",
+  "category": "equipment",
+  "units": "centimetres",
+  "axes": {
+    "up": "+Y",
+    "forward": "+Z"
+  },
+  "origin": "base Y=0, centred XZ; named mount_point for installation",
+  "static": true,
+  "artisticStatus": "pending Lucas",
+  "provenance": "Original generic hardware, real photo references observed only. No logos or copied texture/model. Main bodies match actual equipment code bounds; accessory dimensions explicitly proposed.",
+  "assemblies": {
+    "body": {
+      "dimensionsCm": [
+        90,
+        45,
+        40
+      ],
+      "dimensionSource": "src/data/equipment.ts",
+      "lods": [
+        {
+          "file": "equipment_sump_lod0.glb",
+          "lod": 0,
+          "triangles": 7552,
+          "bytes": 288964,
+          "sha256": "4b963eb4303528004978f8d0a9e510698d1c454d05c85c63cc39188e16369360",
+          "source": "tools/models/equipment/models/sump/equipment_sump_lod0.blend",
+          "anchors": [
+            "water_inlet",
+            "water_outlet",
+            "mount_point",
+            "waterline_max",
+            "wire_exit"
+          ],
+          "textureSize": 1024
+        },
+        {
+          "file": "equipment_sump_lod1.glb",
+          "lod": 1,
+          "triangles": 3978,
+          "bytes": 227876,
+          "sha256": "2c1d7992165a533ea74e18c134f5c95e3487c55255102a62834f3c8a422bfca8",
+          "source": "tools/models/equipment/models/sump/equipment_sump_lod1.blend",
+          "anchors": [
+            "water_inlet",
+            "water_outlet",
+            "mount_point",
+            "waterline_max",
+            "wire_exit"
+          ],
+          "textureSize": 1024
+        },
+        {
+          "file": "equipment_sump_lod2.glb",
+          "lod": 2,
+          "triangles": 1178,
+          "bytes": 61860,
+          "sha256": "05d675cb203f9654153f2f62ada0eab7d1abaa6d207a0cdbb67f4b3b7dd51329",
+          "source": "tools/models/equipment/models/sump/equipment_sump_lod2.blend",
+          "anchors": [
+            "water_inlet",
+            "water_outlet",
+            "mount_point",
+            "waterline_max",
+            "wire_exit"
+          ],
+          "textureSize": 256
+        }
+      ]
+    },
+    "wet": {
+      "dimensionsCm": [
+        18,
+        30,
+        10
+      ],
+      "dimensionSource": "Original accessory proposal; not the cabinet body dimensions in code.",
+      "lods": [
+        {
+          "file": "equipment_sump_wet_lod0.glb",
+          "lod": 0,
+          "triangles": 4056,
+          "bytes": 225188,
+          "sha256": "66f877f50351cbe9d78d895bdb9e426a831ce82d724a189d62df40228514355d",
+          "source": "tools/models/equipment/models/sump-wet/equipment_sump_wet_lod0.blend",
+          "anchors": [
+            "mount_point",
+            "water_inlet",
+            "water_outlet",
+            "hose_inlet",
+            "hose_outlet"
+          ],
+          "textureSize": 1024
+        },
+        {
+          "file": "equipment_sump_wet_lod1.glb",
+          "lod": 1,
+          "triangles": 3980,
+          "bytes": 224088,
+          "sha256": "9d105218ff6160a6f0857df00b96bfe93b2fd3b33757116297f4d116242975dd",
+          "source": "tools/models/equipment/models/sump-wet/equipment_sump_wet_lod1.blend",
+          "anchors": [
+            "mount_point",
+            "water_inlet",
+            "water_outlet",
+            "hose_inlet",
+            "hose_outlet"
+          ],
+          "textureSize": 1024
+        },
+        {
+          "file": "equipment_sump_wet_lod2.glb",
+          "lod": 2,
+          "triangles": 1180,
+          "bytes": 49424,
+          "sha256": "97f68eb28e0e905591c042b1f7a3c8ad95af3384246c9fb589a7ecbf3d16dac7",
+          "source": "tools/models/equipment/models/sump-wet/equipment_sump_wet_lod2.blend",
+          "anchors": [
+            "mount_point",
+            "water_inlet",
+            "water_outlet",
+            "hose_inlet",
+            "hose_outlet"
+          ],
+          "textureSize": 256
+        }
+      ]
+    }
+  },
+  "totalGlbBytes": 1077400,
+  "integration": "Proposed assets, engine not modified; glass requires transmission/volume/IOR. Not an equipment simulation."
+}

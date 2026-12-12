@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "wave12000",
+  "category": "equipment",
+  "units": "centimetres",
+  "axes": {
+    "up": "+Y",
+    "forward": "+Z"
+  },
+  "origin": "base Y=0, centred XZ; named mount_point for installation",
+  "static": true,
+  "artisticStatus": "pending Lucas",
+  "provenance": "Original generic hardware, real photo references observed only. No logos or copied texture/model. Main bodies match actual equipment code bounds; accessory dimensions explicitly proposed.",
+  "assemblies": {
+    "body": {
+      "dimensionsCm": [
+        16,
+        16,
+        14
+      ],
+      "dimensionSource": "src/data/equipment.ts",
+      "lods": [
+        {
+          "file": "equipment_wave12000_lod0.glb",
+          "lod": 0,
+          "triangles": 4460,
+          "bytes": 201408,
+          "sha256": "8cdd5fb7af6e1b6ccc613308efe7bf42cf191c2e1b0a5ac60eab4af7cd8161bb",
+          "source": "tools/models/equipment/models/wave12000/equipment_wave12000_lod0.blend",
+          "anchors": [
+            "rotor_axis",
+            "water_outlet",
+            "mount_point",
+            "wire_exit"
+          ],
+          "textureSize": 1024
+        },
+        {
+          "file": "equipment_wave12000_lod1.glb",
+          "lod": 1,
+          "triangles": 3978,
+          "bytes": 197548,
+          "sha256": "25504826ccbf531362f2fe9371203ab6a2760700aac6806a57fa84ebb1bd8e23",
+          "source": "tools/models/equipment/models/wave12000/equipment_wave12000_lod1.blend",
+          "anchors": [
+            "rotor_axis",
+            "water_outlet",
+            "mount_point",
+            "wire_exit"
+          ],
+          "textureSize": 1024
+        },
+        {
+          "file": "equipment_wave12000_lod2.glb",
+          "lod": 2,
+          "triangles": 1170,
+          "bytes": 49476,
+          "sha256": "01884a6b269a828e696c4c0adac2d8aa33ff13749075433edf31922abadafcec",
+          "source": "tools/models/equipment/models/wave12000/equipment_wave12000_lod2.blend",
+          "anchors": [
+            "rotor_axis",
+            "water_outlet",
+            "mount_point",
+            "wire_exit"
+          ],
+          "textureSize": 256
+        }
+      ]
+    }
+  },
+  "totalGlbBytes": 448432,
+  "integration": "Proposed assets, engine not modified; glass requires transmission/volume/IOR. Not an equipment simulation."
+}

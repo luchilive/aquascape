@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "id": "heater500",
+  "category": "equipment",
+  "units": "centimetres",
+  "axes": {
+    "up": "+Y",
+    "forward": "+Z"
+  },
+  "origin": "base Y=0, centred XZ; named mount_point for installation",
+  "static": true,
+  "artisticStatus": "pending Lucas",
+  "provenance": "Original generic hardware, real photo references observed only. No logos or copied texture/model. Main bodies match actual equipment code bounds; accessory dimensions explicitly proposed.",
+  "assemblies": {
+    "body": {
+      "dimensionsCm": [
+        5,
+        50,
+        5
+      ],
+      "dimensionSource": "src/data/equipment.ts",
+      "lods": [
+        {
+          "file": "equipment_heater500_lod0.glb",
+          "lod": 0,
+          "triangles": 8586,
+          "bytes": 306616,
+          "sha256": "ea577e3e6fb9701aa76bd90ec55a85cf27a32462c5b63eef270e335e4e786aa2",
+          "source": "tools/models/equipment/models/heater500/equipment_heater500_lod0.blend",
+          "anchors": [
+            "wire_exit",
+            "mount_point",
+            "status_led"
+          ],
+          "textureSize": 1024
+        },
+        {
+          "file": "equipment_heater500_lod1.glb",
+          "lod": 1,
+          "triangles": 3976,
+          "bytes": 221288,
+          "sha256": "ba1cbd183bc9c323bd6b8e5a611b00ffb6dfc4ea1027e360879c1a31d0dc1eb2",
+          "source": "tools/models/equipment/models/heater500/equipment_heater500_lod1.blend",
+          "anchors": [
+            "wire_exit",
+            "mount_point",
+            "status_led"
+          ],
+          "textureSize": 1024
+        },
+        {
+          "file": "equipment_heater500_lod2.glb",
+          "lod": 2,
+          "triangles": 1178,
+          "bytes": 51752,
+          "sha256": "d6ba57a6eef7df79e25c39e473293c9e19f5e0f1803e3ce7dcb5ebf078f21fa0",
+          "source": "tools/models/equipment/models/heater500/equipment_heater500_lod2.blend",
+          "anchors": [
+            "wire_exit",
+            "mount_point",
+            "status_led"
+          ],
+          "textureSize": 256
+        }
+      ]
+    }
+  },
+  "totalGlbBytes": 579656,
+  "integration": "Proposed assets, engine not modified; glass requires transmission/volume/IOR. Not an equipment simulation."
+}

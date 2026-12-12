@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "id": "probe_sal",
+  "category": "equipment",
+  "units": "centimetres",
+  "axes": {
+    "up": "+Y",
+    "forward": "+Z"
+  },
+  "origin": "base Y=0, centred XZ; named mount_point for installation",
+  "static": true,
+  "artisticStatus": "pending Lucas",
+  "provenance": "Original generic hardware, real photo references observed only. No logos or copied texture/model. Main bodies match actual equipment code bounds; accessory dimensions explicitly proposed.",
+  "assemblies": {
+    "body": {
+      "dimensionsCm": [
+        3,
+        16,
+        3
+      ],
+      "dimensionSource": "src/data/equipment.ts",
+      "lods": [
+        {
+          "file": "equipment_probe_sal_lod0.glb",
+          "lod": 0,
+          "triangles": 1488,
+          "bytes": 163104,
+          "sha256": "40bbd3217e441efb9a20ed51702ff264faef745be47d86fe756c161409a45f5a",
+          "source": "tools/models/equipment/models/probe_sal/equipment_probe_sal_lod0.blend",
+          "anchors": [
+            "mount_point",
+            "wire_exit",
+            "sensing_tip"
+          ],
+          "textureSize": 1024
+        },
+        {
+          "file": "equipment_probe_sal_lod1.glb",
+          "lod": 1,
+          "triangles": 1488,
+          "bytes": 163104,
+          "sha256": "f01062a66afaa1461535a15ab909e22c9e8fd6ce8e50335da3b2160bf4b627d6",
+          "source": "tools/models/equipment/models/probe_sal/equipment_probe_sal_lod1.blend",
+          "anchors": [
+            "mount_point",
+            "wire_exit",
+            "sensing_tip"
+          ],
+          "textureSize": 1024
+        },
+        {
+          "file": "equipment_probe_sal_lod2.glb",
+          "lod": 2,
+          "triangles": 1180,
+          "bytes": 40972,
+          "sha256": "675092c09d496b611d49ab244cc544b7bc4d9afa82b69e3134c9a2ea6ae47e93",
+          "source": "tools/models/equipment/models/probe_sal/equipment_probe_sal_lod2.blend",
+          "anchors": [
+            "mount_point",
+            "wire_exit",
+            "sensing_tip"
+          ],
+          "textureSize": 256
+        }
+      ]
+    }
+  },
+  "totalGlbBytes": 367180,
+  "integration": "Proposed assets, engine not modified; glass requires transmission/volume/IOR. Not an equipment simulation."
+}

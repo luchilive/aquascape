@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "id": "lid_glass",
+  "category": "equipment",
+  "units": "centimetres",
+  "axes": {
+    "up": "+Y",
+    "forward": "+Z"
+  },
+  "origin": "base Y=0, centred XZ; named mount_point for installation",
+  "static": true,
+  "artisticStatus": "pending Lucas",
+  "provenance": "Original generic hardware, real photo references observed only. No logos or copied texture/model. Main bodies match actual equipment code bounds; accessory dimensions explicitly proposed.",
+  "assemblies": {
+    "body": {
+      "dimensionsCm": [
+        100,
+        1,
+        40
+      ],
+      "dimensionSource": "src/data/equipment.ts",
+      "lods": [
+        {
+          "file": "equipment_lid_glass_lod0.glb",
+          "lod": 0,
+          "triangles": 2292,
+          "bytes": 221104,
+          "sha256": "72a893515f5c6a0b5968dddc266285d1e6875fb3a86cc7fabc11c7d32b729691",
+          "source": "tools/models/equipment/models/lid_glass/equipment_lid_glass_lod0.blend",
+          "anchors": [
+            "clip_mount_0",
+            "clip_mount_1",
+            "clip_mount_2",
+            "clip_mount_3",
+            "mount_point",
+            "feed_hatch_hint"
+          ],
+          "textureSize": 1024
+        },
+        {
+          "file": "equipment_lid_glass_lod1.glb",
+          "lod": 1,
+          "triangles": 2292,
+          "bytes": 221104,
+          "sha256": "fa074d46f4cfb81cd51a6601a0830cf782e31b2c4203bd78e2c25b7824719ce8",
+          "source": "tools/models/equipment/models/lid_glass/equipment_lid_glass_lod1.blend",
+          "anchors": [
+            "clip_mount_0",
+            "clip_mount_1",
+            "clip_mount_2",
+            "clip_mount_3",
+            "mount_point",
+            "feed_hatch_hint"
+          ],
+          "textureSize": 1024
+        },
+        {
+          "file": "equipment_lid_glass_lod2.glb",
+          "lod": 2,
+          "triangles": 1178,
+          "bytes": 77252,
+          "sha256": "5b381829d75d8067d23c28d9b4bd3b2deccb49123a153eac91288ff07df5c5ee",
+          "source": "tools/models/equipment/models/lid_glass/equipment_lid_glass_lod2.blend",
+          "anchors": [
+            "clip_mount_0",
+            "clip_mount_1",
+            "clip_mount_2",
+            "clip_mount_3",
+            "mount_point",
+            "feed_hatch_hint"
+          ],
+          "textureSize": 256
+        }
+      ]
+    }
+  },
+  "totalGlbBytes": 519460,
+  "integration": "Proposed assets, engine not modified; glass requires transmission/volume/IOR. Not an equipment simulation."
+}

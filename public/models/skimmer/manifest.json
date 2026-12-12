@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "id": "skimmer",
+  "category": "equipment",
+  "units": "centimetres",
+  "axes": {
+    "up": "+Y",
+    "forward": "+Z"
+  },
+  "origin": "base Y=0, centred XZ; named mount_point for installation",
+  "static": true,
+  "artisticStatus": "pending Lucas",
+  "provenance": "Original generic hardware, real photo references observed only. No logos or copied texture/model. Main bodies match actual equipment code bounds; accessory dimensions explicitly proposed.",
+  "assemblies": {
+    "body": {
+      "dimensionsCm": [
+        24,
+        52,
+        24
+      ],
+      "dimensionSource": "src/data/equipment.ts",
+      "lods": [
+        {
+          "file": "equipment_skimmer_lod0.glb",
+          "lod": 0,
+          "triangles": 3232,
+          "bytes": 191120,
+          "sha256": "d6b481b0320ab546b9aa3f9da2a5223ab5729aa158656585f9fb0cb97997f884",
+          "source": "tools/models/equipment/models/skimmer/equipment_skimmer_lod0.blend",
+          "anchors": [
+            "water_inlet",
+            "water_outlet",
+            "bubble_origin",
+            "mount_point",
+            "wire_exit",
+            "collection_cup"
+          ],
+          "textureSize": 1024
+        },
+        {
+          "file": "equipment_skimmer_lod1.glb",
+          "lod": 1,
+          "triangles": 3232,
+          "bytes": 191120,
+          "sha256": "5a8c922727603db22434a15ce61f621d6b3432490e9736344d716721f4663511",
+          "source": "tools/models/equipment/models/skimmer/equipment_skimmer_lod1.blend",
+          "anchors": [
+            "water_inlet",
+            "water_outlet",
+            "bubble_origin",
+            "mount_point",
+            "wire_exit",
+            "collection_cup"
+          ],
+          "textureSize": 1024
+        },
+        {
+          "file": "equipment_skimmer_lod2.glb",
+          "lod": 2,
+          "triangles": 1178,
+          "bytes": 48780,
+          "sha256": "41fb4318dac9e96f9381813bf2981101140d1b2f647967990be8dc5050059c51",
+          "source": "tools/models/equipment/models/skimmer/equipment_skimmer_lod2.blend",
+          "anchors": [
+            "water_inlet",
+            "water_outlet",
+            "bubble_origin",
+            "mount_point",
+            "wire_exit",
+            "collection_cup"
+          ],
+          "textureSize": 256
+        }
+      ]
+    }
+  },
+  "totalGlbBytes": 431020,
+  "integration": "Proposed assets, engine not modified; glass requires transmission/volume/IOR. Not an equipment simulation."
+}

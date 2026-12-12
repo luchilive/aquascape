@@ -540,3 +540,10 @@ La révision 2 des coraux mous et le groupe 9 sont fusionnés dans `main`. La r�
 - Non poussé (restent sur la branche locale `decors-sols`, 790 Mo, non poussée) : lod1/lod2, formes 1 et 2, les 5 sols (quartz, gravier, aquasoil, aragonite, corail : pas de rendu 3D des sols dans le moteur), manifestes des autres formes. Les manifestes poussés listent encore ces fichiers absents.
 - Vérifié : tsc, 290 tests, build ; dans un bac de test, les 10 roches/bois se chargent (réponses 200), sans erreur de console. Non vérifié : rendu de près, échelle, performances, téléphone, variété des formes (une seule forme par matière).
 - Test de fuite : délai porté à 120 s (il dépassait 5 s sur machine chargée, constaté aussi par Codex).
+
+## Équipements de Codex (12 déc.) — fichiers seulement, non reliés au 3D
+- Livraison « équipements » : 27 références du catalogue (mêmes identifiants que le moteur, y compris le couvercle `lid_glass`) et 6 accessoires séparés (corps de filtre et filtre « mouillé », réservoirs…) : 99 GLB (17,5 Mo), 3 niveaux de détail. Empreintes SHA256 vérifiées ; le patch ne touche que `public/models` (126 fichiers).
+- Poussés tels quels (inertes : le moteur ne dessine pas encore le matériel en 3D, `syncItems` ne traite que roches, bois et plantes). Aucune modification du moteur.
+- Codex signale lui-même : verre à juger dans l'eau, pas de câbles ni tuyaux (« à créer dans le moteur »), pas d'animation d'hélice/tambour, jauges figées, aucune validation artistique.
+- Reste à décider : afficher ou non le matériel dans la vue 3D (placement par points de fixation `mount_point`, choix du LOD, tuyaux/câbles). Chantier à part.
+- Vérifié : build, tests inchangés. Non vérifié : rendu de ces modèles dans le moteur (jamais chargés).

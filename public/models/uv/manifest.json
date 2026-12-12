@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "uv",
+  "category": "equipment",
+  "units": "centimetres",
+  "axes": {
+    "up": "+Y",
+    "forward": "+Z"
+  },
+  "origin": "base Y=0, centred XZ; named mount_point for installation",
+  "static": true,
+  "artisticStatus": "pending Lucas",
+  "provenance": "Original generic hardware, real photo references observed only. No logos or copied texture/model. Main bodies match actual equipment code bounds; accessory dimensions explicitly proposed.",
+  "assemblies": {
+    "body": {
+      "dimensionsCm": [
+        14,
+        52,
+        14
+      ],
+      "dimensionSource": "src/data/equipment.ts",
+      "lods": [
+        {
+          "file": "equipment_uv_lod0.glb",
+          "lod": 0,
+          "triangles": 6592,
+          "bytes": 233824,
+          "sha256": "1db4491184ae06c8cc0a6ffa42f82899438694a5c4ae3bbd54e230c985ed8b2e",
+          "source": "tools/models/equipment/models/uv/equipment_uv_lod0.blend",
+          "anchors": [
+            "water_inlet_port",
+            "water_outlet_port",
+            "mount_point",
+            "wire_exit"
+          ],
+          "textureSize": 1024
+        },
+        {
+          "file": "equipment_uv_lod1.glb",
+          "lod": 1,
+          "triangles": 3976,
+          "bytes": 202572,
+          "sha256": "ea94f9e0a965be6b10aabc086c3434806e1f4c9ca03bf1ae04462e5530946fe1",
+          "source": "tools/models/equipment/models/uv/equipment_uv_lod1.blend",
+          "anchors": [
+            "water_inlet_port",
+            "water_outlet_port",
+            "mount_point",
+            "wire_exit"
+          ],
+          "textureSize": 1024
+        },
+        {
+          "file": "equipment_uv_lod2.glb",
+          "lod": 2,
+          "triangles": 1180,
+          "bytes": 54016,
+          "sha256": "42184065d7c710d0792fde683026570ab72a35588eb00f1c873505941958a66d",
+          "source": "tools/models/equipment/models/uv/equipment_uv_lod2.blend",
+          "anchors": [
+            "water_inlet_port",
+            "water_outlet_port",
+            "mount_point",
+            "wire_exit"
+          ],
+          "textureSize": 256
+        }
+      ]
+    }
+  },
+  "totalGlbBytes": 490412,
+  "integration": "Proposed assets, engine not modified; glass requires transmission/volume/IOR. Not an equipment simulation."
+}

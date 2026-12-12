@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "id": "feeder",
+  "category": "equipment",
+  "units": "centimetres",
+  "axes": {
+    "up": "+Y",
+    "forward": "+Z"
+  },
+  "origin": "base Y=0, centred XZ; named mount_point for installation",
+  "static": true,
+  "artisticStatus": "pending Lucas",
+  "provenance": "Original generic hardware, real photo references observed only. No logos or copied texture/model. Main bodies match actual equipment code bounds; accessory dimensions explicitly proposed.",
+  "assemblies": {
+    "body": {
+      "dimensionsCm": [
+        12,
+        14,
+        10
+      ],
+      "dimensionSource": "src/data/equipment.ts",
+      "lods": [
+        {
+          "file": "equipment_feeder_lod0.glb",
+          "lod": 0,
+          "triangles": 2320,
+          "bytes": 193256,
+          "sha256": "76ea7099a1ec40df4d411d1f316140531bfdf12fffb1aff3485f7d42ccc7c146",
+          "source": "tools/models/equipment/models/feeder/equipment_feeder_lod0.blend",
+          "anchors": [
+            "mount_point",
+            "feed_origin",
+            "drum_axis"
+          ],
+          "textureSize": 1024
+        },
+        {
+          "file": "equipment_feeder_lod1.glb",
+          "lod": 1,
+          "triangles": 2320,
+          "bytes": 193256,
+          "sha256": "477e4be925013672975ef99e0e84c04049e395f4088ec7ffdcd4227ac10187fa",
+          "source": "tools/models/equipment/models/feeder/equipment_feeder_lod1.blend",
+          "anchors": [
+            "mount_point",
+            "feed_origin",
+            "drum_axis"
+          ],
+          "textureSize": 1024
+        },
+        {
+          "file": "equipment_feeder_lod2.glb",
+          "lod": 2,
+          "triangles": 1177,
+          "bytes": 52508,
+          "sha256": "1aa7f6e4968154df31e5813b4eea4907d9db28ab24dcbd429c82462e71c2d325",
+          "source": "tools/models/equipment/models/feeder/equipment_feeder_lod2.blend",
+          "anchors": [
+            "mount_point",
+            "feed_origin",
+            "drum_axis"
+          ],
+          "textureSize": 256
+        }
+      ]
+    }
+  },
+  "totalGlbBytes": 439020,
+  "integration": "Proposed assets, engine not modified; glass requires transmission/volume/IOR. Not an equipment simulation."
+}

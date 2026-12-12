@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "id": "led_smart100",
+  "category": "equipment",
+  "units": "centimetres",
+  "axes": {
+    "up": "+Y",
+    "forward": "+Z"
+  },
+  "origin": "base Y=0, centred XZ; named mount_point for installation",
+  "static": true,
+  "artisticStatus": "pending Lucas",
+  "provenance": "Original generic hardware, real photo references observed only. No logos or copied texture/model. Main bodies match actual equipment code bounds; accessory dimensions explicitly proposed.",
+  "assemblies": {
+    "body": {
+      "dimensionsCm": [
+        100,
+        4,
+        8
+      ],
+      "dimensionSource": "src/data/equipment.ts",
+      "lods": [
+        {
+          "file": "equipment_led_smart100_lod0.glb",
+          "lod": 0,
+          "triangles": 9978,
+          "bytes": 473604,
+          "sha256": "0584057e5494d042eaf5525bd4fec92fd8a4bce22bdf8652d07f3e80ea210771",
+          "source": "tools/models/equipment/models/led_smart100/equipment_led_smart100_lod0.blend",
+          "anchors": [
+            "mount_point",
+            "wire_exit",
+            "light_axis"
+          ],
+          "textureSize": 1024
+        },
+        {
+          "file": "equipment_led_smart100_lod1.glb",
+          "lod": 1,
+          "triangles": 3978,
+          "bytes": 289488,
+          "sha256": "0ef63e58a4b653da5650f16e6949389a3aa9fffaaa7361c5f2115faac7071dba",
+          "source": "tools/models/equipment/models/led_smart100/equipment_led_smart100_lod1.blend",
+          "anchors": [
+            "mount_point",
+            "wire_exit",
+            "light_axis"
+          ],
+          "textureSize": 1024
+        },
+        {
+          "file": "equipment_led_smart100_lod2.glb",
+          "lod": 2,
+          "triangles": 1095,
+          "bytes": 67108,
+          "sha256": "7f9f226b83410313e7c95b1ce0391faa74686d2693a436604eafa80f05735e05",
+          "source": "tools/models/equipment/models/led_smart100/equipment_led_smart100_lod2.blend",
+          "anchors": [
+            "mount_point",
+            "wire_exit",
+            "light_axis"
+          ],
+          "textureSize": 256
+        }
+      ]
+    }
+  },
+  "totalGlbBytes": 830200,
+  "integration": "Proposed assets, engine not modified; glass requires transmission/volume/IOR. Not an equipment simulation."
+}

@@ -1,0 +1,128 @@
+{
+  "version": 1,
+  "id": "ato",
+  "category": "equipment",
+  "units": "centimetres",
+  "axes": {
+    "up": "+Y",
+    "forward": "+Z"
+  },
+  "origin": "base Y=0, centred XZ; named mount_point for installation",
+  "static": true,
+  "artisticStatus": "pending Lucas",
+  "provenance": "Original generic hardware, real photo references observed only. No logos or copied texture/model. Main bodies match actual equipment code bounds; accessory dimensions explicitly proposed.",
+  "assemblies": {
+    "body": {
+      "dimensionsCm": [
+        12,
+        20,
+        12
+      ],
+      "dimensionSource": "src/data/equipment.ts",
+      "lods": [
+        {
+          "file": "equipment_ato_lod0.glb",
+          "lod": 0,
+          "triangles": 2132,
+          "bytes": 188048,
+          "sha256": "715e1b58c75d7664f0595e9384dfeb301510be599bc0aa930145c8ea34d5598b",
+          "source": "tools/models/equipment/models/ato/equipment_ato_lod0.blend",
+          "anchors": [
+            "mount_point",
+            "level_sensor",
+            "water_outlet",
+            "wire_exit"
+          ],
+          "textureSize": 1024
+        },
+        {
+          "file": "equipment_ato_lod1.glb",
+          "lod": 1,
+          "triangles": 2132,
+          "bytes": 188048,
+          "sha256": "77feab4998b62bc819cf6aebbbb3d79abcd1968aa398a88df2a07e69f18b0ed0",
+          "source": "tools/models/equipment/models/ato/equipment_ato_lod1.blend",
+          "anchors": [
+            "mount_point",
+            "level_sensor",
+            "water_outlet",
+            "wire_exit"
+          ],
+          "textureSize": 1024
+        },
+        {
+          "file": "equipment_ato_lod2.glb",
+          "lod": 2,
+          "triangles": 1178,
+          "bytes": 54072,
+          "sha256": "a29b9e4d41ac313038a6acd1c2874f5465d5b82585220801fbc5644190755cc9",
+          "source": "tools/models/equipment/models/ato/equipment_ato_lod2.blend",
+          "anchors": [
+            "mount_point",
+            "level_sensor",
+            "water_outlet",
+            "wire_exit"
+          ],
+          "textureSize": 256
+        }
+      ]
+    },
+    "reservoir": {
+      "dimensionsCm": [
+        30,
+        40,
+        24
+      ],
+      "dimensionSource": "Original accessory proposal. Nominal code capacity 20 L is not a measured mesh volume.",
+      "lods": [
+        {
+          "file": "equipment_ato_reservoir_lod0.glb",
+          "lod": 0,
+          "triangles": 4852,
+          "bytes": 237300,
+          "sha256": "5ce9684ba65122720fac90be342389a5394981bacc1031098a1b21fde7b25600",
+          "source": "tools/models/equipment/models/ato-reservoir/equipment_ato_reservoir_lod0.blend",
+          "anchors": [
+            "fill_port_port",
+            "water_outlet_port",
+            "mount_point",
+            "waterline_max"
+          ],
+          "textureSize": 1024
+        },
+        {
+          "file": "equipment_ato_reservoir_lod1.glb",
+          "lod": 1,
+          "triangles": 3978,
+          "bytes": 223880,
+          "sha256": "8b409a7db2050469af2e64aedf7e4cbcbe9ea8f75181384b566f6bf51790ee2c",
+          "source": "tools/models/equipment/models/ato-reservoir/equipment_ato_reservoir_lod1.blend",
+          "anchors": [
+            "fill_port_port",
+            "water_outlet_port",
+            "mount_point",
+            "waterline_max"
+          ],
+          "textureSize": 1024
+        },
+        {
+          "file": "equipment_ato_reservoir_lod2.glb",
+          "lod": 2,
+          "triangles": 1178,
+          "bytes": 54200,
+          "sha256": "4711e4a7dbb013471d450d701bfa2119d76535f1e65084f28d9891ff1a08dc69",
+          "source": "tools/models/equipment/models/ato-reservoir/equipment_ato_reservoir_lod2.blend",
+          "anchors": [
+            "fill_port_port",
+            "water_outlet_port",
+            "mount_point",
+            "waterline_max"
+          ],
+          "textureSize": 256
+        }
+      ]
+    }
+  },
+  "totalGlbBytes": 945548,
+  "integration": "Proposed assets, engine not modified; glass requires transmission/volume/IOR. Not an equipment simulation."
+}

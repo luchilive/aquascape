@@ -1,0 +1,125 @@
+{
+  "version": 1,
+  "id": "co2",
+  "category": "equipment",
+  "units": "centimetres",
+  "axes": {
+    "up": "+Y",
+    "forward": "+Z"
+  },
+  "origin": "base Y=0, centred XZ; named mount_point for installation",
+  "static": true,
+  "artisticStatus": "pending Lucas",
+  "provenance": "Original generic hardware, real photo references observed only. No logos or copied texture/model. Main bodies match actual equipment code bounds; accessory dimensions explicitly proposed.",
+  "assemblies": {
+    "body": {
+      "dimensionsCm": [
+        8,
+        8,
+        8
+      ],
+      "dimensionSource": "src/data/equipment.ts",
+      "lods": [
+        {
+          "file": "equipment_co2_lod0.glb",
+          "lod": 0,
+          "triangles": 2524,
+          "bytes": 179516,
+          "sha256": "076fe54c6f17bd04f8b5e6e91eb99a6c6b788deb5dd2505bd044f81722a3b763",
+          "source": "tools/models/equipment/models/co2/equipment_co2_lod0.blend",
+          "anchors": [
+            "mount_point",
+            "bubble_origin",
+            "gas_inlet"
+          ],
+          "textureSize": 1024
+        },
+        {
+          "file": "equipment_co2_lod1.glb",
+          "lod": 1,
+          "triangles": 2524,
+          "bytes": 179516,
+          "sha256": "3dcf11023fcf4f8b64df5b97d67347fafb37611aede5abeabeb902060328ae7a",
+          "source": "tools/models/equipment/models/co2/equipment_co2_lod1.blend",
+          "anchors": [
+            "mount_point",
+            "bubble_origin",
+            "gas_inlet"
+          ],
+          "textureSize": 1024
+        },
+        {
+          "file": "equipment_co2_lod2.glb",
+          "lod": 2,
+          "triangles": 1178,
+          "bytes": 45212,
+          "sha256": "9e8ec4cfe0e44378287b96a3d703b1e5008c69bb22f2a5131d1bf323ab0ba356",
+          "source": "tools/models/equipment/models/co2/equipment_co2_lod2.blend",
+          "anchors": [
+            "mount_point",
+            "bubble_origin",
+            "gas_inlet"
+          ],
+          "textureSize": 256
+        }
+      ]
+    },
+    "supply": {
+      "dimensionsCm": [
+        16,
+        40,
+        12
+      ],
+      "dimensionSource": "Original accessory proposal; code dimensions describe the in-tank diffuser.",
+      "lods": [
+        {
+          "file": "equipment_co2_supply_lod0.glb",
+          "lod": 0,
+          "triangles": 3516,
+          "bytes": 193880,
+          "sha256": "208d75b2a84b85cd05f3c321eef1bbefd86413f97b3a58e6aba9512ff58151bb",
+          "source": "tools/models/equipment/models/co2-supply/equipment_co2_supply_lod0.blend",
+          "anchors": [
+            "mount_point",
+            "gas_outlet",
+            "wire_exit",
+            "valve_axis"
+          ],
+          "textureSize": 1024
+        },
+        {
+          "file": "equipment_co2_supply_lod1.glb",
+          "lod": 1,
+          "triangles": 3516,
+          "bytes": 193880,
+          "sha256": "d8987e1789ddcf992caa8ed8e2c51183c37bc038ef46e41621b81134b0bb51b2",
+          "source": "tools/models/equipment/models/co2-supply/equipment_co2_supply_lod1.blend",
+          "anchors": [
+            "mount_point",
+            "gas_outlet",
+            "wire_exit",
+            "valve_axis"
+          ],
+          "textureSize": 1024
+        },
+        {
+          "file": "equipment_co2_supply_lod2.glb",
+          "lod": 2,
+          "triangles": 1154,
+          "bytes": 48968,
+          "sha256": "9c1c26851e4d25837896f6864240edc08545a205133076a198b161c4fa589c84",
+          "source": "tools/models/equipment/models/co2-supply/equipment_co2_supply_lod2.blend",
+          "anchors": [
+            "mount_point",
+            "gas_outlet",
+            "wire_exit",
+            "valve_axis"
+          ],
+          "textureSize": 256
+        }
+      ]
+    }
+  },
+  "totalGlbBytes": 840972,
+  "integration": "Proposed assets, engine not modified; glass requires transmission/volume/IOR. Not an equipment simulation."
+}

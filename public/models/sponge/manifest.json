@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "id": "sponge",
+  "category": "equipment",
+  "units": "centimetres",
+  "axes": {
+    "up": "+Y",
+    "forward": "+Z"
+  },
+  "origin": "base Y=0, centred XZ; named mount_point for installation",
+  "static": true,
+  "artisticStatus": "pending Lucas",
+  "provenance": "Original generic hardware, real photo references observed only. No logos or copied texture/model. Main bodies match actual equipment code bounds; accessory dimensions explicitly proposed.",
+  "assemblies": {
+    "body": {
+      "dimensionsCm": [
+        10,
+        24,
+        10
+      ],
+      "dimensionSource": "src/data/equipment.ts",
+      "lods": [
+        {
+          "file": "equipment_sponge_lod0.glb",
+          "lod": 0,
+          "triangles": 1456,
+          "bytes": 164696,
+          "sha256": "57053c541001bff25f20b1bf424945924ad1d699232bbb5ceb5cb45d41bc9d13",
+          "source": "tools/models/equipment/models/sponge/equipment_sponge_lod0.blend",
+          "anchors": [
+            "mount_point",
+            "bubble_origin",
+            "air_inlet"
+          ],
+          "textureSize": 1024
+        },
+        {
+          "file": "equipment_sponge_lod1.glb",
+          "lod": 1,
+          "triangles": 1456,
+          "bytes": 164696,
+          "sha256": "13a0082f8fd9f43a26ee8e6a43747b2bf8050ca48ffe841035bdd26e939354a9",
+          "source": "tools/models/equipment/models/sponge/equipment_sponge_lod1.blend",
+          "anchors": [
+            "mount_point",
+            "bubble_origin",
+            "air_inlet"
+          ],
+          "textureSize": 1024
+        },
+        {
+          "file": "equipment_sponge_lod2.glb",
+          "lod": 2,
+          "triangles": 1178,
+          "bytes": 44936,
+          "sha256": "f0f2c52437c3ee0e671354c13de49a86fe335de1b21eec05e4776a9bd98f03bf",
+          "source": "tools/models/equipment/models/sponge/equipment_sponge_lod2.blend",
+          "anchors": [
+            "mount_point",
+            "bubble_origin",
+            "air_inlet"
+          ],
+          "textureSize": 256
+        }
+      ]
+    }
+  },
+  "totalGlbBytes": 374328,
+  "integration": "Proposed assets, engine not modified; glass requires transmission/volume/IOR. Not an equipment simulation."
+}
