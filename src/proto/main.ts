@@ -286,7 +286,7 @@ function dockGo(id: string) {
   else if (id === 'inv') panels.inventory(); else if (id === 'set') screens.settings(); else { bar.style.display = bar.style.display === 'none' ? 'flex' : 'none'; }
   dockState();
 }
-function dockState() { for (const b of dock.querySelectorAll('button')) { const id = (b as HTMLElement).dataset.d!; const on = id === 'dash' ? dash.visible : id === 'shop' ? panels.open === 'shop' : id === 'mis' ? quetes.open : id === 'enc' ? panels.open === 'encyclo' : id === 'inv' ? panels.open === 'inventory' : id === 'atl' ? atelier.open : id === 'ent' ? entretien.open : id === 'net' ? net.open : id === 'set' ? screens.settingsOpen : bar.style.display !== 'none'; b.classList.toggle('on', on); } }
+function dockState() { for (const b of dock.querySelectorAll('button')) { const id = (b as HTMLElement).dataset.d!; const on = id === 'dash' ? dash.visible : id === 'shop' ? panels.open === 'shop' : id === 'mis' ? quetes.open : id === 'enc' ? panels.open === 'encyclo' : id === 'inv' ? panels.open === 'inventory' : id === 'atl' ? atelier.open : id === 'ent' ? entretien.open : id === 'net' ? net.open : id === 'set' ? screens.settingsOpen : id === 'jrn' ? journal.open : id === 'vac' ? vacances.open : bar.style.display !== 'none'; b.classList.toggle('on', on); } }
 setInterval(dockState, 300);
 function setMode(i: number) { modeIdx = (i + MODES.length) % MODES.length; post.setMode(MODES[modeIdx]); btnState(); persist(); }
 /** Couleur de la rampe haut de gamme allumée du bac (selon l'heure locale), sinon null (lumière classique). */

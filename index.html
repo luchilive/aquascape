@@ -52,7 +52,7 @@ html body #top{left:0;top:0;border-width:0 1px 1px 0;padding:7px 14px}html body 
 html body #top button,html body #top select,html body #bar button{border-radius:0;background:#26404a;border:1px solid #3d5862;color:#d6e4e6}html body #bar button.on,html body #top button.on{background:#7fb7b0;color:#10201f;border-color:#7fb7b0}
 html body #info{right:0;top:0;border-width:0 0 1px 1px;padding:8px 12px}
 html body #fish{right:0;top:96px;border-width:1px 0 1px 1px;background:#1b2a30}
-html body #help{left:56px;bottom:10px;border:0;background:transparent;color:#7f9ca2}
+html body #help{left:56px;bottom:10px;max-width:min(560px,calc(100vw - 80px));border:0;background:transparent;color:#7f9ca2}
 html body #bar{bottom:10px;border-width:1px}
 html body #dock{background:#1b2a30;border-radius:0;left:0;top:46px;bottom:auto;transform:none;flex-direction:column;gap:2px;padding:6px;border-width:0 1px 1px 0}
 html body #dock button{padding:0;width:38px;height:38px;justify-content:center;border-radius:0;color:#7f9ca2;font-size:0}html body #dock button span{display:none}
@@ -64,7 +64,9 @@ html body .pe:has(.enc),html body .pe:has(.inv2){width:min(940px,96vw)}
 html body #dash{left:auto;right:0;top:0;bottom:0;transform:none;width:min(580px,96vw);max-height:none;border-radius:0;padding:16px 18px;background:#1b2a30;backdrop-filter:none;border:0;border-left:1px solid #3d5862;box-shadow:none}
 html body #dash .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}html body #dash .cols{grid-template-columns:minmax(0,1fr)}
 html body #homep.pe{left:50%;right:auto;top:50%;bottom:auto;transform:translate(-50%,-50%);width:min(640px,92vw);max-height:calc(100vh - 40px);border:1px solid #3d5862}
-html body #quetes{left:52px;right:auto;top:46px;bottom:auto;width:290px;max-height:calc(100vh - 110px);padding:8px 10px;border-width:1px}
+html body #quetes{left:52px;right:auto;top:46px;bottom:auto;width:290px;max-height:calc(100vh - 130px);padding:8px 10px;border-width:1px}
+/* les grands panneaux (encyclopédie, inventaire, boutique, réglages) recouvraient la carte Missions et la masquaient mal : on la replie tant qu'ils sont ouverts */
+html body:has(.pe.on) #quetes{display:none}
 html body .pe h2,html body .pe h1,html body #dash h2{font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:#d6e4e6}html body #homep h1{font-size:30px}
 html body .pe .head,html body #dash .head{border-bottom:1px solid #3d5862;padding-bottom:10px;margin-bottom:10px}
 html body .pe .sub,html body #dash .sub{font-size:11px;color:#7f9ca2;margin:4px 0 6px}
