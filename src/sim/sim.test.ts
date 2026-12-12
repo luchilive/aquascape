@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeAll } from 'vitest';
 import { FEATURES } from './step';
-beforeAll(() => { FEATURES.outages = false; FEATURES.jumps = false; });
+beforeAll(() => { FEATURES.outages = false; FEATURES.jumps = false; FEATURES.leaks = false; });
 import { newGame, simulate, fillTank, installSubstrate, addEquipment, dose, buyFish, addPlant, waterChange } from './game';
 import { derive } from './tank';
 import type { Game } from '../core/types';

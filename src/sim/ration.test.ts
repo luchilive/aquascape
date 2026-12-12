@@ -4,7 +4,7 @@ import { simulate } from './game';
 import { FEATURES } from './step';
 
 const realRandom = Math.random, realNow = Date.now;
-beforeEach(() => { FEATURES.outages = false; FEATURES.jumps = false; Date.now = () => 1_700_000_000_000; let x = 4242; Math.random = () => (x = (x * 1664525 + 1013904223) >>> 0) / 4294967296; });
+beforeEach(() => { FEATURES.outages = false; FEATURES.jumps = false; FEATURES.leaks = false; Date.now = () => 1_700_000_000_000; let x = 4242; Math.random = () => (x = (x * 1664525 + 1013904223) >>> 0) / 4294967296; });
 afterEach(() => { Math.random = realRandom; Date.now = realNow; });
 
 describe('bac de démonstration : ration et peuplement', () => {

@@ -73,6 +73,7 @@ export const foodById = (id: string) => FOODS.find((f) => f.id === id)!;
 
 export interface ConsDef { id: string; fr: string; price: number; qty: number; unit: string; group: 'eau' | 'bio' | 'soin' | 'test' | 'engrais'; water?: WaterType | 'both'; lvl: number; desc: string }
 export const CONSUMABLES: ConsDef[] = [
+  { id: 'silicone', fr: 'Silicone aquarium', price: 9, qty: 1, unit: 'cartouche', group: 'eau', lvl: 1, desc: 'Silicone neutre spécial aquarium pour reprendre un joint qui fuit. Le bac doit être vidé sous le joint, et le silicone sèche avant la remise en eau.' },
   { id: 'conditioner', fr: 'Conditionneur d’eau', price: 7, qty: 20, unit: 'doses', group: 'eau', lvl: 1, desc: 'Neutralise le chlore et les chloramines du robinet. Une dose par 100 L neuve.' },
   { id: 'bact', fr: 'Bactéries de démarrage', price: 14, qty: 4, unit: 'flacons', group: 'bio', lvl: 1, desc: 'Culture de bactéries nitrifiantes vivantes pour accélérer le cycle de l’azote (1 flacon par 250 L).' },
   { id: 'nh4', fr: 'Source d’ammoniaque (chlorure d’ammonium)', price: 9, qty: 10, unit: 'doses', group: 'bio', lvl: 1, desc: 'Permet de cycler un bac sans poisson. Une dose = 250 mg d’azote ammoniacal (+0,25 mg/L dans 1 000 L).' },

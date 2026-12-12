@@ -13,7 +13,11 @@ import { stepFishLife, fishMass, gutCap, rollJumps, hasLid, type ChemSnap } from
 
 export interface Env { now: number; hour: number; room: number; online: boolean; heat?: number; cold?: number }
 /** Les tests de bilan (matière conservée) désactivent les coupures aléatoires. */
-export const FEATURES = { outages: true, jumps: true };
+export const FEATURES = { outages: true, jumps: true, leaks: true };
+/** Une fuite de joint apparaît en moyenne tous les ~2 ans réels sur un bac d'au moins quelques années de matériel (PARAMÈTRE DE CONCEPTION, aucune statistique réelle trouvée). */
+export const LEAK_PER_REAL_HOUR = 1 / (24 * 365 * 2);
+/** Perte quand le joint fuit : 0,2 à 1,2 % du volume par heure de bac ; la fuite s'arrête d'elle-même sous la moitié du niveau (le joint n'est alors plus immergé). */
+export const LEAK_MIN = 0.002, LEAK_MAX = 0.012, LEAK_STOP_LEVEL = 0.5;
 export const ELEC_PRICE = 0.25 * 4;   // €/kWh de jeu (le temps réel est facturé avec un facteur de jeu)
 
 /** Action du joueur : inscrite au journal du bac ; une même action répétée en moins de 5 min est regroupée (« ×3 ») pour ne pas noyer les alertes. */
@@ -183,6 +187,11 @@ export function stepTank(g: Game, t: Tank, dt: number, env: Env): void {
     const f = V / Math.max(1, V - e);
     w.L -= e;
     w.sal *= f; w.alk *= f; w.ca *= f; w.mg *= f; w.no3 *= f; w.po4 *= f; w.tannin *= f; w.tan *= f; w.no2 *= f; // solutés non volatils conservés
+  }
+  if (t.leak && w.L > D.cap * LEAK_STOP_LEVEL) { const lost = Math.min(w.L * 0.2, V * t.leak * hp); w.L -= lost; }   // l'eau perdue emporte ses solutés : les concentrations ne changent pas
+  else if (!t.leak && FEATURES.leaks && t.filled && Math.random() < 1 - Math.exp(-dt / 3600 * LEAK_PER_REAL_HOUR)) {
+    t.leak = LEAK_MIN + Math.random() * (LEAK_MAX - LEAK_MIN);
+    logTo(g, 'bad', `Fuite au niveau d'un joint de ${t.name} : le niveau baisse. Une flaque se forme sous le meuble. Réparez le joint au silicone (Entretien).`, t, env.now);
   }
   if (atoWanted) {
     for (const e of D.eq) if (e.def.kind === 'ato' && e.st.on && e.st.broken !== 'dead' && !blackout && (e.st.stock ?? 0) > 0) {

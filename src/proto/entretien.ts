@@ -2,7 +2,7 @@
 // Aucune nouvelle règle : chaque bouton appelle la même fonction du moteur que l'interface classique (src/ui/care.ts).
 import type { Game, Tank } from '../core/types';
 import { CONSUMABLES } from '../data/equipment';
-import { cleanGlass, dose, removeAiptasia, removeFlatworms, removeSnails, removeDead, siphon, topUp, trimPlants, waterChange } from '../sim/game';
+import { cleanGlass, dose, removeAiptasia, removeFlatworms, removeSnails, repairLeak, removeDead, siphon, topUp, trimPlants, waterChange } from '../sim/game';
 import { fmt } from '../core/util';
 import { speciesById } from '../data/species';
 
@@ -28,7 +28,7 @@ export function makeEntretien(getG: () => Game, getTank: () => Tank, host: HTMLE
     el.innerHTML = `<div class="head"><div><h2>Entretien</h2><div class="sub">${esc(t.name)} · gestes courants</div></div><button class="x" id="ex">Fermer</button></div>
       <div class="ac">${A('esi', 'Siphonner le fond', `${fmt(t.bio.detS / 1000, 1)} g de détritus`, !t.filled)}${A('egl', 'Nettoyer les vitres', algae > 0.2 ? 'Dépôts visibles' : 'Plutôt propres', !t.filled)}
         ${A('ede', 'Retirer les dépouilles', dead ? `${dead} à retirer` : 'Aucune', !dead)}${A('etr', 'Tailler les plantes', 'Boutures revendues', !t.items.some((i) => i.kind === 'plant'))}
-        ${A('eto', 'Compléter le niveau', 'Eau osmosée (évaporation)', !t.filled)}${snl ? A('esn', 'Retirer des escargots', 'À la main : retire environ 70 %') : ''}${flt ? A('efl', 'Aspirer les vers plats', 'À la pipette : retire environ 60 %') : ''}${aip ? A('eai', 'Retirer les petites anémones indésirables', 'Une à une : retire environ 70 %') : ''}</div>
+        ${A('eto', 'Compléter le niveau', 'Eau osmosée (évaporation)', !t.filled)}${t.leak ? A('ele', 'Réparer la fuite du joint', (g.inv.silicone ?? 0) > 0 ? `Silicone en stock : ${g.inv.silicone}` : 'Il faut du silicone aquarium', (g.inv.silicone ?? 0) < 1) : ''}${snl ? A('esn', 'Retirer des escargots', 'À la main : retire environ 70 %') : ''}${flt ? A('efl', 'Aspirer les vers plats', 'À la pipette : retire environ 60 %') : ''}${aip ? A('eai', 'Retirer les petites anémones indésirables', 'Une à une : retire environ 70 %') : ''}</div>
       <h3>Changement d’eau</h3>
       <div class="wc"><label>Volume renouvelé : <select id="ep">${[10, 25, 40, 50].map((p) => `<option value="${p}"${p === pct ? ' selected' : ''}>${p} %</option>`).join('')}</select></label>
         ${t.waterType === 'fresh' ? `<label><input type="checkbox" id="ec"${cond ? ' checked' : ''}> conditionneur</label>` : ''}
@@ -43,7 +43,7 @@ export function makeEntretien(getG: () => Game, getTank: () => Tank, host: HTMLE
     const say = (r: { ok: boolean; msg: string }) => { msg = r.msg; if (r.ok) onChange(); render(); };
     q('#ex')!.onclick = () => toggle(false);
     const bind = (id: string, fn: () => { ok: boolean; msg: string }) => { const b = q(id); if (b) b.onclick = () => say(fn()); };
-    bind('#esi', () => siphon(g, t)); bind('#egl', () => cleanGlass(g, t)); bind('#ede', () => removeDead(g, t)); bind('#etr', () => trimPlants(g, t)); bind('#eto', () => topUp(g, t)); bind('#eai', () => removeAiptasia(g, t)); bind('#esn', () => removeSnails(g, t)); bind('#efl', () => removeFlatworms(g, t));
+    bind('#esi', () => siphon(g, t)); bind('#egl', () => cleanGlass(g, t)); bind('#ede', () => removeDead(g, t)); bind('#etr', () => trimPlants(g, t)); bind('#eto', () => topUp(g, t)); bind('#eai', () => removeAiptasia(g, t)); bind('#ele', () => repairLeak(g, t)); bind('#esn', () => removeSnails(g, t)); bind('#efl', () => removeFlatworms(g, t));
     for (const b of Array.from(el.querySelectorAll('button[data-dz]')) as HTMLButtonElement[]) b.onclick = () => say(dose(g, t, b.dataset.dz!, +b.dataset.n!));
     (q('#ep') as HTMLSelectElement).onchange = (e) => { pct = +(e.target as HTMLSelectElement).value; render(); };
     const c = q('#ec') as HTMLInputElement | null; if (c) c.onchange = () => { cond = c.checked; };

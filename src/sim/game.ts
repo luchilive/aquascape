@@ -762,6 +762,14 @@ export function buyStock(g: Game, id: string): Res {
   return ok(`${f ? f.fr : c!.fr} acheté (${eur(price)}).`);
 }
 
+/** Réparation d'une fuite de joint : consomme une cartouche de silicone ; le niveau est ramené sous le joint, puis remonté (coût de l'eau neuve non compté ici : utiliser « Compléter le niveau »). */
+export function repairLeak(g: Game, t: Tank): Res {
+  if (!t.leak) return no('Aucune fuite à réparer.');
+  if ((g.inv.silicone ?? 0) < 1) return no('Il faut une cartouche de silicone aquarium (boutique, rayon eau).');
+  g.inv.silicone -= 1; t.leak = undefined; awardXP(g, 3);
+  logTo(g, 'good', `Joint de ${t.name} repris au silicone : plus de fuite.`, t, Date.now());
+  return ok('Joint repris. Complétez le niveau d’eau.');
+}
 /** Retrait manuel des escargots visibles (à la main, piège à salade) : retire 70 % ; ils reviennent tant que la nourriture et les déchets abondent. */
 export function removeSnails(g: Game, t: Tank): Res {
   const s = t.bio.snails ?? 0; if (s <= 0.005) return no('Aucun escargot indésirable visible.');
