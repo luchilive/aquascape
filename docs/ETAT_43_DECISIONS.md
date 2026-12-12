@@ -547,3 +547,8 @@ La révision 2 des coraux mous et le groupe 9 sont fusionnés dans `main`. La r�
 - Codex signale lui-même : verre à juger dans l'eau, pas de câbles ni tuyaux (« à créer dans le moteur »), pas d'animation d'hélice/tambour, jauges figées, aucune validation artistique.
 - Reste à décider : afficher ou non le matériel dans la vue 3D (placement par points de fixation `mount_point`, choix du LOD, tuyaux/câbles). Chantier à part.
 - Vérifié : build, tests inchangés. Non vérifié : rendu de ces modèles dans le moteur (jamais chargés).
+
+## Bernard-l'ermite : échange de coquille vérifié dans un bac de mer réel (12 déc.)
+- Le branchement moteur existait déjà (commit b51f627 : stock `t.shells`, croissance ≥ 8 %, tirage lent ; rendu 3D piloté par l'état). Il manquait la vérification en bac réel, notée « non vérifié » plus haut.
+- Fait (sauvegarde de mer du serveur de test, 2 bernards achetés par `buyFish`, 3 coquilles de rechange, caméra libre sur l'animal) : le bernard est visible avec sa coquille turbinée ; après une croissance de 12 % forcée, le moteur passe `shell` de `turbinated` à `conical`, `shellSwaps` à 1, le stock reste à 3 ; la vue lance l'animation d'échange (progression observée 0,36) et l'animal apparaît ensuite avec la coquille conique. Aucune erreur de console.
+- Non vérifié : la durée réelle entre deux échanges sans forçage (paramètre de conception), les sauvegardes anciennes, les coquilles de rechange visibles comme objets 3D, le téléphone.
