@@ -66,6 +66,7 @@ export const HARDSCAPE: HardDef[] = [
     sizes: [{ label: 'Moyenne', w: 50, h: 22, d: 16, mass: 2, price: 22 }, { label: 'Grande', w: 90, h: 34, d: 24, mass: 5, price: 54 }],
     pal: ['#b9a994', '#9a8a74', '#d3c4ae'], desc: 'Bois blanchi par l’eau et le sel, peu de tanins. Silhouette horizontale élégante.' },
 ];
+export const kgLabel = (m: number) => `${String(m).replace('.', ',')} kg`;
 export const hardById = (id: string) => HARDSCAPE.find((h) => h.id === id)!;
 
 export interface PlantDef {

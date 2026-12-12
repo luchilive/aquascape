@@ -4,7 +4,7 @@
 //   Stocks et promotions sont tirés d'une graine par jour (identiques pour tous les sites et rechargements d'une même journée).
 import type { Game, Order, OrderLine, Tank, UsedInfo } from '../core/types';
 import { CONSUMABLES, EQUIPMENT, FOODS } from '../data/equipment';
-import { HARDSCAPE, PLANTS, SUBSTRATES } from '../data/materials';
+import { HARDSCAPE, PLANTS, SUBSTRATES, kgLabel } from '../data/materials';
 import { CORALS, CORAL_FLAGS } from '../data/corals';
 import { SPECIES } from '../data/species';
 import { uid, fr2 } from '../core/util';
@@ -69,7 +69,7 @@ export function catalogue(g: Game, now: number, supplierId: string = SUPPLIER): 
   for (const sd of SUBSTRATES) if (!sup.subIds || sup.subIds.includes(sd.id)) push(`sub:${sd.id}`, 'substrate', sd.id, sd.fr, r2(sd.price * SUB_BAG_L * SUB_ORDER_FACTOR), `sac de ${SUB_BAG_L} L`, sd.lvl, w(sd.water === 'both' ? undefined : sd.water), HARD);
   if (CORAL_FLAGS.shop) for (const c of CORALS) if (!CORAL_FLAGS.modeled || CORAL_FLAGS.modeled.includes(c.id)) push(`coral:${c.id}`, 'coral', c.id, `${c.fr} (bouture)`, c.price, 'bouture', c.lvl, 'salt', PLANT);
   for (const p of PLANTS) push(`plant:${p.id}`, 'plant', p.id, p.fr, p.price, 'plant', p.lvl, w(p.water), PLANT);
-  for (const h of HARDSCAPE) h.sizes.forEach((sz, i) => push(`hard:${h.id}:${i}`, 'hard', h.id, `${h.fr} (${sz.label.toLowerCase()})`, sz.price, 'pièce', h.lvl, w(h.water), HARD, i));
+  for (const h of HARDSCAPE) h.sizes.forEach((sz, i) => push(`hard:${h.id}:${i}`, 'hard', h.id, `${h.fr} (${sz.label.toLowerCase()}, ${kgLabel(sz.mass)})`, sz.price, 'pièce', h.lvl, w(h.water), HARD, i));
   return out;
 }
 

@@ -1,6 +1,6 @@
 import { eur, fmt } from '../core/util';
 import { CONSUMABLES, EQUIPMENT, FOODS, type EqDef } from '../data/equipment';
-import { HARDSCAPE, PLANTS, SUBSTRATES } from '../data/materials';
+import { HARDSCAPE, PLANTS, SUBSTRATES, kgLabel } from '../data/materials';
 import { SPECIES, type SpeciesDef } from '../data/species';
 import { drawFishSprite, spriteFor } from '../render/fishsprite';
 import { addEquipment, addHardscape, addPlant, buyFish, buyStock, hasUnlocked, installSubstrate, level } from '../sim/game';
@@ -46,7 +46,7 @@ export function openShop(tab = 'fish') {
           const okw = waterOk(d.water, t.waterType);
           body.append(h('div', { class: 'card item' + (okw ? '' : ' lock') }, h('div', { class: 'thumb' }, swatch(d.pal)),
             h('div', { class: 'meta' }, h('b', null, d.fr), h('div', { class: 'hint' }, d.desc), h('div', { class: 'row wrap', style: { marginTop: '6px' } }, lockTag(d.lvl),
-              ...d.sizes.map((sz, i) => h('button', { class: 'btn sm sec', disabled: !okw, onClick: () => { say(addHardscape(g, t, d.id, i)); render(); } }, `${sz.label} · ${eur(sz.price)}`))))));
+              ...d.sizes.map((sz, i) => h('button', { class: 'btn sm sec', disabled: !okw, onClick: () => { say(addHardscape(g, t, d.id, i)); render(); } }, `${sz.label} · ${kgLabel(sz.mass)} · ${eur(sz.price)}`))))));
         }
       } else if (cur === 'plant') {
         for (const p of PLANTS) {

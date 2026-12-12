@@ -3,7 +3,7 @@
 // un poisson ou une plante achetés apparaissent aussitôt dans la scène 3D.
 import type { Game, Tank } from '../core/types';
 import { SPECIES, type SpeciesDef } from '../data/species';
-import { HARDSCAPE, PLANTS, SUBSTRATES } from '../data/materials';
+import { HARDSCAPE, PLANTS, SUBSTRATES, kgLabel } from '../data/materials';
 import { addHardscape, addPlant, buyFish, hasUnlocked, level, levelOf, LEVELS, toggleEquip, awardXP, earn } from '../sim/game';
 import { CATALOGUE, SPECIES_META } from '../data/knowledge';
 import { CONSUMABLES, FOODS, eqById } from '../data/equipment';
@@ -109,7 +109,8 @@ export function makePanels(getG: () => Game, getTank: () => Tank, host: HTMLElem
     else items = HARDSCAPE.filter((d) => d.water === 'both' || d.water === t.waterType).map((d) => {
       const lk = !hasUnlocked(g, d.lvl);
       return `<div class="it${lk ? ' lock' : ''}">${swatch(d.pal)}<div class="nm">${d.fr}</div>${lk ? `<div class="tags"><span class="tag warn">niveau ${d.lvl}</span></div>` : ''}<div class="ds">${d.desc}</div>
-      <div class="buy" style="flex-wrap:wrap">${d.sizes.map((z, i) => `<button class="btn" data-a="hard" data-id="${d.id}" data-i="${i}" ${lk ? 'disabled' : ''}>${z.label} · ${eur(z.price)}</button>`).join('')}</div></div>`;
+      <div class="buy" style="flex-wrap:wrap">${d.sizes.map((z, i) => `<button class="btn" data-a="hard" data-id="${d.id}" data-i="${i}" ${lk ? 'disabled' : ''}>${z.label} · ${kgLabel(z.mass)} · ${eur(z.price)}</button>`).join('')}</div>
+      <div class="lat">${d.sizes.map((z) => `${z.label} ${z.w}×${z.d}×${z.h} cm · ${eur(z.price / z.mass)}/kg`).join(' — ')}</div></div>`;
     }).join('');
     shopEl.innerHTML = `<div class="head"><div><h2>Boutique</h2><div class="sub">Budget ${eur(g.money)} · niveau ${level(g)} · ${t.name} (eau ${t.waterType === 'salt' ? 'de mer' : 'douce'}, ${f1(t.water.temp)} °C, pH ${t.water.ph.toFixed(2).replace('.', ',')})</div></div><button class="x" data-a="close">Fermer · S</button></div>
       <div class="tabs"><button class="tab${tab === 'fish' ? ' on' : ''}" data-a="tab" data-id="fish">Poissons</button><button class="tab${tab === 'plant' ? ' on' : ''}" data-a="tab" data-id="plant">Plantes</button><button class="tab${tab === 'hard' ? ' on' : ''}" data-a="tab" data-id="hard">Roches &amp; bois</button></div>

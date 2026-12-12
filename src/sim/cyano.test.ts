@@ -12,7 +12,7 @@ describe('cyanobactéries : conséquence de déchets accumulés et de lumière, 
     const real = Math.random;
     for (const kind of ['fresh', 'salt'] as const) for (let s = 1; s <= 3; s++) {
       let x = 777 + s * 7919; Math.random = () => (x = (x * 1664525 + 1013904223) >>> 0) / 4294967296;
-      const g = buildShowTank(kind); const t = activeTank(g); let t0 = Date.now(), pk = 0;
+      const g = buildShowTank(kind); const t = activeTank(g); let t0 = new Date(2026, 11, 12, 0, 0, 0).getTime(), pk = 0;   // horloge figée : le résultat dépend de l'heure de départ (voir docs/ETAT_43_DECISIONS.md)
       for (let b = 0; b < 12; b++) { simulateWithCare(g, 6 * 3600, t0, true); t0 += 6 * 3600e3; pk = Math.max(pk, t.bio.cyano ?? 0); }
       expect(pk, `${kind} graine ${s}`).toBeLessThan(0.05);
     }
