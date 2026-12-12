@@ -61,6 +61,10 @@ export function rangeStress(v: number, lo: number, hi: number, minHalf = 0.01): 
 
 export interface LifeResult { tanN: number; po4: number; detW: number; o2: number; co2: number; deaths: Fish[]; births: Fish[]; spawns: { sp: string; n: number }[]; lost: { sp: string; n: number; why: string }[]; hunts: { pred: Fish; prey: Fish; win: boolean }[]; harass: { by: Fish; to: Fish }[]; shellSwaps: Fish[] }
 
+/** Velours (Oodinium d'eau douce, Amyloodinium marin) : part des infections par agent externe qui sont du velours, plus rapide et plus précoce en dégâts (branchies) que les points blancs.
+ *  PARAMÈTRES DE CONCEPTION : aucune prévalence ni cinétique réelle consultée. Le même traitement antiparasitaire est supposé agir sur les deux (simplification). */
+export const VELVET_SHARE = 0.3, VELVET_SPEED = 1.3, VELVET_HURT_AT = 0.3;
+
 /** Vie des poissons sur un pas : métabolisme, croissance, stress, santé, maladies, prédation, reproduction. */
 export function stepFishLife(g: Game, t: Tank, dtReal: number, hm: number, hb: number, hp: number, C: ChemSnap, online: boolean): LifeResult {
   const D = derive(t);
@@ -154,19 +158,19 @@ export function stepFishLife(g: Game, t: Tank, dtReal: number, hm: number, hb: n
       if (s.invert) { /* les invertébrés n'attrapent pas les maladies de poissons */ } else {
       const kindSalt = s.water === 'salt';
       const p = 1 - Math.exp(-hm * s.suscept * path * (0.03 + 0.55 * f.stress / 100) * (f.carrier ? 4 : 1));
-      if (Math.random() < p) f.disease = { id: kindSalt ? 'cryptocaryon' : 'ich', sev: 0.08 };
+      if (Math.random() < p) f.disease = { id: Math.random() < VELVET_SHARE ? 'velvet' : kindSalt ? 'cryptocaryon' : 'ich', sev: 0.08 };
       else if (f.stress > 55 && (C.no3ppm > 55 || t.bio.detS / Math.max(1, C.V) > 4) && Math.random() < 0.015 * hm * s.suscept) f.disease = { id: 'finrot', sev: 0.1 };
       }
     } else {
-      const d = f.disease; const bact = d.id === 'finrot';
+      const d = f.disease; const bact = d.id === 'finrot'; const velvet = d.id === 'velvet';
       const cm = C.meds[bact ? 'med_bact' : 'med_ich'] ?? 0; const matched = cm > MED_EFFECT_MIN;
-      d.sev += (0.05 + 0.05 * f.stress / 100) * hm * (bact ? 0.8 : 1);
+      d.sev += (0.05 + 0.05 * f.stress / 100) * hm * (bact ? 0.8 : velvet ? VELVET_SPEED : 1);
       if (matched) d.sev -= 0.35 * cm * (MEDS[bact ? 'med_bact' : 'med_ich'].efficacite) * hm;
       if (f.stress < 22 && d.sev < 0.35) d.sev -= 0.012 * hm;
       d.sev = clamp(d.sev, 0, 1);
       if (d.sev <= 0) { f.disease = null; f.carrier = false; }
       else {
-        if (d.sev > 0.4) { hurt((d.sev - 0.3) * 2.6, bact ? 'infection bactérienne' : 'points blancs'); }
+        if (d.sev > (velvet ? VELVET_HURT_AT : 0.4)) { hurt((d.sev - (velvet ? VELVET_HURT_AT - 0.1 : 0.3)) * 2.6, bact ? 'infection bactérienne' : velvet ? 'atteinte des branchies (velours)' : 'points blancs'); }
         if (!bact) t.bio.pathogens = clamp(t.bio.pathogens + 0.02 * d.sev * hm, 0, 1);
       }
     }

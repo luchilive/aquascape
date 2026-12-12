@@ -16,6 +16,12 @@ export function observe(f: Fish): Observation | null {
     if (d.sev >= 0.6) signs.push('nage mollement, reste à l’écart');
     return { signs, hypotheses: ['infection bactérienne des nageoires, souvent liée à une eau dégradée ou à du stress', 'lésions mécaniques (harcèlement, décor)'], level };
   }
+  if (d.id === 'velvet') {
+    signs.push(d.sev < 0.3 ? 'respiration un peu plus rapide, reflet terne' : 'voile fin, poussiéreux, sur le dos et les nageoires');
+    if (d.sev >= 0.3) signs.push('frottements, ouïes qui battent vite, reste près de la surface ou du courant');
+    if (d.sev >= 0.6) signs.push('nage faible, évite la nourriture');
+    return { signs, hypotheses: ['parasite externe des branchies et de la peau (par exemple velours)', 'manque d’oxygène ou eau de mauvaise qualité (à vérifier par des tests)'], level };
+  }
   signs.push(d.sev < 0.3 ? 'quelques frottements contre le décor' : 'petits points blancs sur le corps et les nageoires');
   if (d.sev >= 0.3) signs.push('frottements fréquents, respiration plus rapide');
   if (d.sev >= 0.6) signs.push('nage faible, évite la nourriture');
