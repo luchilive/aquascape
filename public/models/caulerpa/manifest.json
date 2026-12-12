@@ -1,0 +1,122 @@
+{
+  "id": "caulerpa",
+  "taxon": "Caulerpa prolifera",
+  "category": "plant",
+  "slug": "caulerpa-prolifera",
+  "stageCm": [
+    7,
+    12.5,
+    18
+  ],
+  "dimension": "height",
+  "textureSizes": [
+    1024,
+    1024,
+    512
+  ],
+  "adultSizeCm": 18,
+  "license": "UNLICENSED - original AquaScape project assets",
+  "units": "centimetres",
+  "axes": {
+    "up": "+Y",
+    "forward": "+Z"
+  },
+  "origin": "substrate or attachment base",
+  "stages": {
+    "young": {
+      "footprintCm": 3.283548627318073,
+      "lods": [
+        {
+          "lod": 0,
+          "file": "plant_caulerpa-prolifera_young_lod0.glb",
+          "source": "tools/models/group9/sources/caulerpa/plant_caulerpa-prolifera_young_lod0.blend",
+          "bytes": 358932,
+          "sha256": "6c349d4476e42fa322c0999b2842464d60d6f1b728bd57602b364f113c83cb02",
+          "triangles": 448
+        },
+        {
+          "lod": 1,
+          "file": "plant_caulerpa-prolifera_young_lod1.glb",
+          "source": "tools/models/group9/sources/caulerpa/plant_caulerpa-prolifera_young_lod1.blend",
+          "bytes": 357148,
+          "sha256": "aa2b5ca594227d51ea3817f00ce7e9d9f9eb12c6245d00e9492db0f737642c14",
+          "triangles": 296
+        },
+        {
+          "lod": 2,
+          "file": "plant_caulerpa-prolifera_young_lod2.glb",
+          "source": "tools/models/group9/sources/caulerpa/plant_caulerpa-prolifera_young_lod2.blend",
+          "bytes": 140208,
+          "sha256": "cfc9f9214e343633c1294d3be381a74e63d65f1e024205351bcdfe6d11cb3c85",
+          "triangles": 168
+        }
+      ]
+    },
+    "mature": {
+      "footprintCm": 3.722989608428735,
+      "lods": [
+        {
+          "lod": 0,
+          "file": "plant_caulerpa-prolifera_mature_lod0.glb",
+          "source": "tools/models/group9/sources/caulerpa/plant_caulerpa-prolifera_mature_lod0.blend",
+          "bytes": 364736,
+          "sha256": "889089b9686479a85102dbe72e484b5a8b92a360d7b21dd5dac3646ac97ed0b7",
+          "triangles": 798
+        },
+        {
+          "lod": 1,
+          "file": "plant_caulerpa-prolifera_mature_lod1.glb",
+          "source": "tools/models/group9/sources/caulerpa/plant_caulerpa-prolifera_mature_lod1.blend",
+          "bytes": 361336,
+          "sha256": "e4c6210b5ae381f8da0fd1b2a74d4e483ffe606332d7aadc1f890aa7aaf09652",
+          "triangles": 516
+        },
+        {
+          "lod": 2,
+          "file": "plant_caulerpa-prolifera_mature_lod2.glb",
+          "source": "tools/models/group9/sources/caulerpa/plant_caulerpa-prolifera_mature_lod2.blend",
+          "bytes": 143024,
+          "sha256": "b136eb42cbbf395902b14957fa6fe08b5470bf3badd34001fd5177dc95fac837",
+          "triangles": 288
+        }
+      ]
+    },
+    "dense": {
+      "footprintCm": 5.354635222188355,
+      "lods": [
+        {
+          "lod": 0,
+          "file": "plant_caulerpa-prolifera_dense_lod0.glb",
+          "source": "tools/models/group9/sources/caulerpa/plant_caulerpa-prolifera_dense_lod0.blend",
+          "bytes": 372548,
+          "sha256": "8560563383bb1fb507ac50e17dc328ae69b8e5e028af70d9e015e63765e5b24e",
+          "triangles": 1288
+        },
+        {
+          "lod": 1,
+          "file": "plant_caulerpa-prolifera_dense_lod1.glb",
+          "source": "tools/models/group9/sources/caulerpa/plant_caulerpa-prolifera_dense_lod1.blend",
+          "bytes": 366816,
+          "sha256": "efd40ab1ee071c13d3829e2304e1934cc5127695f1732beb0404fba380ce8b5c",
+          "triangles": 824
+        },
+        {
+          "lod": 2,
+          "file": "plant_caulerpa-prolifera_dense_lod2.glb",
+          "source": "tools/models/group9/sources/caulerpa/plant_caulerpa-prolifera_dense_lod2.blend",
+          "bytes": 146952,
+          "sha256": "9210c7ac782dd7055726f445cf4e7343efc5fe0d9c36353970de1c28152540ba",
+          "triangles": 456
+        }
+      ]
+    }
+  },
+  "clips": [
+    "sway_gentle"
+  ],
+  "texturePackaging": "embedded KTX2 + Meshopt",
+  "shader": null,
+  "provenance": "Original meshes and PBR fields, photographic observation only. No external pixels or models.",
+  "artisticStatus": "pending Lucas",
+  "uvReuse": "Homologous anatomical islands and axial strips shared; not unique UV baking."
+}

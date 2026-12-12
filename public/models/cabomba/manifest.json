@@ -1,0 +1,122 @@
+{
+  "id": "cabomba",
+  "taxon": "Cabomba caroliniana",
+  "category": "plant",
+  "slug": "cabomba-caroliniana",
+  "stageCm": [
+    18,
+    44,
+    70
+  ],
+  "dimension": "height",
+  "textureSizes": [
+    1024,
+    1024,
+    512
+  ],
+  "adultSizeCm": 70,
+  "license": "UNLICENSED - original AquaScape project assets",
+  "units": "centimetres",
+  "axes": {
+    "up": "+Y",
+    "forward": "+Z"
+  },
+  "origin": "substrate or attachment base",
+  "stages": {
+    "young": {
+      "footprintCm": 4.495008099584929,
+      "lods": [
+        {
+          "lod": 0,
+          "file": "plant_cabomba-caroliniana_young_lod0.glb",
+          "source": "tools/models/group9/sources/cabomba/plant_cabomba-caroliniana_young_lod0.blend",
+          "bytes": 356068,
+          "sha256": "5f8ba6a454b82a99387f158d2111f087b52f7e7ac2c23f8d869201c8d000df74",
+          "triangles": 458
+        },
+        {
+          "lod": 1,
+          "file": "plant_cabomba-caroliniana_young_lod1.glb",
+          "source": "tools/models/group9/sources/cabomba/plant_cabomba-caroliniana_young_lod1.blend",
+          "bytes": 352236,
+          "sha256": "209e355b8f3759272936eddbef51def1cf151a375bd2e3afa53d931e28f14737",
+          "triangles": 154
+        },
+        {
+          "lod": 2,
+          "file": "plant_cabomba-caroliniana_young_lod2.glb",
+          "source": "tools/models/group9/sources/cabomba/plant_cabomba-caroliniana_young_lod2.blend",
+          "bytes": 135568,
+          "sha256": "024440fd452f65769f9ac13b54a8b54ccc8a9fe4d441aca14f67349da2cba9b7",
+          "triangles": 56
+        }
+      ]
+    },
+    "mature": {
+      "footprintCm": 6.152625096596439,
+      "lods": [
+        {
+          "lod": 0,
+          "file": "plant_cabomba-caroliniana_mature_lod0.glb",
+          "source": "tools/models/group9/sources/cabomba/plant_cabomba-caroliniana_mature_lod0.blend",
+          "bytes": 380596,
+          "sha256": "40200a84cee647c3549c6b35b97ebe92ab39a587ed22eaffc2ef3a3ad143a362",
+          "triangles": 2156
+        },
+        {
+          "lod": 1,
+          "file": "plant_cabomba-caroliniana_mature_lod1.glb",
+          "source": "tools/models/group9/sources/cabomba/plant_cabomba-caroliniana_mature_lod1.blend",
+          "bytes": 361544,
+          "sha256": "2821b9504af8b2f299032c1e5a073557d7fcd2b8b8e3f23860b0f8d43c36a5dc",
+          "triangles": 668
+        },
+        {
+          "lod": 2,
+          "file": "plant_cabomba-caroliniana_mature_lod2.glb",
+          "source": "tools/models/group9/sources/cabomba/plant_cabomba-caroliniana_mature_lod2.blend",
+          "bytes": 139988,
+          "sha256": "e297c81f7f80d21049a74b65abe870ed4109b1396f6d19f5255e14d257f6bf34",
+          "triangles": 216
+        }
+      ]
+    },
+    "dense": {
+      "footprintCm": 9.938680961574816,
+      "lods": [
+        {
+          "lod": 0,
+          "file": "plant_cabomba-caroliniana_dense_lod0.glb",
+          "source": "tools/models/group9/sources/cabomba/plant_cabomba-caroliniana_dense_lod0.blend",
+          "bytes": 424088,
+          "sha256": "607046bffc40b1670674dac5d576c0e60246b837a7fb6bc5b5bade5f1ec16412",
+          "triangles": 5280
+        },
+        {
+          "lod": 1,
+          "file": "plant_cabomba-caroliniana_dense_lod1.glb",
+          "source": "tools/models/group9/sources/cabomba/plant_cabomba-caroliniana_dense_lod1.blend",
+          "bytes": 377236,
+          "sha256": "addf0667fb3b0d2958f5b42bb1e456d104fbb1c98f900ea7bafe34f81a46b578",
+          "triangles": 1566
+        },
+        {
+          "lod": 2,
+          "file": "plant_cabomba-caroliniana_dense_lod2.glb",
+          "source": "tools/models/group9/sources/cabomba/plant_cabomba-caroliniana_dense_lod2.blend",
+          "bytes": 147804,
+          "sha256": "1cf9d1ed16880ccb54f6fe447466c2b5996f04fb614663fe96e80bad754af7fe",
+          "triangles": 498
+        }
+      ]
+    }
+  },
+  "clips": [
+    "sway_gentle"
+  ],
+  "texturePackaging": "embedded KTX2 + Meshopt",
+  "shader": null,
+  "provenance": "Original meshes and PBR fields, photographic observation only. No external pixels or models.",
+  "artisticStatus": "pending Lucas",
+  "uvReuse": "Homologous anatomical islands and axial strips shared; not unique UV baking."
+}

@@ -8,7 +8,11 @@ const base = import.meta.env.BASE_URL || '/';
 const PLANT_FILE: Record<string, string> = {
   vallisneria: 'plant_vallisneria-spiralis', crypto: 'plant_cryptocoryne-wendtii', sword: 'plant_echinodorus-grisebachii',
   anubias: 'plant_anubias-barteri-nana', javafern: 'plant_microsorum-pteropus',
+  // Groupe 9 de Codex : COLOR_0 y est un masque (poids de flexion), pas une couleur -> vertexColors désactivé (voir MASK_COLOR0).
+  ludwigia: 'plant_ludwigia-repens', cabomba: 'plant_cabomba-caroliniana', rotala: 'plant_rotala-rotundifolia',
+  eleocharis: 'plant_eleocharis-parvula', chaeto: 'plant_chaetomorpha-linum', caulerpa: 'plant_caulerpa-prolifera',
 };
+const MASK_COLOR0 = new Set(['ludwigia', 'cabomba', 'rotala', 'eleocharis', 'chaeto', 'caulerpa']);
 const STAGES = ['young', 'mature', 'dense'] as const;
 const PROP_FILE: Record<string, string> = { seiryu: 'rock_seiryu_0', mopani: 'wood_mopani_0' };
 
@@ -27,12 +31,12 @@ export function preloadDecor(plants: string[], props: { def: string; size: numbe
   for (const id of new Set(plants)) { const f = PLANT_FILE[id]; if (f) for (const st of STAGES) load(`${id}:${st}`, `models/${id}/${f}_${st}_lod0.glb`); }
   for (const p of props) { const f = PROP_FILE[p.def]; if (f) load(`${p.def}:${p.size}`, `models/${p.def}/${f}_${p.size + 1}_lod0.glb`); }
 }
-const finish = (root: THREE.Object3D) => {
+const finish = (root: THREE.Object3D, noVertexColors = false) => {
   const cache = new Map<THREE.Material, THREE.Material>();
   root.traverse((o) => {
     const m = o as THREE.Mesh; if (!m.isMesh) return; m.frustumCulled = false; m.castShadow = true; m.receiveShadow = true;
     const src = m.material as THREE.MeshStandardMaterial; let c = cache.get(src) as THREE.MeshStandardMaterial | undefined;
-    if (!c) { c = src.clone(); patch(c); cache.set(src, c); } m.material = c;
+    if (!c) { c = src.clone(); if (noVertexColors) c.vertexColors = false; patch(c); cache.set(src, c); } m.material = c;
   });
 };
 /** Plante GLB au stade correspondant à sa hauteur ; null tant que les fichiers ne sont pas là. */
@@ -41,7 +45,7 @@ export function makeGLBPlant(id: string, startH: number, maxH: number, H: number
   const f = (H - startH) / Math.max(1, maxH - startH); const st = f < 0.33 ? 'young' : f < 0.75 ? 'mature' : 'dense';
   const t = tpl.get(`${id}:${st}`); if (!t) return null;
   const hSt = st === 'young' ? startH : st === 'dense' ? maxH : (startH + maxH) / 2;
-  const root = SkeletonUtils.clone(t.scene); shareSkeleton(root); finish(root);
+  const root = SkeletonUtils.clone(t.scene); shareSkeleton(root); finish(root, MASK_COLOR0.has(id));
   const grp = new THREE.Group(); grp.add(root);
   const k = Math.min(1.3, Math.max(0.75, H / hSt)); grp.scale.setScalar(k * (0.94 + ((seed * 7.3) % 1) * 0.12));
   if (t.clip) { const mx = new THREE.AnimationMixer(root); const a = mx.clipAction(t.clip); a.time = (seed * 3.7) % t.clip.duration; a.play(); mixers.push(mx); }

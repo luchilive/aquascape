@@ -498,3 +498,12 @@ Livraison Codex vérifiée (SHA256SUMS : 0 écart) : discus, piranha, oscar, clo
 - Intégré sur la branche `coraux-mous-r2` seulement (pas sur `main`, donc pas en production) : patch appliqué (30 fichiers, tous sous `public/models/{sarcophyton,xenia,zoanthus}`), `coralshader.ts` passé à la branche soft v3 (drapeau `featherCutout` pour les pinnules de Xenia, brun des tissus oraux du Zoanthus, clé de cache `aquascape-soft-corals-v3`).
 - Vérifié : tests 275/275, build OK, les 27 GLB se chargent dans le jeu, la clé de cache v3 est active, l'extra `featherCutout` est bien lu (vrai pour Xenia, faux pour les deux autres).
 - Non vérifié : rendu dans un bac de mer jugé à l'œil sur la caméra normale du joueur ; animation (pulsation, fermeture) ; performance ; lampe marine ; téléphone. Mes captures en vue rapprochée dans un bac de test montrent des colonies sombres et peu lisibles, avec l'ancienne version aussi : à juger par Lucas dans un vrai bac.
+
+## Groupe 9 de Codex : 3 coraux + 6 végétaux (12 déc.) — NON mis en production
+- Livraison `outputs/groupe9-coraux-vegetaux` : Euphyllia, Goniopora, Tubastraea (coraux durs « LPS »), Ludwigia, Cabomba, Rotala, Éléocharis (eau douce), Chaetomorpha, Caulerpa (mer). 81 GLB. Codex écrit lui-même que le réalisme n'est pas atteint en macro et qu'aucun modèle n'est accepté.
+- Intégré sur la branche `groupe9-coraux-vegetaux` (pas sur `main`) : patch appliqué (90 fichiers, tous sous `public/models`), six plantes ajoutées à `PLANT_FILE` avec `vertexColors` désactivé (COLOR_0 y est un masque), trois coraux ajoutés à `CORAL_MODELS` et à la liste des coraux modélisés, hook `attachLps` (clé de cache `aquascape-lps-v1`) choisi par `lpsCoralKind`.
+- Vérifié : tsc propre, 281 tests, build OK ; en eau douce (démo), les 4 plantes se chargent et s'affichent ; en mer, les 3 coraux s'affichent sur la roche, sans erreur console.
+- Non vérifié : les LOD éloignés des plantes (seul le LOD 0 est chargé, comme les autres plantes) ; animation des coraux (ouverture/fermeture) ; Chaetomorpha et Caulerpa en gros plan ; performance ; téléphone ; rendu jugé par Lucas dans son bac.
+
+## Mise en production (12 déc., sur demande de Lucas : « Vas-y pousse »)
+La révision 2 des coraux mous et le groupe 9 sont fusionnés dans `main`. La révision 2 remplace les GLB précédents des trois coraux mous (récupérables dans l'historique git, avant ce commit). Aucun des deux lots n'est validé artistiquement : à juger par Lucas en bac.

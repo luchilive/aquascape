@@ -1,0 +1,120 @@
+{
+  "id": "goniopora",
+  "taxon": "Goniopora cf. stokesi",
+  "category": "coral",
+  "slug": "goniopora",
+  "stageCm": [
+    4,
+    9,
+    14
+  ],
+  "dimension": "span",
+  "textureSizes": [
+    512,
+    512,
+    256
+  ],
+  "adultSizeCm": 14,
+  "license": "UNLICENSED - original AquaScape project assets",
+  "units": "centimetres",
+  "axes": {
+    "up": "+Y",
+    "forward": "+Z"
+  },
+  "origin": "substrate or attachment base",
+  "stages": {
+    "young": {
+      "footprintCm": 2.312485276042304,
+      "lods": [
+        {
+          "lod": 0,
+          "file": "coral_goniopora_young_lod0.glb",
+          "source": "tools/models/group9/sources/goniopora/coral_goniopora_young_lod0.blend",
+          "bytes": 257468,
+          "sha256": "f878a0a1e5a9ea44787cf267a4dd7e5a77c40a2a2d089f7c4f47a14c93565d15",
+          "triangles": 2348
+        },
+        {
+          "lod": 1,
+          "file": "coral_goniopora_young_lod1.glb",
+          "source": "tools/models/group9/sources/goniopora/coral_goniopora_young_lod1.blend",
+          "bytes": 234364,
+          "sha256": "09f540e698ba0a2e5d908f3eddb5004d1f65684d3da1c1045a67b6a42e365114",
+          "triangles": 968
+        },
+        {
+          "lod": 2,
+          "file": "coral_goniopora_young_lod2.glb",
+          "source": "tools/models/group9/sources/goniopora/coral_goniopora_young_lod2.blend",
+          "bytes": 80456,
+          "sha256": "58e2e60d6151452a3eefe11c7bcc093723467ab03aca81df64861b527cb8b138",
+          "triangles": 232
+        }
+      ]
+    },
+    "mature": {
+      "footprintCm": 4.963850377376227,
+      "lods": [
+        {
+          "lod": 0,
+          "file": "coral_goniopora_mature_lod0.glb",
+          "source": "tools/models/group9/sources/goniopora/coral_goniopora_mature_lod0.blend",
+          "bytes": 357896,
+          "sha256": "4275771d501a7e0579b25a776fce34c017a1856faab5d4cf82020d2950a190ad",
+          "triangles": 6768
+        },
+        {
+          "lod": 1,
+          "file": "coral_goniopora_mature_lod1.glb",
+          "source": "tools/models/group9/sources/goniopora/coral_goniopora_mature_lod1.blend",
+          "bytes": 282044,
+          "sha256": "5ca8251a65bc5bdb3487ca10a702ff2bf59c673baf7b49810f47e56b32e885cb",
+          "triangles": 2736
+        },
+        {
+          "lod": 2,
+          "file": "coral_goniopora_mature_lod2.glb",
+          "source": "tools/models/group9/sources/goniopora/coral_goniopora_mature_lod2.blend",
+          "bytes": 95588,
+          "sha256": "ffefb3c4093e4c8515899e6d8dfbf425fe560b11887080553bdfd4da66fc5a33",
+          "triangles": 648
+        }
+      ]
+    },
+    "dense": {
+      "footprintCm": 7.525598250649768,
+      "lods": [
+        {
+          "lod": 0,
+          "file": "coral_goniopora_dense_lod0.glb",
+          "source": "tools/models/group9/sources/goniopora/coral_goniopora_dense_lod0.blend",
+          "bytes": 463684,
+          "sha256": "b91c196fc0825cda0a0ea22eac92a84a3c86c9f7c77c7e51a62bf171f1b46d5a",
+          "triangles": 11528
+        },
+        {
+          "lod": 1,
+          "file": "coral_goniopora_dense_lod1.glb",
+          "source": "tools/models/group9/sources/goniopora/coral_goniopora_dense_lod1.blend",
+          "bytes": 331576,
+          "sha256": "2e110a00d5913f389c91f035fd658af84807e75bf60044b667fa5d2f5d96af57",
+          "triangles": 4640
+        },
+        {
+          "lod": 2,
+          "file": "coral_goniopora_dense_lod2.glb",
+          "source": "tools/models/group9/sources/goniopora/coral_goniopora_dense_lod2.blend",
+          "bytes": 111176,
+          "sha256": "f7d1ffd7284d3f1de08e1e4027f7bf57fd3a13bdc3e20e5ec0ad634556bbf640",
+          "triangles": 1096
+        }
+      ]
+    }
+  },
+  "clips": [],
+  "texturePackaging": "embedded KTX2 + Meshopt",
+  "shader": "tools/models/group9/shader.mjs",
+  "provenance": "Original meshes and PBR fields, photographic observation only. No external pixels or models.",
+  "artisticStatus": "pending Lucas",
+  "uvReuse": "Homologous anatomical islands and axial strips shared; not unique UV baking."
+}

@@ -1,0 +1,120 @@
+{
+  "id": "tubastraea",
+  "taxon": "Tubastraea cf. coccinea",
+  "category": "coral",
+  "slug": "tubastraea",
+  "stageCm": [
+    3,
+    7.5,
+    12
+  ],
+  "dimension": "span",
+  "textureSizes": [
+    512,
+    512,
+    256
+  ],
+  "adultSizeCm": 12,
+  "license": "UNLICENSED - original AquaScape project assets",
+  "units": "centimetres",
+  "axes": {
+    "up": "+Y",
+    "forward": "+Z"
+  },
+  "origin": "substrate or attachment base",
+  "stages": {
+    "young": {
+      "footprintCm": 1.7563952390085331,
+      "lods": [
+        {
+          "lod": 0,
+          "file": "coral_tubastraea_young_lod0.glb",
+          "source": "tools/models/group9/sources/tubastraea/coral_tubastraea_young_lod0.blend",
+          "bytes": 246720,
+          "sha256": "fdd8ac2437ace6cdcd1e9bec0a554fcf0705b362abcf561f368c58ab704eab8f",
+          "triangles": 2196
+        },
+        {
+          "lod": 1,
+          "file": "coral_tubastraea_young_lod1.glb",
+          "source": "tools/models/group9/sources/tubastraea/coral_tubastraea_young_lod1.blend",
+          "bytes": 222868,
+          "sha256": "17c17dc3b19184b33ac28b6c6ba6782be73bf40293a2638f6a152b0c0acf1c78",
+          "triangles": 780
+        },
+        {
+          "lod": 2,
+          "file": "coral_tubastraea_young_lod2.glb",
+          "source": "tools/models/group9/sources/tubastraea/coral_tubastraea_young_lod2.blend",
+          "bytes": 76612,
+          "sha256": "c7b0bafef0b160a12f719d6c8c2e0a4964cdc25bd8ce073453635d87e4b5c75e",
+          "triangles": 192
+        }
+      ]
+    },
+    "mature": {
+      "footprintCm": 4.177769117655526,
+      "lods": [
+        {
+          "lod": 0,
+          "file": "coral_tubastraea_mature_lod0.glb",
+          "source": "tools/models/group9/sources/tubastraea/coral_tubastraea_mature_lod0.blend",
+          "bytes": 327472,
+          "sha256": "6e4a0e2493c6b49cc26c812c460ab4a41a24a1563a7eceac8416513b56309109",
+          "triangles": 5808
+        },
+        {
+          "lod": 1,
+          "file": "coral_tubastraea_mature_lod1.glb",
+          "source": "tools/models/group9/sources/tubastraea/coral_tubastraea_mature_lod1.blend",
+          "bytes": 253200,
+          "sha256": "192faacea487cdee2ec00c48253ae819a648c57907494a109cd346c53f6be4d0",
+          "triangles": 1928
+        },
+        {
+          "lod": 2,
+          "file": "coral_tubastraea_mature_lod2.glb",
+          "source": "tools/models/group9/sources/tubastraea/coral_tubastraea_mature_lod2.blend",
+          "bytes": 85628,
+          "sha256": "49fbaf0510e2a546b3bbd637f64a980965482f2a44a20728defaa065592db11a",
+          "triangles": 472
+        }
+      ]
+    },
+    "dense": {
+      "footprintCm": 6.622230201127598,
+      "lods": [
+        {
+          "lod": 0,
+          "file": "coral_tubastraea_dense_lod0.glb",
+          "source": "tools/models/group9/sources/tubastraea/coral_tubastraea_dense_lod0.blend",
+          "bytes": 444548,
+          "sha256": "95036c0fa3c7b9ea12bdcb7f5c0cd2aaed20bcd80b18c2ea0bdcff00d4aeb32c",
+          "triangles": 10968
+        },
+        {
+          "lod": 1,
+          "file": "coral_tubastraea_dense_lod1.glb",
+          "source": "tools/models/group9/sources/tubastraea/coral_tubastraea_dense_lod1.blend",
+          "bytes": 296408,
+          "sha256": "c6a8ea98d3551f5bcd33f302b3ace446b09d0ec1a8c1beff2ebccc9e9d340377",
+          "triangles": 3568
+        },
+        {
+          "lod": 2,
+          "file": "coral_tubastraea_dense_lod2.glb",
+          "source": "tools/models/group9/sources/tubastraea/coral_tubastraea_dense_lod2.blend",
+          "bytes": 98104,
+          "sha256": "6e717b4c457a882806c38c0113fcbce15b33fbc70c71f6a823418d7825181e56",
+          "triangles": 872
+        }
+      ]
+    }
+  },
+  "clips": [],
+  "texturePackaging": "embedded KTX2 + Meshopt",
+  "shader": "tools/models/group9/shader.mjs",
+  "provenance": "Original meshes and PBR fields, photographic observation only. No external pixels or models.",
+  "artisticStatus": "pending Lucas",
+  "uvReuse": "Homologous anatomical islands and axial strips shared; not unique UV baking."
+}

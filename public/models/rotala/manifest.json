@@ -1,0 +1,122 @@
+{
+  "id": "rotala",
+  "taxon": "Rotala rotundifolia",
+  "category": "plant",
+  "slug": "rotala-rotundifolia",
+  "stageCm": [
+    12,
+    26,
+    40
+  ],
+  "dimension": "height",
+  "textureSizes": [
+    1024,
+    1024,
+    512
+  ],
+  "adultSizeCm": 40,
+  "license": "UNLICENSED - original AquaScape project assets",
+  "units": "centimetres",
+  "axes": {
+    "up": "+Y",
+    "forward": "+Z"
+  },
+  "origin": "substrate or attachment base",
+  "stages": {
+    "young": {
+      "footprintCm": 2.3354342310737546,
+      "lods": [
+        {
+          "lod": 0,
+          "file": "plant_rotala-rotundifolia_young_lod0.glb",
+          "source": "tools/models/group9/sources/rotala/plant_rotala-rotundifolia_young_lod0.blend",
+          "bytes": 419020,
+          "sha256": "6d3c203e293beb4aeb2a3e68726d08190aff5b58835236a688821efcbe53b74b",
+          "triangles": 636
+        },
+        {
+          "lod": 1,
+          "file": "plant_rotala-rotundifolia_young_lod1.glb",
+          "source": "tools/models/group9/sources/rotala/plant_rotala-rotundifolia_young_lod1.blend",
+          "bytes": 414256,
+          "sha256": "e7e5a523600efb7278eac02b2145ec06c20f660969656301cca3b72ac127cfda",
+          "triangles": 276
+        },
+        {
+          "lod": 2,
+          "file": "plant_rotala-rotundifolia_young_lod2.glb",
+          "source": "tools/models/group9/sources/rotala/plant_rotala-rotundifolia_young_lod2.blend",
+          "bytes": 152356,
+          "sha256": "7f86213b57c96a376050f4ea01382cac245169a68d28dd540d13be54b34947c8",
+          "triangles": 80
+        }
+      ]
+    },
+    "mature": {
+      "footprintCm": 4.926277753923438,
+      "lods": [
+        {
+          "lod": 0,
+          "file": "plant_rotala-rotundifolia_mature_lod0.glb",
+          "source": "tools/models/group9/sources/rotala/plant_rotala-rotundifolia_mature_lod0.blend",
+          "bytes": 444260,
+          "sha256": "6a22fc557066a61d4468f14dd0c938608c332cc5930449f8fa959a655a2fd5a0",
+          "triangles": 2448
+        },
+        {
+          "lod": 1,
+          "file": "plant_rotala-rotundifolia_mature_lod1.glb",
+          "source": "tools/models/group9/sources/rotala/plant_rotala-rotundifolia_mature_lod1.blend",
+          "bytes": 425588,
+          "sha256": "277f010bd3280edcd1ad3645e943d0b5de636bcaf603ffd835648d1bc052dd7e",
+          "triangles": 968
+        },
+        {
+          "lod": 2,
+          "file": "plant_rotala-rotundifolia_mature_lod2.glb",
+          "source": "tools/models/group9/sources/rotala/plant_rotala-rotundifolia_mature_lod2.blend",
+          "bytes": 156716,
+          "sha256": "0305ad4eab2d6f058fb062e1fcb4992a10318c3c2485f482493e51b81ccd2c10",
+          "triangles": 232
+        }
+      ]
+    },
+    "dense": {
+      "footprintCm": 6.006762761662186,
+      "lods": [
+        {
+          "lod": 0,
+          "file": "plant_rotala-rotundifolia_dense_lod0.glb",
+          "source": "tools/models/group9/sources/rotala/plant_rotala-rotundifolia_dense_lod0.blend",
+          "bytes": 480784,
+          "sha256": "908c362245dedfa7c6dde11032842997d6bb1cd0ee66866bdae85ddd4a86c051",
+          "triangles": 5184
+        },
+        {
+          "lod": 1,
+          "file": "plant_rotala-rotundifolia_dense_lod1.glb",
+          "source": "tools/models/group9/sources/rotala/plant_rotala-rotundifolia_dense_lod1.blend",
+          "bytes": 441752,
+          "sha256": "f5df669c2a92d824ce6ff2e22fb1409691501c5c938a73bf72cf9fc5c45c0906",
+          "triangles": 2028
+        },
+        {
+          "lod": 2,
+          "file": "plant_rotala-rotundifolia_dense_lod2.glb",
+          "source": "tools/models/group9/sources/rotala/plant_rotala-rotundifolia_dense_lod2.blend",
+          "bytes": 162668,
+          "sha256": "d4aaac604cb1b1ed0ea329d8e4e839ba029aa5c1ef953d042eef6a8f4f5d8732",
+          "triangles": 492
+        }
+      ]
+    }
+  },
+  "clips": [
+    "sway_gentle"
+  ],
+  "texturePackaging": "embedded KTX2 + Meshopt",
+  "shader": null,
+  "provenance": "Original meshes and PBR fields, photographic observation only. No external pixels or models.",
+  "artisticStatus": "pending Lucas",
+  "uvReuse": "Homologous anatomical islands and axial strips shared; not unique UV baking."
+}

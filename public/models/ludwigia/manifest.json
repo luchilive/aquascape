@@ -1,0 +1,122 @@
+{
+  "id": "ludwigia",
+  "taxon": "Ludwigia repens",
+  "category": "plant",
+  "slug": "ludwigia-repens",
+  "stageCm": [
+    14,
+    32,
+    50
+  ],
+  "dimension": "height",
+  "textureSizes": [
+    1024,
+    1024,
+    512
+  ],
+  "adultSizeCm": 50,
+  "license": "UNLICENSED - original AquaScape project assets",
+  "units": "centimetres",
+  "axes": {
+    "up": "+Y",
+    "forward": "+Z"
+  },
+  "origin": "substrate or attachment base",
+  "stages": {
+    "young": {
+      "footprintCm": 2.834647320322168,
+      "lods": [
+        {
+          "lod": 0,
+          "file": "plant_ludwigia-repens_young_lod0.glb",
+          "source": "tools/models/group9/sources/ludwigia/plant_ludwigia-repens_young_lod0.blend",
+          "bytes": 409096,
+          "sha256": "9570b518986fbd73bb0072e5053eee15ba01631085f3a9d81e3e7e6e2833bf39",
+          "triangles": 430
+        },
+        {
+          "lod": 1,
+          "file": "plant_ludwigia-repens_young_lod1.glb",
+          "source": "tools/models/group9/sources/ludwigia/plant_ludwigia-repens_young_lod1.blend",
+          "bytes": 405296,
+          "sha256": "25c8f7a2489b9e8a926a65a74aab69dd0fd632de61a062880cb54fca240b31a8",
+          "triangles": 138
+        },
+        {
+          "lod": 2,
+          "file": "plant_ludwigia-repens_young_lod2.glb",
+          "source": "tools/models/group9/sources/ludwigia/plant_ludwigia-repens_young_lod2.blend",
+          "bytes": 148428,
+          "sha256": "114127edcf2ffbebe1bc0cb7d2cda6ce0187a29b3b1a0ff4e4bc4ed5aafd2a9b",
+          "triangles": 40
+        }
+      ]
+    },
+    "mature": {
+      "footprintCm": 4.670942237384664,
+      "lods": [
+        {
+          "lod": 0,
+          "file": "plant_ludwigia-repens_mature_lod0.glb",
+          "source": "tools/models/group9/sources/ludwigia/plant_ludwigia-repens_mature_lod0.blend",
+          "bytes": 434920,
+          "sha256": "1188e6991b96b388b2685a6463a427cad71eff7fac5ebff32b5ee4142c600a3f",
+          "triangles": 2334
+        },
+        {
+          "lod": 1,
+          "file": "plant_ludwigia-repens_mature_lod1.glb",
+          "source": "tools/models/group9/sources/ludwigia/plant_ludwigia-repens_mature_lod1.blend",
+          "bytes": 414744,
+          "sha256": "ad905c9dc4e1d99a4730d2c7ebdf9767fdb9fcff57a031055472bdd15d06c213",
+          "triangles": 702
+        },
+        {
+          "lod": 2,
+          "file": "plant_ludwigia-repens_mature_lod2.glb",
+          "source": "tools/models/group9/sources/ludwigia/plant_ludwigia-repens_mature_lod2.blend",
+          "bytes": 152016,
+          "sha256": "ffd520274df90a4be895a929f6b69161b47c4251ec9c1b51f0d12a65d8ada109",
+          "triangles": 174
+        }
+      ]
+    },
+    "dense": {
+      "footprintCm": 7.300988247455271,
+      "lods": [
+        {
+          "lod": 0,
+          "file": "plant_ludwigia-repens_dense_lod0.glb",
+          "source": "tools/models/group9/sources/ludwigia/plant_ludwigia-repens_dense_lod0.blend",
+          "bytes": 481216,
+          "sha256": "2586b8dd1a93de721d227f5ca8d7f589caddeb64e8e8eb48b9e8551b8ddb0e0c",
+          "triangles": 5920
+        },
+        {
+          "lod": 1,
+          "file": "plant_ludwigia-repens_dense_lod1.glb",
+          "source": "tools/models/group9/sources/ludwigia/plant_ludwigia-repens_dense_lod1.blend",
+          "bytes": 429876,
+          "sha256": "88306c4dfb59fe83ddc21f640a18c08e867e356a71decf5f4886570ea9562395",
+          "triangles": 1690
+        },
+        {
+          "lod": 2,
+          "file": "plant_ludwigia-repens_dense_lod2.glb",
+          "source": "tools/models/group9/sources/ludwigia/plant_ludwigia-repens_dense_lod2.blend",
+          "bytes": 157448,
+          "sha256": "d0202288fea4e4c93542f5b3338fbee65273a7d8c5af483247ca970bdd87c628",
+          "triangles": 410
+        }
+      ]
+    }
+  },
+  "clips": [
+    "sway_gentle"
+  ],
+  "texturePackaging": "embedded KTX2 + Meshopt",
+  "shader": null,
+  "provenance": "Original meshes and PBR fields, photographic observation only. No external pixels or models.",
+  "artisticStatus": "pending Lucas",
+  "uvReuse": "Homologous anatomical islands and axial strips shared; not unique UV baking."
+}

@@ -77,7 +77,7 @@ export function growthStages(growth: number){const g=Math.min(1,Math.max(0,growt
 
 /* Coraux mous (lot Sarcophyton / Xenia / Zoanthus de Codex) : branche « soft » de shader.mjs, copiée telle quelle hors typage. Repli sur le shader dur si l'id n'est pas mou. */
 function attachSoft(material: THREE.MeshStandardMaterial, visual: Record<string, number> = {}){
- const meta=(material.userData.aquascape||{}) as Record<string, any>,id=meta.softCoralKind||material.name.replace('_pbr',''),kind=({sarcophyton:1,xenia:2,zoanthus:3} as Record<string, number>)[id];if(!kind)return attachHard(material,visual);
+ const meta=(material.userData.aquascape||{}) as Record<string, any>;if(meta.lpsCoralKind)return attachLps(material,visual);const id=meta.softCoralKind||material.name.replace('_pbr',''),kind=({sarcophyton:1,xenia:2,zoanthus:3} as Record<string, number>)[id];if(!kind)return attachHard(material,visual);
  const state: Record<string, number>={polypOpen:1,bleach:0,tissueLoss:0,flow:.3,time:0,variation:0,fade:1,fadeSide:0,pulse:kind===2?1:0,featherCutout:meta.featherCutout?1:0,kind,heightCm:meta.heightCm||10,swayCm:meta.swayCm||.4,...visual},u: Record<string, { value: number }>={};for(const[k,v]of Object.entries(state))u[k]={value:v};material.vertexColors=true;material.userData.coralUniforms=u;
  material.onBeforeCompile=(shader: any)=>{
   for(const[k,v]of Object.entries(u))shader.uniforms['uCoral_'+k]=v;
@@ -148,6 +148,46 @@ if(uCoral_fadeSide<0.5){if(noise>uCoral_fade)discard;}else{if(noise<1.0-uCoral_f
 roughnessFactor=mix(0.94,roughnessFactor,softLiving(vCoralMask.b,vCoralVisual.z));`);
  };
  material.customProgramCacheKey=()=> 'aquascape-soft-corals-v3';material.needsUpdate=true;return{set(values: Record<string, number>){for(const[k,v]of Object.entries(values))if(u[k])u[k].value=v;},uniforms:u};
+}
+
+/* Coraux durs « LPS » (lot Euphyllia / Goniopora / Tubastraea de Codex) : hook de référence shader-lps.mjs, copié hors typage ; choisi par `lpsCoralKind` dans les extras du matériau, clé de cache distincte. */
+function attachLps(material: THREE.MeshStandardMaterial, visual: Record<string, number> = {}){
+
+ const meta=(material.userData.aquascape||{}) as Record<string, any>,id=meta.lpsCoralKind;if(!id)throw Error('LPS metadata missing');const state: Record<string, any>={polypOpen:1,bleach:0,tissueLoss:0,flow:.3,time:0,variation:0,fade:1,fadeSide:0,heightCm:meta.heightCm,swayCm:meta.swayCm,photosynthetic:id==='tubastraea'?0:1,...visual},u: Record<string, { value: number }>=Object.fromEntries(Object.entries(state).map(([k,v])=>[k,{value:v as number}]));material.vertexColors=true;
+ material.onBeforeCompile=(shader: any)=>{for(const[k,v]of Object.entries(u))shader.uniforms['uLps_'+k]=v;
+ shader.vertexShader=shader.vertexShader.replace('#include <common>',`#include <common>
+attribute vec3 _polyp_delta;varying vec3 vLpsMask;varying vec4 vLpsVisual;varying float vLpsVariation;
+uniform float uLps_polypOpen,uLps_bleach,uLps_tissueLoss,uLps_flow,uLps_time,uLps_heightCm,uLps_swayCm,uLps_variation,uLps_photosynthetic;
+#ifdef USE_INSTANCING
+attribute vec4 coralVisual;attribute float coralVariation;
+#endif
+`);
+ shader.vertexShader=shader.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
+vLpsMask=color.rgb;
+#ifdef USE_INSTANCING
+vLpsVisual=coralVisual;vLpsVariation=coralVariation;
+#else
+vLpsVisual=vec4(uLps_polypOpen,uLps_bleach,uLps_tissueLoss,uLps_flow);vLpsVariation=uLps_variation;
+#endif
+float anchor=color.a;float loss=vLpsVisual.z;float alive=1.0-smoothstep(1.0-loss-.005,1.0-loss+.005,anchor);if(loss<.00001)alive=1.0;if(loss>.99999)alive=0.0;
+float opening=clamp(vLpsVisual.x,0.0,1.0)*(1.0-.12*vLpsVisual.y*uLps_photosynthetic)*alive;
+transformed+=_polyp_delta*(opening-1.0)*vLpsMask.g;
+float flex=max(0.0,transformed.y-anchor*uLps_heightCm)/max(1.0,uLps_heightCm);
+float weight=vLpsMask.b>.000001?vLpsMask.r/vLpsMask.b:0.0;float phase=6.2831853*fract(anchor*11.37);transformed.x+=uLps_swayCm*vLpsVisual.w*flex*sin(uLps_time*1.5707963+phase)*weight;transformed.z+=uLps_swayCm*.6*vLpsVisual.w*flex*cos(uLps_time*1.5707963+phase)*weight;
+`);
+ shader.fragmentShader=shader.fragmentShader.replace('#include <common>',`#include <common>
+varying vec3 vLpsMask;varying vec4 vLpsVisual;varying float vLpsVariation;
+uniform float uLps_photosynthetic,uLps_fade,uLps_fadeSide;
+`);
+ shader.fragmentShader=shader.fragmentShader.replace('#include <color_fragment>',`float loss=vLpsVisual.z;float alive=1.0-smoothstep(1.0-loss-.005,1.0-loss+.005,vLpsMask.b);if(loss<.00001)alive=1.0;if(loss>.99999)alive=0.0;
+float mask=texture2D(roughnessMap,vRoughnessMapUv).a;vec3 tissue=diffuseColor.rgb+vLpsVariation*mask*vec3(-.12,.25,.07);
+float bleach=pow(clamp(vLpsVisual.y,0.0,1.0),1.5)*uLps_photosynthetic;float grey=dot(tissue,vec3(.2126,.7152,.0722));tissue=mix(tissue,vec3(grey),bleach*.8);tissue=mix(tissue,vec3(.66,.62,.52),bleach*.6);
+vec3 skeleton=vec3(.55,.48,.35)*(.85+.15*texture2D(roughnessMap,vRoughnessMapUv).r);diffuseColor.rgb=mix(skeleton,tissue,alive);
+float noise=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));if(uLps_fadeSide<.5){if(noise>uLps_fade)discard;}else{if(noise<1.0-uLps_fade)discard;}
+`);
+ };
+ material.customProgramCacheKey=()=> 'aquascape-lps-v1';material.needsUpdate=true;return{uniforms:u,set(values: Record<string, number>){for(const[k,v]of Object.entries(values))if(u[k])u[k].value=v;}};
+
 }
 
 export function attachCoralShader(material: THREE.MeshStandardMaterial, visual: Record<string, number> = {}) { return attachSoft(material, visual); }

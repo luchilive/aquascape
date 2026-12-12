@@ -8,7 +8,7 @@ import { coralById } from '../data/corals';
 /** Coraux GLB (lots Montipora / Acropora puis Sarcophyton / Xenia / Zoanthus de Codex ; les coraux mous passent par la branche « soft » du shader, choisie par `softCoralKind` dans les extras du matériau, clé de cache distincte). Une colonie = un groupe qui contient au plus 2 stades en fondu tramé.
  *  Les valeurs d'état (ouverture, blanchiment, perte de tissu) viennent du moteur ; leur traduction visuelle est une convention de rendu, pas un modèle biologique. */
 const base = import.meta.env.BASE_URL || '/';
-export const CORAL_MODELS = new Set(['montipora', 'acropora', 'sarcophyton', 'xenia', 'zoanthus']);
+export const CORAL_MODELS = new Set(['montipora', 'acropora', 'sarcophyton', 'xenia', 'zoanthus', 'euphyllia', 'goniopora', 'tubastraea']);
 const STAGES = ['young', 'mature', 'dense'] as const;
 /** Colonies en tapis/touffes (Zoanthus, Xenia) : le modèle est découpé en morceaux (grille 3×3 dans le plan du sol) que le jeu pose séparément sur la surface réelle de la roche,
  *  pour qu'aucun morceau ne flotte au bord d'une pente. Les géométries gardent leurs coordonnées d'origine (le shader en dépend) : seul `mesh.position.y` change. */
