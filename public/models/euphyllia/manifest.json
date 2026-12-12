@@ -1,0 +1,120 @@
+{
+  "id": "euphyllia",
+  "taxon": "Euphyllia glabrescens",
+  "category": "coral",
+  "slug": "euphyllia",
+  "stageCm": [
+    5,
+    12.5,
+    20
+  ],
+  "dimension": "span",
+  "textureSizes": [
+    512,
+    512,
+    256
+  ],
+  "adultSizeCm": 20,
+  "license": "UNLICENSED - original AquaScape project assets",
+  "units": "centimetres",
+  "axes": {
+    "up": "+Y",
+    "forward": "+Z"
+  },
+  "origin": "substrate or attachment base",
+  "stages": {
+    "young": {
+      "footprintCm": 3.5140573013669822,
+      "lods": [
+        {
+          "lod": 0,
+          "file": "coral_euphyllia_young_lod0.glb",
+          "source": "tools/models/group9/sources/euphyllia/coral_euphyllia_young_lod0.blend",
+          "bytes": 245296,
+          "sha256": "1bf19159e8b5d33e814263c6702f224cc475c317931e5a0bdb7f282f30d37dd9",
+          "triangles": 1556
+        },
+        {
+          "lod": 1,
+          "file": "coral_euphyllia_young_lod1.glb",
+          "source": "tools/models/group9/sources/euphyllia/coral_euphyllia_young_lod1.blend",
+          "bytes": 230824,
+          "sha256": "c86e28c8cf1fa7b6ef16eb0c27d97ce32b49e33da28980054df30e6a6b6753fa",
+          "triangles": 640
+        },
+        {
+          "lod": 2,
+          "file": "coral_euphyllia_young_lod2.glb",
+          "source": "tools/models/group9/sources/euphyllia/coral_euphyllia_young_lod2.blend",
+          "bytes": 79380,
+          "sha256": "29b4adf9f82785520fdaecaab677593972b5ec50bd3ce5fc31ef92f4ddfd0be3",
+          "triangles": 202
+        }
+      ]
+    },
+    "mature": {
+      "footprintCm": 7.42458588545623,
+      "lods": [
+        {
+          "lod": 0,
+          "file": "coral_euphyllia_mature_lod0.glb",
+          "source": "tools/models/group9/sources/euphyllia/coral_euphyllia_mature_lod0.blend",
+          "bytes": 327532,
+          "sha256": "83a3f64c005521efc1b2c0746bd41157d7d198f9fecd9e5fc978b82c1325b2df",
+          "triangles": 6008
+        },
+        {
+          "lod": 1,
+          "file": "coral_euphyllia_mature_lod1.glb",
+          "source": "tools/models/group9/sources/euphyllia/coral_euphyllia_mature_lod1.blend",
+          "bytes": 269652,
+          "sha256": "6208c255019ff6cf9011531245bb909f13da09a95ab0528fbc37982fc840acdc",
+          "triangles": 2416
+        },
+        {
+          "lod": 2,
+          "file": "coral_euphyllia_mature_lod2.glb",
+          "source": "tools/models/group9/sources/euphyllia/coral_euphyllia_mature_lod2.blend",
+          "bytes": 92404,
+          "sha256": "d352a7847f0da0f0bb5bbd428a5425af17dd6ad0673d716518a9f33744d78b03",
+          "triangles": 736
+        }
+      ]
+    },
+    "dense": {
+      "footprintCm": 11.452313653027732,
+      "lods": [
+        {
+          "lod": 0,
+          "file": "coral_euphyllia_dense_lod0.glb",
+          "source": "tools/models/group9/sources/euphyllia/coral_euphyllia_dense_lod0.blend",
+          "bytes": 436632,
+          "sha256": "f05dc077c4fd8c30f630f5a0d9ce90b33921d856545857e210e265b5e342486e",
+          "triangles": 11944
+        },
+        {
+          "lod": 1,
+          "file": "coral_euphyllia_dense_lod1.glb",
+          "source": "tools/models/group9/sources/euphyllia/coral_euphyllia_dense_lod1.blend",
+          "bytes": 321084,
+          "sha256": "0127e568027cfbe2563be4b4a9ffbea14d2ef4a8ac28ddad3d73881e1eda983b",
+          "triangles": 4784
+        },
+        {
+          "lod": 2,
+          "file": "coral_euphyllia_dense_lod2.glb",
+          "source": "tools/models/group9/sources/euphyllia/coral_euphyllia_dense_lod2.blend",
+          "bytes": 109344,
+          "sha256": "8d33fad9404f32b62672abdf3e7f378bc929e4379a24b45a97072419727d84e2",
+          "triangles": 1448
+        }
+      ]
+    }
+  },
+  "clips": [],
+  "texturePackaging": "embedded KTX2 + Meshopt",
+  "shader": "tools/models/group9/shader.mjs",
+  "provenance": "Original meshes and PBR fields, photographic observation only. No external pixels or models.",
+  "artisticStatus": "pending Lucas",
+  "uvReuse": "Homologous anatomical islands and axial strips shared; not unique UV baking."
+}

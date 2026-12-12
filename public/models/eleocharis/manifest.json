@@ -1,0 +1,122 @@
+{
+  "id": "eleocharis",
+  "taxon": "Eleocharis parvula",
+  "category": "plant",
+  "slug": "eleocharis-parvula",
+  "stageCm": [
+    3,
+    6,
+    9
+  ],
+  "dimension": "height",
+  "textureSizes": [
+    1024,
+    1024,
+    512
+  ],
+  "adultSizeCm": 9,
+  "license": "UNLICENSED - original AquaScape project assets",
+  "units": "centimetres",
+  "axes": {
+    "up": "+Y",
+    "forward": "+Z"
+  },
+  "origin": "substrate or attachment base",
+  "stages": {
+    "young": {
+      "footprintCm": 2.067953168426159,
+      "lods": [
+        {
+          "lod": 0,
+          "file": "plant_eleocharis-parvula_young_lod0.glb",
+          "source": "tools/models/group9/sources/eleocharis/plant_eleocharis-parvula_young_lod0.blend",
+          "bytes": 369220,
+          "sha256": "c5cf709b3b539c026b28d047d37d8c8935b2c9638693e63a323c123b2ab8670b",
+          "triangles": 400
+        },
+        {
+          "lod": 1,
+          "file": "plant_eleocharis-parvula_young_lod1.glb",
+          "source": "tools/models/group9/sources/eleocharis/plant_eleocharis-parvula_young_lod1.blend",
+          "bytes": 364312,
+          "sha256": "9a7cf8880c80260d7ac71749224974bd81006fccd2450de80b4a68af8b11bcc9",
+          "triangles": 144
+        },
+        {
+          "lod": 2,
+          "file": "plant_eleocharis-parvula_young_lod2.glb",
+          "source": "tools/models/group9/sources/eleocharis/plant_eleocharis-parvula_young_lod2.blend",
+          "bytes": 141884,
+          "sha256": "78887ce05772b57249a2b0b64cf621badd357d51aff6ef6d0b7c72fd5a5fa9e0",
+          "triangles": 44
+        }
+      ]
+    },
+    "mature": {
+      "footprintCm": 3.6173197777863377,
+      "lods": [
+        {
+          "lod": 0,
+          "file": "plant_eleocharis-parvula_mature_lod0.glb",
+          "source": "tools/models/group9/sources/eleocharis/plant_eleocharis-parvula_mature_lod0.blend",
+          "bytes": 383828,
+          "sha256": "42bc1332af2a558830e98a45213c456e81d7547d6934e9a2ded34833bbe1c23d",
+          "triangles": 1100
+        },
+        {
+          "lod": 1,
+          "file": "plant_eleocharis-parvula_mature_lod1.glb",
+          "source": "tools/models/group9/sources/eleocharis/plant_eleocharis-parvula_mature_lod1.blend",
+          "bytes": 370452,
+          "sha256": "26488982d4d6c63bb53d81587ac1ec3dd07b1365801c709e64838cd6cce69857",
+          "triangles": 396
+        },
+        {
+          "lod": 2,
+          "file": "plant_eleocharis-parvula_mature_lod2.glb",
+          "source": "tools/models/group9/sources/eleocharis/plant_eleocharis-parvula_mature_lod2.blend",
+          "bytes": 144040,
+          "sha256": "7bbb6ce97e0282b3f8916678a7fb7a3a8dce34b5207d1e377ab7eb0a51f2ac84",
+          "triangles": 120
+        }
+      ]
+    },
+    "dense": {
+      "footprintCm": 5.235549665545993,
+      "lods": [
+        {
+          "lod": 0,
+          "file": "plant_eleocharis-parvula_dense_lod0.glb",
+          "source": "tools/models/group9/sources/eleocharis/plant_eleocharis-parvula_dense_lod0.blend",
+          "bytes": 406540,
+          "sha256": "d025af9f02d6e14fdc8ac02921b139031718bf77bb792bf47f705dd30e6fdab5",
+          "triangles": 2200
+        },
+        {
+          "lod": 1,
+          "file": "plant_eleocharis-parvula_dense_lod1.glb",
+          "source": "tools/models/group9/sources/eleocharis/plant_eleocharis-parvula_dense_lod1.blend",
+          "bytes": 379968,
+          "sha256": "daaf2208608e2e4d3b03afba805a13f62ab828048048755341fa2c01b00af626",
+          "triangles": 792
+        },
+        {
+          "lod": 2,
+          "file": "plant_eleocharis-parvula_dense_lod2.glb",
+          "source": "tools/models/group9/sources/eleocharis/plant_eleocharis-parvula_dense_lod2.blend",
+          "bytes": 147544,
+          "sha256": "2f30f4f9ccc1a93385d18ec0622c546fe0525958423fb6af5a00ecc736a81184",
+          "triangles": 244
+        }
+      ]
+    }
+  },
+  "clips": [
+    "sway_gentle"
+  ],
+  "texturePackaging": "embedded KTX2 + Meshopt",
+  "shader": null,
+  "provenance": "Original meshes and PBR fields, photographic observation only. No external pixels or models.",
+  "artisticStatus": "pending Lucas",
+  "uvReuse": "Homologous anatomical islands and axial strips shared; not unique UV baking."
+}

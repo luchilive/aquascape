@@ -1,0 +1,122 @@
+{
+  "id": "chaeto",
+  "taxon": "Chaetomorpha linum",
+  "category": "plant",
+  "slug": "chaetomorpha-linum",
+  "stageCm": [
+    6,
+    10,
+    14
+  ],
+  "dimension": "height",
+  "textureSizes": [
+    1024,
+    1024,
+    512
+  ],
+  "adultSizeCm": 14,
+  "license": "UNLICENSED - original AquaScape project assets",
+  "units": "centimetres",
+  "axes": {
+    "up": "+Y",
+    "forward": "+Z"
+  },
+  "origin": "substrate or attachment base",
+  "stages": {
+    "young": {
+      "footprintCm": 3.3043234566769257,
+      "lods": [
+        {
+          "lod": 0,
+          "file": "plant_chaetomorpha-linum_young_lod0.glb",
+          "source": "tools/models/group9/sources/chaeto/plant_chaetomorpha-linum_young_lod0.blend",
+          "bytes": 368004,
+          "sha256": "6157f952d57af4b9c3d9001469419cb79123e6afc17f7d9356ebf91e3f5a352f",
+          "triangles": 2376
+        },
+        {
+          "lod": 1,
+          "file": "plant_chaetomorpha-linum_young_lod1.glb",
+          "source": "tools/models/group9/sources/chaeto/plant_chaetomorpha-linum_young_lod1.blend",
+          "bytes": 350300,
+          "sha256": "dd48935345d6c1a151d3dbec8f83861cae3832d231500c6ce0228fcbc3d57625",
+          "triangles": 990
+        },
+        {
+          "lod": 2,
+          "file": "plant_chaetomorpha-linum_young_lod2.glb",
+          "source": "tools/models/group9/sources/chaeto/plant_chaetomorpha-linum_young_lod2.blend",
+          "bytes": 133832,
+          "sha256": "f4930b62405ea29494b661e89947f5f34f0e206d79337e0d4129c44348697d90",
+          "triangles": 288
+        }
+      ]
+    },
+    "mature": {
+      "footprintCm": 5.359170007562252,
+      "lods": [
+        {
+          "lod": 0,
+          "file": "plant_chaetomorpha-linum_mature_lod0.glb",
+          "source": "tools/models/group9/sources/chaeto/plant_chaetomorpha-linum_mature_lod0.blend",
+          "bytes": 390220,
+          "sha256": "29952eb8d4e9dfec30fcc5e64e2c118d7b4a2bdf60f61f562cbb504d71ed6e5e",
+          "triangles": 4104
+        },
+        {
+          "lod": 1,
+          "file": "plant_chaetomorpha-linum_mature_lod1.glb",
+          "source": "tools/models/group9/sources/chaeto/plant_chaetomorpha-linum_mature_lod1.blend",
+          "bytes": 360948,
+          "sha256": "39081d2b185c36ad4dfc6674ae4eca6e2fe353caa1928f7930bd6e0cdce79f91",
+          "triangles": 1782
+        },
+        {
+          "lod": 2,
+          "file": "plant_chaetomorpha-linum_mature_lod2.glb",
+          "source": "tools/models/group9/sources/chaeto/plant_chaetomorpha-linum_mature_lod2.blend",
+          "bytes": 137220,
+          "sha256": "daae11eb4fd717d6a4b80ba28afc003915adbc384f2f766ffe6fc27d9c17f8fd",
+          "triangles": 504
+        }
+      ]
+    },
+    "dense": {
+      "footprintCm": 7.622404857334158,
+      "lods": [
+        {
+          "lod": 0,
+          "file": "plant_chaetomorpha-linum_dense_lod0.glb",
+          "source": "tools/models/group9/sources/chaeto/plant_chaetomorpha-linum_dense_lod0.blend",
+          "bytes": 408800,
+          "sha256": "22f33c13d6331aaa0e5f5b947f9b5467e97dcc9875a863192dbf535dfc7f39e1",
+          "triangles": 5616
+        },
+        {
+          "lod": 1,
+          "file": "plant_chaetomorpha-linum_dense_lod1.glb",
+          "source": "tools/models/group9/sources/chaeto/plant_chaetomorpha-linum_dense_lod1.blend",
+          "bytes": 369668,
+          "sha256": "fe9d62ff4dd43c5e0cd56566f5d327438b34651b34c8a01a22d12d6c49e9ed8b",
+          "triangles": 2442
+        },
+        {
+          "lod": 2,
+          "file": "plant_chaetomorpha-linum_dense_lod2.glb",
+          "source": "tools/models/group9/sources/chaeto/plant_chaetomorpha-linum_dense_lod2.blend",
+          "bytes": 139768,
+          "sha256": "ab2477155377d4f53ffe7ea101935dbd4a00be072584a6ee1f68da46f8488673",
+          "triangles": 684
+        }
+      ]
+    }
+  },
+  "clips": [
+    "sway_gentle"
+  ],
+  "texturePackaging": "embedded KTX2 + Meshopt",
+  "shader": null,
+  "provenance": "Original meshes and PBR fields, photographic observation only. No external pixels or models.",
+  "artisticStatus": "pending Lucas",
+  "uvReuse": "Homologous anatomical islands and axial strips shared; not unique UV baking."
+}

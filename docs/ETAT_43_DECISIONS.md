@@ -492,3 +492,9 @@ Livraison Codex vérifiée (SHA256SUMS : 0 écart) : discus, piranha, oscar, clo
 - Corrigé : l'assistant de construction, les leçons (« Poser les bases », « Tout mettre en marche »), les diagnostics du tableau de bord et la liste de départ de l'ancienne interface demandent en mer brassage + écumeur (la roche fournit la biologie). L'eau douce est inchangée.
 - Le moteur n'exigeait déjà pas de filtre : la capacité bactérienne compte la surface de la roche et de la roche vivante (`bacteriaCapacity`). Un filtre reste achetable en mer (non interdit).
 - Non vérifié : rendu à l'écran du guide en partie neuve d'eau de mer (testé par tests unitaires seulement) ; pas de simulation longue d'un bac de mer sans filtre avec poissons.
+
+## Groupe 9 de Codex : 3 coraux + 6 végétaux (12 déc.) — NON mis en production
+- Livraison `outputs/groupe9-coraux-vegetaux` : Euphyllia, Goniopora, Tubastraea (coraux durs « LPS »), Ludwigia, Cabomba, Rotala, Éléocharis (eau douce), Chaetomorpha, Caulerpa (mer). 81 GLB. Codex écrit lui-même que le réalisme n'est pas atteint en macro et qu'aucun modèle n'est accepté.
+- Intégré sur la branche `groupe9-coraux-vegetaux` (pas sur `main`) : patch appliqué (90 fichiers, tous sous `public/models`), six plantes ajoutées à `PLANT_FILE` avec `vertexColors` désactivé (COLOR_0 y est un masque), trois coraux ajoutés à `CORAL_MODELS` et à la liste des coraux modélisés, hook `attachLps` (clé de cache `aquascape-lps-v1`) choisi par `lpsCoralKind`.
+- Vérifié : tsc propre, 281 tests, build OK ; en eau douce (démo), les 4 plantes se chargent et s'affichent ; en mer, les 3 coraux s'affichent sur la roche, sans erreur console.
+- Non vérifié : les LOD éloignés des plantes (seul le LOD 0 est chargé, comme les autres plantes) ; animation des coraux (ouverture/fermeture) ; Chaetomorpha et Caulerpa en gros plan ; performance ; téléphone ; rendu jugé par Lucas dans son bac.
