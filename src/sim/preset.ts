@@ -36,6 +36,9 @@ export function buildShowTank(water: WaterType): Game {
   for (const it of t.items) if (it.kind === 'plant') it.bio = 0.75;
   for (const [sp, k] of water === 'salt' ? SALT_FISH : FRESH_FISH) buyFish(g, t, sp, k, true);
   for (const f of t.fish) { f.len = f.lenMax * (0.75 + Math.random() * 0.2); f.ageH = 3000 + Math.random() * 3000; f.stress = 4; f.carrier = false; f.disease = null; }
+  { // couvercle vitré : le bac de démonstration n'a pas à perdre de poisson par saut. Posé sans consommer le flux aléatoire (sinon tous les essais à graine fixe changeraient).
+    const rnd = Math.random; Math.random = () => 0.31830988; try { addEquipment(g, t, 'lid_glass'); } finally { Math.random = rnd; }
+  }
   for (const it of t.items) if (it.kind === 'equip' && it.eq && (it.def === 'feeder')) { it.eq.stock = 20; it.eq.food = 'flakes'; it.eq.times = [8, 12, 17, 21]; }
   simulate(g, 3600, Date.now() - 3600_000, false);
   g.money = 1e7;

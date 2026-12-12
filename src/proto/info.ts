@@ -6,7 +6,7 @@ import { HARDSCAPE, PLANTS } from '../data/materials';
 const esc = (s: string) => s.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]!));
 const fr = (n: number, d = 1) => n.toLocaleString('fr-FR', { maximumFractionDigits: d });
 const water = (w: string | undefined) => w === 'fresh' ? 'eau douce' : w === 'salt' ? 'eau de mer' : 'eau douce ou de mer';
-const KIND: Record<string, string> = { filter: 'filtration', heater: 'chauffage', chiller: 'refroidisseur', light: 'éclairage', pump: 'brassage', skimmer: 'écumeur', ato: 'osmolateur', feeder: 'distributeur', co2: 'CO₂', uv: 'stérilisateur UV' };
+const KIND: Record<string, string> = { filter: 'filtration', heater: 'chauffage', chiller: 'refroidisseur', light: 'éclairage', pump: 'brassage', skimmer: 'écumeur', ato: 'osmolateur', feeder: 'distributeur', co2: 'CO₂', uv: 'stérilisateur UV', lid: 'couvercle' };
 
 /** Lignes « libellé : valeur » + texte descriptif d'un produit du catalogue. */
 export function productInfo(kind: string, defId: string): { rows: [string, string][]; text: string } | null {

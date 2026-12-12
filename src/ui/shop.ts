@@ -57,7 +57,7 @@ export function openShop(tab = 'fish') {
                 h('button', { class: 'btn sm', disabled: !okw, onClick: () => { say(addPlant(g, t, p.id)); render(); } }, 'Planter')))));
         }
       } else if (cur === 'eq') {
-        const order = ['filter', 'heater', 'chiller', 'pump', 'light', 'skimmer', 'ato', 'feeder', 'co2', 'uv', 'probe', 'ro'];
+        const order = ['filter', 'heater', 'chiller', 'pump', 'light', 'skimmer', 'ato', 'feeder', 'co2', 'uv', 'probe', 'ro', 'lid'];
         const names: Record<string, string> = { filter: 'Filtration', heater: 'Chauffage', chiller: 'Refroidissement', pump: 'Brassage', light: 'Éclairage', skimmer: 'Écumage', ato: 'Osmolateur', feeder: 'Distributeur', co2: 'CO₂', uv: 'Stérilisation UV', probe: 'Sondes', ro: 'Osmose inverse' };
         for (const k of order) {
           const list = EQUIPMENT.filter((e) => e.kind === k); if (!list.length) continue;

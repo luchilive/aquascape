@@ -53,6 +53,7 @@ export function purchaseAdvice(g: Game, t: Tank, spId: string, n: number): strin
   else if ((t.tests.nh?.v ?? 0) > 0.1 || (t.tests.no2?.v ?? 0) > 0.1) out.push('Votre dernière mesure montre de l’ammoniac ou des nitrites : le bac ne semble pas encore mûr.');
   if (s.school >= 4 && n + t.fish.filter((f) => f.sp === spId && f.state !== 'dead').length < s.school) out.push(`${s.fr} vit en banc : prévoyez au moins ${s.school} individus.`);
   if (derivedVolume(t) < s.minL) out.push(`Le volume du bac est inférieur au volume conseillé pour cette espèce (${s.minL} L).`);
+  if ((s.jump ?? 0) >= 0.3 && !t.items.some((i) => i.kind === 'equip' && eqById(i.def).kind === 'lid')) out.push(`${s.fr} peut sauter hors du bac : un couvercle est conseillé.`);
   if (s.predator) out.push('Espèce prédatrice : elle peut manger de plus petits voisins.');
   if (s.lvl >= 3) out.push('Espèce réputée difficile : lisez sa fiche WikiFish avant d’acheter.');
   return out;

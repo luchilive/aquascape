@@ -3,6 +3,7 @@ import { clamp, gauss, outside, rr, pick } from '../core/util';
 import { speciesById, type SpeciesDef } from '../data/species';
 import { MEDS, MED_EFFECT_MIN } from '../data/meds';
 import { derive, floorAt, waterHeight } from './tank';
+import { eqById } from '../data/equipment';
 import { q10, nh3ppm } from './chem';
 
 export const GUT_PER_G = 10;       // mg d'aliment sec par g de poisson
@@ -336,4 +337,23 @@ export function stepFishLife(g: Game, t: Tank, dtReal: number, hm: number, hb: n
   }
   void nh3ppm;
   return R;
+}
+
+// ───────── Sauts hors du bac
+/** Une propension 1 saute en moyenne une fois par an d'heures biologiques, sans couvercle (PARAMÈTRE DE CONCEPTION, non validé : aucune fréquence réelle n'a été trouvée). */
+export const JUMP_PER_BIO_HOUR = 1 / (24 * 365);
+/** Part du risque qui subsiste avec un couvercle vitré (découpes de câbles, couvercle ouvert au nourrissage) : paramètre de conception. */
+export const LID_RESIDUAL = 0.05;
+/** Facteur de stress : l'aquariophilie grand public cite lumière soudaine, eau de mauvaise qualité (ammoniac, pH), manque de cachettes, harcèlement. Ici on n'utilise que le stress déjà calculé du poisson. */
+export const jumpStressFactor = (stress: number) => 1 + 4 * Math.min(1, Math.max(0, stress / 100));   // stress des poissons : 0 à 100
+export const hasLid = (t: Tank) => t.items.some((i) => i.kind === 'equip' && eqById(i.def).kind === 'lid' && i.eq?.broken !== 'dead');
+/** Tire les sauts d'un pas de `hb` heures biologiques ; retire les poissons concernés (morts hors de l'eau) et les renvoie. */
+export function rollJumps(t: Tank, hb: number, rnd: () => number = Math.random): Fish[] {
+  const lid = hasLid(t); const out: Fish[] = [];
+  for (const f of t.fish) {
+    if (f.state === 'dead') continue; const j = speciesById(f.sp).jump ?? 0; if (j <= 0) continue;
+    const rate = JUMP_PER_BIO_HOUR * j * jumpStressFactor(f.stress) * (lid ? LID_RESIDUAL : 1);
+    if (rnd() < 1 - Math.exp(-rate * hb)) { f.state = 'dead'; f.cause = 'a sauté hors du bac'; f.health = -999; out.push(f); }
+  }
+  return out;
 }

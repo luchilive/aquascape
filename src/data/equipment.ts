@@ -1,6 +1,6 @@
 import type { WaterType } from '../core/types';
 
-export type EqKind = 'filter' | 'heater' | 'chiller' | 'pump' | 'light' | 'skimmer' | 'ato' | 'feeder' | 'co2' | 'uv' | 'probe' | 'ro';
+export type EqKind = 'filter' | 'heater' | 'chiller' | 'pump' | 'light' | 'skimmer' | 'ato' | 'feeder' | 'co2' | 'uv' | 'probe' | 'ro' | 'lid';
 export interface EqDef {
   id: string; kind: EqKind; fr: string; water: WaterType | 'both'; lvl: number; price: number;
   w: number; h: number; d: number;                  // dimensions cm
@@ -50,6 +50,7 @@ export const EQUIPMENT: EqDef[] = [
   { id: 'ato', kind: 'ato', fr: 'Osmolateur + réserve 20 L', water: 'both', lvl: 1, price: 160, w: 12, h: 20, d: 12, watts: 3, place: 'rim', vmin: 20, vmax: 5000, cap: 20, mtbf: 20000, desc: 'Compense l’évaporation avec de l’eau pure dès que le niveau baisse. Garde la salinité stable ; réserve à remplir.' },
   { id: 'feeder', kind: 'feeder', fr: 'Distributeur automatique', water: 'both', lvl: 1, price: 58, w: 12, h: 14, d: 10, watts: 1, place: 'rim', vmin: 20, vmax: 5000, cap: 60, mtbf: 20000, desc: 'Distribue une ration à heures fixes. Programmable ; sa réserve est limitée.' },
   { id: 'co2', kind: 'co2', fr: 'Kit injection CO₂', water: 'fresh', lvl: 2, price: 190, w: 8, h: 8, d: 8, watts: 4, place: 'wall', vmin: 30, vmax: 1500, cap: 500, mtbf: 20000, desc: 'Bouteille, détendeur, électrovanne et diffuseur : ajoute du CO₂ pendant la photopériode. Attention au surdosage qui asphyxie les poissons.' },
+  { id: 'lid_glass', kind: 'lid', fr: 'Couvercle vitré sur mesure', water: 'both', lvl: 1, price: 45, w: 100, h: 1, d: 40, watts: 0, place: 'top', vmin: 10, vmax: 5000, mtbf: 1e9, desc: 'Vitres de couverture avec découpes pour les câbles et le tuyau de nourrissage. Empêche les poissons sauteurs de quitter le bac (réduit fortement le risque, ne l’annule pas) et limite l’évaporation.' },
   { id: 'uv', kind: 'uv', fr: 'Stérilisateur UV 36 W', water: 'both', lvl: 2, price: 185, w: 14, h: 52, d: 14, watts: 36, place: 'cabinet', vmin: 200, vmax: 1500, flow: 1200, mtbf: 8000, desc: 'Détruit algues en suspension et pathogènes dans l’eau qui le traverse. Lampe à remplacer régulièrement.' },
   { id: 'probe_ph', kind: 'probe', fr: 'Sonde pH', water: 'both', lvl: 2, price: 120, w: 3, h: 16, d: 3, watts: 1, place: 'wall', vmin: 20, vmax: 5000, mtbf: 8000, desc: 'Affiche le pH en continu (étalonnage à refaire de temps en temps).' },
   { id: 'probe_o2', kind: 'probe', fr: 'Sonde oxygène dissous', water: 'both', lvl: 3, price: 260, w: 3, h: 16, d: 3, watts: 1, place: 'wall', vmin: 20, vmax: 5000, mtbf: 8000, desc: 'Mesure l’oxygène dissous en continu.' },

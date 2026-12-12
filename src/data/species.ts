@@ -42,6 +42,8 @@ export interface SpeciesDef {
   suscept: number; hardy: number; graze: number; minL: number;
   /** Invertébré : insensible aux maladies de poissons, détruit par les médicaments, ne nage pas en banc. */
   invert?: boolean;
+  /** Propension à sauter hors du bac, 0 (jamais) à 1 (sauteur notoire). PARAMÈTRE DE CONCEPTION, non validé : seules les tendances sont étayées (guppy sauteur ; cardinal, rasbora, corydoras à faible risque : articles d'aquariophilie grand public consultés le 12/12/2026, voir docs/ETAT_43_DECISIONS.md) ; les valeurs marines sont des estimations. */
+  jump?: number;
   /** Gastéropode à coquille : proie des bernard-l'ermite qui manquent de coquilles de rechange. */
   shelled?: boolean;
   /** Cherche une coquille vide (bernard-l'ermite) ; sans coquille de rechange dans le bac, il peut tuer un gastéropode pour la sienne. */
@@ -54,7 +56,7 @@ const std = (tail: Look['tail']['type'] = 'fork') => ({ type: tail, len: 0.2, sp
 export const SPECIES: SpeciesDef[] = [
   // ───────────── EAU DOUCE ─────────────
   {
-    id: 'neon', fr: 'Néon bleu', latin: 'Paracheirodon innesi', water: 'fresh', family: 'Characidés', origin: 'Haut Amazone (Pérou, Colombie)',
+    id: 'neon', jump: 0.3, fr: 'Néon bleu', latin: 'Paracheirodon innesi', water: 'fresh', family: 'Characidés', origin: 'Haut Amazone (Pérou, Colombie)',
     lvl: 1, price: 3, adult: 3.5, juv: 2.2, life: 4, growDays: 150, ma: 0.0058,
     temp: [20, 23, 26], ph: [5.5, 7.5], gh: [1, 10], o2min: 4, nh3: 0.03, no2: 0.4, no3: 60,
     herb: 0.2, eats: ['flakes', 'micro'], mouth: 0, predator: false, zone: [0.35, 0.2], school: 8, aggr: 0.02, terr: 0,
@@ -67,7 +69,7 @@ export const SPECIES: SpeciesDef[] = [
     tips: ['Minimum 8 individus : seul ou en petit groupe il stresse.', 'Proie facile pour tout poisson dont la bouche dépasse 1 cm.', 'Préfère un éclairage tamisé et des plantes.'],
   },
   {
-    id: 'cardinal', fr: 'Tétra cardinal', latin: 'Paracheirodon axelrodi', water: 'fresh', family: 'Characidés', origin: 'Rio Negro (Brésil)',
+    id: 'cardinal', jump: 0.15, fr: 'Tétra cardinal', latin: 'Paracheirodon axelrodi', water: 'fresh', family: 'Characidés', origin: 'Rio Negro (Brésil)',
     lvl: 3, price: 6, adult: 4.5, juv: 2.5, life: 4, growDays: 170, ma: 0.0062,
     temp: [23, 26, 29], ph: [4.5, 6.8], gh: [1, 6], o2min: 4, nh3: 0.02, no2: 0.25, no3: 40,
     herb: 0.2, eats: ['flakes', 'micro'], mouth: 0, predator: false, zone: [0.4, 0.2], school: 8, aggr: 0.02, terr: 0,
@@ -80,7 +82,7 @@ export const SPECIES: SpeciesDef[] = [
     tips: ['Eau très douce (GH ≤ 6) et acide.', 'Racines (tanins) et plantes flottantes appréciées.', 'Plus exigeant que le néon bleu.'],
   },
   {
-    id: 'guppy', fr: 'Guppy', latin: 'Poecilia reticulata', water: 'fresh', family: 'Poeciliidés', origin: 'Venezuela, Trinité-et-Tobago',
+    id: 'guppy', jump: 1, fr: 'Guppy', latin: 'Poecilia reticulata', water: 'fresh', family: 'Poeciliidés', origin: 'Venezuela, Trinité-et-Tobago',
     lvl: 1, price: 3, adult: 5, juv: 2.8, life: 3, growDays: 140, ma: 0.0075,
     temp: [20, 25, 28], ph: [6.8, 8.2], gh: [8, 22], o2min: 3.5, nh3: 0.04, no2: 0.5, no3: 80,
     herb: 0.4, eats: ['flakes', 'micro', 'wafer'], mouth: 0.2, predator: false, zone: [0.3, 0.25], school: 4, aggr: 0.04, terr: 0,
@@ -106,7 +108,7 @@ export const SPECIES: SpeciesDef[] = [
     tips: ['Minimum 5, toujours en groupe.', 'Substrat fin (sable) recommandé.', 'Sensible aux bactérioses du sol sale.'],
   },
   {
-    id: 'rasbora', fr: 'Rasbora arlequin', latin: 'Trigonostigma heteromorpha', water: 'fresh', family: 'Cyprinidés', origin: 'Asie du Sud-Est (Thaïlande, Malaisie)',
+    id: 'rasbora', jump: 0.15, fr: 'Rasbora arlequin', latin: 'Trigonostigma heteromorpha', water: 'fresh', family: 'Cyprinidés', origin: 'Asie du Sud-Est (Thaïlande, Malaisie)',
     lvl: 2, price: 3, adult: 4.5, juv: 2.6, life: 6, growDays: 180, ma: 0.009,
     temp: [22, 25, 28], ph: [5.5, 7.5], gh: [2, 12], o2min: 4, nh3: 0.03, no2: 0.4, no3: 60,
     herb: 0.3, eats: ['flakes', 'micro'], mouth: 0, predator: false, zone: [0.4, 0.2], school: 8, aggr: 0.02, terr: 0,
@@ -185,7 +187,7 @@ export const SPECIES: SpeciesDef[] = [
   },
   // ───────────── EAU DE MER ─────────────
   {
-    id: 'clown', fr: 'Poisson-clown ocellaris', latin: 'Amphiprion ocellaris', water: 'salt', family: 'Pomacentridés', origin: 'Indo-Pacifique (Australie, Indonésie)',
+    id: 'clown', jump: 0.3, fr: 'Poisson-clown ocellaris', latin: 'Amphiprion ocellaris', water: 'salt', family: 'Pomacentridés', origin: 'Indo-Pacifique (Australie, Indonésie)',
     lvl: 1, price: 24, adult: 8, juv: 3.5, life: 12, growDays: 360, ma: 0.03,
     temp: [24, 26, 28], ph: [8.0, 8.4], sal: [30, 36], o2min: 5, nh3: 0.02, no2: 0.1, no3: 25,
     herb: 0.3, eats: ['flakes', 'micro', 'pellets', 'frozen'], mouth: 0, predator: false, zone: [0.5, 0.3], school: 1, aggr: 0.3, terr: 28,
@@ -198,7 +200,7 @@ export const SPECIES: SpeciesDef[] = [
     tips: ['Salinité 33–35 ‰ et eau très stable.', 'Évitez les variations de salinité (évaporation !).', 'Un couple s’installe sur un territoire précis.'],
   },
   {
-    id: 'chromis', fr: 'Demoiselle verte', latin: 'Chromis viridis', water: 'salt', family: 'Pomacentridés', origin: 'Indo-Pacifique, récifs de corail',
+    id: 'chromis', jump: 0.6, fr: 'Demoiselle verte', latin: 'Chromis viridis', water: 'salt', family: 'Pomacentridés', origin: 'Indo-Pacifique, récifs de corail',
     lvl: 1, price: 9, adult: 8, juv: 3.5, life: 8, growDays: 300, ma: 0.016,
     temp: [24, 26, 28], ph: [8.0, 8.4], sal: [30, 36], o2min: 5.5, nh3: 0.02, no2: 0.1, no3: 20,
     herb: 0.2, eats: ['flakes', 'micro', 'frozen'], mouth: 0, predator: false, zone: [0.35, 0.25], school: 5, aggr: 0.08, terr: 0,
@@ -210,7 +212,7 @@ export const SPECIES: SpeciesDef[] = [
     tips: ['5 individus ou plus.', 'Besoin de courant et d’oxygène.'],
   },
   {
-    id: 'gramma', fr: 'Gramma royal', latin: 'Gramma loreto', water: 'salt', family: 'Grammatidés', origin: 'Caraïbes',
+    id: 'gramma', jump: 0.4, fr: 'Gramma royal', latin: 'Gramma loreto', water: 'salt', family: 'Grammatidés', origin: 'Caraïbes',
     lvl: 2, price: 22, adult: 8, juv: 4, life: 6, growDays: 360, ma: 0.012,
     temp: [22, 25, 27], ph: [8.0, 8.4], sal: [31, 36], o2min: 5, nh3: 0.02, no2: 0.1, no3: 20,
     herb: 0.1, eats: ['frozen', 'micro', 'flakes'], mouth: 0.12, predator: false, zone: [0.6, 0.3], school: 1, aggr: 0.25, terr: 25,
@@ -223,7 +225,7 @@ export const SPECIES: SpeciesDef[] = [
     tips: ['Prévoyez roches et grottes.', 'Territorial avec les poissons de forme similaire.'],
   },
   {
-    id: 'pseudo', fr: 'Pseudochromis fridmani', latin: 'Pseudochromis fridmani', water: 'salt', family: 'Pseudochromidés', origin: 'Mer Rouge',
+    id: 'pseudo', jump: 0.6, fr: 'Pseudochromis fridmani', latin: 'Pseudochromis fridmani', water: 'salt', family: 'Pseudochromidés', origin: 'Mer Rouge',
     lvl: 3, price: 28, adult: 7, juv: 3.5, life: 5, growDays: 300, ma: 0.012,
     temp: [24, 26, 28], ph: [8.1, 8.4], sal: [33, 37], o2min: 5, nh3: 0.02, no2: 0.1, no3: 15,
     herb: 0, eats: ['frozen', 'micro', 'flakes'], mouth: 0.14, predator: false, zone: [0.65, 0.25], school: 1, aggr: 0.35, terr: 22,
@@ -236,7 +238,7 @@ export const SPECIES: SpeciesDef[] = [
     tips: ['Beaucoup de cachettes dans les roches.', 'Eau de mer stable, nitrates bas.'],
   },
   {
-    id: 'yellowtang', fr: 'Chirurgien jaune', latin: 'Zebrasoma flavescens', water: 'salt', family: 'Acanthuridés', origin: 'Hawaï, Pacifique Ouest',
+    id: 'yellowtang', jump: 0.4, fr: 'Chirurgien jaune', latin: 'Zebrasoma flavescens', water: 'salt', family: 'Acanthuridés', origin: 'Hawaï, Pacifique Ouest',
     lvl: 3, price: 55, adult: 20, juv: 7, life: 25, growDays: 700, ma: 0.045,
     temp: [24, 26, 28], ph: [8.1, 8.4], sal: [33, 36], o2min: 5.5, nh3: 0.015, no2: 0.08, no3: 15,
     herb: 0.9, eats: ['nori', 'wafer', 'flakes', 'pellets'], mouth: 0, predator: false, zone: [0.5, 0.35], school: 1, aggr: 0.4, terr: 40,
@@ -248,7 +250,7 @@ export const SPECIES: SpeciesDef[] = [
     tips: ['Minimum 600 L pour nager librement.', 'Nori / algues séchées quotidiennement.', 'Quarantaine fortement conseillée.'],
   },
   {
-    id: 'bluetang', fr: 'Chirurgien bleu (Dory)', latin: 'Paracanthurus hepatus', water: 'salt', family: 'Acanthuridés', origin: 'Indo-Pacifique',
+    id: 'bluetang', jump: 0.4, fr: 'Chirurgien bleu (Dory)', latin: 'Paracanthurus hepatus', water: 'salt', family: 'Acanthuridés', origin: 'Indo-Pacifique',
     lvl: 4, price: 75, adult: 30, juv: 8, life: 13, growDays: 900, ma: 0.04,
     temp: [24, 26, 28], ph: [8.1, 8.4], sal: [33, 36], o2min: 5.5, nh3: 0.015, no2: 0.08, no3: 15,
     herb: 0.7, eats: ['nori', 'wafer', 'flakes', 'frozen'], mouth: 0, predator: false, zone: [0.45, 0.35], school: 1, aggr: 0.3, terr: 40,

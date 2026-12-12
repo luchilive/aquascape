@@ -8,7 +8,7 @@ import type { Game } from '../core/types';
 import { FEATURES } from './step';
 
 let seed = 7;
-beforeEach(() => { FEATURES.outages = false; seed = 7; Math.random = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296); });
+beforeEach(() => { FEATURES.outages = false; FEATURES.jumps = false; seed = 7; Math.random = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296); });
 
 function fresh(light = true): Game {
   const g = newGame('fresh', 'Réf'); g.money = 50000; g.xp = 5000;

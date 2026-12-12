@@ -9,11 +9,11 @@ import { calcPH, caco3Exchange, co2eq, gh as ghOf, nh3ppm, no3ppm, no2ppm, o2sat
 import { derive, waterHeight, markDirty } from './tank';
 import { stepCorals, type CoralEnv } from './corals';
 import { flowAt } from './flow';
-import { stepFishLife, fishMass, gutCap, type ChemSnap } from './fish';
+import { stepFishLife, fishMass, gutCap, rollJumps, hasLid, type ChemSnap } from './fish';
 
 export interface Env { now: number; hour: number; room: number; online: boolean; heat?: number; cold?: number }
 /** Les tests de bilan (matière conservée) désactivent les coupures aléatoires. */
-export const FEATURES = { outages: true };
+export const FEATURES = { outages: true, jumps: true };
 export const ELEC_PRICE = 0.25 * 4;   // €/kWh de jeu (le temps réel est facturé avec un facteur de jeu)
 
 /** Action du joueur : inscrite au journal du bac ; une même action répétée en moins de 5 min est regroupée (« ×3 ») pour ne pas noyer les alertes. */
@@ -435,6 +435,9 @@ export function stepTank(g: Game, t: Tank, dt: number, env: Env): void {
     t.stats.deaths++;
     logTo(g, 'bad', `${speciesById(f.sp).fr} mort${f.sex === 'f' ? 'e' : ''} dans ${t.name} : ${f.cause}.`, t, env.now);
     const s = speciesById(f.sp); (g as Game & { _deaths?: number })._deaths = ((g as Game & { _deaths?: number })._deaths ?? 0) + 1; void s;
+  }
+  if (FEATURES.jumps && !t.fish.every((f) => (speciesById(f.sp).jump ?? 0) <= 0 || f.state === 'dead')) {
+    for (const f of rollJumps(t, hb)) { t.stats.deaths++; logTo(g, 'bad', `${speciesById(f.sp).fr} introuvable dans ${t.name} : il a sauté hors du bac${hasLid(t) ? ' malgré le couvercle' : ' (aucun couvercle)'}. On le retrouve derrière le meuble.`, t, env.now); }
   }
   for (const sp of R.spawns) logTo(g, 'good', `${speciesById(sp.sp).fr} : ponte de ${sp.n} œufs dans ${t.name}.`, t, env.now);
   for (const f of R.births) t.fish.push(f);
