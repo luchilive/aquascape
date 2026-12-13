@@ -594,3 +594,9 @@ La révision 2 des coraux mous et le groupe 9 sont fusionnés dans `main`. La r�
 - **Non vérifié** : jugement artistique de Lucas, équilibre de jeu, comportement durable de chaque espèce, téléphone.
 - Paramètres de conception (non sourcés) : tout sauf tailles et plages de température. Dimorphisme de taille ramirezi (mâle plus grand), apistogramma, pelvicachromis : `maleScale`. Otocinclus : taxon pris sur le modèle (O. vittatus).
 - Mandarin (niveau 5) et poisson-ange (niveau 4) : espèces difficiles, régime/comportement simplifiés ; kauderni en incubation buccale via le modèle « mouth » existant.
+
+## Utilisation de tout ce que Codex a livré (13 déc. 2026)
+- **Invertébrés du lot 6 branchés** : crevettes amano et pistolet, mélanie, troque, nassarius, oursin, bénitier, anémone bulle (+ modèle de la crevette nettoyeuse). Nouveau : animaux fixes (`sessile`) et dépendance à la lumière (`photo`, paramètre de conception) pour le bénitier et l'anémone. **Non simulé** : oursin qui déplace les objets, association gobie-crevette pistolet, anémone-poisson-clown. Vérifié : test de moteur (restent en place, stressent sans éclairage), chargement des 9 modèles. Non vérifié : rendu de près, équilibre.
+- **Équipements en 3D** (`src/proto/equip3d.ts`) : chauffages, pompes, sondes, filtre à mousse, distributeur, osmolateur (corps), diffuseur de CO₂. Les appareils rangés dans le meuble ne sont pas dessinés (invisibles). La barre lumineuse (teintée par le moteur) et le couvercle gardent leur rendu procédural. Corps/accessoires : réserve d'osmolateur et bouteille de CO₂ non affichées. Vérifié : affichage dans le bac de démonstration (chauffage, pompe, distributeur). Non vérifié : tous les modèles de près, câbles et tuyaux (à créer), bulles, hélice animée.
+- Position par défaut des appareils muraux : espacés par emplacement (sonde, CO₂ et pompe ne se superposent plus).
+- Coraux (mous R2, groupe 9) : déjà intégrés à `main` avec la boutique ouverte.

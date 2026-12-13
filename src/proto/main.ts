@@ -7,6 +7,7 @@ import { makeEffets } from './effets';
 import { worldEvents } from '../sim/behave';
 import { makeQuetes } from './quetes';
 import { CORAL_FLAGS } from '../data/corals';
+import { preloadEquip, makeEquip, baseOffset, SHOWN } from './equip3d';
 import { lampColor } from '../sim/lamp';
 import { eqById } from '../data/equipment';
 import { activeTank, simulate, buyFish, save, exportFile, importFile, currentSaveKey, eraseSave } from '../sim/game';
@@ -104,6 +105,22 @@ function syncItems() {
   }
 }
 syncItems();
+// Équipements visibles dans le bac (modèles GLB de Codex) : posés d'après la position du moteur, calés contre les vitres.
+const equipMap = new Map<string, { obj: THREE.Object3D; sig: string }>();
+function syncEquip() {
+  const eqs = tank.items.filter((i) => i.kind === 'equip' && SHOWN.has(i.def)); if (useGLB) preloadEquip(eqs.map((i) => i.def));
+  for (const [uid, e] of equipMap) if (!eqs.some((i) => i.uid === uid)) { world.root.remove(e.obj); equipMap.delete(uid); }
+  for (const it of eqs) {
+    const sig = `${it.x}|${it.y}|${it.z}|${it.rot}`; const cur = equipMap.get(it.uid); if (cur && cur.sig === sig) continue;
+    let obj = cur?.obj; let size: THREE.Vector3 | null = null;
+    if (!obj) { const m = useGLB ? makeEquip(it.def) : null; if (!m) continue; obj = m.obj; size = m.size; obj.userData.size = size; world.root.add(obj); } else size = obj.userData.size as THREE.Vector3;
+    const hw = Math.max(size.x, size.z) / 2 + 0.5;
+    const wx = clamp(it.x - L / 2, -L / 2 + hw, L / 2 - hw), wz = clamp(-Dp / 2 + it.z * Dp, -Dp / 2 + hw, Dp / 2 - hw);
+    obj.position.set(wx, it.y + baseOffset(it.def, size.y), wz); obj.rotation.y = -it.rot * Math.PI / 180;
+    equipMap.set(it.uid, { obj, sig });
+  }
+}
+syncEquip();
 // Coraux : un corail du moteur = une colonie 3D, posée sur sa roche (coordonnées du moteur : x en cm, y en cm depuis le fond du bac, z en fraction de la profondeur).
 const rc = new THREE.Raycaster();
 const coralSig = new Map<string, string>();
@@ -380,7 +397,7 @@ function loop(now: number) {
   acc += dt; if (acc > 3) acc = 3; let steps = 0;
   while (acc >= 1) { acc -= 1; if (!viewer) simulate(g, 1, Date.now() - 1000, true); steps++; if (steps === 1) { dash.update(); panels.tick(); quetes.update(); { const pe = document.getElementById('purse'); if (pe) { if (session.mode === 'partie' && !viewer) { const v = isFinite(g.money) ? Math.round(g.money).toLocaleString('fr-FR') + ' €' : 'budget illimité'; pe.style.display = ''; if (pe.textContent !== v) pe.textContent = v; } } } } }
   const env = envAt(Date.now(), true); stepMovement(g, tank, dt, env);
-  if (steps || ++slow % 60 === 0) { syncItems(); syncCorals(); syncFish(); if (studio || allStudio.length) for (const e of fishMap.values()) e.inst.group.visible = false; }
+  if (steps || ++slow % 60 === 0) { syncItems(); syncEquip(); syncCorals(); syncFish(); if (studio || allStudio.length) for (const e of fishMap.values()) e.inst.group.visible = false; }
   if (clockDay) { const d0 = new Date(); const hr = d0.getHours() + d0.getMinutes() / 60; const sm = (a: number, b: number, x: number) => clamp((x - a) / (b - a), 0, 1); dayTarget = sm(6, 8.5, hr) * (1 - sm(19, 21.5, hr)); }
   else if (autoDay) { const h = (T / 60) % 1; dayTarget = clamp(0.5 + 0.9 * Math.sin(h * Math.PI * 2 - Math.PI / 2) * -1, 0, 1) ; }
   day = lerp(day, dayTarget, 1 - Math.exp(-dt * 0.9)); world.setDay(day); { const sm = lampTint(tank); world.setTint(sm, day); } post.day = day; post.exposure = 0.95 + 0.25 * (1 - day) * 0 + 0.1 * day;

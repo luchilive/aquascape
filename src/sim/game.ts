@@ -336,7 +336,8 @@ function addEquipment0(g: Game, t: Tank, id: string, prepaid = false): Res {
   if (['probe_ph', 'probe_o2', 'probe_sal', 'ro', 'skimmer', 'ato', 'co2', 'feeder'].includes(d.id) && t.items.some((i) => i.kind === 'equip' && i.def === d.id)) return no('Vous en avez déjà un dans cet aquarium.');
   const D = derive(t);
   const count = t.items.filter((i) => i.kind === 'equip' && eqById(i.def).kind === d.kind).length;
-  let x = D.innerL * (0.18 + 0.64 * ((count * 0.37 + 0.1) % 1)), y = D.innerH * 0.5, rot = 0;
+  const nPlace = t.items.filter((i) => i.kind === 'equip' && eqById(i.def).place === d.place).length;   // appareils au même endroit : on les espace (sonde, CO₂, pompe ne se superposent plus)
+  let x = D.innerL * (0.18 + 0.64 * ((nPlace * 0.37 + 0.1) % 1)), y = D.innerH * 0.5, rot = 0;
   if (d.place === 'top') { x = D.innerL * (0.25 + 0.5 * (count % 2)); y = D.innerH + 4; }
   else if (d.place === 'cabinet') { x = D.innerL * (0.12 + 0.18 * count); y = D.innerH - 8; rot = 180; }
   else if (d.place === 'wall') { y = d.kind === 'heater' ? floorAt(t, 0) + 28 : D.innerH * 0.55; x = d.kind === 'heater' ? D.innerL * 0.06 + count * 12 : D.innerL * (0.1 + 0.8 * (count % 2)); rot = d.kind === 'pump' ? (count % 2 ? 180 : 0) : 90; }
