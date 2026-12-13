@@ -159,6 +159,12 @@ export function stepMovement(g: Game, t: Tank, dt: number, env: Env) {
                   f.home.x = clamp(c.x + rr(-9, 9), 8, D.innerL - 8); f.home.z = clamp(c.z + rr(-0.12, 0.12), 0, 1); f.home.y = clamp(c.y + rr(0, 14), floorAt(t, f.home.z) + 3, wh - 4);
                 } else if (E.bold > 1.15 && rand() < 0.4 * P) f.home.x = rr(10, D.innerL - 10);
               }
+              if (sp.partner) {   // association : on reste près du partenaire (anémone, crevette pistolet) le plus proche
+                let pt: Fish | null = null, bp = 1e9; for (const o of alive) if (o.sp === sp.partner.id) { const d = Math.abs(o.x - f.x) + Math.abs((o.z - f.z) * zcm); if (d < bp) { bp = d; pt = o; } }
+                if (pt) { f.home.x = clamp(pt.x + rr(-sp.partner.near, sp.partner.near), 8, D.innerL - 8); f.home.z = clamp(pt.z + rr(-0.04, 0.04), 0, 1); f.home.y = pt.y + sp.partner.dy + rr(0, 3);
+                  if (Math.abs(pt.x - f.x) > 30) { const lo = Math.min(f.x, pt.x), hi = Math.max(f.x, pt.x); let top = 0; for (const r of rocks) { if (r.x < lo - 30 || r.x > hi + 30) continue; const sz = hardById(r.def).sizes[r.size]; top = Math.max(top, r.y + sz.h); } if (top > 0) f.home.y = Math.min(Math.max(f.home.y, top + fl + 5), wh - 3); }   // loin du partenaire : on passe au-dessus des roches qui barrent la route
+                }
+              }
               if (lowO2) f.home.y = wh - 3;
             }
             dx = f.home.x - f.x; dy = f.home.y - f.y; dz = (f.home.z - f.z) * zcm;

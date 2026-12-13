@@ -47,6 +47,8 @@ export interface SpeciesDef {
   persona?: number;
   /** Fixé sur place (bénitier, anémone) : ne se déplace pas. */
   sessile?: boolean;
+  /** Association : l'animal passe son temps près d'un partenaire d'une autre espèce (poisson-clown et anémone, gobie et crevette pistolet). `near` : écart horizontal (cm), `dy` : hauteur au-dessus du partenaire (cm). Paramètres de conception, pas des mesures. */
+  partner?: { id: string; near: number; dy: number };
   /** Dépendance à la lumière (photosymbiose), 0..1 : l'énergie vient de la lumière du bac ; trop peu de lumière = faim et stress. PARAMÈTRE DE CONCEPTION, non sourcé. */
   photo?: number;
   /** Taille adulte du mâle / taille adulte de l'espèce (la fiche donne la femelle) ; absent = presque pas de dimorphisme. Conception, d'après les tailles du référentiel. */
@@ -472,6 +474,7 @@ export const SPECIES: SpeciesDef[] = [
   // ───────────── EAU DE MER ─────────────
   {
     id: 'clown', jump: 0.3, fr: 'Poisson-clown ocellaris', latin: 'Amphiprion ocellaris', water: 'salt', family: 'Pomacentridés', origin: 'Indo-Pacifique (Australie, Indonésie)',
+    partner: { id: 'entacmaea', near: 7, dy: 10 },
     lvl: 1, price: 24, adult: 8, juv: 3.5, life: 12, growDays: 360, ma: 0.03,
     temp: [24, 26, 28], ph: [8.0, 8.4], sal: [30, 36], o2min: 5, nh3: 0.02, no2: 0.1, no3: 25,
     herb: 0.3, eats: ['flakes', 'micro', 'pellets', 'frozen'], mouth: 0, predator: false, zone: [0.5, 0.3], school: 1, aggr: 0.3, terr: 28,
@@ -549,6 +552,7 @@ export const SPECIES: SpeciesDef[] = [
   // Lots 4 et 5 de Codex (13 déc. 2026). Tailles et températures : catalogue de travail V1 (provisoire) ; tout le reste (pH, dureté, salinité, tolérances, comportement, reproduction, prix, niveau) : PARAMÈTRES DE CONCEPTION, non sourcés champ par champ.
   {
     id: 'clown_percula', jump: 0.3, fr: 'Clown percula', latin: 'Amphiprion percula', water: 'salt', family: 'Pomacentridés', origin: 'Grande Barrière de corail, Mélanésie',
+    partner: { id: 'entacmaea', near: 7, dy: 10 },
     lvl: 1, price: 28, adult: 8.5, juv: 3.5, life: 12, growDays: 360, ma: 0.03,
     temp: [24, 26, 28], ph: [8.0, 8.4], sal: [30, 36], o2min: 5, nh3: 0.02, no2: 0.1, no3: 25,
     herb: 0.3, eats: ['flakes', 'micro', 'pellets', 'frozen'], mouth: 0, predator: false, zone: [0.5, 0.3], school: 1, aggr: 0.3, terr: 28,
@@ -588,6 +592,7 @@ export const SPECIES: SpeciesDef[] = [
   },
   {
     id: 'cinctus', jump: 0.3, fr: 'Gobie jaune', latin: 'Cryptocentrus cinctus', water: 'salt', family: 'Gobiidés', origin: 'Indo-Pacifique',
+    partner: { id: 'alpheus', near: 5, dy: 1.5 },
     lvl: 3, price: 34, adult: 9, juv: 4, life: 5, growDays: 300, ma: 0.011,
     temp: [24, 26, 28], ph: [8.1, 8.4], sal: [33, 36], o2min: 5, nh3: 0.02, no2: 0.1, no3: 20,
     herb: 0.05, eats: ['frozen', 'pellets', 'micro'], mouth: 0.15, predator: false, zone: [0.9, 0.06], school: 1, aggr: 0.15, terr: 14,
@@ -597,7 +602,7 @@ export const SPECIES: SpeciesDef[] = [
       cols: { top: '#e8c43c', mid: '#f0d050', low: '#f6e498', fin: 'rgba(240,208,80,0.7)' },
       pat: [{ t: 'spots', n: 18, c: '#a8dcd8', r: 0.015, a: 0.35, b: 0.95 }] },
     desc: 'Gobie de fond jaune, qui creuse et partage parfois son terrier avec une crevette pistolet. Il a besoin de sable et de roches pour se tenir.',
-    tips: ['Sable fin et roches.', 'Peut cohabiter avec une crevette pistolet (association non simulée).', 'Sédentaire : peu de nage.'],
+    tips: ['Sable fin et roches.', 'Vit en couple avec une crevette pistolet : il reste près d’elle.', 'Sédentaire : peu de nage.'],
   },
   {
     id: 'blenny_fasciatus', jump: 0.4, fr: 'Blennie brouteuse', latin: 'Salarias fasciatus', water: 'salt', family: 'Blenniidés', origin: 'Indo-Pacifique',
@@ -669,7 +674,7 @@ export const SPECIES: SpeciesDef[] = [
     id: 'neocaridina', fr: 'Crevette cerise', latin: 'Neocaridina davidi', water: 'fresh', family: 'Atyidés', origin: 'Taïwan (lignées d’élevage)', invert: true,
     lvl: 1, price: 3, adult: 3, juv: 0.8, life: 2, growDays: 120, ma: 0.018,
     temp: [18, 23, 28], ph: [6.5, 8.0], gh: [4, 14], o2min: 4, nh3: 0.02, no2: 0.1, no3: 40,
-    herb: 0.7, eats: ['flakes', 'micro', 'wafer', 'nori'], mouth: 0, predator: false, zone: [0.96, 0.04], school: 1, aggr: 0, terr: 0,
+    herb: 0.7, eats: ['flakes', 'micro', 'wafer', 'nori'], mouth: 0, predator: false, zone: [0.96, 0.04], school: 1, aggr: 0, terr: 10,
     noct: 0.3, speed: 0.5, hide: 0.5, flow: 0.15, suscept: 0, hardy: 0.35, graze: 0.5, minL: 20,
     repro: { type: 'livebearer', gestDays: 21, brood: [8, 28], matDays: 100, cooldownDays: 25, fryLen: 0.3, implemented: true },
     look: { hgt: 0.2, belly: 0.5, head: 0.7, back: 0.55, tail: { type: 'fan', len: 0.25, span: 0.18 }, cols: { top: '#a8231b', mid: '#d2392b', low: '#e8806a', fin: 'rgba(220,90,70,0.6)', eye: '#101010' } },
@@ -742,7 +747,7 @@ export const SPECIES: SpeciesDef[] = [
     repro: { type: 'none', matDays: 400, implemented: false },
     look: { hgt: 0.3, belly: 0.5, head: 0.5, back: 0.5, tail: { type: 'round', len: 0.05, span: 0.1 }, cols: { top: '#7a6a58', mid: '#a89c88', low: '#d8d0c0', fin: 'rgba(190,180,150,0.5)' } },
     desc: 'Crevette fouisseuse qui creuse un terrier dans le sable, souvent partagé avec un gobie. Son claquement de pince est célèbre. Craint les médicaments et les variations de salinité.',
-    tips: ['Sable épais et roches pour creuser.', 'Association avec le gobie jaune non simulée.', 'Ne supporte ni cuivre ni écarts de salinité.'],
+    tips: ['Sable épais et roches pour creuser.', 'Partage son terrier avec le gobie jaune : mettez-les ensemble.', 'Ne supporte ni cuivre ni écarts de salinité.'],
   },
   {
     id: 'trochus', fr: 'Troque', latin: 'Trochus sp.', water: 'salt', family: 'Trochidés', origin: 'Indo-Pacifique', invert: true, shelled: true,
@@ -775,7 +780,7 @@ export const SPECIES: SpeciesDef[] = [
     repro: { type: 'none', matDays: 600, implemented: false },
     look: { hgt: 0.3, belly: 0.5, head: 0.5, back: 0.5, tail: { type: 'round', len: 0.05, span: 0.1 }, cols: { top: '#7a6a58', mid: '#a89c88', low: '#d8d0c0', fin: 'rgba(190,180,150,0.5)' } },
     desc: 'Oursin brouteur d’algues, mais il se couvre de débris et peut déplacer de petits objets. Très sensible à la salinité, aux médicaments et au cuivre.',
-    tips: ['Bac mûr avec des algues à brouter.', 'Ne supporte pas les variations de salinité.', 'Les déplacements d’objets ne sont pas simulés.'],
+    tips: ['Bac mûr avec des algues à brouter.', 'Ne supporte pas les variations de salinité.', 'Il déloge les boutures de corail pas encore fixées (les 7 premiers jours) : attendez avant de lui en confier.'],
   },
   {
     id: 'tridacna', fr: 'Bénitier', latin: 'Tridacna sp.', water: 'salt', family: 'Tridacnidés', origin: 'Indo-Pacifique', invert: true, sessile: true, photo: 0.9,
@@ -797,7 +802,7 @@ export const SPECIES: SpeciesDef[] = [
     repro: { type: 'none', matDays: 2000, implemented: false },
     look: { hgt: 0.3, belly: 0.5, head: 0.5, back: 0.5, tail: { type: 'round', len: 0.05, span: 0.1 }, cols: { top: '#7a6a58', mid: '#a89c88', low: '#d8d0c0', fin: 'rgba(190,180,150,0.5)' } },
     desc: 'Anémone aux tentacules renflés, qui héberge volontiers un poisson-clown. Elle vit de la lumière de ses algues symbiotiques et se contracte quand elle est stressée.',
-    tips: ['Éclairage marin fort et eau très stable.', 'Bac mûr : elle n’aime ni les écarts ni la nitrate.', 'L’association avec les poissons-clowns n’est pas simulée.'],
+    tips: ['Éclairage marin fort et eau très stable.', 'Bac mûr : elle n’aime ni les écarts ni la nitrate.', 'Les poissons-clowns s’y installent : ils restent près d’elle.'],
   },
 ];
 

@@ -7,6 +7,7 @@ import type { Coral, Tank, Water } from '../core/types';
 import { clamp } from '../core/util';
 import { coralById, type CoralDef, type Range } from '../data/corals';
 import { caco3Exchange } from './chem';
+import { derive, floorAt } from './tank';
 
 export interface CoralEnv {
   w: Water; V: number; hb: number;
@@ -37,9 +38,14 @@ export function coralDiag(c: Coral, d: CoralDef, e: CoralEnv): CoralDiag {
 export const coralStressTarget = (g: CoralDiag) => Math.max(g.thermal, g.light, g.flow, g.chem, g.nutrients, g.meds, g.toxic, g.starve);
 
 /** Un pas de simulation pour tous les coraux du bac. Modifie les coraux et l'eau (calcium et alcalinité consommés par la calcification). */
+/** Fenêtre pendant laquelle une bouture n'est pas encore fixée (h) et probabilité horaire de la déloger par oursin : paramètres de conception. */
+const URCHIN_FRAG_H = 168, URCHIN_RATE = 0.02;
 export function stepCorals(t: Tank, e: CoralEnv): { died: Coral[] } {
   const died: Coral[] = []; const list = t.corals; if (!list || !list.length || t.waterType !== 'salt') return { died };
   const w = e.w, hb = e.hb;
+  // L'oursin déloge les boutures pas encore fixées (7 premiers jours) : elles tombent au sol près de leur roche. Pas de tirage sans oursin vivant.
+  const urchins = t.fish.filter((f) => f.sp === 'mespilia' && f.state !== 'dead').length;
+  if (urchins) for (const c of list) if (!c.dead && !c.fallen && c.ageH < URCHIN_FRAG_H && Math.random() < 1 - Math.exp(-URCHIN_RATE * urchins * hb)) { c.fallen = true; c.y = floorAt(t, c.z) + 1; c.x = clamp(c.x + (Math.random() - 0.5) * 24, 6, derive(t).innerL - 6); }
   for (const c of list) {
     const d = coralById(c.def); c.ageH += hb; if (c.dead) { c.open = 0; continue; }
     const dg = coralDiag(c, d, e); const target = coralStressTarget(dg);

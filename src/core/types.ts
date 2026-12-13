@@ -151,7 +151,7 @@ export interface Tank {
   shells?: number;
 }
 /** Corail posé sur une roche d'un bac d'eau de mer. `size` 0..1.15 = taille relative à la colonie adulte ; `health` = tissu vivant (1 sain, 0 squelette nu) ; `bleach` 0..1 ; `stress` = dernière contrainte combinée 0..1. */
-export interface Coral { uid: string; def: string; rock: string; x: number; y: number; z: number; size: number; health: number; bleach: number; stress: number; open: number; ageH: number; seed: number; dead?: boolean }
+export interface Coral { uid: string; def: string; rock: string; x: number; y: number; z: number; size: number; health: number; bleach: number; stress: number; open: number; ageH: number; seed: number; dead?: boolean; fallen?: boolean }
 export interface HistPoint { t: number; temp: number; ph: number; tan: number; no2: number; no3: number; o2: number; po4: number; kh: number; sal: number }
 
 /** Note du joueur dans le journal d'un bac. `ctx` = ce que le joueur pouvait observer à ce moment (jamais une valeur interne non mesurée). */
