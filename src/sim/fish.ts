@@ -1,3 +1,4 @@
+import { persoTrait } from './persona';
 import type { Clutch, Fish, Game, Tank } from '../core/types';
 import { clamp, gauss, outside, rr, pick } from '../core/util';
 import { speciesById, type SpeciesDef } from '../data/species';
@@ -33,11 +34,12 @@ export function makeFish(g: Game, t: Tank, spId: string, o: { len?: number; ageH
     y: clamp(wh * (1 - (s.zone[0] + rr(-0.1, 0.1))), floorAt(t, 0.5) + 4, Math.max(8, wh - 5)),
     z: Math.random(),
   };
-  const bold = 1 + 0.18 * gauss();
+  const P = s.persona ?? 0;
+  const bold = P ? persoTrait(0.3) : 1 + 0.18 * gauss();
   const f: Fish = {
     id: g.nid++, sp: spId, sex, ageH: o.ageH ?? ageFromLen(s, len), len, gut: 0, reserve: 0.75, health: 100, stress: 8,
     disease: null,
-    traits: { bold, soc: 1 + 0.18 * gauss(), act: 1 + 0.15 * gauss(), app: 1 + 0.15 * gauss(), aggr: 1 + 0.2 * gauss() },
+    traits: { bold, soc: P ? persoTrait(0.3) : 1 + 0.18 * gauss(), act: 1 + 0.15 * gauss(), app: P ? persoTrait(0.3) : 1 + 0.15 * gauss(), aggr: 1 + 0.2 * gauss() }, pers: P ? true : undefined,
     hue: Math.random(), x: at.x, y: at.y, z: at.z, vx: rr(-3, 3), vy: 0, vz: rr(-1, 1), state: 'cruise', stateT: rr(1, 5), target: 0,
     home: { x: at.x, y: at.y, z: at.z }, lenMax, harass: 0, carrier: !!o.carrier, cd: 0,
   };

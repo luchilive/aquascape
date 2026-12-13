@@ -281,7 +281,7 @@ function addHardscape0(g: Game, t: Tank, defId: string, size: number, prepaid = 
   const D = derive(t);
   const z = rr(0.25, 0.8);
   const x = clamp(rr(D.innerL * 0.2, D.innerL * 0.8), s.w / 2, D.innerL - s.w / 2);
-  const it: PlacedItem = { uid: uid('i'), kind: h.kind, def: defId, size, x, y: floorAt(t, z), z, rot: 0, flip: Math.random() < 0.5, seed: Math.floor(Math.random() * 1e6), bio: h.kind === 'wood' ? 1 : undefined };
+  const it: PlacedItem = { uid: uid('i'), kind: h.kind, def: defId, size, x, y: floorAt(t, z), z, rot: 0, flip: Math.random() < 0.5, seed: Math.floor(Math.random() * 1e6), bio: h.kind === 'wood' ? 1 : undefined, since: Date.now() };
   if (!prepaid) spend(g, s.price); t.items.push(it); markDirty(t); seen(g, 'hard:' + defId);
   // Passager clandestin (référentiel des incidents §11) : seule une roche VIVANTE peut en apporter, jamais une roche sèche, et jamais à coup sûr.
   // AIPTASIA_INTRO_P = probabilité par roche vivante posée : PARAMÈTRE DE CONCEPTION (aucune donnée sourcée).
@@ -301,7 +301,7 @@ function addPlant0(g: Game, t: Tank, defId: string, prepaid = false): Res {
   const z = rr(0.1, 0.9);
   const x = rr(D.innerL * 0.08, D.innerL * 0.92);
   if (!prepaid) spend(g, p.price);
-  t.items.push({ uid: uid('p'), kind: 'plant', def: defId, size: 0, x, y: floorAt(t, z), z, rot: 0, flip: Math.random() < 0.5, seed: Math.floor(Math.random() * 1e6), bio: p.startH / p.maxH, hue: Math.random() });
+  t.items.push({ uid: uid('p'), kind: 'plant', def: defId, size: 0, x, y: floorAt(t, z), z, rot: 0, flip: Math.random() < 0.5, seed: Math.floor(Math.random() * 1e6), bio: p.startH / p.maxH, hue: Math.random(), since: Date.now() });
   // Passager clandestin d'eau douce : des œufs d'escargots peuvent arriver avec une plante (référentiel §11). Jamais à coup sûr ; SNAIL_INTRO_P = paramètre de conception.
   if (t.waterType === 'fresh' && !(t.bio.snails && t.bio.snails > 0) && Math.random() < SNAIL_INTRO_P) t.bio.snails = SNAIL_SEED;
   markDirty(t); seen(g, 'plant:' + defId);
@@ -342,7 +342,7 @@ function addEquipment0(g: Game, t: Tank, id: string, prepaid = false): Res {
   else if (d.place === 'wall') { y = d.kind === 'heater' ? floorAt(t, 0) + 28 : D.innerH * 0.55; x = d.kind === 'heater' ? D.innerL * 0.06 + count * 12 : D.innerL * (0.1 + 0.8 * (count % 2)); rot = d.kind === 'pump' ? (count % 2 ? 180 : 0) : 90; }
   else if (d.place === 'rim') { x = D.innerL * (0.85 - 0.12 * count); y = D.innerH; }
   else if (d.place === 'floor') { x = D.innerL * 0.9; y = floorAt(t, 0.9); }
-  const it: PlacedItem = { uid: uid('e'), kind: 'equip', def: id, size: 0, x, y, z: d.place === 'floor' ? 0.9 : 0.05, rot, flip: false, seed: Math.floor(Math.random() * 1e6), eq: newEquipState(d) };
+  const it: PlacedItem = { uid: uid('e'), kind: 'equip', def: id, size: 0, x, y, z: d.place === 'floor' ? 0.9 : 0.05, rot, flip: false, seed: Math.floor(Math.random() * 1e6), eq: newEquipState(d), since: Date.now() };
   if (d.kind === 'filter') it.rot = 0;
   if (d.kind === 'feeder') { it.z = 0.5; }
   it.eq!.boughtH = t.gameH; it.eq!.ref = `${d.id.toUpperCase()}-${it.seed.toString(36).toUpperCase().padStart(4, '0').slice(-4)}`;
@@ -352,7 +352,7 @@ function addEquipment0(g: Game, t: Tank, id: string, prepaid = false): Res {
 }
 export function moveItem(t: Tank, uidv: string, x: number, y: number, z: number) {
   const it = t.items.find((i) => i.uid === uidv); if (!it) return;
-  const D = derive(t);
+  const D = derive(t); const x0 = it.x, y0 = it.y, z0 = it.z;
   const sz = itemSize(it);
   it.x = clamp(x, it.kind === 'equip' ? 0 : sz.w / 2, D.innerL - (it.kind === 'equip' ? 0 : sz.w / 2));
   it.z = clamp(z, 0, 1);
@@ -365,6 +365,9 @@ export function moveItem(t: Tank, uidv: string, x: number, y: number, z: number)
     else if (d.place === 'rim') it.y = D.innerH;
     else if (d.place === 'cabinet') it.y = D.innerH - 8;
   }
+  it.since = Date.now();
+  // les coraux fixés à une roche déplacée la suivent
+  if (it.kind === 'rock') for (const c of t.corals ?? []) if (c.rock === it.uid) { c.x += it.x - x0; c.y += it.y - y0; c.z = Math.min(1, Math.max(0, c.z + it.z - z0)); }
   markDirty(t);
 }
 export function rotateItem(t: Tank, uidv: string, delta: number) {

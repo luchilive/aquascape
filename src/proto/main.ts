@@ -34,6 +34,7 @@ import { makeInternet } from './internet';
 import { viewer, startPrimary, startViewer } from './screen2';
 import { makeJournal } from './journal';
 import { makeVacances } from './vacances';
+import { describePerso } from '../sim/persona';
 import { makeMateriel } from './materiel';
 import { makeFonds, initialFond, FONDS } from './fonds';
 import { makeScreens, loadSettings, saveSettings, type Settings } from './screens';
@@ -71,10 +72,22 @@ const floorY = (x: number, z: number) => { let best = 0; const p = sub.geometry.
 const useGLB = qp.get('glb') !== '0' && (S0 as { models?: string }).models !== 'proc';
 const itemMap = new Map<string, THREE.Object3D>();
 // Objets du bac → décor 3D. Rappelé chaque seconde : un achat (plante, roche, bois) apparaît en direct.
+const posSig = new Map<string, string>();   // dernière position posée par élément (détecte un déplacement)
 const glbDecor = new Map<string, THREE.Object3D>();   // uid → version GLB déjà posée (le procédural est remplacé quand elle arrive)
 function syncItems() {
   if (useGLB) preloadDecor(tank.items.filter((i) => i.kind === 'plant').map((i) => i.def), tank.items.filter((i) => i.kind === 'rock' || i.kind === 'wood').map((i) => ({ def: i.def, size: i.size })));
+  for (const [uid, o] of [...itemMap, ...glbDecor]) if (!tank.items.some((i) => i.uid === uid)) { world.root.remove(o); const k = scapeObjs.indexOf(o); if (k >= 0) scapeObjs.splice(k, 1); itemMap.delete(uid); glbDecor.delete(uid); posSig.delete(uid); }   // élément retiré du bac
   for (const it of tank.items) {
+    // élément déplacé ou retourné (panneau Décor) : on repose le modèle déjà affiché
+    const cur = glbDecor.get(it.uid) ?? itemMap.get(it.uid);
+    if (cur) {
+      const sig = `${it.x}|${it.y}|${it.z}|${it.rot}|${it.flip}`; const prev = posSig.get(it.uid); posSig.set(it.uid, sig);
+      if (prev !== undefined && prev !== sig) {
+        const wx = it.x - L / 2, wz = -Dp / 2 + it.z * Dp, glb = glbDecor.has(it.uid);
+        const yb = it.kind === 'plant' ? floorY(wx, wz) - 0.3 : it.kind === 'rock' ? floorY(wx, wz) + (glb ? -0.8 : -1.2) : floorY(wx, wz) + (glb ? 0.2 : 0.5);
+        cur.position.set(wx, yb, wz); cur.rotation.y = it.rot; cur.scale.x = Math.abs(cur.scale.x) * (it.flip ? -1 : 1);
+      }
+    }
     if (glbDecor.has(it.uid)) continue;
     if (useGLB && (it.kind === 'plant' || it.kind === 'rock' || it.kind === 'wood')) {
       let g3: THREE.Object3D | null = null; let yb = 0; const wx = it.x - L / 2, wz = -Dp / 2 + it.z * Dp;
@@ -93,6 +106,7 @@ function syncItems() {
 syncItems();
 // Coraux : un corail du moteur = une colonie 3D, posée sur sa roche (coordonnées du moteur : x en cm, y en cm depuis le fond du bac, z en fraction de la profondeur).
 const rc = new THREE.Raycaster();
+const coralSig = new Map<string, string>();
 const coralMap = new Map<string, { co: import('../core/types').Coral; v: CoralView }>();
 function syncCorals() {
   const list = tank.corals ?? []; if (useGLB) preloadCorals(list.map((c) => c.def));
@@ -100,7 +114,7 @@ function syncCorals() {
   for (const co of list) {
     seenC.add(co.uid); let e = coralMap.get(co.uid);
     if (!e) { const v = makeCoralView(co); if (!v) continue; v.group.position.set(co.x - L / 2, co.y, -Dp / 2 + co.z * Dp); world.root.add(v.group); v.setGround((x, z, yTop) => { const rock = itemMap.get(co.rock ?? ''); if (!rock) return null; rock.updateMatrixWorld(true); rc.set(new THREE.Vector3(x, yTop, z), new THREE.Vector3(0, -1, 0)); rc.far = 80; const h = rc.intersectObject(rock, true)[0]; return h ? h.point.y : null; }); e = { co, v }; coralMap.set(co.uid, e); }
-    e.co = co;
+    e.co = co; const cs = `${co.x}|${co.y}|${co.z}`; if (coralSig.get(co.uid) !== undefined && coralSig.get(co.uid) !== cs) e.v.group.position.set(co.x - L / 2, co.y, -Dp / 2 + co.z * Dp); coralSig.set(co.uid, cs);
   }
   for (const [id, e] of coralMap) if (!seenC.has(id)) { world.root.remove(e.v.group); coralMap.delete(id); }
 }
@@ -341,7 +355,7 @@ function showFish(id: number) {
   const m = (label: string, v: number, inv = false) => `<div class="fm"><span>${label}</span><b>${v.toFixed(0)} %</b></div><div class="fb"><i style="width:${clamp(v, 0, 100)}%;background:${lvl(v, inv)}"></i></div>`;
   const STATE: Record<string, string> = { dead: 'mort', rest: 'au repos', forage: 'cherche à manger', school: 'en banc', flee: 'fuit', cruise: 'nage', hunt: 'chasse', defend: 'défend son territoire', spawn: 'fraie' };
   const months = f.ageH / 24 / 30; const pct = clamp(f.len / Math.max(0.1, f.lenMax) * 100, 0, 100);
-  el.innerHTML = `<h3>${f.name ?? sp.fr}</h3><em>${sp.latin}</em><div class="fs">${f.sex === 'm' ? 'Mâle' : 'Femelle'} · ${months < 1 ? '< 1 mois' : months.toFixed(1).replace('.', ',') + ' mois'} · ${STATE[f.state] ?? f.state}</div>
+  el.innerHTML = `<h3>${f.name ?? sp.fr}</h3><em>${sp.latin}</em><div class="fs">${f.sex === 'm' ? 'Mâle' : 'Femelle'} · ${months < 1 ? '< 1 mois' : months.toFixed(1).replace('.', ',') + ' mois'} · ${STATE[f.state] ?? f.state}</div>${sp.persona ? `<div class="fs">Caractère : ${describePerso(f)}</div>` : ''}
     <div class="fm"><span>Taille</span><b>${f.len.toFixed(1).replace('.', ',')} / ${f.lenMax.toFixed(1).replace('.', ',')} cm</b></div><div class="fb"><i style="width:${pct}%;background:#7fb7b0"></i></div>
     ${m('Santé', f.health)}${m('Réserves', f.reserve * 100)}${m('Stress', f.stress, true)}${(() => { const o = observe(f); return o ? `<div class="fd">Signes (${o.level}) : ${o.signs.join(' ; ')}.<br><small>Hypothèses : ${o.hypotheses.join(' / ')}. Testez l’eau avant de traiter.</small></div>` : ''; })()}`;
 }

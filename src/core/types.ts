@@ -84,6 +84,7 @@ export interface PlacedItem {
   bio?: number;                 // plante : biomasse relative
   hue?: number;
   eq?: EquipState;
+  since?: number;               // date (ms) de pose ou du dernier déplacement : un décor récent attire les poissons curieux
 }
 
 export type FishState = 'cruise' | 'school' | 'forage' | 'rest' | 'flee' | 'hunt' | 'defend' | 'spawn' | 'dead';
@@ -103,6 +104,8 @@ export interface Fish {
   shellSwaps?: number;               // nombre d'échanges de coquille réalisés (le rendu 3D rejoue le clip à chaque incrément)
   shellLen?: number;                 // longueur au dernier échange (cm) : sert à détecter qu'il a grandi
   quarantineH?: number;
+  pers?: boolean;                    // personnalité déjà étirée (espèces à `persona`) : sert à migrer les anciennes parties une seule fois
+  cur?: string;                      // décor récent vers lequel ce poisson s'est déjà dirigé (comportement, non sauvegardé utilement)
   name?: string;
   win?: boolean; harass?: number; carrier?: boolean; cd?: number; deadH?: number; mate?: number; lenMax: number; fed?: number; bred?: boolean; dmgBy?: Record<string, number>;
 }

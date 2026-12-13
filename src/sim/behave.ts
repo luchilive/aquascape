@@ -6,20 +6,21 @@ import { speciesById } from '../data/species';
 import { flowAt } from './flow';
 import { fishMass, fullness, gutCap } from './fish';
 import { ambientLit, logTo, type Env } from './step';
+import { effective, itemCenter, itemHalfWidth, novelFor, widenOnce } from './persona';
 import { derive, floorAt, waterHeight } from './tank';
 
 export interface WorldEvent { type: 'eat' | 'splash' | 'bite' | 'burst'; x: number; y: number; z: number; t: number }
 export const worldEvents: WorldEvent[] = [];
 const emit = (type: WorldEvent['type'], x: number, y: number, z: number) => { if (worldEvents.length < 80) worldEvents.push({ type, x, y, z, t: performance.now() }); };
 
-interface Cover { x: number; y: number; z: number; r: number }
+interface Cover { x: number; y: number; z: number; r: number; plant?: boolean }
 const rand = Math.random;
 
 function coverPoints(t: Tank): Cover[] {
   const out: Cover[] = [];
   for (const it of t.items) {
     if (it.kind === 'rock' || it.kind === 'wood') { const h = hardById(it.def); const s = h.sizes[it.size]; out.push({ x: it.x, y: it.y + s.h * 0.35, z: it.z, r: s.w / 2 }); }
-    else if (it.kind === 'plant') out.push({ x: it.x, y: it.y + 6, z: it.z, r: 8 });
+    else if (it.kind === 'plant') out.push({ x: it.x, y: it.y + 6, z: it.z, r: 8, plant: true });
   }
   return out;
 }
@@ -44,8 +45,10 @@ export function stepMovement(g: Game, t: Tank, dt: number, env: Env) {
       f.y += clamp(target - f.y, -1, 1) * Math.min(1, dt * 0.6) * 4; f.vx *= 0.9; continue;
     }
     f.stateT -= dt;
+    const P = sp.persona ?? 0; if (P) widenOnce(f);
+    const E = P ? effective(f, fullness(f, sp)) : { bold: f.traits.bold, app: f.traits.app, soc: f.traits.soc };   // traits fixes ; faim et stress ne changent que la réaction
     let dx = 0, dy = 0, dz = 0, spd = sp.speed * fl * 0.5 * f.traits.act;
-    const hungry = fullness(f, sp) < 0.6 * f.traits.app;
+    const hungry = fullness(f, sp) < 0.6 * E.app;
     // — états prioritaires
     if (f.state === 'hunt') {
       const tgt = byId.get(f.target);
@@ -101,7 +104,7 @@ export function stepMovement(g: Game, t: Tank, dt: number, env: Env) {
           // faim : chercher de la nourriture
           let food = null as null | (typeof t.food)[0];
           if (hungry && t.food.length) {
-            let bd = 90 + 40 * f.traits.bold;
+            let bd = (90 + 40 * f.traits.bold) * (P ? Math.min(2.4, Math.max(0.5, 1 + 1.6 * P * (E.app - 1))) * (0.6 + 0.4 * Math.min(1.3, E.bold)) : 1);   // le gourmand repère la nourriture de loin, le timide moins
             const gape = fl * 10 * 0.16;
             for (const p of t.food) {
               const fd = foodById(p.kind);
@@ -113,7 +116,7 @@ export function stepMovement(g: Game, t: Tank, dt: number, env: Env) {
             }
           }
           if (food) {
-            f.state = 'forage'; dx = food.x - f.x; dy = food.y - f.y; dz = (food.z - f.z) * zcm * 0.6; spd = sp.speed * fl * 1.7 * f.traits.app;
+            f.state = 'forage'; dx = food.x - f.x; dy = food.y - f.y; dz = (food.z - f.z) * zcm * 0.6; spd = sp.speed * fl * 1.7 * (P ? Math.min(2.2, Math.max(0.6, 1 + 1.4 * P * (E.app - 1))) : f.traits.app);
             const dist = Math.hypot(dx, dy, dz * 1);
             if (dist < fl * 0.9 + 1.2) {
               const fd = foodById(food.kind);
@@ -135,7 +138,8 @@ export function stepMovement(g: Game, t: Tank, dt: number, env: Env) {
                 if (dd < 55) { cx += o.x; cy += o.y; cz += o.z * zcm; ax += o.vx; n++; if (dd < fl * 1.3) { sx -= ddx / (dd + 0.1); sy -= ddy / (dd + 0.1); sz -= ddz / (dd + 0.1); } }
               }
             }
-            if (f.stateT <= 0) {
+            const nov = P ? novelFor(t, E, env.now) : null;
+            if (f.stateT <= 0 || (nov && f.cur !== nov.uid)) {
               f.stateT = rr(3, 9);
               const zone = clamp(sp.zone[0] + rr(-sp.zone[1], sp.zone[1]), 0.02, 0.98);
               const hh = Math.max(10, wh - floorAt(t, f.z));
@@ -144,13 +148,23 @@ export function stepMovement(g: Game, t: Tank, dt: number, env: Env) {
                 const c = covers[Math.floor((f.id * 7919) % covers.length)]; f.home.x = c.x + rr(-sp.terr * 0.4, sp.terr * 0.4); f.home.z = clamp(c.z + rr(-0.2, 0.2), 0, 1);
               } else { f.home.x = clamp(f.x + rr(-35, 35), 8, D.innerL - 8); f.home.z = clamp(f.z + rr(-0.25, 0.25), 0, 1); }
               if (rand() < 0.18 && sp.terr === 0) f.home.x = rr(10, D.innerL - 10);
+              if (P) {
+                // timide : reste près des plantes (ou à défaut d'un abri) ; audacieux : élargit sa ronde ; curieux : va voir le décor récent avant les autres
+                const shy = Math.min(0.85, Math.max(0, (1 - E.bold) * 2.2)) * P;
+                const shelters = covers.some((c) => c.plant) ? covers.filter((c) => c.plant) : covers;
+                if (nov) { const c = itemCenter(nov); f.cur = nov.uid; f.stateT = rr(2, 4); const side = (f.id % 2 ? 1 : -1) * (itemHalfWidth(nov) + fl + 4 + rr(0, 6)); f.home.x = clamp(c.x + side, 8, D.innerL - 8); f.home.z = clamp(nov.z + rr(-0.1, 0.1), 0, 1); f.home.y = clamp(c.y + rr(-4, 6), floorAt(t, f.home.z) + 3, wh - 3); }
+                else if (shy > 0 && shelters.length && rand() < shy) {
+                  let c = shelters[0], bd2 = 1e9; for (const o of shelters) { const d = Math.abs(o.x - f.x) + Math.abs(o.y - f.y); if (d < bd2) { bd2 = d; c = o; } }
+                  f.home.x = clamp(c.x + rr(-9, 9), 8, D.innerL - 8); f.home.z = clamp(c.z + rr(-0.12, 0.12), 0, 1); f.home.y = clamp(c.y + rr(0, 14), floorAt(t, f.home.z) + 3, wh - 4);
+                } else if (E.bold > 1.15 && rand() < 0.4 * P) f.home.x = rr(10, D.innerL - 10);
+              }
               if (lowO2) f.home.y = wh - 3;
             }
             dx = f.home.x - f.x; dy = f.home.y - f.y; dz = (f.home.z - f.z) * zcm;
             const dl = Math.hypot(dx, dy, dz) + 0.01; dx /= dl; dy /= dl; dz /= dl;
             dx += Math.sin(env.now / 1700 + f.id * 1.7) * 0.35; dy += Math.cos(env.now / 2300 + f.id) * 0.2;
             if (n > 0) {
-              const k = 0.9 * f.traits.soc;
+              const k = 0.9 * (P ? Math.pow(E.soc, 1 + P) * (nov && f.cur === nov.uid ? 0.2 : 1) : f.traits.soc);   // le curieux s'écarte du banc le temps d'aller voir
               dx += ((cx / n - f.x) * 0.02 + ax / n * 0.05) * k + sx * 0.9; dy += (cy / n - f.y) * 0.02 * k + sy * 0.9; dz += (cz / n - f.z * zcm) * 0.02 * k + sz * 0.9;
               spd *= 1 + 0.2 * (n > 2 ? 1 : 0);
             }

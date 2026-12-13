@@ -43,6 +43,8 @@ export interface SpeciesDef {
   /** Invertébré : insensible aux maladies de poissons, détruit par les médicaments, ne nage pas en banc. */
   invert?: boolean;
   /** Propension à sauter hors du bac, 0 (jamais) à 1 (sauteur notoire). PARAMÈTRE DE CONCEPTION, non validé : seules les tendances sont étayées (guppy sauteur ; cardinal, rasbora, corydoras à faible risque : articles d'aquariophilie grand public consultés le 12/12/2026, voir docs/ETAT_43_DECISIONS.md) ; les valeurs marines sont des estimations. */
+  /** Force de la personnalité individuelle (0 = traits quasi uniformes, 1 = fortement marquée) : appétit, audace et sociabilité modulent des déplacements existants. Conception, non sourcé. */
+  persona?: number;
   jump?: number;
   /** Gastéropode à coquille : proie des bernard-l'ermite qui manquent de coquilles de rechange. */
   shelled?: boolean;
@@ -56,7 +58,7 @@ const std = (tail: Look['tail']['type'] = 'fork') => ({ type: tail, len: 0.2, sp
 export const SPECIES: SpeciesDef[] = [
   // ───────────── EAU DOUCE ─────────────
   {
-    id: 'neon', jump: 0.3, fr: 'Néon bleu', latin: 'Paracheirodon innesi', water: 'fresh', family: 'Characidés', origin: 'Haut Amazone (Pérou, Colombie)',
+    id: 'neon', persona: 1, jump: 0.3, fr: 'Néon bleu', latin: 'Paracheirodon innesi', water: 'fresh', family: 'Characidés', origin: 'Haut Amazone (Pérou, Colombie)',
     lvl: 1, price: 3, adult: 3.5, juv: 2.2, life: 4, growDays: 150, ma: 0.0058,
     temp: [20, 23, 26], ph: [5.5, 7.5], gh: [1, 10], o2min: 4, nh3: 0.03, no2: 0.4, no3: 60,
     herb: 0.2, eats: ['flakes', 'micro'], mouth: 0, predator: false, zone: [0.35, 0.2], school: 8, aggr: 0.02, terr: 0,

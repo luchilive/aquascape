@@ -2,7 +2,8 @@
 // et déplacement / orientation / puissance des pompes (le moteur ne dessine pas encore le matériel en 3D : on le règle ici). Aucune règle nouvelle : tout vient de sim/materiel.ts et sim/game.ts.
 import type { Game, Tank } from '../core/types';
 import { barHtml } from '../core/gauge';
-import { moveItem, rotateItem, toggleEquip, serviceEquip, repairEquip } from '../sim/game';
+import { moveItem, rotateItem, toggleEquip, serviceEquip, repairEquip, removeItem } from '../sim/game';
+import { PLANTS, hardById } from '../data/materials';
 import { markDirty, derive } from '../sim/tank';
 import { brassageDe, lignesMateriel, type LigneMateriel } from '../sim/materiel';
 import { fmt } from '../core/util';
@@ -21,7 +22,7 @@ export function makeMateriel(getG: () => Game, getTank: () => Tank, host: HTMLEl
 .mat .eq label{font-size:11px;color:#9db6ba;display:flex;gap:6px;align-items:center}.mat input[type=range]{width:120px}.mat .btn{font:inherit;font-size:11px;padding:4px 9px;background:transparent;color:#d6e4e6;border:1px solid #3d5862;cursor:pointer}.mat .btn:hover{background:#26404a}.mat .btn:disabled{opacity:.4;cursor:default}
 .mat .hint{font-size:11px;color:#7f9ca2;margin-top:4px}`;
   document.head.append(st);
-  let msg = '';
+  let msg = ''; let tab: 'mat' | 'decor' = 'mat';
 
   function ligneHtml(l: LigneMateriel, D: ReturnType<typeof derive>): string {
     const u = l.item.uid; const bad = l.etat === 'panne' || l.efficacite < 50 || l.usure > 80; const warn = l.efficacite < 80 || l.usure > 60;
@@ -42,20 +43,38 @@ export function makeMateriel(getG: () => Game, getTank: () => Tank, host: HTMLEl
       <div class="row">${ctl}</div>${place}</div>`;
   }
 
+  function decorHtml(t: Tank, D: ReturnType<typeof derive>): string {
+    const items = t.items.filter((i) => i.kind !== 'equip');
+    if (!items.length) return '<div class="sub">Aucune roche, racine ni plante dans le bac. Ajoutez-en depuis l’Atelier ou la Boutique.</div>';
+    const nom = (i: Tank['items'][0]) => i.kind === 'plant' ? (PLANTS.find((p) => p.id === i.def)?.fr ?? i.def) : (hardById(i.def)?.fr ?? i.def) + (i.kind === 'wood' ? ' (racine)' : '');
+    return `<div class="sub">Décalez chaque élément à votre goût : le bac se met à jour tout de suite. Les coraux suivent leur roche. Un décor déplacé attire d’abord les poissons curieux.</div>`
+      + items.map((i) => `<div class="eq"><div class="t"><b>${esc(nom(i))}</b><span class="s">${i.kind === 'rock' ? 'roche' : i.kind === 'wood' ? 'racine' : 'plante'}</span></div>
+        <div class="row"><label>Gauche ↔ droite <input type="range" min="0" max="${Math.round(D.innerL)}" step="1" value="${Math.round(i.x)}" data-dx="${i.uid}"><span>${Math.round(i.x)} cm</span></label>
+        <label>Fond ↔ vitre <input type="range" min="0" max="100" step="2" value="${Math.round(i.z * 100)}" data-dz="${i.uid}"><span>${Math.round(i.z * 100)} %</span></label></div>
+        <div class="row"><button class="btn" data-flip="${i.uid}">Retourner</button><button class="btn" data-del="${i.uid}">Retirer du bac</button></div></div>`).join('');
+  }
+
   function render() {
     const t = getTank(); const D = derive(t); const lignes = lignesMateriel(t); const b = brassageDe(t);
     const cls = b.verdict === 'suffisant' && b.zonesCalmes <= 0.35 && !b.coraux?.faibles ? 'ok' : b.verdict === 'insuffisant' || b.verdict === 'aucun' ? 'bad' : 'warn';
     const titre = b.verdict === 'suffisant' ? 'Brassage suffisant' : b.verdict === 'insuffisant' ? 'Brassage insuffisant' : b.verdict === 'excessif' ? 'Courant très fort' : 'Aucun brassage';
-    el.innerHTML = `<div class="head"><div><h2>Matériel</h2><div class="sub">${esc(t.name)} · ${lignes.length} appareil${lignes.length > 1 ? 's' : ''} installé${lignes.length > 1 ? 's' : ''}</div></div><button class="x" id="mx">Fermer</button></div>
-      <div class="br ${cls}"><h3>${titre}</h3>
+    const tabs = `<div class="tabs"><button class="tab${tab === 'mat' ? ' on' : ''}" data-tab="mat">Matériel</button><button class="tab${tab === 'decor' ? ' on' : ''}" data-tab="decor">Décor</button></div>`;
+    const corps = tab === 'decor' ? decorHtml(t, D) : `<div class="br ${cls}"><h3>${titre}</h3>
         <div class="kv"><span>Débit total <b>${fmt(b.debitL, 0)} L/h</b></span><span>Renouvellement <b>${fmt(b.renouvellement, 1)} × / h</b></span><span>Visé <b>${b.cible.min}–${b.cible.max} ×</b></span><span>Zones calmes <b>${Math.round(b.zonesCalmes * 100)} %</b></span><span>Agitation de surface <b>${Math.round(Math.min(1, b.agitation) * 100)} %</b></span></div>
         ${barHtml('Brassage atteint', Math.min(1, b.renouvellement / Math.max(1, b.cible.min)), `${fmt(b.renouvellement, 1)} / ${b.cible.min} ×`, b.verdict === 'suffisant' ? '' : 'wait')}
         <div class="s" style="font-size:12px;color:#d6e4e6;margin-top:6px">${esc(b.conseil)}</div>
         <div class="hint">Cibles = repères de conception (non sourcés) : ${b.cible.why}. Pour un corail précis, le courant local compte autant que le débit total.</div></div>
-      ${lignes.length ? lignes.map((l) => ligneHtml(l, D)).join('') : '<div class="sub">Aucun appareil installé. Ouvrez l’Atelier ou la Boutique pour en ajouter.</div>'}
-      <div class="sub" style="color:#d6e4e6">${esc(msg)}</div>`;
+      ${lignes.length ? lignes.map((l) => ligneHtml(l, D)).join('') : '<div class="sub">Aucun appareil installé. Ouvrez l’Atelier ou la Boutique pour en ajouter.</div>'}`;
+    el.innerHTML = `<div class="head"><div><h2>Matériel et décor</h2><div class="sub">${esc(t.name)} · ${lignes.length} appareil${lignes.length > 1 ? 's' : ''} · ${t.items.filter((i) => i.kind !== 'equip').length} élément${t.items.filter((i) => i.kind !== 'equip').length > 1 ? 's' : ''} de décor</div></div><button class="x" id="mx">Fermer</button></div>${tabs}${corps}<div class="sub" style="color:#d6e4e6">${esc(msg)}</div>`;
     const q = <T extends HTMLElement>(s: string) => el.querySelector(s) as T | null;
     q('#mx')!.onclick = () => toggle(false);
+    for (const x of Array.from(el.querySelectorAll<HTMLElement>('[data-tab]'))) x.onclick = () => { tab = x.dataset.tab as typeof tab; render(); };
+    for (const x of Array.from(el.querySelectorAll<HTMLInputElement>('[data-dx],[data-dz]'))) x.onchange = () => {
+      const u = x.dataset.dx ?? x.dataset.dz!; const it = t.items.find((i) => i.uid === u); if (!it) return;
+      moveItem(t, u, x.dataset.dx ? +x.value : it.x, it.y, x.dataset.dz ? +x.value / 100 : it.z); onChange(); render();
+    };
+    for (const x of Array.from(el.querySelectorAll<HTMLElement>('[data-flip]'))) x.onclick = () => { rotateItem(t, x.dataset.flip!, 0); onChange(); render(); };
+    for (const x of Array.from(el.querySelectorAll<HTMLElement>('[data-del]'))) x.onclick = () => { const r = removeItem(getG(), t, x.dataset.del!); msg = r.msg; onChange(); render(); };
     const g = getG(); const say = (r: { ok: boolean; msg: string }) => { msg = r.msg; if (r.ok) onChange(); render(); };
     for (const x of Array.from(el.querySelectorAll<HTMLElement>('[data-onoff]'))) x.onclick = () => { toggleEquip(t, x.dataset.onoff!); onChange(); render(); };
     for (const x of Array.from(el.querySelectorAll<HTMLElement>('[data-fix]'))) x.onclick = () => say(repairEquip(g, t, x.dataset.fix!));
