@@ -63,6 +63,8 @@ html body .pe.net,html body .pe.jrn,html body .pe.ent,html body .pe.vac,html bod
 html body .pe:has(.enc),html body .pe:has(.inv2){width:min(940px,96vw)}
 html body #dash{left:auto;right:0;top:0;bottom:0;transform:none;width:min(580px,96vw);max-height:none;border-radius:0;padding:16px 18px;background:#1b2a30;backdrop-filter:none;border:0;border-left:1px solid #3d5862;box-shadow:none}
 html body #dash .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}html body #dash .cols{grid-template-columns:minmax(0,1fr)}
+/* écran d'accueil ouvert : le dock reste visible mais n'ouvre plus de panneaux par-dessous */
+body:has(#homep.on) #dock{pointer-events:none;opacity:.35}
 html body #homep.pe{left:50%;right:auto;top:50%;bottom:auto;transform:translate(-50%,-50%);width:min(640px,92vw);max-height:calc(100vh - 40px);border:1px solid #3d5862}
 html body #quetes{left:52px;right:auto;top:46px;bottom:auto;width:290px;max-height:calc(100vh - 130px);padding:8px 10px;border-width:1px}
 /* les grands panneaux (encyclopédie, inventaire, boutique, réglages) recouvraient la carte Missions et la masquaient mal : on la replie tant qu'ils sont ouverts */
@@ -99,7 +101,7 @@ html body #dock::-webkit-scrollbar{display:none}
 html body #dock button{width:42px;height:42px;min-width:0;min-height:0;padding:0;justify-content:center}
 html body #top{left:calc(max(6px,env(safe-area-inset-left)) + 100px);top:0;padding:5px 10px;gap:10px;border-width:0 1px 1px 1px}
 html body #info{font-size:10.5px;line-height:1.35;min-width:0;top:0;right:0;padding:5px 8px}
-html body #fish{top:64px;right:0;width:min(40vw,250px);padding:12px 14px}
+html body #fish{top:110px;right:0;width:min(40vw,250px);padding:12px 14px}
 html body #bar{left:calc(max(6px,env(safe-area-inset-left)) + 100px);bottom:0;transform:none;gap:8px;max-width:calc(100vw - 80px)}
 html body .pe,html body .pe.net,html body .pe.jrn,html body .pe.ent,html body .pe.vac,html body .pe.mat,html body .pe:has(.enc),html body .pe:has(.inv2),html body #dash{left:auto;right:0;top:0;bottom:0;transform:none;width:min(50vw,440px);max-height:none;padding:8px 10px;border-radius:0}
 html body .pe .el,html body .pe .dt{max-height:none}
