@@ -25,7 +25,7 @@ export function makeFish(g: Game, t: Tank, spId: string, o: { len?: number; ageH
   const s = speciesById(spId);
   const D = derive(t);
   const sex: 'm' | 'f' = Math.random() < 0.5 ? 'm' : 'f';
-  const sexF = s.id === 'guppy' ? (sex === 'm' ? 0.72 : 1.12) : 1 + (sex === 'f' ? 0.03 : -0.02);
+  const sexF = s.id === 'guppy' ? (sex === 'm' ? 0.72 : 1.12) : s.maleScale ? (sex === 'm' ? s.maleScale : 1) : 1 + (sex === 'f' ? 0.03 : -0.02);
   const lenMax = s.adult * sexF * (1 + 0.05 * gauss());
   const len = o.len ?? s.juv * (0.9 + Math.random() * 0.2);
   const wh = waterHeight(t);

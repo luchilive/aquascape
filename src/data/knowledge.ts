@@ -52,6 +52,17 @@ export const SPECIES_META: SpeciesMeta[] = [
   { id: 'neritina', taxon: 'Neritina natalensis', synonyms: [], status: 'provisional', evidence: [REF('12', 'invertébré ajouté le 9 déc. 2026', 'Valeurs indicatives, aucune source consultée.')] },
   { id: 'paguristes', taxon: 'Paguristes cadenati', synonyms: [], status: 'provisional', evidence: [REF('13', 'invertébré ajouté le 11 déc. 2026', 'Valeurs indicatives, aucune source consultée.')] },
   { id: 'lysmata', taxon: 'Lysmata amboinensis', synonyms: [], status: 'provisional', evidence: [REF('13', 'invertébré ajouté le 9 déc. 2026', 'Valeurs indicatives, aucune source consultée.')] },
+  { id: 'faux_neon', taxon: 'Paracheirodon simulans', synonyms: [], status: 'provisional', evidence: [REF('11', 'tailles et températures du catalogue de travail (lot 3 de Codex, 13 déc. 2026)', 'Autres valeurs (pH, dGH, tolérances, comportement, reproduction, prix) : paramètres de conception, aucune source consultée.')] },
+  { id: 'tetra_amande', taxon: 'Hyphessobrycon amandae', synonyms: [], status: 'provisional', evidence: [REF('11', 'tailles et températures du catalogue de travail (lot 3 de Codex, 13 déc. 2026)', 'Autres valeurs (pH, dGH, tolérances, comportement, reproduction, prix) : paramètres de conception, aucune source consultée.')] },
+  { id: 'nez_rouge', taxon: 'Hemigrammus rhodostomus', synonyms: [], status: 'provisional', evidence: [REF('11', 'tailles et températures du catalogue de travail (lot 3 de Codex, 13 déc. 2026)', 'Autres valeurs (pH, dGH, tolérances, comportement, reproduction, prix) : paramètres de conception, aucune source consultée.')] },
+  { id: 'danio', taxon: 'Danio rerio', synonyms: [], status: 'provisional', evidence: [REF('11', 'tailles et températures du catalogue de travail (lot 3 de Codex, 13 déc. 2026)', 'Autres valeurs (pH, dGH, tolérances, comportement, reproduction, prix) : paramètres de conception, aucune source consultée.')] },
+  { id: 'neon_chinois', taxon: 'Tanichthys albonubes', synonyms: [], status: 'provisional', evidence: [REF('11', 'tailles et températures du catalogue de travail (lot 3 de Codex, 13 déc. 2026)', 'Autres valeurs (pH, dGH, tolérances, comportement, reproduction, prix) : paramètres de conception, aucune source consultée.')] },
+  { id: 'molly', taxon: 'Poecilia sphenops', synonyms: [], status: 'provisional', evidence: [REF('11', 'tailles et températures du catalogue de travail (lot 3 de Codex, 13 déc. 2026)', 'Autres valeurs (pH, dGH, tolérances, comportement, reproduction, prix) : paramètres de conception, aucune source consultée.')] },
+  { id: 'platy', taxon: 'Xiphophorus maculatus', synonyms: [], status: 'provisional', evidence: [REF('11', 'tailles et températures du catalogue de travail (lot 3 de Codex, 13 déc. 2026)', 'Autres valeurs (pH, dGH, tolérances, comportement, reproduction, prix) : paramètres de conception, aucune source consultée.')] },
+  { id: 'xipho', taxon: 'Xiphophorus hellerii', synonyms: [], status: 'provisional', evidence: [REF('11', 'tailles et températures du catalogue de travail (lot 3 de Codex, 13 déc. 2026)', 'Autres valeurs (pH, dGH, tolérances, comportement, reproduction, prix) : paramètres de conception, aucune source consultée.')] },
+  { id: 'betta', taxon: 'Betta splendens', synonyms: [], status: 'provisional', evidence: [REF('11', 'tailles et températures du catalogue de travail (lot 3 de Codex, 13 déc. 2026)', 'Autres valeurs (pH, dGH, tolérances, comportement, reproduction, prix) : paramètres de conception, aucune source consultée.')] },
+  { id: 'gourami_miel', taxon: 'Trichogaster chuna', synonyms: [], status: 'provisional', evidence: [REF('11', 'tailles et températures du catalogue de travail (lot 3 de Codex, 13 déc. 2026)', 'Autres valeurs (pH, dGH, tolérances, comportement, reproduction, prix) : paramètres de conception, aucune source consultée.')] },
+  { id: 'barbus_tetrazona', taxon: 'Puntigrus tetrazona', synonyms: [], status: 'provisional', evidence: [REF('11', 'tailles et températures du catalogue de travail (lot 3 de Codex, 13 déc. 2026)', 'Autres valeurs (pH, dGH, tolérances, comportement, reproduction, prix) : paramètres de conception, aucune source consultée.')] },
 ];
 
 
@@ -85,17 +96,6 @@ for (const m of SPECIES_META) m.evidence.push(...(CHECKS[m.id] ?? []));
 type Row = [id: string, taxon: string, fr: string, kind: Kind, medium: Medium, adult: [number, number] | null, temp: [number, number] | null, note: string];
 const ROWS: Row[] = [
   // Eau douce communautaire (§11)
-  ['faux_neon', 'Paracheirodon simulans', 'Faux néon', 'fish', 'fresh', [2, 3], [23, 28], 'Banc, eau très douce.'],
-  ['tetra_amande', 'Hyphessobrycon amandae', 'Tétra amande', 'fish', 'fresh', [2, 3], [23, 28], 'Banc calme, petites proies.'],
-  ['nez_rouge', 'Hemigrammus rhodostomus', 'Tétra nez rouge', 'fish', 'fresh', [4, 5], [24, 28], 'Banc serré, eau stable.'],
-  ['danio', 'Danio rerio', 'Danio zébré', 'fish', 'fresh', [4, 6], [18, 25], 'Actif, nage libre, en groupe.'],
-  ['neon_chinois', 'Tanichthys albonubes', 'Néon chinois', 'fish', 'fresh', [3, 4], [16, 22], 'Groupe, eau fraîche.'],
-  ['molly', 'Poecilia sphenops', 'Molly', 'fish', 'fresh', [6, 10], [24, 28], 'Omnivore, eau minéralisée.'],
-  ['platy', 'Xiphophorus maculatus', 'Platy', 'fish', 'fresh', [4, 6], [22, 26], 'Vivipare, eau dure.'],
-  ['xipho', 'Xiphophorus hellerii', 'Porte-épée', 'fish', 'fresh', [8, 12], [22, 27], 'Nage active, compétition entre mâles.'],
-  ['betta', 'Betta splendens', 'Combattant', 'fish', 'fresh', [6, 8], [25, 28], 'Territorial, courant faible, accès à la surface.'],
-  ['gourami_miel', 'Trichogaster chuna', 'Gourami miel', 'fish', 'fresh', [4, 5], [24, 28], 'Calme, surface, végétation.'],
-  ['barbus_tetrazona', 'Puntigrus tetrazona', 'Barbus de Sumatra', 'fish', 'fresh', [5, 7], [22, 27], 'Groupe actif, risque de mordillage.'],
   // Fond et cichlidés (§12)
   ['cory_paleatus', 'Corydoras paleatus', 'Corydoras poivré', 'fish', 'fresh', [6, 7], [18, 24], 'Eau plutôt fraîche.'],
   ['cory_sterbai', 'Corydoras sterbai', 'Corydoras de Sterba', 'fish', 'fresh', [6, 7], [24, 28], 'Compatible eau chaude.'],

@@ -32,10 +32,27 @@ export const GLB_FILES: Record<string, { adultCm: number; file: (lod: number) =>
   // Bernard-l'ermite (animal commun à 54 os + deux coquilles interchangeables ; 6 clips walk/idle/retract/feed/shell_swap/dead ; la coquille suit la matrice monde du nœud shell_socket) — pilote de Codex, validé par Lucas le 2026-12-11 :
   paguristes: { adultCm: 3, invert: true, kind: 'hermit', file: (l) => `models/paguristes/invert_paguristes_lod${l}.glb`,
     shells: { turbinated: (l) => `models/paguristes/shell_turbinated_lod${l}.glb`, conical: (l) => `models/paguristes/shell_conical_lod${l}.glb` } },
+  // Lot 3 de Codex (13 déc. 2026, artistiquement non validé par Lucas) : un GLB par sexe pour molly, platy, porte-épée, combattant et gourami miel.
+  faux_neon: { adultCm: 3, file: (l) => `models/faux_neon/fish_paracheirodon-simulans_lod${l}.glb` },
+  tetra_amande: { adultCm: 3, file: (l) => `models/tetra_amande/fish_hyphessobrycon-amandae_lod${l}.glb` },
+  nez_rouge: { adultCm: 5, file: (l) => `models/nez_rouge/fish_hemigrammus-rhodostomus_lod${l}.glb` },
+  danio: { adultCm: 6, file: (l) => `models/danio/fish_danio-rerio_lod${l}.glb` },
+  neon_chinois: { adultCm: 4, file: (l) => `models/neon_chinois/fish_tanichthys-albonubes_lod${l}.glb` },
+  barbus_tetrazona: { adultCm: 7, file: (l) => `models/barbus_tetrazona/fish_puntigrus-tetrazona_lod${l}.glb` },
+  'molly-m': { adultCm: 8, file: (l) => `models/molly-m/fish_poecilia-sphenops-male_lod${l}.glb` },
+  'molly-f': { adultCm: 10, file: (l) => `models/molly-f/fish_poecilia-sphenops-female_lod${l}.glb` },
+  'platy-m': { adultCm: 4, file: (l) => `models/platy-m/fish_xiphophorus-maculatus-male_lod${l}.glb` },
+  'platy-f': { adultCm: 6, file: (l) => `models/platy-f/fish_xiphophorus-maculatus-female_lod${l}.glb` },
+  'xipho-m': { adultCm: 8, file: (l) => `models/xipho-m/fish_xiphophorus-hellerii-male_lod${l}.glb` },
+  'xipho-f': { adultCm: 12, file: (l) => `models/xipho-f/fish_xiphophorus-hellerii-female_lod${l}.glb` },
+  'betta-m': { adultCm: 6, file: (l) => `models/betta-m/fish_betta-splendens-male_lod${l}.glb` },
+  'betta-f': { adultCm: 6, file: (l) => `models/betta-f/fish_betta-splendens-female_lod${l}.glb` },
+  'gourami_miel-m': { adultCm: 4, file: (l) => `models/gourami_miel-m/fish_trichogaster-chuna-male_lod${l}.glb` },
+  'gourami_miel-f': { adultCm: 5, file: (l) => `models/gourami_miel-f/fish_trichogaster-chuna-female_lod${l}.glb` },
   bluetang: { adultCm: 30, file: (l) => `models/bluetang/fish_paracanthurus-hepatus_lod${l}.glb` },
 };
 /** Clé de modèle : le guppy a un GLB par sexe. */
-export const glbKey = (sp: string, sex?: string) => (sp === 'guppy' ? 'guppy-' + (sex === 'f' ? 'f' : 'm') : sp);
+export const glbKey = (sp: string, sex?: string) => (GLB_FILES[sp] ? sp : sp + '-' + (sex === 'f' ? 'f' : 'm'));
 
 interface Tpl { scene: THREE.Group; clips: Map<string, THREE.AnimationClip>; }
 const tpl = new Map<string, Tpl>();
