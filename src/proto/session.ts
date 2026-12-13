@@ -6,6 +6,7 @@ import type { Game } from '../core/types';
 import { setTimeScale } from '../core/types';
 import { CAPITAL_STANDARD, load, newGameEmpty, simulate, useSaveKey } from '../sim/game';
 import { buildShowTank } from '../sim/preset';
+import { markLoaded } from '../core/store';
 
 export const PARTIE_KEY = 'aquascape.partie.v1';
 const qp = new URLSearchParams(location.search);
@@ -21,7 +22,7 @@ function boot(): Session {
   useSaveKey(PARTIE_KEY);
   const existing = localStorage.getItem(PARTIE_KEY);
   let g: Game | null = null; let overwrites = false; let resumedAfterS = 0;
-  if (mode === 'nouvelle') { if (existing) { overwrites = true; localStorage.setItem(PARTIE_KEY + '.avantNouvelle', existing); } }
+  if (mode === 'nouvelle') { if (existing) { overwrites = true; localStorage.setItem(PARTIE_KEY + '.avantNouvelle', existing); markLoaded(PARTIE_KEY); } }   // remplacement confirmé : on repart de la révision stockée, sinon la 1re sauvegarde est refusée comme « conflit »
   else { g = load(); }
   if (!g) {
     const cap = qp.get('capital'); g = newGameEmpty({ capital: cap === null ? CAPITAL_STANDARD : +cap });

@@ -10,7 +10,7 @@ import { CORAL_FLAGS } from '../data/corals';
 import { TOP, preloadEquip, makeEquip, baseOffset, SHOWN } from './equip3d';
 import { lampColor } from '../sim/lamp';
 import { eqById } from '../data/equipment';
-import { activeTank, simulate, buyFish, save, exportFile, importFile, currentSaveKey, eraseSave } from '../sim/game';
+import { moveItem, activeTank, simulate, buyFish, save, exportFile, importFile, currentSaveKey, eraseSave } from '../sim/game';
 import { writeSave, snapshotBeforeImport, backups, readBackup } from '../core/store';
 import { envAt } from '../sim/game';
 import { stepMovement } from '../sim/behave';
@@ -382,10 +382,39 @@ addEventListener('keydown', (e) => { if ((e.target as HTMLElement).tagName === '
 // clic poisson → fiche
 const ray = new THREE.Raycaster(); const ptr = new THREE.Vector2();
 canvas.addEventListener('click', (ev) => {
+  if (suppressClick) return;
   ptr.set(ev.clientX / innerWidth * 2 - 1, -(ev.clientY / innerHeight) * 2 + 1); ray.setFromCamera(ptr, camera); ray.far = 1000;
   const bodies = [...fishMap.values()].map((e) => e.inst.body); const hit = ray.intersectObjects(bodies, false)[0];
   if (hit) { followId = hit.object.userData.fid; showFish(followId); if (camMode === 'suivi') return; } else $('fish').style.display = 'none';
 });
+// Glisser-déposer du décor : Maj + glisser sur une roche, une racine, une plante ou un appareil le déplace sur le plan du sol (le moteur le recale sur le fond,
+// et les coraux d'une roche déplacée la suivent). Sans Maj, la souris continue d'orbiter ou de cliquer les poissons.
+let drag: { uid: string; plane: THREE.Plane; dx: number; dz: number; moved: boolean } | null = null;
+const dragHit = new THREE.Vector3();
+function itemUidAt(ev: PointerEvent): { uid: string; point: THREE.Vector3 } | null {
+  ptr.set(ev.clientX / innerWidth * 2 - 1, -(ev.clientY / innerHeight) * 2 + 1); ray.setFromCamera(ptr, camera); ray.far = 1000;
+  const pairs: [string, THREE.Object3D][] = [...itemMap.entries()]; for (const [uid, e] of equipMap) pairs.push([uid, e.obj]);
+  let best: { uid: string; point: THREE.Vector3; d: number } | null = null;
+  for (const [uid, obj] of pairs) { const h = ray.intersectObject(obj, true)[0]; if (h && (!best || h.distance < best.d)) best = { uid, point: h.point.clone(), d: h.distance }; }
+  return best;
+}
+canvas.addEventListener('pointerdown', (ev) => {
+  if (!ev.shiftKey || viewer || wall) return;
+  const h = itemUidAt(ev); if (!h) return;
+  const it = tank.items.find((i) => i.uid === h.uid); if (!it) return;
+  const wx = it.x - L / 2, wz = -Dp / 2 + it.z * Dp;
+  drag = { uid: h.uid, plane: new THREE.Plane(new THREE.Vector3(0, 1, 0), -h.point.y), dx: wx - h.point.x, dz: wz - h.point.z, moved: false };
+  controls.enabled = false; canvas.setPointerCapture(ev.pointerId); ev.preventDefault(); ev.stopPropagation();
+}, true);
+canvas.addEventListener('pointermove', (ev) => {
+  if (!drag) return;
+  ptr.set(ev.clientX / innerWidth * 2 - 1, -(ev.clientY / innerHeight) * 2 + 1); ray.setFromCamera(ptr, camera);
+  if (!ray.ray.intersectPlane(drag.plane, dragHit)) return;
+  moveItem(tank, drag.uid, dragHit.x + drag.dx + L / 2, 0, (dragHit.z + drag.dz + Dp / 2) / Dp); drag.moved = true; syncItems(); syncEquip(); syncCorals();
+});
+const endDrag = (ev: PointerEvent) => { if (!drag) return; const moved = drag.moved; drag = null; controls.enabled = camMode === 'libre'; try { canvas.releasePointerCapture(ev.pointerId); } catch { /* déjà relâché */ } if (moved) { persistGame(); suppressClick = true; setTimeout(() => { suppressClick = false; }, 0); } };
+let suppressClick = false;
+canvas.addEventListener('pointerup', endDrag); canvas.addEventListener('pointercancel', endDrag);
 function showFish(id: number) {
   const f = tank.fish.find((x) => x.id === id); if (!f) return; const sp = speciesById(f.sp); const el = $('fish'); el.style.display = 'block';
   const lvl = (v: number, inv = false) => { const g2 = inv ? 100 - v : v; return g2 > 66 ? '#9fbf7a' : g2 > 33 ? '#e6b95e' : '#e58f6e'; };
