@@ -31,4 +31,8 @@ describe('cartes de couleurs du bac', () => {
     t.water.temp = 40; const c2 = construireCarte(t, 'temperature'); expect(cnt(c2).r).toBe(cnt(c2).n); expect(c2.resume).toContain('dépassée');
     t.water.temp = 25; t.fish = []; expect(cnt(construireCarte(t, 'temperature')).v).toBe(cnt(construireCarte(t, 'temperature')).n);
   });
+  it('bac pas encore rempli : la carte reste colorée (indicative) au lieu d’être vide', () => {
+    const g = buildShowTank('fresh'); const t = activeTank(g); t.filled = false; t.water.L = 1;
+    const c = construireCarte(t, 'brassage'); expect(cnt(c).n).toBeGreaterThan(300); expect(c.resume).toContain('pas encore rempli');
+  });
 });

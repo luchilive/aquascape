@@ -35,7 +35,7 @@ export function scoreBrassage(v: number): number {
 }
 
 export function construireCarte(t: Tank, mode: CarteMode, hour = 13): Carte {
-  const D = derive(t), wh = waterHeight(t);
+  const D = derive(t), vide = !t.filled || t.water.L < 5, wh = vide ? D.innerH : waterHeight(t);   // bac pas rempli : carte indicative sur toute la hauteur
   const w = 56, h = 28; const score = new Float32Array(w * h).fill(NaN);
   const cellule = (i: number, j: number) => ({ x: (i + 0.5) / w * D.innerL, y: (1 - (j + 0.5) / h) * D.innerH });
   let titre = '', bandes: Bande[] = [], note = '', resume = '';
@@ -76,6 +76,7 @@ export function construireCarte(t: Tank, mode: CarteMode, hour = 13): Carte {
     note = 'Le moteur ne modélise qu’une seule température pour tout le bac (pas de zone chaude près du chauffage) : la carte est donc uniforme. Elle compare la température de l’eau aux plages des fiches (provisoires) des animaux présents.';
     resume = `Eau à ${T.toFixed(1)} °C` + (lim.length ? ` ; marge avec la limite la plus proche : ${marge < 0 ? 'dépassée de ' + (-marge).toFixed(1) : marge.toFixed(1)} °C.` : ' ; aucun animal dans le bac.');
   }
+  if (vide) resume = 'Le bac n’est pas encore rempli d’eau : carte indicative, calculée comme s’il l’était. ' + resume;
   return { mode, w, h, score, titre, bandes, note, resume };
 }
 export const FLOW_GRID = [FX, FY] as const;
