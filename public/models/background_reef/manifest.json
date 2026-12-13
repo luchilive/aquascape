@@ -1,0 +1,250 @@
+{
+  "version": 1,
+  "id": "background_reef",
+  "category": "background",
+  "units": "centimetres",
+  "axes": {
+    "up": "+Y",
+    "forward": "+Z"
+  },
+  "origin": "Shared composition origin (0,0,0), ground at Y=0; never recenter individual layers.",
+  "referenceFrameCm": [
+    160,
+    90
+  ],
+  "static": true,
+  "artisticStatus": "pending Lucas",
+  "provenance": "Original AquaScape components reused from recorded canonical sources; original terrain and composition. Reference photos observed only.",
+  "preview": {
+    "id": "background_reef",
+    "fr": "Récif bleu profond",
+    "theme": "reef",
+    "fog": "#0b3550",
+    "background": "#164b6c",
+    "light": "#d0ecff",
+    "fogNearCm": 220,
+    "fogFarCm": 440
+  },
+  "proposedPlacement": "Behind the aquarium; no collision, extra livestock or simulation entities. Common layer origin; never recenter layers.",
+  "layers": {
+    "far": {
+      "lods": [
+        {
+          "file": "background_reef_far_lod0.glb",
+          "lod": 0,
+          "triangles": 19530,
+          "bytes": 2983444,
+          "sha256": "94486be20e18114fabfbeec95429a8dd31fe7d9011a4a676f35135eadc278ca6",
+          "source": "tools/models/backgrounds/models/background_reef/background_reef_far_lod0.blend",
+          "boundsCm": [
+            [
+              -120,
+              -8.240498542785645,
+              -116.00000762939453
+            ],
+            [
+              120,
+              104.99999237060547,
+              -68.07988739013672
+            ]
+          ],
+          "textureSize": 2048
+        },
+        {
+          "file": "background_reef_far_lod1.glb",
+          "lod": 1,
+          "triangles": 8969,
+          "bytes": 2765332,
+          "sha256": "e53a32400029cf9d1170588a82a1b2675bb0cbe3e8e2e68a1d5868b3426991de",
+          "source": "tools/models/backgrounds/models/background_reef/background_reef_far_lod1.blend",
+          "boundsCm": [
+            [
+              -120,
+              -8.216266632080078,
+              -116.00000762939453
+            ],
+            [
+              120,
+              104.99999237060547,
+              -68.10615539550781
+            ]
+          ],
+          "textureSize": 2048
+        },
+        {
+          "file": "background_reef_far_lod2.glb",
+          "lod": 2,
+          "triangles": 2956,
+          "bytes": 295320,
+          "sha256": "5d0e9f2fc5763458ec1fd42ce18aa081c236e37dfa42f0b823ef413ce590fcea",
+          "source": "tools/models/backgrounds/models/background_reef/background_reef_far_lod2.blend",
+          "boundsCm": [
+            [
+              -120,
+              -8.067374229431152,
+              -116.00000762939453
+            ],
+            [
+              120,
+              104.99999237060547,
+              -67.95750427246094
+            ]
+          ],
+          "textureSize": 512
+        }
+      ],
+      "png": "background_reef_far.png"
+    },
+    "middle": {
+      "lods": [
+        {
+          "file": "background_reef_middle_lod0.glb",
+          "lod": 0,
+          "triangles": 23969,
+          "bytes": 3073428,
+          "sha256": "10a6abb87f960f3bcf0542397bb973dbebab4b130d53cf4e66dbedfb2cdd64c0",
+          "source": "tools/models/backgrounds/models/background_reef/background_reef_middle_lod0.blend",
+          "boundsCm": [
+            [
+              -120,
+              -6.429764747619629,
+              -70
+            ],
+            [
+              120,
+              45.591487884521484,
+              -24.46222686767578
+            ]
+          ],
+          "textureSize": 2048
+        },
+        {
+          "file": "background_reef_middle_lod1.glb",
+          "lod": 1,
+          "triangles": 8961,
+          "bytes": 2759840,
+          "sha256": "c26aa21263e273576cba47feb1ced26b2c0be7af1ff74d910c52a0e088165e13",
+          "source": "tools/models/backgrounds/models/background_reef/background_reef_middle_lod1.blend",
+          "boundsCm": [
+            [
+              -120,
+              -6.4068074226379395,
+              -70
+            ],
+            [
+              120,
+              45.570465087890625,
+              -24.47376251220703
+            ]
+          ],
+          "textureSize": 2048
+        },
+        {
+          "file": "background_reef_middle_lod2.glb",
+          "lod": 2,
+          "triangles": 2955,
+          "bytes": 294124,
+          "sha256": "6f7fa6265aa4844979770125ba4e4cf9f317219d01fbbdb06875fe8dd06659a7",
+          "source": "tools/models/backgrounds/models/background_reef/background_reef_middle_lod2.blend",
+          "boundsCm": [
+            [
+              -120,
+              -5.613086223602295,
+              -70
+            ],
+            [
+              120,
+              45.30068588256836,
+              -24.722957611083984
+            ]
+          ],
+          "textureSize": 512
+        }
+      ],
+      "png": "background_reef_middle.png"
+    },
+    "near": {
+      "lods": [
+        {
+          "file": "background_reef_near_lod0.glb",
+          "lod": 0,
+          "triangles": 17988,
+          "bytes": 2886544,
+          "sha256": "8a23dcea8274b58dbdb933b1c92f5f60f182f664cfd6c9b623c4c109a1746239",
+          "source": "tools/models/backgrounds/models/background_reef/background_reef_near_lod0.blend",
+          "boundsCm": [
+            [
+              -120,
+              -4.130000591278076,
+              -36.36370849609375
+            ],
+            [
+              120,
+              23.614999771118164,
+              240
+            ]
+          ],
+          "textureSize": 2048
+        },
+        {
+          "file": "background_reef_near_lod1.glb",
+          "lod": 1,
+          "triangles": 8970,
+          "bytes": 2730532,
+          "sha256": "b7149f6383456fd0ee15503a706b9b85b8d5a2cc302765973b4e65a16cf32784",
+          "source": "tools/models/backgrounds/models/background_reef/background_reef_near_lod1.blend",
+          "boundsCm": [
+            [
+              -120,
+              -4.117885112762451,
+              -36.36370849609375
+            ],
+            [
+              120,
+              23.614999771118164,
+              240
+            ]
+          ],
+          "textureSize": 2048
+        },
+        {
+          "file": "background_reef_near_lod2.glb",
+          "lod": 2,
+          "triangles": 2956,
+          "bytes": 285552,
+          "sha256": "8173475d1584c29e53d2af9222b2138a0e40417e8f3c926fb4b462f0c2a42b1a",
+          "source": "tools/models/backgrounds/models/background_reef/background_reef_near_lod2.blend",
+          "boundsCm": [
+            [
+              -120,
+              -4.043437957763672,
+              -36.36370849609375
+            ],
+            [
+              120,
+              23.557783126831055,
+              240
+            ]
+          ],
+          "textureSize": 512
+        }
+      ],
+      "png": "background_reef_near.png"
+    }
+  },
+  "pngCamera": {
+    "width": 960,
+    "height": 540,
+    "camera": "orthographic, X[-80,80], vertical ±45, position [0,65,230], target [0,25,-45]",
+    "layers": "far opaque, middle and near straight-alpha; same camera for all three"
+  },
+  "totalGlbBytes": 18074116,
+  "integration": "Proposed scenery only. Static leaf geometry; no wind clip, fish, real water or engine changes.",
+  "cameraBoundPngPolicy": "Reference orthographic camera with depth holdouts on middle/near, straight alpha. Hidden pixels are not present for a free camera. Prefer GLB for parallax.",
+  "pngSha256": {
+    "background_reef_far.png": "95681c56301917f28b1de515ab28ce07d51eced05944a593897b75fc28c5eefa",
+    "background_reef_middle.png": "1e5b48545338d7cf3d4924b130983766fe229b7f5d77ce009ae0e226b34a66d9",
+    "background_reef_near.png": "c61874b9bb12fdff430f637ec486062caf733ed0259048e6f750ef4113a80a6c",
+    "background_reef_composite.png": "d0ed96f5aa53e6cd26487492a4f14da32348eba2207440c6bbf76c0681139ecb"
+  }
+}

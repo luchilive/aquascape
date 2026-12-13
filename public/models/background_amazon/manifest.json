@@ -1,0 +1,250 @@
+{
+  "version": 1,
+  "id": "background_amazon",
+  "category": "background",
+  "units": "centimetres",
+  "axes": {
+    "up": "+Y",
+    "forward": "+Z"
+  },
+  "origin": "Shared composition origin (0,0,0), ground at Y=0; never recenter individual layers.",
+  "referenceFrameCm": [
+    160,
+    90
+  ],
+  "static": true,
+  "artisticStatus": "pending Lucas",
+  "provenance": "Original AquaScape components reused from recorded canonical sources; original terrain and composition. Reference photos observed only.",
+  "preview": {
+    "id": "background_amazon",
+    "fr": "Amazonien sombre",
+    "theme": "amazon",
+    "fog": "#16231f",
+    "background": "#1c2a22",
+    "light": "#ffe6b7",
+    "fogNearCm": 220,
+    "fogFarCm": 440
+  },
+  "proposedPlacement": "Behind the aquarium; no collision, extra livestock or simulation entities. Common layer origin; never recenter layers.",
+  "layers": {
+    "far": {
+      "lods": [
+        {
+          "file": "background_amazon_far_lod0.glb",
+          "lod": 0,
+          "triangles": 13546,
+          "bytes": 2770608,
+          "sha256": "42d62b382b6da9cf4bcecc53301073bc8d0e2bec9a79213457e5a738a8dab361",
+          "source": "tools/models/backgrounds/models/background_amazon/background_amazon_far_lod0.blend",
+          "boundsCm": [
+            [
+              -120,
+              -24.728439331054688,
+              -117.89405822753906
+            ],
+            [
+              120,
+              104.99999237060547,
+              -63.598785400390625
+            ]
+          ],
+          "textureSize": 2048
+        },
+        {
+          "file": "background_amazon_far_lod1.glb",
+          "lod": 1,
+          "triangles": 8968,
+          "bytes": 2707516,
+          "sha256": "0db395acca967e83bb52d8940aeb9335f1a9b516c2f505e605bdd00b8bbebef8",
+          "source": "tools/models/backgrounds/models/background_amazon/background_amazon_far_lod1.blend",
+          "boundsCm": [
+            [
+              -120,
+              -24.743303298950195,
+              -117.89405822753906
+            ],
+            [
+              120,
+              104.99999237060547,
+              -63.598812103271484
+            ]
+          ],
+          "textureSize": 2048
+        },
+        {
+          "file": "background_amazon_far_lod2.glb",
+          "lod": 2,
+          "triangles": 2955,
+          "bytes": 282232,
+          "sha256": "72a16344cfa98123c86eb801c4280df6b152746ccbaa4c813de2600928f640af",
+          "source": "tools/models/backgrounds/models/background_amazon/background_amazon_far_lod2.blend",
+          "boundsCm": [
+            [
+              -120,
+              -24.613283157348633,
+              -117.87738037109375
+            ],
+            [
+              120,
+              104.99999237060547,
+              -63.72488784790039
+            ]
+          ],
+          "textureSize": 512
+        }
+      ],
+      "png": "background_amazon_far.png"
+    },
+    "middle": {
+      "lods": [
+        {
+          "file": "background_amazon_middle_lod0.glb",
+          "lod": 0,
+          "triangles": 12408,
+          "bytes": 2751928,
+          "sha256": "44758ef8e528ad3dccc90be0f054e7cd2ffc7b2a34cacc89b19a431fb6570136",
+          "source": "tools/models/backgrounds/models/background_amazon/background_amazon_middle_lod0.blend",
+          "boundsCm": [
+            [
+              -120,
+              -37.89059829711914,
+              -71.39556121826172
+            ],
+            [
+              120,
+              67.83631896972656,
+              -21.410415649414062
+            ]
+          ],
+          "textureSize": 2048
+        },
+        {
+          "file": "background_amazon_middle_lod1.glb",
+          "lod": 1,
+          "triangles": 8969,
+          "bytes": 2706480,
+          "sha256": "338489491882f89659649f58116782a77e2ced669428d804aebcf0e1f909bc01",
+          "source": "tools/models/backgrounds/models/background_amazon/background_amazon_middle_lod1.blend",
+          "boundsCm": [
+            [
+              -120,
+              -37.89059829711914,
+              -71.46968078613281
+            ],
+            [
+              120,
+              67.83631896972656,
+              -21.39152717590332
+            ]
+          ],
+          "textureSize": 2048
+        },
+        {
+          "file": "background_amazon_middle_lod2.glb",
+          "lod": 2,
+          "triangles": 2954,
+          "bytes": 278164,
+          "sha256": "2216aad8eaa164a055b7543ccb2b2ae62f0ad5433cd5661edee527828cb9f991",
+          "source": "tools/models/backgrounds/models/background_amazon/background_amazon_middle_lod2.blend",
+          "boundsCm": [
+            [
+              -120,
+              -37.74586486816406,
+              -71.46968078613281
+            ],
+            [
+              120,
+              67.64944458007812,
+              -21.47788429260254
+            ]
+          ],
+          "textureSize": 512
+        }
+      ],
+      "png": "background_amazon_middle.png"
+    },
+    "near": {
+      "lods": [
+        {
+          "file": "background_amazon_near_lod0.glb",
+          "lod": 0,
+          "triangles": 11272,
+          "bytes": 2730432,
+          "sha256": "ceaf7e7e6687e878dd5660e878ea037221fdc43b3444bc8a07f110e13d0c9406",
+          "source": "tools/models/backgrounds/models/background_amazon/background_amazon_near_lod0.blend",
+          "boundsCm": [
+            [
+              -120,
+              -23.39449691772461,
+              -35
+            ],
+            [
+              120,
+              46,
+              240
+            ]
+          ],
+          "textureSize": 2048
+        },
+        {
+          "file": "background_amazon_near_lod1.glb",
+          "lod": 1,
+          "triangles": 8968,
+          "bytes": 2700552,
+          "sha256": "bce70a4ac7f6fbaa9a85252711910f5a7c16fedcde072e8d00a2d56c92c5b01a",
+          "source": "tools/models/backgrounds/models/background_amazon/background_amazon_near_lod1.blend",
+          "boundsCm": [
+            [
+              -120,
+              -23.39449691772461,
+              -35
+            ],
+            [
+              120,
+              46,
+              240
+            ]
+          ],
+          "textureSize": 2048
+        },
+        {
+          "file": "background_amazon_near_lod2.glb",
+          "lod": 2,
+          "triangles": 2954,
+          "bytes": 275664,
+          "sha256": "c94487ec56964da1e284e3fac5f0c0d2f5a0874c301ba6630cb31212b3f29014",
+          "source": "tools/models/backgrounds/models/background_amazon/background_amazon_near_lod2.blend",
+          "boundsCm": [
+            [
+              -120,
+              -23.267789840698242,
+              -35
+            ],
+            [
+              120,
+              46.005733489990234,
+              240
+            ]
+          ],
+          "textureSize": 512
+        }
+      ],
+      "png": "background_amazon_near.png"
+    }
+  },
+  "pngCamera": {
+    "width": 960,
+    "height": 540,
+    "camera": "orthographic, X[-80,80], vertical ±45, position [0,65,230], target [0,25,-45]",
+    "layers": "far opaque, middle and near straight-alpha; same camera for all three"
+  },
+  "totalGlbBytes": 17203576,
+  "integration": "Proposed scenery only. Static leaf geometry; no wind clip, fish, real water or engine changes.",
+  "cameraBoundPngPolicy": "Reference orthographic camera with depth holdouts on middle/near, straight alpha. Hidden pixels are not present for a free camera. Prefer GLB for parallax.",
+  "pngSha256": {
+    "background_amazon_far.png": "833cb94a0cdf5b48f9aab228d930c86d9d08dba716bcff18f16db98cd81dbc61",
+    "background_amazon_middle.png": "2bcebbadba382fc9468b7e75ff634880c10798a760000ddd2ba19c785531e8ef",
+    "background_amazon_near.png": "075616394147830a26fa48fb71957e7c4888a3b34e6ca912e7f3fb414f3ff812",
+    "background_amazon_composite.png": "8b3e78f890afa88a277426e3df689cafdfc0d656154b8d5041a0938cf8e3772c"
+  }
+}

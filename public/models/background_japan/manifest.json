@@ -1,0 +1,250 @@
+{
+  "version": 1,
+  "id": "background_japan",
+  "category": "background",
+  "units": "centimetres",
+  "axes": {
+    "up": "+Y",
+    "forward": "+Z"
+  },
+  "origin": "Shared composition origin (0,0,0), ground at Y=0; never recenter individual layers.",
+  "referenceFrameCm": [
+    160,
+    90
+  ],
+  "static": true,
+  "artisticStatus": "pending Lucas",
+  "provenance": "Original AquaScape components reused from recorded canonical sources; original terrain and composition. Reference photos observed only.",
+  "preview": {
+    "id": "background_japan",
+    "fr": "Nature japonaise claire",
+    "theme": "japan",
+    "fog": "#afc6c6",
+    "background": "#acbfc2",
+    "light": "#f9fff3",
+    "fogNearCm": 220,
+    "fogFarCm": 540
+  },
+  "proposedPlacement": "Behind the aquarium; no collision, extra livestock or simulation entities. Common layer origin; never recenter layers.",
+  "layers": {
+    "far": {
+      "lods": [
+        {
+          "file": "background_japan_far_lod0.glb",
+          "lod": 0,
+          "triangles": 23969,
+          "bytes": 3302632,
+          "sha256": "d567fb3a5b52e4a496cbe264d8d11a829967b4e5773ba9ecb710f8f2204fc60d",
+          "source": "tools/models/backgrounds/models/background_japan/background_japan_far_lod0.blend",
+          "boundsCm": [
+            [
+              -120,
+              -0.05797147750854492,
+              -116.00000762939453
+            ],
+            [
+              120,
+              104.99999237060547,
+              -67.24970245361328
+            ]
+          ],
+          "textureSize": 2048
+        },
+        {
+          "file": "background_japan_far_lod1.glb",
+          "lod": 1,
+          "triangles": 8955,
+          "bytes": 2890236,
+          "sha256": "881f6427857bbf84f77a3ebce7e5e11ced59fa832b5d2ad14fe05f6322f3865d",
+          "source": "tools/models/backgrounds/models/background_japan/background_japan_far_lod1.blend",
+          "boundsCm": [
+            [
+              -120,
+              -0.08859259635210037,
+              -116.00000762939453
+            ],
+            [
+              120,
+              104.99999237060547,
+              -67.24970245361328
+            ]
+          ],
+          "textureSize": 2048
+        },
+        {
+          "file": "background_japan_far_lod2.glb",
+          "lod": 2,
+          "triangles": 2955,
+          "bytes": 326252,
+          "sha256": "4e2d257c63573463d604c357260c6e6610fe929fa1f71ce1ed3791da033005e1",
+          "source": "tools/models/backgrounds/models/background_japan/background_japan_far_lod2.blend",
+          "boundsCm": [
+            [
+              -120,
+              -0.000005070521183370147,
+              -116.00000762939453
+            ],
+            [
+              120,
+              104.99999237060547,
+              -68.11689758300781
+            ]
+          ],
+          "textureSize": 512
+        }
+      ],
+      "png": "background_japan_far.png"
+    },
+    "middle": {
+      "lods": [
+        {
+          "file": "background_japan_middle_lod0.glb",
+          "lod": 0,
+          "triangles": 23969,
+          "bytes": 3256644,
+          "sha256": "48a2fa23bb225654ae4cfb9b9e73967325224544bc37b28a7d97d9903e654de7",
+          "source": "tools/models/backgrounds/models/background_japan/background_japan_middle_lod0.blend",
+          "boundsCm": [
+            [
+              -120,
+              -6.003082275390625,
+              -70
+            ],
+            [
+              120,
+              43.0778694152832,
+              -30.59105110168457
+            ]
+          ],
+          "textureSize": 2048
+        },
+        {
+          "file": "background_japan_middle_lod1.glb",
+          "lod": 1,
+          "triangles": 8956,
+          "bytes": 2882916,
+          "sha256": "766fd612fa681682e65998f2064da01564f0b013b6aeb3cc2c6e94dc82095cba",
+          "source": "tools/models/backgrounds/models/background_japan/background_japan_middle_lod1.blend",
+          "boundsCm": [
+            [
+              -120,
+              -5.985848426818848,
+              -70
+            ],
+            [
+              120,
+              43.07185745239258,
+              -30.65094566345215
+            ]
+          ],
+          "textureSize": 2048
+        },
+        {
+          "file": "background_japan_middle_lod2.glb",
+          "lod": 2,
+          "triangles": 2956,
+          "bytes": 330628,
+          "sha256": "7d5738363063cbd7bc3912f06c18edccb9b05ee89da35e2d9fa62ec2ecc6a72c",
+          "source": "tools/models/backgrounds/models/background_japan/background_japan_middle_lod2.blend",
+          "boundsCm": [
+            [
+              -120,
+              -5.820539951324463,
+              -70
+            ],
+            [
+              120,
+              42.70240783691406,
+              -30.97881507873535
+            ]
+          ],
+          "textureSize": 512
+        }
+      ],
+      "png": "background_japan_middle.png"
+    },
+    "near": {
+      "lods": [
+        {
+          "file": "background_japan_near_lod0.glb",
+          "lod": 0,
+          "triangles": 23969,
+          "bytes": 3244772,
+          "sha256": "7e68bbeed0e147fbe8c2d5403d9085b1e12f4a21c935188b6a1dc03bc012e6c6",
+          "source": "tools/models/backgrounds/models/background_japan/background_japan_near_lod0.blend",
+          "boundsCm": [
+            [
+              -120,
+              0.12000147253274918,
+              -35
+            ],
+            [
+              120,
+              24.64873504638672,
+              240
+            ]
+          ],
+          "textureSize": 2048
+        },
+        {
+          "file": "background_japan_near_lod1.glb",
+          "lod": 1,
+          "triangles": 8963,
+          "bytes": 2884004,
+          "sha256": "86f865624b87fb8725b6b1d36d76428a02095adb893c94ff401c647276a5b36e",
+          "source": "tools/models/backgrounds/models/background_japan/background_japan_near_lod1.blend",
+          "boundsCm": [
+            [
+              -120,
+              0.12000147253274918,
+              -35
+            ],
+            [
+              120,
+              24.59547996520996,
+              240
+            ]
+          ],
+          "textureSize": 2048
+        },
+        {
+          "file": "background_japan_near_lod2.glb",
+          "lod": 2,
+          "triangles": 2955,
+          "bytes": 330800,
+          "sha256": "d0cf45acfcdad2d080558cae0266f4adbdf0d8c1a513c3c2a7e42e4b8d6ba77a",
+          "source": "tools/models/backgrounds/models/background_japan/background_japan_near_lod2.blend",
+          "boundsCm": [
+            [
+              -120,
+              0.12000147253274918,
+              -35
+            ],
+            [
+              120,
+              24.394899368286133,
+              240
+            ]
+          ],
+          "textureSize": 512
+        }
+      ],
+      "png": "background_japan_near.png"
+    }
+  },
+  "pngCamera": {
+    "width": 960,
+    "height": 540,
+    "camera": "orthographic, X[-80,80], vertical ±45, position [0,65,230], target [0,25,-45]",
+    "layers": "far opaque, middle and near straight-alpha; same camera for all three"
+  },
+  "totalGlbBytes": 19448884,
+  "integration": "Proposed scenery only. Static leaf geometry; no wind clip, fish, real water or engine changes.",
+  "cameraBoundPngPolicy": "Reference orthographic camera with depth holdouts on middle/near, straight alpha. Hidden pixels are not present for a free camera. Prefer GLB for parallax.",
+  "pngSha256": {
+    "background_japan_far.png": "f4c047bb3d7d8bef1f2b7e3049d37111f9da434cc24733a73aac564dbfdddfaa",
+    "background_japan_middle.png": "1dfdb2baa10bbc8dd71623d560e43f4509e9076798aca6d6dd090d833ee822d5",
+    "background_japan_near.png": "494119e30f3c512509254cfb99b1f5a677886825511aabfca52f4e706818c616",
+    "background_japan_composite.png": "a81e0f8e1a302804e7ce45250bcf342e264e384429510d9eecabce0f40ba1fbc"
+  }
+}
