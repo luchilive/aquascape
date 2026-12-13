@@ -1,16 +1,20 @@
 // Missions quotidiennes, hebdomadaires, mensuelles et mission de lancement.
 // Principes : (1) la progression se lit uniquement dans des compteurs d'ACTES RÉELS du joueur (g.learned) ou dans l'état de la partie, jamais dans un compteur propre aux missions ;
 // (2) la sélection du jour/semaine/mois est déterministe (graine = clé de la période) : tout le monde a les mêmes, un rechargement ne les change pas ;
-// (3) la récompense est uniquement de l'XP (pas d'argent : aucune économie parallèle, le jeu ne donne pas de revenu passif) ; XP et cibles sont des PARAMÈTRES DE CONCEPTION à équilibrer ;
+// (3) la récompense est de l'XP ET de l'argent (décision de Lucas, 13 déc. : le jeu est trop dur sans revenu ; la vente de poissons et de boutures reste l'autre source) ; XP et cibles sont des PARAMÈTRES DE CONCEPTION à équilibrer ;
 // (4) une mission n'est proposée que si elle est faisable dans la partie (ex. nourrir : il faut des poissons).
 import type { Game, QuetePeriode, Serie, Tank } from '../core/types';
-import { awardXP } from './game';
+import { awardXP, earn } from './game';
+import { logTo } from './step';
 import { guideSteps } from '../proto/guide';
 import { eqById } from '../data/equipment';
 
 export type Per = 'd' | 'w' | 'm';
 export const PER_LABEL: Record<Per, string> = { d: 'Quotidiennes', w: 'Hebdomadaires', m: 'Mensuelles' };
 export const PER_XP: Record<Per, number> = { d: 5, w: 20, m: 60 };
+/** Argent versé par mission réussie (€) : PARAMÈTRES DE CONCEPTION, à équilibrer (3 quotidiennes ≈ 45 €/jour). */
+export const PER_EUR: Record<Per, number> = { d: 15, w: 60, m: 180 };
+export const LANCEMENT_EUR = 250, LANCEMENT_ETAPE_EUR = 25, SERIE_EUR_PAR_XP = 3;
 export const PER_COUNT: Record<Per, number> = { d: 3, w: 3, m: 2 };
 
 const pad = (n: number) => String(n).padStart(2, '0');
@@ -45,7 +49,7 @@ const hash = (s: string) => { let h = 2166136261; for (let i = 0; i < s.length; 
 const COUNTERS = ['feed', 'tests', 'wc', 'siphon', 'glass', 'trim', 'service'];
 const snapshot = (g: Game) => Object.fromEntries(COUNTERS.map((k) => [k, g.learned[k] ?? 0]));
 
-export interface Quete { id: string; titre: string; pourquoi: string; per: Per; val: number; cible: number; fait: boolean; xp: number; etat: boolean }
+export interface Quete { id: string; titre: string; pourquoi: string; per: Per; val: number; cible: number; fait: boolean; xp: number; eur: number; etat: boolean }
 /** Missions d'une période pour le bac actif : déterministes (graine = clé de période), filtrées par faisabilité. */
 export function questsOf(g: Game, t: Tank | undefined, per: Per, now = Date.now()): Quete[] {
   const p = periodOf(per, now); const q = g.quetes?.[per]; const base = q && q.key === p.key ? q.base : snapshot(g); const done = q && q.key === p.key ? q.done : [];
@@ -54,7 +58,7 @@ export function questsOf(g: Game, t: Tank | undefined, per: Per, now = Date.now(
   const picked = pool.map((d) => ({ d, k: hash(`${p.key}|${per}|${d.id}`) })).sort((a, b) => a.k - b.k).slice(0, PER_COUNT[per]).map((x) => x.d);
   return picked.map((d) => {
     const cible = d.target[per]!; const val = d.state ? d.state(g) : Math.max(0, (g.learned[d.metric] ?? 0) - (base[d.metric] ?? 0));
-    const id = `${per}:${d.id}`; return { id, titre: d.titre, pourquoi: d.pourquoi, per, val: Math.min(val, cible), cible, fait: val >= cible || done.includes(id), xp: PER_XP[per], etat: !!d.state };
+    const id = `${per}:${d.id}`; return { id, titre: d.titre, pourquoi: d.pourquoi, per, val: Math.min(val, cible), cible, fait: val >= cible || done.includes(id), xp: PER_XP[per], eur: PER_EUR[per], etat: !!d.state };
   });
 }
 
@@ -65,7 +69,7 @@ export function tickQuetes(g: Game, now = Date.now()): Quete[] {
     const p = periodOf(per, now); let q = g.quetes[per];
     if (!q || q.key !== p.key) { q = { key: p.key, base: snapshot(g), done: [] } as QuetePeriode; g.quetes[per] = q; }
     const qs = questsOf(g, t, per, now);
-    for (const m of qs) if (m.fait && !q.done.includes(m.id)) { q.done.push(m.id); awardXP(g, m.xp, `Mission : ${m.titre}`); rewarded.push(m); }
+    for (const m of qs) if (m.fait && !q.done.includes(m.id)) { q.done.push(m.id); awardXP(g, m.xp, `Mission : ${m.titre}`); earn(g, m.eur); logTo(g, 'good', `+${m.eur} € — mission accomplie`); rewarded.push(m); }
     if (per === 'd' && qs.length > 0 && qs.every((m) => q.done.includes(m.id))) creditSerie(g, p.key);
   }
   return rewarded;
@@ -87,7 +91,7 @@ export function creditSerie(g: Game, key: string): number {
   if (!s.day || gap < 0) s.n = 1; else if (gap === 0) s.n += 1; else if (gap <= s.jokers) { s.jokers -= gap; s.n += 1; } else { s.n = 1; }
   s.day = key; s.best = Math.max(s.best, s.n);
   if (s.n % 7 === 0) s.jokers = Math.min(JOKERS_MAX, s.jokers + 1);
-  const xp = SERIE_PALIERS[s.n] ?? 0; if (xp) awardXP(g, xp, `Série de ${s.n} jours`);
+  const xp = SERIE_PALIERS[s.n] ?? 0; if (xp) { awardXP(g, xp, `Série de ${s.n} jours`); earn(g, xp * SERIE_EUR_PAR_XP); logTo(g, 'good', `+${xp * SERIE_EUR_PAR_XP} € — série de ${s.n} jours`); }
   return xp;
 }
 export interface SerieInfo { n: number; best: number; jokers: number; etat: 'aucune' | 'faite' | 'a-poursuivre' | 'joker' | 'rompue'; prochain?: { jours: number; xp: number } }
@@ -112,7 +116,11 @@ export function lancement(g: Game, t: Tank): Lancement[] {
   return out;
 }
 export const lancementFini = (g: Game, t: Tank) => lancement(g, t).filter((s) => !s.optionnel).every((s) => s.fait);
-/** Récompense unique de la mission de lancement (XP). */
+/** Récompenses de la mission de lancement : 25 € par étape obligatoire réussie (une seule fois chacune), puis XP et 250 € à la fin. Les parties où le lancement est déjà soldé ne reçoivent rien de rétroactif. */
 export function tickLancement(g: Game, t: Tank): boolean {
-  g.quetes = g.quetes ?? {}; if (g.quetes.lancement || !lancementFini(g, t)) return false; g.quetes.lancement = true; awardXP(g, 40, 'Mission de lancement accomplie'); return true;
+  g.quetes = g.quetes ?? {}; if (g.quetes.lancement) return false; let changed = false;
+  const paid = (g.quetes.lancementPaid = g.quetes.lancementPaid ?? []);
+  for (const s of lancement(g, t)) if (s.fait && !s.optionnel && !paid.includes(s.id)) { paid.push(s.id); earn(g, LANCEMENT_ETAPE_EUR); logTo(g, 'good', `+${LANCEMENT_ETAPE_EUR} € — étape réussie : ${s.titre}`); changed = true; }
+  if (!lancementFini(g, t)) return changed;
+  g.quetes.lancement = true; awardXP(g, 40, 'Mission de lancement accomplie'); earn(g, LANCEMENT_EUR); logTo(g, 'good', `+${LANCEMENT_EUR} € — mission de lancement accomplie`); return true;
 }

@@ -59,7 +59,7 @@ html body #dock button{padding:0;width:38px;height:38px;justify-content:center;b
 html body #dock button:hover{background:#26404a;color:#d6e4e6}html body #dock button.on{background:#7fb7b0;color:#10201f}
 html body #toast{background:#1b2a30;border:1px solid #3d5862;backdrop-filter:none;border-radius:0}html body #toast.bad{border-color:#d9775a}
 html body .pe{left:auto;right:0;top:0;bottom:0;transform:none;width:min(470px,94vw);max-height:none;border-radius:0;padding:16px 18px;background:#1b2a30;backdrop-filter:none;border:0;border-left:1px solid #3d5862;box-shadow:none;color:#d6e4e6}
-html body .pe.net,html body .pe.jrn,html body .pe.ent,html body .pe.vac{width:min(600px,96vw)}
+html body .pe.net,html body .pe.jrn,html body .pe.ent,html body .pe.vac,html body .pe.mat{width:min(600px,96vw)}
 html body .pe:has(.enc),html body .pe:has(.inv2){width:min(940px,96vw)}
 html body #dash{left:auto;right:0;top:0;bottom:0;transform:none;width:min(580px,96vw);max-height:none;border-radius:0;padding:16px 18px;background:#1b2a30;backdrop-filter:none;border:0;border-left:1px solid #3d5862;box-shadow:none}
 html body #dash .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}html body #dash .cols{grid-template-columns:minmax(0,1fr)}
@@ -101,7 +101,7 @@ html body #top{left:calc(max(6px,env(safe-area-inset-left)) + 100px);top:0;paddi
 html body #info{font-size:10.5px;line-height:1.35;min-width:0;top:0;right:0;padding:5px 8px}
 html body #fish{top:64px;right:0;width:min(40vw,250px);padding:12px 14px}
 html body #bar{left:calc(max(6px,env(safe-area-inset-left)) + 100px);bottom:0;transform:none;gap:8px;max-width:calc(100vw - 80px)}
-html body .pe,html body .pe.net,html body .pe.jrn,html body .pe.ent,html body .pe.vac,html body .pe:has(.enc),html body .pe:has(.inv2),html body #dash{left:auto;right:0;top:0;bottom:0;transform:none;width:min(50vw,440px);max-height:none;padding:8px 10px;border-radius:0}
+html body .pe,html body .pe.net,html body .pe.jrn,html body .pe.ent,html body .pe.vac,html body .pe.mat,html body .pe:has(.enc),html body .pe:has(.inv2),html body #dash{left:auto;right:0;top:0;bottom:0;transform:none;width:min(50vw,440px);max-height:none;padding:8px 10px;border-radius:0}
 html body .pe .el,html body .pe .dt{max-height:none}
 html body .pe,html body #dash{overflow-x:hidden}html body .pe .tabs{flex-wrap:wrap;gap:6px;margin-bottom:10px}html body .pe .tab{padding:6px 12px;font-size:13px}html body .net .bar{flex-wrap:wrap;gap:6px}html body .net .bar .url{min-width:0}html body .pe>*,html body .pe .head,html body .pe .tabs{max-width:100%;min-width:0}
 /* Mobile seulement (demande de Lucas) : plus de bandeau « Missions » déplié en permanence en haut à gauche ; les missions restent accessibles par le bouton du rail, en volet à droite. */

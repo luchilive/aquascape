@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { newGameEmpty, buyTank, installSubstrate, buyStock, fillTank, activeTank, addHardscape, addEquipment, waterChange, siphon, buyFish, feedParticles, testWater } from './game';
-import { periodOf, questsOf, tickQuetes, lancement, tickLancement, lancementFini, serieInfo, creditSerie, SERIE_PALIERS, JOKERS_MAX } from './quetes';
+import { periodOf, questsOf, tickQuetes, lancement, tickLancement, lancementFini, serieInfo, creditSerie, SERIE_PALIERS, JOKERS_MAX, LANCEMENT_ETAPE_EUR, PER_EUR } from './quetes';
 
 const mk = () => { const g = newGameEmpty({ capital: 8000 }); g.settings.unlockAll = true; buyTank(g, { model: 'std250', name: 'B', waterType: 'fresh' }); return { g, t: activeTank(g) }; };
 const fill = (g: ReturnType<typeof mk>['g'], t: ReturnType<typeof mk>['t']) => { installSubstrate(g, t, 'quartz', 5, 0.5); buyStock(g, 'conditioner'); fillTank(g, t, { conditioner: true, temp: 25, roPct: 0 }); };
@@ -22,11 +22,11 @@ describe('missions périodiques', () => {
     expect(questsOf(g, t, 'd', NOW + 86_400_000).map((x) => x.id)).not.toEqual(a.map((x) => x.id) as never) ;
   });
   it('progression = actes réels depuis le début de la période ; récompense XP une seule fois ; nouvelle période = remise à zéro', () => {
-    const { g, t } = mk(); fill(g, t); tickQuetes(g, NOW); const m0 = questsOf(g, t, 'd', NOW); const xp0 = g.xp;
+    const { g, t } = mk(); fill(g, t); tickQuetes(g, NOW); const m0 = questsOf(g, t, 'd', NOW); const xp0 = g.xp; const mon0 = g.ledger.earned;
     const wc = m0.find((x) => x.id.endsWith(':wc')); const si = m0.find((x) => x.id.endsWith(':siphon'));
     waterChange(g, t, { pct: 10, conditioner: true, temp: 25, roPct: 0 }); siphon(g, t);
     const done = tickQuetes(g, NOW); expect(done.map((x) => x.id).sort()).toEqual([wc, si].filter(Boolean).map((x) => x!.id).sort());
-    if (done.length) expect(g.xp).toBeGreaterThan(xp0); const xp1 = g.xp; expect(tickQuetes(g, NOW)).toHaveLength(0); expect(g.xp).toBe(xp1);
+    if (done.length) { expect(g.xp).toBeGreaterThan(xp0); expect(g.ledger.earned - mon0).toBeCloseTo(done.length * PER_EUR.d, 5); } const xp1 = g.xp; expect(tickQuetes(g, NOW)).toHaveLength(0); expect(g.xp).toBe(xp1);
     tickQuetes(g, NOW + 86_400_000); expect(g.quetes!.d!.key).toBe('2026-12-11'); expect(questsOf(g, t, 'd', NOW + 86_400_000).every((x) => x.val === 0 || x.etat)).toBe(true);
   });
   it('les missions d’état (jours stables) suivent l’état du bac sans compteur propre', () => {
@@ -44,7 +44,9 @@ describe('mission de lancement', () => {
     installSubstrate(g, t, 'quartz', 5, 0.5); expect(S().find((s) => s.id === 'sol')?.fait).toBe(true);
     addHardscape(g, t, 'dragon', 0); const ids = S().map((s) => s.id); expect(ids.indexOf('pierres')).toBe(ids.indexOf('sol') + 1);
     expect(S().find((s) => s.id === 'pierres')?.fait).toBe(true); expect(S().find((s) => s.id === 'plantes')?.optionnel).toBe(true);
-    expect(tickLancement(g, t)).toBe(false); expect(g.quetes?.lancement).toBeFalsy(); void addEquipment;
+    const m0 = g.money, nDone = S().filter((x) => x.fait && !x.optionnel).length;
+    expect(tickLancement(g, t)).toBe(true); expect(g.money - m0).toBe(nDone * LANCEMENT_ETAPE_EUR);   // chaque étape réussie rapporte, une seule fois
+    expect(tickLancement(g, t)).toBe(false); expect(g.money - m0).toBe(nDone * LANCEMENT_ETAPE_EUR); expect(g.quetes?.lancement).toBeFalsy(); void addEquipment;
   });
 });
 

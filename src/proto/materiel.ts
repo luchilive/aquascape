@@ -1,0 +1,77 @@
+// Panneau « Matériel » (dock à gauche) : tout l'équipement du bac avec usure et efficacité réelles, état du brassage (suffisant ou non, que rajouter),
+// et déplacement / orientation / puissance des pompes (le moteur ne dessine pas encore le matériel en 3D : on le règle ici). Aucune règle nouvelle : tout vient de sim/materiel.ts et sim/game.ts.
+import type { Game, Tank } from '../core/types';
+import { barHtml } from '../core/gauge';
+import { moveItem, rotateItem, toggleEquip, serviceEquip, repairEquip } from '../sim/game';
+import { markDirty, derive } from '../sim/tank';
+import { brassageDe, lignesMateriel, type LigneMateriel } from '../sim/materiel';
+import { fmt } from '../core/util';
+
+export interface Materiel { toggle(show?: boolean): void; close(): void; readonly open: boolean; refresh(): void }
+const esc = (s: string) => s.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]!));
+const ETAT: Record<string, string> = { marche: 'en marche', arret: 'arrêté', panne: 'EN PANNE', coupure: 'sans courant' };
+
+export function makeMateriel(getG: () => Game, getTank: () => Tank, host: HTMLElement, onOpen: () => void, onChange: () => void): Materiel {
+  const el = document.createElement('div'); el.className = 'pe mat'; host.append(el);
+  const st = document.createElement('style');
+  st.textContent = `.mat .br{border:1px solid #3d5862;padding:10px 12px;margin:6px 0 14px}.mat .br.ok{border-color:#5f9e74}.mat .br.bad{border-color:#c0603c}.mat .br.warn{border-color:#c9a23c}
+.mat .br h3{margin:0 0 4px}.mat .kv{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:#9db6ba;margin:4px 0}.mat .kv b{color:#e6f0f1}
+.mat .eq{border:1px solid #3d5862;padding:9px 11px;margin:8px 0}.mat .eq .t{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.mat .eq .t b{font-size:13px;color:#e6f0f1}
+.mat .eq .s{font-size:11px;color:#9db6ba}.mat .eq .s.panne{color:#e07a5a}.mat .eq .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:6px}
+.mat .eq label{font-size:11px;color:#9db6ba;display:flex;gap:6px;align-items:center}.mat input[type=range]{width:120px}.mat .btn{font:inherit;font-size:11px;padding:4px 9px;background:transparent;color:#d6e4e6;border:1px solid #3d5862;cursor:pointer}.mat .btn:hover{background:#26404a}.mat .btn:disabled{opacity:.4;cursor:default}
+.mat .hint{font-size:11px;color:#7f9ca2;margin-top:4px}`;
+  document.head.append(st);
+  let msg = '';
+
+  function ligneHtml(l: LigneMateriel, D: ReturnType<typeof derive>): string {
+    const u = l.item.uid; const bad = l.etat === 'panne' || l.efficacite < 50 || l.usure > 80; const warn = l.efficacite < 80 || l.usure > 60;
+    const cls = bad ? 'bad' : warn ? 'wait' : '';
+    let ctl = `<button class="btn" data-onoff="${u}">${l.st.on ? 'Arrêter' : 'Mettre en marche'}</button>`;
+    if (l.etat === 'panne') ctl += `<button class="btn" data-fix="${u}">Réparer</button>`; else ctl += `<button class="btn" data-svc="${u}">Entretenir</button>`;
+    if (l.def.kind === 'pump') ctl += `<label>Puissance <input type="range" min="20" max="100" step="5" value="${Math.round((l.st.power ?? 1) * 100)}" data-pw="${u}"><span data-pwv="${u}">${Math.round((l.st.power ?? 1) * 100)} %</span></label>`;
+    let place = '';
+    if (l.deplacable) {
+      const wall = l.def.place === 'wall';
+      place = `<div class="row"><label>Position <input type="range" min="0" max="${Math.round(D.innerL)}" step="1" value="${Math.round(l.item.x)}" data-mx="${u}"><span>${Math.round(l.item.x)} cm</span></label>`
+        + (wall ? `<label>Hauteur <input type="range" min="5" max="${Math.round(D.innerH - 4)}" step="1" value="${Math.round(l.item.y)}" data-my="${u}"><span>${Math.round(l.item.y)} cm</span></label>` : '')
+        + `<label>Orientation <button class="btn" data-rot="${u}" data-d="-15">⟲</button><span>${Math.round(l.item.rot)}°</span><button class="btn" data-rot="${u}" data-d="15">⟳</button></label></div>`;
+    }
+    return `<div class="eq"><div class="t"><b>${esc(l.def.fr)}</b><span class="s${l.etat === 'panne' ? ' panne' : ''}">${ETAT[l.etat]} · ${Math.round(l.st.hours)} h</span></div>
+      ${barHtml('Usure', l.usure / 100, `${l.usure} %`, l.usure > 80 ? 'wait' : '')}${barHtml('Efficacité', l.efficacite / 100, `${l.efficacite} %`, cls)}
+      <div class="s">${esc(l.detail)}${l.debit !== undefined ? ` · débit réel ${fmt(l.debit, 0)} L/h sur ${l.def.flow} neuf` : ''}</div>
+      <div class="row">${ctl}</div>${place}</div>`;
+  }
+
+  function render() {
+    const t = getTank(); const D = derive(t); const lignes = lignesMateriel(t); const b = brassageDe(t);
+    const cls = b.verdict === 'suffisant' && b.zonesCalmes <= 0.35 && !b.coraux?.faibles ? 'ok' : b.verdict === 'insuffisant' || b.verdict === 'aucun' ? 'bad' : 'warn';
+    const titre = b.verdict === 'suffisant' ? 'Brassage suffisant' : b.verdict === 'insuffisant' ? 'Brassage insuffisant' : b.verdict === 'excessif' ? 'Courant très fort' : 'Aucun brassage';
+    el.innerHTML = `<div class="head"><div><h2>Matériel</h2><div class="sub">${esc(t.name)} · ${lignes.length} appareil${lignes.length > 1 ? 's' : ''} installé${lignes.length > 1 ? 's' : ''}</div></div><button class="x" id="mx">Fermer</button></div>
+      <div class="br ${cls}"><h3>${titre}</h3>
+        <div class="kv"><span>Débit total <b>${fmt(b.debitL, 0)} L/h</b></span><span>Renouvellement <b>${fmt(b.renouvellement, 1)} × / h</b></span><span>Visé <b>${b.cible.min}–${b.cible.max} ×</b></span><span>Zones calmes <b>${Math.round(b.zonesCalmes * 100)} %</b></span><span>Agitation de surface <b>${Math.round(Math.min(1, b.agitation) * 100)} %</b></span></div>
+        ${barHtml('Brassage atteint', Math.min(1, b.renouvellement / Math.max(1, b.cible.min)), `${fmt(b.renouvellement, 1)} / ${b.cible.min} ×`, b.verdict === 'suffisant' ? '' : 'wait')}
+        <div class="s" style="font-size:12px;color:#d6e4e6;margin-top:6px">${esc(b.conseil)}</div>
+        <div class="hint">Cibles = repères de conception (non sourcés) : ${b.cible.why}. Pour un corail précis, le courant local compte autant que le débit total.</div></div>
+      ${lignes.length ? lignes.map((l) => ligneHtml(l, D)).join('') : '<div class="sub">Aucun appareil installé. Ouvrez l’Atelier ou la Boutique pour en ajouter.</div>'}
+      <div class="sub" style="color:#d6e4e6">${esc(msg)}</div>`;
+    const q = <T extends HTMLElement>(s: string) => el.querySelector(s) as T | null;
+    q('#mx')!.onclick = () => toggle(false);
+    const g = getG(); const say = (r: { ok: boolean; msg: string }) => { msg = r.msg; if (r.ok) onChange(); render(); };
+    for (const x of Array.from(el.querySelectorAll<HTMLElement>('[data-onoff]'))) x.onclick = () => { toggleEquip(t, x.dataset.onoff!); onChange(); render(); };
+    for (const x of Array.from(el.querySelectorAll<HTMLElement>('[data-fix]'))) x.onclick = () => say(repairEquip(g, t, x.dataset.fix!));
+    for (const x of Array.from(el.querySelectorAll<HTMLElement>('[data-svc]'))) x.onclick = () => say(serviceEquip(g, t, x.dataset.svc!));
+    for (const x of Array.from(el.querySelectorAll<HTMLElement>('[data-rot]'))) x.onclick = () => { rotateItem(t, x.dataset.rot!, +x.dataset.d!); onChange(); render(); };
+    for (const x of Array.from(el.querySelectorAll<HTMLInputElement>('[data-pw]'))) {
+      x.oninput = () => { const s = el.querySelector(`[data-pwv="${x.dataset.pw}"]`); if (s) s.textContent = x.value + ' %'; };
+      x.onchange = () => { const it = t.items.find((i) => i.uid === x.dataset.pw); if (it?.eq) { it.eq.power = +x.value / 100; markDirty(t); onChange(); render(); } };
+    }
+    for (const x of Array.from(el.querySelectorAll<HTMLInputElement>('[data-mx],[data-my]'))) x.onchange = () => {
+      const u = x.dataset.mx ?? x.dataset.my!; const it = t.items.find((i) => i.uid === u); if (!it) return;
+      moveItem(t, u, x.dataset.mx ? +x.value : it.x, x.dataset.my ? +x.value : it.y, it.z); onChange(); render();
+    };
+  }
+  function toggle(show?: boolean) { const on = show ?? !el.classList.contains('on'); if (on) { onOpen(); msg = ''; render(); } el.classList.toggle('on', on); }
+  // rafraîchit les chiffres pendant que le panneau est ouvert, sauf si un curseur est en cours de réglage
+  setInterval(() => { if (el.classList.contains('on') && !(document.activeElement instanceof HTMLInputElement && el.contains(document.activeElement))) render(); }, 2500);
+  return { toggle, close: () => el.classList.remove('on'), get open() { return el.classList.contains('on'); }, refresh: () => { if (el.classList.contains('on')) render(); } };
+}

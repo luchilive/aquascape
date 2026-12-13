@@ -3,7 +3,7 @@ import type { Game, Tank } from '../core/types';
 import { barHtml, gaugeHtml } from '../core/gauge';
 import { level, levelOf, LEVELS } from '../sim/game';
 import { objectifs, reclamer } from './objectifs';
-import { lancement, PER_LABEL, periodOf, questsOf, serieInfo, tickLancement, tickQuetes, type Per } from '../sim/quetes';
+import { SERIE_EUR_PAR_XP, LANCEMENT_EUR, LANCEMENT_ETAPE_EUR, lancement, PER_LABEL, periodOf, questsOf, serieInfo, tickLancement, tickQuetes, type Per } from '../sim/quetes';
 
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
 const CSS = `#quetes{left:18px;top:62px;width:290px;max-height:calc(100vh - 180px);overflow:auto;font-family:Georgia,"Iowan Old Style",serif;padding:8px 10px}
@@ -32,17 +32,17 @@ export function makeQuetes(getG: () => Game, getTank: () => Tank, host: HTMLElem
     let h = `<button class="qh" data-q="tog"><span>Missions</span><small>${lan.length && !lanReq ? `lancement ${lanDone}/${lan.length}` : tot ? `aujourd’hui ${fait}/${tot}` : ''}</small><i>▸</i></button><div class="qb">${barHtml(`Niveau ${lv}`, pct / 100, hi > lo ? `${Math.round(g.xp)} / ${hi} XP` : `${Math.round(g.xp)} XP · max`, '')}`;
     { const si = serieInfo(g, now); if (si.n > 0 || si.best > 0) {
         const lib = si.etat === 'faite' ? 'aujourd’hui : fait ✓' : si.etat === 'a-poursuivre' ? 'à poursuivre aujourd’hui' : si.etat === 'joker' ? 'un joker couvrira les jours manqués' : si.etat === 'rompue' ? 'rompue — on recommence sans pression' : '';
-        h += `<div class="qm"><b>Série : ${si.n} jour${si.n > 1 ? 's' : ''}</b> <small>${lib} · record ${si.best} · jokers ${'●'.repeat(si.jokers)}${'○'.repeat(Math.max(0, 2 - si.jokers))}</small>${si.prochain ? `<div class="why">Prochain palier dans ${si.prochain.jours} jour${si.prochain.jours > 1 ? 's' : ''} : +${si.prochain.xp} XP. Un jour de repos est pardonné par un joker (+1 joker tous les 7 jours de série).</div>` : ''}</div>`;
+        h += `<div class="qm"><b>Série : ${si.n} jour${si.n > 1 ? 's' : ''}</b> <small>${lib} · record ${si.best} · jokers ${'●'.repeat(si.jokers)}${'○'.repeat(Math.max(0, 2 - si.jokers))}</small>${si.prochain ? `<div class="why">Prochain palier dans ${si.prochain.jours} jour${si.prochain.jours > 1 ? 's' : ''} : +${si.prochain.xp} XP et +${si.prochain.xp * SERIE_EUR_PAR_XP} €. Un jour de repos est pardonné par un joker (+1 joker tous les 7 jours de série).</div>` : ''}</div>`;
       } }
     if (lan.length) {
       const o = secOpen.has('lancement'); h += `<div class="qs"><button data-q="lancement"><span>Lancement</span><small>${lanReq ? 'terminé ✓' : `${lanDone}/${lan.length}`}</small></button>`;
-      if (o) h += barHtml('Départ de zéro', lanDone / lan.length, `${lanDone} sur ${lan.length}`, lanReq ? 'done' : '') + lan.map((s) => `<div class="qm${s.fait ? ' ok' : ''}"><b>${s.fait ? '✓ ' : ''}${esc(s.titre)}${s.optionnel && !s.fait ? ' <small>(facultatif)</small>' : ''}</b>${s.fait ? '' : `<div class="why">${esc(s.pourquoi)}</div>${GO[s.ou] ? `<button data-go="${GO[s.ou]}">Ouvrir</button>` : ''}`}</div>`).join('');
+      if (o) h += `<div class="why">Chaque étape rapporte ${LANCEMENT_ETAPE_EUR} €, et la mission complète ${LANCEMENT_EUR} € de plus.</div>` + barHtml('Départ de zéro', lanDone / lan.length, `${lanDone} sur ${lan.length}`, lanReq ? 'done' : '') + lan.map((s) => `<div class="qm${s.fait ? ' ok' : ''}"><b>${s.fait ? '✓ ' : ''}${esc(s.titre)}${s.optionnel && !s.fait ? ' <small>(facultatif)</small>' : !s.optionnel ? ` <small>+${LANCEMENT_ETAPE_EUR} €</small>` : ''}</b>${s.fait ? '' : `<div class="why">${esc(s.pourquoi)}</div>${GO[s.ou] ? `<button data-go="${GO[s.ou]}">Ouvrir</button>` : ''}`}</div>`).join('');
       h += '</div>';
     }
     for (const { p, qs } of pers) {
       const o = secOpen.has(p); const f = qs.filter((q) => q.fait).length; const per = periodOf(p, now);
       h += `<div class="qs"><button data-q="${p}"><span>${PER_LABEL[p]}</span><small>${qs.length ? `${f}/${qs.length}` : '—'}</small></button>`;
-      if (o) h += qs.length ? gaugeHtml(p === 'd' ? 'Fin de la journée' : p === 'w' ? 'Fin de la semaine' : 'Fin du mois', per.start, per.end) + qs.map((q) => `<div class="qm${q.fait ? ' ok' : ''}"><b>${q.fait ? '✓ ' : ''}${esc(q.titre)}</b> <small>+${q.xp} XP</small>${barHtml('', q.val / q.cible, `${q.val} / ${q.cible}`, q.fait ? 'done' : '')}<div class="why">${esc(q.pourquoi)}</div></div>`).join('') : '<div class="qm"><div class="why">Remplissez le bac pour débloquer les missions.</div></div>';
+      if (o) h += qs.length ? gaugeHtml(p === 'd' ? 'Fin de la journée' : p === 'w' ? 'Fin de la semaine' : 'Fin du mois', per.start, per.end) + qs.map((q) => `<div class="qm${q.fait ? ' ok' : ''}"><b>${q.fait ? '✓ ' : ''}${esc(q.titre)}</b> <small>+${q.xp} XP · +${q.eur} €</small>${barHtml('', q.val / q.cible, `${q.val} / ${q.cible}`, q.fait ? 'done' : '')}<div class="why">${esc(q.pourquoi)}</div></div>`).join('') : '<div class="qm"><div class="why">Remplissez le bac pour débloquer les missions.</div></div>';
       h += '</div>';
     }
     { const o = secOpen.has('obj'); h += `<div class="qs"><button data-q="obj"><span>Objectifs</span><small>${objOk}/${obj.length}</small></button>`;
