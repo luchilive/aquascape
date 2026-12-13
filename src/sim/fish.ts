@@ -9,7 +9,11 @@ import { q10, nh3ppm } from './chem';
 
 export const GUT_PER_G = 10;       // mg d'aliment sec par g de poisson
 export const MAINT = 0.0005;       // fraction de la masse en aliment sec / heure
-export const FAST = 0.4;           // métabolisme à jeun
+export const FAST = 0.4;
+/** Broutage d'algues et de biofilm (C16) : un brouteur (herb ≥ 0,5 et graze > 0) se nourrit en partie de ce qu'il broute, sans dépendre des granulés que les autres poissons mangent avant lui.
+ *  PARAMÈTRES DE CONCEPTION (aucune valeur mesurée) : apport maximal = 30 % de l'entretien (MAINT) quand les algues couvrent ≥ 10 % du bac ; le biofilm de base (vitres, décor) vaut 25 % de ce maximum. Un brouteur ne vit donc pas d'algues seules : elles allongent sa survie et complètent la ration.
+ *  Ce n'est pas une hausse de résistance : sans algues, sans biofilm exploitable ni nourriture, le brouteur meurt de faim comme avant. */
+export const GRAZE_FEED = 0.3 * MAINT, GRAZE_BIOFILM = 0.25, GRAZE_ALGAE_FULL = 0.1;           // métabolisme à jeun
 export const RESERVE_CAP = 0.08;
 
 export const fishMass = (f: Fish, s: SpeciesDef = speciesById(f.sp)) => s.ma * f.len ** 3;
@@ -94,6 +98,11 @@ export function stepFishLife(g: Game, t: Tank, dtReal: number, hm: number, hb: n
     const mass = fishMass(f, s);
     const cap = gutCap(f, s);
     const qT = q10(C.T, s.temp[1], 2);
+    // — broutage : apport propre aux brouteurs
+    if (s.graze > 0 && s.herb >= 0.5) {
+      const avail = Math.max(GRAZE_BIOFILM, clamp(t.bio.algaeG / GRAZE_ALGAE_FULL, 0, 1));
+      f.gut = Math.min(cap * 1.3, f.gut + GRAZE_FEED * avail * Math.min(1, s.graze) * mass * 1000 * hm);
+    }
     // — digestion et énergie
     const dig = f.gut * (1 - Math.exp(-0.18 * qT * hm));
     f.gut -= dig;
