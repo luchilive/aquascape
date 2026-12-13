@@ -585,3 +585,12 @@ La révision 2 des coraux mous et le groupe 9 sont fusionnés dans `main`. La r�
 - **Paramètres de conception (non sourcés)** : pH, dGH, tolérances, agressivité, régime, reproduction, prix, niveau de déblocage, dimorphisme de taille (`maleScale`). Seules tailles et plages de température viennent du catalogue de travail V1 (provisoire). Fiches « provisional ».
 - Pas de sprite 2D (le moteur 2D utilise son repli) : ces ids sont exclus du test d'atlas.
 - Reproduction : pontes en paire (combattant, gourami) traitées par le modèle générique d'œufs gardés ; pas de nid de bulles.
+
+## Lots 4-5-6 de Codex (13 déc. 2026)
+- Reçus : lot 4 (10 espèces d'eau douce), lot 5 (9 poissons marins), lot 6 (9 invertébrés). SHA256 vérifiés, patchs limités à `public/models/`.
+- **Branchés** : les 19 poissons des lots 4 et 5 (fiches + modèles 3D, un GLB par sexe pour ramirezi, apistogramma, pelvicachromis) et le modèle 3D de la crevette nettoyeuse (lysmata, déjà au catalogue).
+- **Non branchés** : crevette amano, mélanie, crevette pistolet, troque, nassarius, oursin, bénitier, anémone bulle (modèles livrés, mais ils demandent un comportement propre : photosymbiose, déplacement d'objets, association gobie-crevette).
+- **Vérifié** : compilation, 297 tests, chargement des 20 modèles dans un bac 3D, aucune erreur console.
+- **Non vérifié** : jugement artistique de Lucas, équilibre de jeu, comportement durable de chaque espèce, téléphone.
+- Paramètres de conception (non sourcés) : tout sauf tailles et plages de température. Dimorphisme de taille ramirezi (mâle plus grand), apistogramma, pelvicachromis : `maleScale`. Otocinclus : taxon pris sur le modèle (O. vittatus).
+- Mandarin (niveau 5) et poisson-ange (niveau 4) : espèces difficiles, régime/comportement simplifiés ; kauderni en incubation buccale via le modèle « mouth » existant.
