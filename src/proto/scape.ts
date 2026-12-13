@@ -5,6 +5,7 @@ import { floorAt } from '../sim/tank';
 import { mergeVertices } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { fbm, ridged, rng, clamp, lerp, merge, smooth } from './util';
 import { patch } from './shading';
+import { applySoil } from './soil3d';
 
 const C = (s: string) => new THREE.Color(s);
 
@@ -29,6 +30,7 @@ export function buildSubstrate(t: Tank, L: number, D: number, rocks: PlacedItem[
   g.setAttribute('color', new THREE.BufferAttribute(colors, 3)); g.computeVertexNormals();
   const m = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.92, metalness: 0, bumpMap: grainTex(), bumpScale: 1.4 });
   patch(m); const mesh = new THREE.Mesh(g, m); mesh.receiveShadow = true; mesh.castShadow = false;
+  applySoil(m, g, def.id, L, D);
   // jupe pleine jusqu'au fond du bac (le sol est un volume, pas une feuille)
   const sp: number[] = [], sc: number[] = [], si: number[] = []; const px = g.attributes.position; const cl = g.attributes.color;
   const edge = (ids: number[]) => { const b = sp.length / 3; for (const i of ids) { sp.push(px.getX(i), px.getY(i), px.getZ(i), px.getX(i), 0, px.getZ(i)); const q = fbm(px.getX(i) * 0.25, 0, px.getZ(i) * 0.25, 2) * 0.04; const r = pal[0].r * 0.8 + q, gg = pal[0].g * 0.8 + q, bb = pal[0].b * 0.8 + q; sc.push(r, gg, bb, r * 0.55, gg * 0.55, bb * 0.55); } for (let k = 0; k < ids.length - 1; k++) { const a = b + k * 2; si.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); } };

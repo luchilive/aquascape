@@ -1,0 +1,340 @@
+{
+  "version": 1,
+  "assetId": "aragonite",
+  "id": "aragonite",
+  "category": "substrate",
+  "units": "centimetres",
+  "axes": {
+    "up": "+Y",
+    "forward": "+Z"
+  },
+  "origin": "base contact, local Y=0; XZ centred",
+  "license": "UNLICENSED",
+  "provenance": "Original AquaScape geometry and PBR maps; no external model or texture.",
+  "variants": {
+    "0": {
+      "form": 0,
+      "textureSets": {
+        "512": {
+          "baseColor": {
+            "bytes": 35971,
+            "sha256": "a29e0b36ba9d230b8184102a81ce44ca9e06340d42ce9b83a2cfca2985bd2e2b"
+          },
+          "normal": {
+            "bytes": 314991,
+            "sha256": "ba3d2649f470ba6260d01996ac4517c297578254c3615dbe8d028a9313c30557"
+          },
+          "ORM": {
+            "bytes": 48849,
+            "sha256": "ad52874cb6c2ba7519b6520802bd9a42f1e2db26112673ec61bd24cd4388bf72"
+          }
+        },
+        "2048": {
+          "baseColor": {
+            "bytes": 608250,
+            "sha256": "47f2752d16735def507d51d63b60bc503cab309dbc3c37b74442cdc2d6615a0a"
+          },
+          "normal": {
+            "bytes": 4795885,
+            "sha256": "408984a9773be9d97fe3c220e64ce14627f6d693ad3a31ec9287d9bd2241d2d8"
+          },
+          "ORM": {
+            "bytes": 912620,
+            "sha256": "852c54639a5cda0ebafacba824081b4226a4b1d1c89e59386a9f3cc6dd8dbba7"
+          }
+        }
+      },
+      "lods": [
+        {
+          "file": "substrate_aragonite_0_lod0.glb",
+          "lod": 0,
+          "size": 0,
+          "dimensionsCm": [
+            32,
+            4.083993434906006,
+            32
+          ],
+          "triangles": 9218,
+          "bytes": 6389788,
+          "sha256": "5d38b8c517dbe5df5e28ae17e24aa6e6a51218b7b15faf37239a4d0cee97e701",
+          "textureSize": 2048,
+          "source": "tools/models/decors/soils/aragonite/0/substrate_aragonite_0_lod0.blend"
+        },
+        {
+          "file": "substrate_aragonite_0_lod1.glb",
+          "lod": 1,
+          "size": 0,
+          "dimensionsCm": [
+            32,
+            4.083993434906006,
+            32
+          ],
+          "triangles": 2562,
+          "bytes": 6347224,
+          "sha256": "eb254c5ba923ad86bcc28cbda2019b6e61c9326e0c65d45bd4339161575696a6",
+          "textureSize": 2048,
+          "source": "tools/models/decors/soils/aragonite/0/substrate_aragonite_0_lod1.blend"
+        },
+        {
+          "file": "substrate_aragonite_0_lod2.glb",
+          "lod": 2,
+          "size": 0,
+          "dimensionsCm": [
+            32,
+            4.083861351013184,
+            32
+          ],
+          "triangles": 770,
+          "bytes": 414940,
+          "sha256": "332659d64842dbf15d0870425af60feb927edfb1fb4a6cd1338a17855d5f37b7",
+          "textureSize": 512,
+          "source": "tools/models/decors/soils/aragonite/0/substrate_aragonite_0_lod2.blend"
+        }
+      ]
+    },
+    "1": {
+      "form": 1,
+      "textureSets": {
+        "512": {
+          "baseColor": {
+            "bytes": 36034,
+            "sha256": "048ea6627caf8088cd27faaa061b80b74f171e921f978b7f34dd4d1fc45d67b9"
+          },
+          "normal": {
+            "bytes": 314529,
+            "sha256": "262a3290f11683a8939dcbe6c89c5f35d105e7085dba94658085ef5bdef3c24f"
+          },
+          "ORM": {
+            "bytes": 48551,
+            "sha256": "f142cbb69f97dfc0d086a32e8cd42c3b922bb3ee4778f771cf6ffd3a6dd11867"
+          }
+        },
+        "2048": {
+          "baseColor": {
+            "bytes": 608862,
+            "sha256": "ca869118ae2e40ea593cfb19cc02e1c885677ba40e36086745bf81de9e1f5e3b"
+          },
+          "normal": {
+            "bytes": 4788460,
+            "sha256": "f7b2411227e36afa79a9d51a37dc8ff9189e8b91d92e679ad1342aeea97a1be9"
+          },
+          "ORM": {
+            "bytes": 912095,
+            "sha256": "9534d67b90842a986b2a0892ed12b21f9c8c38de543681163191113106b569dc"
+          }
+        }
+      },
+      "lods": [
+        {
+          "file": "substrate_aragonite_1_lod0.glb",
+          "lod": 0,
+          "size": 0,
+          "dimensionsCm": [
+            32,
+            4.083993911743164,
+            32
+          ],
+          "triangles": 9218,
+          "bytes": 6382220,
+          "sha256": "c5404dfeca4d042857f45908a75a7a8ce88cfcce3b1aed76fecf003bb0b4381e",
+          "textureSize": 2048,
+          "source": "tools/models/decors/soils/aragonite/1/substrate_aragonite_1_lod0.blend"
+        },
+        {
+          "file": "substrate_aragonite_1_lod1.glb",
+          "lod": 1,
+          "size": 0,
+          "dimensionsCm": [
+            32,
+            4.0839433670043945,
+            32
+          ],
+          "triangles": 2562,
+          "bytes": 6340044,
+          "sha256": "1f282e8ce9d7888e1f6899cc5b3bc7b8418f10993e9acfa71fe2bfe6d1a14d56",
+          "textureSize": 2048,
+          "source": "tools/models/decors/soils/aragonite/1/substrate_aragonite_1_lod1.blend"
+        },
+        {
+          "file": "substrate_aragonite_1_lod2.glb",
+          "lod": 2,
+          "size": 0,
+          "dimensionsCm": [
+            32,
+            4.0839385986328125,
+            32
+          ],
+          "triangles": 770,
+          "bytes": 414084,
+          "sha256": "bfa7dd5ec40da859391c4f83fac79cac9c36a6da2df1ecdbea90495cc350dad8",
+          "textureSize": 512,
+          "source": "tools/models/decors/soils/aragonite/1/substrate_aragonite_1_lod2.blend"
+        }
+      ]
+    },
+    "2": {
+      "form": 2,
+      "textureSets": {
+        "512": {
+          "baseColor": {
+            "bytes": 36083,
+            "sha256": "12e25d8758575c8740dd8b225269fad12263fcdeaa1756309fa6f67893afbe9b"
+          },
+          "normal": {
+            "bytes": 314589,
+            "sha256": "30d700ec790ac7d55e464f9c217bad9728d3fc06996dddbf87d6ee54d02e61fa"
+          },
+          "ORM": {
+            "bytes": 48506,
+            "sha256": "afa811a5c11f01f98953e01a14dfe3ead1ee21d30dfae3126c77c3594d304d15"
+          }
+        },
+        "2048": {
+          "baseColor": {
+            "bytes": 609427,
+            "sha256": "6a17fed63dcccecc64c0c63ef74ac752d733f450ac09cededcc612a2819a52c3"
+          },
+          "normal": {
+            "bytes": 4797748,
+            "sha256": "f4b84ff0a70c1211766d6a309106db3ed04b5db650d18d923aa7ea502abf7edc"
+          },
+          "ORM": {
+            "bytes": 916892,
+            "sha256": "5f982801b5b9dc64097d4e37c30b79992e665c801cf6fbdb65bc00498689c43f"
+          }
+        }
+      },
+      "lods": [
+        {
+          "file": "substrate_aragonite_2_lod0.glb",
+          "lod": 0,
+          "size": 0,
+          "dimensionsCm": [
+            32,
+            4.083980083465576,
+            32
+          ],
+          "triangles": 9218,
+          "bytes": 6396604,
+          "sha256": "19c6fede14cd7ffaf2b1ec668d6fb1451a2d2d2dd36c603b42f272eed15b23d0",
+          "textureSize": 2048,
+          "source": "tools/models/decors/soils/aragonite/2/substrate_aragonite_2_lod0.blend"
+        },
+        {
+          "file": "substrate_aragonite_2_lod1.glb",
+          "lod": 1,
+          "size": 0,
+          "dimensionsCm": [
+            32,
+            4.083935737609863,
+            32
+          ],
+          "triangles": 2562,
+          "bytes": 6354912,
+          "sha256": "1e19328089cbb8bc3081e754c15edc25ddbe5785056fbad0e230b70d77ec6f07",
+          "textureSize": 2048,
+          "source": "tools/models/decors/soils/aragonite/2/substrate_aragonite_2_lod1.blend"
+        },
+        {
+          "file": "substrate_aragonite_2_lod2.glb",
+          "lod": 2,
+          "size": 0,
+          "dimensionsCm": [
+            32,
+            4.083931922912598,
+            32
+          ],
+          "triangles": 770,
+          "bytes": 414336,
+          "sha256": "394ea99c712cdcf73b0e9214508b4cf6a592fff086ac97fdc23daa1f99144867",
+          "textureSize": 512,
+          "source": "tools/models/decors/soils/aragonite/2/substrate_aragonite_2_lod2.blend"
+        }
+      ]
+    },
+    "3": {
+      "form": 3,
+      "textureSets": {
+        "512": {
+          "baseColor": {
+            "bytes": 36074,
+            "sha256": "9ab0eea86531c8e99f12541dc3037ca4c87fed2469cbab717fa9b280303e85b6"
+          },
+          "normal": {
+            "bytes": 314722,
+            "sha256": "01e97a7af57571fec5cd3c30e599f3d965b84f3b6bc66b77a3ef794869f8d2e8"
+          },
+          "ORM": {
+            "bytes": 48909,
+            "sha256": "677df774fc5ce335efdb4e0bb465c7e9e29656a8282a8f5e9010c05340cf33be"
+          }
+        },
+        "2048": {
+          "baseColor": {
+            "bytes": 609885,
+            "sha256": "2459c3f19aca9651655b917f9561cfa475457df418af82c894eaf46e762ba89e"
+          },
+          "normal": {
+            "bytes": 4796564,
+            "sha256": "e740b37257a848121ea5e25de3f74081ec9529bd6a211a6b8b529147774603b1"
+          },
+          "ORM": {
+            "bytes": 914735,
+            "sha256": "0bb9d44fbb4d84bcccba0ebefdacd184d47cac968e7a302796b8cfac94fb99e3"
+          }
+        }
+      },
+      "lods": [
+        {
+          "file": "substrate_aragonite_3_lod0.glb",
+          "lod": 0,
+          "size": 0,
+          "dimensionsCm": [
+            32,
+            4.083992004394531,
+            32
+          ],
+          "triangles": 9218,
+          "bytes": 6393852,
+          "sha256": "a7210d0228c592ed0231e8bcc4d804790ba9f7adccc34360ba103dad2a5e4acc",
+          "textureSize": 2048,
+          "source": "tools/models/decors/soils/aragonite/3/substrate_aragonite_3_lod0.blend"
+        },
+        {
+          "file": "substrate_aragonite_3_lod1.glb",
+          "lod": 1,
+          "size": 0,
+          "dimensionsCm": [
+            32,
+            4.083981990814209,
+            32
+          ],
+          "triangles": 2562,
+          "bytes": 6351772,
+          "sha256": "b8716db1038ec47aa0865b4f6fa16711ad4abf28955d7a8320c200531e16b9b5",
+          "textureSize": 2048,
+          "source": "tools/models/decors/soils/aragonite/3/substrate_aragonite_3_lod1.blend"
+        },
+        {
+          "file": "substrate_aragonite_3_lod2.glb",
+          "lod": 2,
+          "size": 0,
+          "dimensionsCm": [
+            32,
+            4.083921432495117,
+            32
+          ],
+          "triangles": 770,
+          "bytes": 414880,
+          "sha256": "0c8b931689bf72c75d4c153843014177458340c9642d0cbcddf48782844681b5",
+          "textureSize": 512,
+          "source": "tools/models/decors/soils/aragonite/3/substrate_aragonite_3_lod2.blend"
+        }
+      ]
+    }
+  },
+  "newVariantsProvenance": "Original AquaScape sculpt/geometry/maps; reference photographs observed only, no external pixels or models.",
+  "artisticStatus": "pending Lucas",
+  "texturePackaging": "embedded KTX2 + Meshopt",
+  "totalNewGlbBytes": 52614656
+}

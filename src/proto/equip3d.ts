@@ -6,16 +6,18 @@ import { eqById } from '../data/equipment';
 
 /** Équipements GLB de Codex (13 déc. 2026, artistiquement non validés par Lucas) : 1 unité = 1 cm, Y haut, +Z façade, pied à Y = 0, centré en X et Z.
  *  Seuls les appareils visibles dans le bac sont dessinés ; ceux rangés dans le meuble (filtres externes, décantation, groupe froid, écumeur, UV, osmoseur) restent invisibles, comme dans la réalité.
- *  Les rampes (barre lumineuse teintée par le moteur) et le couvercle gardent leur rendu procédural. */
+ *  Rampes et couvercle sont posés par `syncTop` ; sans rampe installée, la barre procédurale reste. */
 const base = import.meta.env.BASE_URL || '/';
 export const SHOWN = new Set(['sponge', 'heater100', 'heater300', 'heater500', 'pump2000', 'pump6000', 'wave12000', 'co2', 'probe_ph', 'probe_o2', 'probe_sal', 'feeder', 'ato', 'ato60']);
+/** Rampes et couvercle : dessinés au-dessus du bac par `syncTop` (main.ts), à la largeur du bac. */
+export const TOP = new Set(['led_fresh100', 'led_marine100', 'led_plant100', 'led_smart100', 'led_smart_marine100', 'lid_glass']);
 /** Modèle utilisé par un appareil (l'osmolateur à grande réserve réutilise le modèle de l'osmolateur). */
 const MODEL: Record<string, string> = { ato60: 'ato' };
 const tpl = new Map<string, THREE.Group>(); const pending = new Set<string>();
 export function preloadEquip(ids: string[]) {
   const l = glbLoader(); if (!l) return;
   for (const id of new Set(ids)) {
-    if (!SHOWN.has(id) || tpl.has(id) || pending.has(id)) continue; pending.add(id);
+    if (!(SHOWN.has(id) || TOP.has(id)) || tpl.has(id) || pending.has(id)) continue; pending.add(id);
     const m = MODEL[id] ?? id; l.load(`${base}models/${m}/equipment_${m}_lod0.glb`, (g) => { tpl.set(id, g.scene); pending.delete(id); }, undefined, (e) => { console.warn('GLB équipement indisponible :', id, e); pending.delete(id); });
   }
 }

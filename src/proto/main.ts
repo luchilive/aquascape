@@ -7,7 +7,7 @@ import { makeEffets } from './effets';
 import { worldEvents } from '../sim/behave';
 import { makeQuetes } from './quetes';
 import { CORAL_FLAGS } from '../data/corals';
-import { preloadEquip, makeEquip, baseOffset, SHOWN } from './equip3d';
+import { TOP, preloadEquip, makeEquip, baseOffset, SHOWN } from './equip3d';
 import { lampColor } from '../sim/lamp';
 import { eqById } from '../data/equipment';
 import { activeTank, simulate, buyFish, save, exportFile, importFile, currentSaveKey, eraseSave } from '../sim/game';
@@ -76,7 +76,7 @@ const itemMap = new Map<string, THREE.Object3D>();
 const posSig = new Map<string, string>();   // dernière position posée par élément (détecte un déplacement)
 const glbDecor = new Map<string, THREE.Object3D>();   // uid → version GLB déjà posée (le procédural est remplacé quand elle arrive)
 function syncItems() {
-  if (useGLB) preloadDecor(tank.items.filter((i) => i.kind === 'plant').map((i) => i.def), tank.items.filter((i) => i.kind === 'rock' || i.kind === 'wood').map((i) => ({ def: i.def, size: i.size })));
+  if (useGLB) preloadDecor(tank.items.filter((i) => i.kind === 'plant').map((i) => i.def), tank.items.filter((i) => i.kind === 'rock' || i.kind === 'wood').map((i) => ({ def: i.def, size: i.size, seed: i.seed })));
   for (const [uid, o] of [...itemMap, ...glbDecor]) if (!tank.items.some((i) => i.uid === uid)) { world.root.remove(o); const k = scapeObjs.indexOf(o); if (k >= 0) scapeObjs.splice(k, 1); itemMap.delete(uid); glbDecor.delete(uid); posSig.delete(uid); }   // élément retiré du bac
   for (const it of tank.items) {
     // élément déplacé ou retourné (panneau Décor) : on repose le modèle déjà affiché
@@ -93,7 +93,7 @@ function syncItems() {
     if (useGLB && (it.kind === 'plant' || it.kind === 'rock' || it.kind === 'wood')) {
       let g3: THREE.Object3D | null = null; let yb = 0; const wx = it.x - L / 2, wz = -Dp / 2 + it.z * Dp;
       if (it.kind === 'plant') { const d = PLANTS.find((p) => p.id === it.def); if (d) { g3 = makeGLBPlant(d.id, d.startH, d.maxH, Math.max(d.startH, d.maxH * (it.bio ?? 0.7) * 0.9), it.seed); yb = floorY(wx, wz) - 0.3; } }
-      else { g3 = makeGLBProp(it.def, it.size); yb = floorY(wx, wz) + (it.kind === 'rock' ? -0.8 : 0.2); }
+      else { g3 = makeGLBProp(it.def, it.size, it.seed); yb = floorY(wx, wz) + (it.kind === 'rock' ? -0.8 : 0.2); }
       if (g3) { const old = itemMap.get(it.uid); if (old) { world.root.remove(old); scapeObjs.splice(scapeObjs.indexOf(old), 1); itemMap.delete(it.uid); } place(g3, it, yb); itemMap.set(it.uid, g3); glbDecor.set(it.uid, g3); continue; }
     }
     if (itemMap.has(it.uid)) continue;
@@ -121,6 +121,26 @@ function syncEquip() {
   }
 }
 syncEquip();
+// Rampe lumineuse et couvercle de Codex, posés au-dessus du bac à sa largeur. Le matériau lumineux de la rampe est celui de la barre procédurale, que le moteur
+// teinte et module selon l'heure : la rampe GLB suit donc exactement la lumière du jeu. Sans rampe installée, la barre procédurale reste en place.
+const topMap = new Map<string, THREE.Object3D>();
+function syncTop() {
+  const tops = tank.items.filter((i) => i.kind === 'equip' && TOP.has(i.def)); if (useGLB) preloadEquip(tops.map((i) => i.def));
+  for (const [uid, o] of topMap) if (!tops.some((i) => i.uid === uid)) { world.root.remove(o); topMap.delete(uid); }
+  for (const it of tops) {
+    if (topMap.has(it.uid)) continue; const m = useGLB ? makeEquip(it.def) : null; if (!m) continue;
+    const lid = it.def === 'lid_glass'; const { x, y, z } = m.size;
+    if (lid) { m.obj.scale.set((L + 2) / x, 1, (Dp + 2) / z); m.obj.position.set(0, H - 1, 0); }
+    else {
+      const k = Math.min(2.4, Math.max(0.6, (L * 0.9) / x)); const t = Math.min(1.5, Math.sqrt(k)); m.obj.scale.set(k, t, t); m.obj.position.set(0, H + 4, Dp * 0.12);
+      m.obj.traverse((o) => { const me = o as THREE.Mesh; if (me.isMesh && (me.material as THREE.Material).name === 'Equipment_emitter') me.material = world.bar.material; });
+      world.bar.visible = false; world.barBody.visible = false;
+    }
+    void y; world.root.add(m.obj); topMap.set(it.uid, m.obj);
+  }
+  if (!tops.some((i) => i.def !== 'lid_glass')) { world.bar.visible = true; world.barBody.visible = true; }
+}
+syncTop();
 // Coraux : un corail du moteur = une colonie 3D, posée sur sa roche (coordonnées du moteur : x en cm, y en cm depuis le fond du bac, z en fraction de la profondeur).
 const rc = new THREE.Raycaster();
 const coralSig = new Map<string, string>();
@@ -397,7 +417,7 @@ function loop(now: number) {
   acc += dt; if (acc > 3) acc = 3; let steps = 0;
   while (acc >= 1) { acc -= 1; if (!viewer) simulate(g, 1, Date.now() - 1000, true); steps++; if (steps === 1) { dash.update(); panels.tick(); quetes.update(); { const pe = document.getElementById('purse'); if (pe) { if (session.mode === 'partie' && !viewer) { const v = isFinite(g.money) ? Math.round(g.money).toLocaleString('fr-FR') + ' €' : 'budget illimité'; pe.style.display = ''; if (pe.textContent !== v) pe.textContent = v; } } } } }
   const env = envAt(Date.now(), true); stepMovement(g, tank, dt, env);
-  if (steps || ++slow % 60 === 0) { syncItems(); syncEquip(); syncCorals(); syncFish(); if (studio || allStudio.length) for (const e of fishMap.values()) e.inst.group.visible = false; }
+  if (steps || ++slow % 60 === 0) { syncItems(); syncEquip(); syncTop(); syncCorals(); syncFish(); if (studio || allStudio.length) for (const e of fishMap.values()) e.inst.group.visible = false; }
   if (clockDay) { const d0 = new Date(); const hr = d0.getHours() + d0.getMinutes() / 60; const sm = (a: number, b: number, x: number) => clamp((x - a) / (b - a), 0, 1); dayTarget = sm(6, 8.5, hr) * (1 - sm(19, 21.5, hr)); }
   else if (autoDay) { const h = (T / 60) % 1; dayTarget = clamp(0.5 + 0.9 * Math.sin(h * Math.PI * 2 - Math.PI / 2) * -1, 0, 1) ; }
   day = lerp(day, dayTarget, 1 - Math.exp(-dt * 0.9)); world.setDay(day); { const sm = lampTint(tank); world.setTint(sm, day); } post.day = day; post.exposure = 0.95 + 0.25 * (1 - day) * 0 + 0.1 * day;
