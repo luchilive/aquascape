@@ -1,0 +1,4687 @@
+{
+ "version": 1,
+ "generated": "2026-12-13",
+ "note": "Estimations de conception (non mesurées). Aucune production lancée.",
+ "assets": [
+  {
+   "id": "egg_clear",
+   "lot": 8,
+   "pack": "A",
+   "category": "egg",
+   "name": "Œuf pélagique / dispersé (translucide)",
+   "taxon": "—",
+   "sizeCm": 0.15,
+   "kind": "nouveau",
+   "trisLod": [
+    80,
+    32,
+    12
+   ],
+   "textures": "atlas embryon 256² (3 stades)",
+   "estKB": 25,
+   "priority": "P1",
+   "dependsOn": [
+    "E-OEUF"
+   ],
+   "lods": 3,
+   "notes": "instancié ; stades par uniforme shader",
+   "status": "proposé"
+  },
+  {
+   "id": "egg_adhesive_leaf",
+   "lot": 8,
+   "pack": "A",
+   "category": "egg",
+   "name": "Grappe d’œufs adhésifs sur feuille",
+   "taxon": "—",
+   "sizeCm": 0.2,
+   "kind": "nouveau",
+   "trisLod": [
+    600,
+    250,
+    80
+   ],
+   "textures": "atlas embryon partagé",
+   "estKB": 30,
+   "priority": "P1",
+   "dependsOn": [
+    "E-OEUF"
+   ],
+   "lods": 3,
+   "notes": "rasbora ; pose sur la normale de la feuille",
+   "status": "proposé"
+  },
+  {
+   "id": "egg_clutch_cave_s",
+   "lot": 8,
+   "pack": "A",
+   "category": "egg",
+   "name": "Ponte en grotte / sur support (petite)",
+   "taxon": "—",
+   "sizeCm": 3,
+   "kind": "nouveau",
+   "trisLod": [
+    1200,
+    500,
+    150
+   ],
+   "textures": "atlas embryon partagé",
+   "estKB": 40,
+   "priority": "P1",
+   "dependsOn": [
+    "E-OEUF",
+    "E-GARDE"
+   ],
+   "lods": 3,
+   "notes": "cichlidés, ancistrus, pseudo ; ventilation par le gardien = animation moteur",
+   "status": "proposé"
+  },
+  {
+   "id": "egg_clutch_cave_m",
+   "lot": 8,
+   "pack": "A",
+   "category": "egg",
+   "name": "Ponte en grotte / sur support (moyenne)",
+   "taxon": "—",
+   "sizeCm": 3,
+   "kind": "nouveau",
+   "trisLod": [
+    1200,
+    500,
+    150
+   ],
+   "textures": "atlas embryon partagé",
+   "estKB": 40,
+   "priority": "P1",
+   "dependsOn": [
+    "E-OEUF",
+    "E-GARDE"
+   ],
+   "lods": 3,
+   "notes": "cichlidés, ancistrus, pseudo ; ventilation par le gardien = animation moteur",
+   "status": "proposé"
+  },
+  {
+   "id": "egg_clutch_cave_l",
+   "lot": 8,
+   "pack": "A",
+   "category": "egg",
+   "name": "Ponte en grotte / sur support (grande)",
+   "taxon": "—",
+   "sizeCm": 3,
+   "kind": "nouveau",
+   "trisLod": [
+    1200,
+    500,
+    150
+   ],
+   "textures": "atlas embryon partagé",
+   "estKB": 40,
+   "priority": "P1",
+   "dependsOn": [
+    "E-OEUF",
+    "E-GARDE"
+   ],
+   "lods": 3,
+   "notes": "cichlidés, ancistrus, pseudo ; ventilation par le gardien = animation moteur",
+   "status": "proposé"
+  },
+  {
+   "id": "bubble_nest_s",
+   "lot": 8,
+   "pack": "A",
+   "category": "nest",
+   "name": "Nid de bulles (petit)",
+   "taxon": "—",
+   "sizeCm": 6,
+   "kind": "nouveau",
+   "trisLod": [
+    1500,
+    600,
+    200
+   ],
+   "textures": "bulles : matériau transmissif sans texture",
+   "estKB": 35,
+   "priority": "P1",
+   "dependsOn": [
+    "E-NID"
+   ],
+   "lods": 3,
+   "notes": "combattant, gourami ; posé à la surface",
+   "status": "proposé"
+  },
+  {
+   "id": "bubble_nest_m",
+   "lot": 8,
+   "pack": "A",
+   "category": "nest",
+   "name": "Nid de bulles (moyen)",
+   "taxon": "—",
+   "sizeCm": 6,
+   "kind": "nouveau",
+   "trisLod": [
+    1500,
+    600,
+    200
+   ],
+   "textures": "bulles : matériau transmissif sans texture",
+   "estKB": 35,
+   "priority": "P1",
+   "dependsOn": [
+    "E-NID"
+   ],
+   "lods": 3,
+   "notes": "combattant, gourami ; posé à la surface",
+   "status": "proposé"
+  },
+  {
+   "id": "bubble_nest_l",
+   "lot": 8,
+   "pack": "A",
+   "category": "nest",
+   "name": "Nid de bulles (grand)",
+   "taxon": "—",
+   "sizeCm": 6,
+   "kind": "nouveau",
+   "trisLod": [
+    1500,
+    600,
+    200
+   ],
+   "textures": "bulles : matériau transmissif sans texture",
+   "estKB": 35,
+   "priority": "P1",
+   "dependsOn": [
+    "E-NID"
+   ],
+   "lods": 3,
+   "notes": "combattant, gourami ; posé à la surface",
+   "status": "proposé"
+  },
+  {
+   "id": "berry_eggs",
+   "lot": 8,
+   "pack": "A",
+   "category": "egg",
+   "name": "Œufs de crevette sous l’abdomen (3 stades)",
+   "taxon": "—",
+   "sizeCm": 0.4,
+   "kind": "nouveau",
+   "trisLod": [
+    500,
+    200,
+    60
+   ],
+   "textures": "atlas 3 couleurs 256²",
+   "estKB": 20,
+   "priority": "P1",
+   "dependsOn": [
+    "E-BERRY"
+   ],
+   "lods": 3,
+   "notes": "ancre `pleopod` ajoutée aux crevettes (rétrofit)",
+   "status": "proposé"
+  },
+  {
+   "id": "egg_capsules_nerite",
+   "lot": 8,
+   "pack": "A",
+   "category": "egg",
+   "name": "Capsules d’œufs de néritine (décalcomanie)",
+   "taxon": "Neritina natalensis",
+   "sizeCm": 0.15,
+   "kind": "nouveau",
+   "trisLod": [
+    40,
+    16,
+    8
+   ],
+   "textures": "1 carte 256²",
+   "estKB": 10,
+   "priority": "P3",
+   "dependsOn": [
+    "E-OEUF"
+   ],
+   "lods": 3,
+   "notes": "points blancs sur supports durs ; ne éclosent pas en eau douce",
+   "status": "proposé"
+  },
+  {
+   "id": "larva_yolksac_s",
+   "lot": 8,
+   "pack": "A",
+   "category": "larva",
+   "name": "Larve à sac vitellin (1 mm)",
+   "taxon": "—",
+   "sizeCm": 0.1,
+   "kind": "nouveau",
+   "trisLod": [
+    300,
+    120,
+    40
+   ],
+   "textures": "1 texture 256²",
+   "estKB": 15,
+   "priority": "P1",
+   "dependsOn": [
+    "E-LARVE"
+   ],
+   "lods": 3,
+   "notes": "ondulation en shader, pas de squelette",
+   "status": "proposé"
+  },
+  {
+   "id": "larva_yolksac_m",
+   "lot": 8,
+   "pack": "A",
+   "category": "larva",
+   "name": "Larve à sac vitellin (3 mm)",
+   "taxon": "—",
+   "sizeCm": 0.3,
+   "kind": "nouveau",
+   "trisLod": [
+    300,
+    120,
+    40
+   ],
+   "textures": "1 texture 256²",
+   "estKB": 15,
+   "priority": "P1",
+   "dependsOn": [
+    "E-LARVE"
+   ],
+   "lods": 3,
+   "notes": "ondulation en shader, pas de squelette",
+   "status": "proposé"
+  },
+  {
+   "id": "larva_yolksac_l",
+   "lot": 8,
+   "pack": "A",
+   "category": "larva",
+   "name": "Larve à sac vitellin (6 mm)",
+   "taxon": "—",
+   "sizeCm": 0.6,
+   "kind": "nouveau",
+   "trisLod": [
+    300,
+    120,
+    40
+   ],
+   "textures": "1 texture 256²",
+   "estKB": 15,
+   "priority": "P1",
+   "dependsOn": [
+    "E-LARVE"
+   ],
+   "lods": 3,
+   "notes": "ondulation en shader, pas de squelette",
+   "status": "proposé"
+  },
+  {
+   "id": "fry_characin",
+   "lot": 8,
+   "pack": "A",
+   "category": "fish_juvenile",
+   "name": "Juvénile — famille characin (Tétras (néon, cardinal, nez rouge…))",
+   "taxon": "—",
+   "sizeCm": 1.5,
+   "kind": "nouveau",
+   "trisLod": [
+    1500,
+    600,
+    200
+   ],
+   "textures": "512² partagée, pigmentation par uniforme",
+   "estKB": 90,
+   "priority": "P1",
+   "dependsOn": [
+    "E-JUV"
+   ],
+   "lods": 3,
+   "notes": "même squelette 19 os et 8 clips que les adultes ; proportions juvéniles (tête, œil)",
+   "status": "proposé"
+  },
+  {
+   "id": "fry_cyprinid",
+   "lot": 8,
+   "pack": "A",
+   "category": "fish_juvenile",
+   "name": "Juvénile — famille cyprinid (Danios, rasboras, barbus, poisson rouge)",
+   "taxon": "—",
+   "sizeCm": 1.5,
+   "kind": "nouveau",
+   "trisLod": [
+    1500,
+    600,
+    200
+   ],
+   "textures": "512² partagée, pigmentation par uniforme",
+   "estKB": 90,
+   "priority": "P1",
+   "dependsOn": [
+    "E-JUV"
+   ],
+   "lods": 3,
+   "notes": "même squelette 19 os et 8 clips que les adultes ; proportions juvéniles (tête, œil)",
+   "status": "proposé"
+  },
+  {
+   "id": "fry_livebearer",
+   "lot": 8,
+   "pack": "A",
+   "category": "fish_juvenile",
+   "name": "Juvénile — famille livebearer (Guppy, molly, platy, xipho)",
+   "taxon": "—",
+   "sizeCm": 1.5,
+   "kind": "nouveau",
+   "trisLod": [
+    1500,
+    600,
+    200
+   ],
+   "textures": "512² partagée, pigmentation par uniforme",
+   "estKB": 90,
+   "priority": "P1",
+   "dependsOn": [
+    "E-JUV"
+   ],
+   "lods": 3,
+   "notes": "même squelette 19 os et 8 clips que les adultes ; proportions juvéniles (tête, œil)",
+   "status": "proposé"
+  },
+  {
+   "id": "fry_cichlid",
+   "lot": 8,
+   "pack": "A",
+   "category": "fish_juvenile",
+   "name": "Juvénile — famille cichlid (Cichlidés (scalaire, discus, apisto…))",
+   "taxon": "—",
+   "sizeCm": 1.5,
+   "kind": "nouveau",
+   "trisLod": [
+    1500,
+    600,
+    200
+   ],
+   "textures": "512² partagée, pigmentation par uniforme",
+   "estKB": 90,
+   "priority": "P1",
+   "dependsOn": [
+    "E-JUV"
+   ],
+   "lods": 3,
+   "notes": "même squelette 19 os et 8 clips que les adultes ; proportions juvéniles (tête, œil)",
+   "status": "proposé"
+  },
+  {
+   "id": "fry_catfish",
+   "lot": 8,
+   "pack": "A",
+   "category": "fish_juvenile",
+   "name": "Juvénile — famille catfish (Corydoras, ancistrus, loches)",
+   "taxon": "—",
+   "sizeCm": 1.5,
+   "kind": "nouveau",
+   "trisLod": [
+    1500,
+    600,
+    200
+   ],
+   "textures": "512² partagée, pigmentation par uniforme",
+   "estKB": 90,
+   "priority": "P1",
+   "dependsOn": [
+    "E-JUV"
+   ],
+   "lods": 3,
+   "notes": "même squelette 19 os et 8 clips que les adultes ; proportions juvéniles (tête, œil)",
+   "status": "proposé"
+  },
+  {
+   "id": "fry_anabantoid",
+   "lot": 8,
+   "pack": "A",
+   "category": "fish_juvenile",
+   "name": "Juvénile — famille anabantoid (Combattant, gouramis)",
+   "taxon": "—",
+   "sizeCm": 1.5,
+   "kind": "nouveau",
+   "trisLod": [
+    1500,
+    600,
+    200
+   ],
+   "textures": "512² partagée, pigmentation par uniforme",
+   "estKB": 90,
+   "priority": "P1",
+   "dependsOn": [
+    "E-JUV"
+   ],
+   "lods": 3,
+   "notes": "même squelette 19 os et 8 clips que les adultes ; proportions juvéniles (tête, œil)",
+   "status": "proposé"
+  },
+  {
+   "id": "fry_pomacentrid",
+   "lot": 8,
+   "pack": "A",
+   "category": "fish_juvenile",
+   "name": "Juvénile — famille pomacentrid (Poisson-clown, demoiselles)",
+   "taxon": "—",
+   "sizeCm": 1.5,
+   "kind": "nouveau",
+   "trisLod": [
+    1500,
+    600,
+    200
+   ],
+   "textures": "512² partagée, pigmentation par uniforme",
+   "estKB": 90,
+   "priority": "P1",
+   "dependsOn": [
+    "E-JUV"
+   ],
+   "lods": 3,
+   "notes": "même squelette 19 os et 8 clips que les adultes ; proportions juvéniles (tête, œil)",
+   "status": "proposé"
+  },
+  {
+   "id": "fry_goby_blenny",
+   "lot": 8,
+   "pack": "A",
+   "category": "fish_juvenile",
+   "name": "Juvénile — famille goby_blenny (Gobies, blennies, mandarin)",
+   "taxon": "—",
+   "sizeCm": 1.5,
+   "kind": "nouveau",
+   "trisLod": [
+    1500,
+    600,
+    200
+   ],
+   "textures": "512² partagée, pigmentation par uniforme",
+   "estKB": 90,
+   "priority": "P1",
+   "dependsOn": [
+    "E-JUV"
+   ],
+   "lods": 3,
+   "notes": "même squelette 19 os et 8 clips que les adultes ; proportions juvéniles (tête, œil)",
+   "status": "proposé"
+  },
+  {
+   "id": "fry_marine_generic",
+   "lot": 8,
+   "pack": "A",
+   "category": "fish_juvenile",
+   "name": "Juvénile — famille marine_generic (Autres marins (chirurgiens, labres…))",
+   "taxon": "—",
+   "sizeCm": 1.5,
+   "kind": "nouveau",
+   "trisLod": [
+    1500,
+    600,
+    200
+   ],
+   "textures": "512² partagée, pigmentation par uniforme",
+   "estKB": 90,
+   "priority": "P1",
+   "dependsOn": [
+    "E-JUV"
+   ],
+   "lods": 3,
+   "notes": "même squelette 19 os et 8 clips que les adultes ; proportions juvéniles (tête, œil)",
+   "status": "proposé"
+  },
+  {
+   "id": "retrofit_gravid_guppy-f",
+   "lot": 8,
+   "pack": "A",
+   "category": "fish_retrofit",
+   "name": "Cible morphologique « gravide » sur guppy-f",
+   "taxon": "guppy-f",
+   "sizeCm": 0,
+   "kind": "reprise",
+   "trisLod": [
+    0,
+    0,
+    0
+   ],
+   "textures": "—",
+   "estKB": 6,
+   "priority": "P2",
+   "dependsOn": [
+    "E-GRAVIDE"
+   ],
+   "lods": 0,
+   "notes": "1 morph target + attribut `_BELLY` ; aucun changement de géométrie de base",
+   "status": "proposé"
+  },
+  {
+   "id": "retrofit_gravid_molly-f",
+   "lot": 8,
+   "pack": "A",
+   "category": "fish_retrofit",
+   "name": "Cible morphologique « gravide » sur molly-f",
+   "taxon": "molly-f",
+   "sizeCm": 0,
+   "kind": "reprise",
+   "trisLod": [
+    0,
+    0,
+    0
+   ],
+   "textures": "—",
+   "estKB": 6,
+   "priority": "P2",
+   "dependsOn": [
+    "E-GRAVIDE"
+   ],
+   "lods": 0,
+   "notes": "1 morph target + attribut `_BELLY` ; aucun changement de géométrie de base",
+   "status": "proposé"
+  },
+  {
+   "id": "retrofit_gravid_platy-f",
+   "lot": 8,
+   "pack": "A",
+   "category": "fish_retrofit",
+   "name": "Cible morphologique « gravide » sur platy-f",
+   "taxon": "platy-f",
+   "sizeCm": 0,
+   "kind": "reprise",
+   "trisLod": [
+    0,
+    0,
+    0
+   ],
+   "textures": "—",
+   "estKB": 6,
+   "priority": "P2",
+   "dependsOn": [
+    "E-GRAVIDE"
+   ],
+   "lods": 0,
+   "notes": "1 morph target + attribut `_BELLY` ; aucun changement de géométrie de base",
+   "status": "proposé"
+  },
+  {
+   "id": "retrofit_gravid_xipho-f",
+   "lot": 8,
+   "pack": "A",
+   "category": "fish_retrofit",
+   "name": "Cible morphologique « gravide » sur xipho-f",
+   "taxon": "xipho-f",
+   "sizeCm": 0,
+   "kind": "reprise",
+   "trisLod": [
+    0,
+    0,
+    0
+   ],
+   "textures": "—",
+   "estKB": 6,
+   "priority": "P2",
+   "dependsOn": [
+    "E-GRAVIDE"
+   ],
+   "lods": 0,
+   "notes": "1 morph target + attribut `_BELLY` ; aucun changement de géométrie de base",
+   "status": "proposé"
+  },
+  {
+   "id": "retrofit_gravid_betta-f",
+   "lot": 8,
+   "pack": "A",
+   "category": "fish_retrofit",
+   "name": "Cible morphologique « gravide » sur betta-f",
+   "taxon": "betta-f",
+   "sizeCm": 0,
+   "kind": "reprise",
+   "trisLod": [
+    0,
+    0,
+    0
+   ],
+   "textures": "—",
+   "estKB": 6,
+   "priority": "P2",
+   "dependsOn": [
+    "E-GRAVIDE"
+   ],
+   "lods": 0,
+   "notes": "1 morph target + attribut `_BELLY` ; aucun changement de géométrie de base",
+   "status": "proposé"
+  },
+  {
+   "id": "retrofit_gravid_gourami_miel-f",
+   "lot": 8,
+   "pack": "A",
+   "category": "fish_retrofit",
+   "name": "Cible morphologique « gravide » sur gourami_miel-f",
+   "taxon": "gourami_miel-f",
+   "sizeCm": 0,
+   "kind": "reprise",
+   "trisLod": [
+    0,
+    0,
+    0
+   ],
+   "textures": "—",
+   "estKB": 6,
+   "priority": "P2",
+   "dependsOn": [
+    "E-GRAVIDE"
+   ],
+   "lods": 0,
+   "notes": "1 morph target + attribut `_BELLY` ; aucun changement de géométrie de base",
+   "status": "proposé"
+  },
+  {
+   "id": "retrofit_gravid_ramirezi-f",
+   "lot": 8,
+   "pack": "A",
+   "category": "fish_retrofit",
+   "name": "Cible morphologique « gravide » sur ramirezi-f",
+   "taxon": "ramirezi-f",
+   "sizeCm": 0,
+   "kind": "reprise",
+   "trisLod": [
+    0,
+    0,
+    0
+   ],
+   "textures": "—",
+   "estKB": 6,
+   "priority": "P2",
+   "dependsOn": [
+    "E-GRAVIDE"
+   ],
+   "lods": 0,
+   "notes": "1 morph target + attribut `_BELLY` ; aucun changement de géométrie de base",
+   "status": "proposé"
+  },
+  {
+   "id": "retrofit_gravid_apisto-f",
+   "lot": 8,
+   "pack": "A",
+   "category": "fish_retrofit",
+   "name": "Cible morphologique « gravide » sur apisto-f",
+   "taxon": "apisto-f",
+   "sizeCm": 0,
+   "kind": "reprise",
+   "trisLod": [
+    0,
+    0,
+    0
+   ],
+   "textures": "—",
+   "estKB": 6,
+   "priority": "P2",
+   "dependsOn": [
+    "E-GRAVIDE"
+   ],
+   "lods": 0,
+   "notes": "1 morph target + attribut `_BELLY` ; aucun changement de géométrie de base",
+   "status": "proposé"
+  },
+  {
+   "id": "retrofit_gravid_pelvicachromis-f",
+   "lot": 8,
+   "pack": "A",
+   "category": "fish_retrofit",
+   "name": "Cible morphologique « gravide » sur pelvicachromis-f",
+   "taxon": "pelvicachromis-f",
+   "sizeCm": 0,
+   "kind": "reprise",
+   "trisLod": [
+    0,
+    0,
+    0
+   ],
+   "textures": "—",
+   "estKB": 6,
+   "priority": "P2",
+   "dependsOn": [
+    "E-GRAVIDE"
+   ],
+   "lods": 0,
+   "notes": "1 morph target + attribut `_BELLY` ; aucun changement de géométrie de base",
+   "status": "proposé"
+  },
+  {
+   "id": "retrofit_throat_labidochromis",
+   "lot": 8,
+   "pack": "A",
+   "category": "fish_retrofit",
+   "name": "Gorge dilatée (incubation buccale) — labidochromis",
+   "taxon": "Labidochromis caeruleus",
+   "sizeCm": 11,
+   "kind": "reprise",
+   "trisLod": [
+    0,
+    0,
+    0
+   ],
+   "textures": "—",
+   "estKB": 6,
+   "priority": "P2",
+   "dependsOn": [
+    "E-GRAVIDE"
+   ],
+   "lods": 0,
+   "notes": "femelle porteuse",
+   "status": "proposé"
+  },
+  {
+   "id": "retrofit_throat_kauderni",
+   "lot": 8,
+   "pack": "A",
+   "category": "fish_retrofit",
+   "name": "Gorge dilatée (incubation buccale) — apogon de Banggai",
+   "taxon": "Pterapogon kauderni",
+   "sizeCm": 8,
+   "kind": "reprise",
+   "trisLod": [
+    0,
+    0,
+    0
+   ],
+   "textures": "—",
+   "estKB": 6,
+   "priority": "P2",
+   "dependsOn": [
+    "E-GRAVIDE"
+   ],
+   "lods": 0,
+   "notes": "mâle porteur",
+   "status": "proposé"
+  },
+  {
+   "id": "variant_guppy_m_cobra",
+   "lot": 9,
+   "pack": "A",
+   "category": "variant_texture",
+   "name": "Guppy mâle — cobra",
+   "taxon": "Poecilia reticulata",
+   "sizeCm": 5,
+   "kind": "variante",
+   "trisLod": [
+    0,
+    0,
+    0
+   ],
+   "textures": "baseColor 1024² + masque ORM",
+   "estKB": 60,
+   "priority": "P2",
+   "dependsOn": [
+    "E-VARIETE"
+   ],
+   "lods": 0,
+   "notes": "même géométrie que guppy-m ; albinos = yeux rosés (matériau œil)",
+   "status": "proposé"
+  },
+  {
+   "id": "variant_guppy_m_mosaique",
+   "lot": 9,
+   "pack": "A",
+   "category": "variant_texture",
+   "name": "Guppy mâle — mosaique",
+   "taxon": "Poecilia reticulata",
+   "sizeCm": 5,
+   "kind": "variante",
+   "trisLod": [
+    0,
+    0,
+    0
+   ],
+   "textures": "baseColor 1024² + masque ORM",
+   "estKB": 60,
+   "priority": "P2",
+   "dependsOn": [
+    "E-VARIETE"
+   ],
+   "lods": 0,
+   "notes": "même géométrie que guppy-m ; albinos = yeux rosés (matériau œil)",
+   "status": "proposé"
+  },
+  {
+   "id": "variant_guppy_m_tuxedo",
+   "lot": 9,
+   "pack": "A",
+   "category": "variant_texture",
+   "name": "Guppy mâle — tuxedo",
+   "taxon": "Poecilia reticulata",
+   "sizeCm": 5,
+   "kind": "variante",
+   "trisLod": [
+    0,
+    0,
+    0
+   ],
+   "textures": "baseColor 1024² + masque ORM",
+   "estKB": 60,
+   "priority": "P2",
+   "dependsOn": [
+    "E-VARIETE"
+   ],
+   "lods": 0,
+   "notes": "même géométrie que guppy-m ; albinos = yeux rosés (matériau œil)",
+   "status": "proposé"
+  },
+  {
+   "id": "variant_guppy_m_albinos",
+   "lot": 9,
+   "pack": "A",
+   "category": "variant_texture",
+   "name": "Guppy mâle — albinos",
+   "taxon": "Poecilia reticulata",
+   "sizeCm": 5,
+   "kind": "variante",
+   "trisLod": [
+    0,
+    0,
+    0
+   ],
+   "textures": "baseColor 1024² + masque ORM",
+   "estKB": 60,
+   "priority": "P2",
+   "dependsOn": [
+    "E-VARIETE"
+   ],
+   "lods": 0,
+   "notes": "même géométrie que guppy-m ; albinos = yeux rosés (matériau œil)",
+   "status": "proposé"
+  },
+  {
+   "id": "variant_guppy_m_full_red",
+   "lot": 9,
+   "pack": "A",
+   "category": "variant_texture",
+   "name": "Guppy mâle — full_red",
+   "taxon": "Poecilia reticulata",
+   "sizeCm": 5,
+   "kind": "variante",
+   "trisLod": [
+    0,
+    0,
+    0
+   ],
+   "textures": "baseColor 1024² + masque ORM",
+   "estKB": 60,
+   "priority": "P2",
+   "dependsOn": [
+    "E-VARIETE"
+   ],
+   "lods": 0,
+   "notes": "même géométrie que guppy-m ; albinos = yeux rosés (matériau œil)",
+   "status": "proposé"
+  },
+  {
+   "id": "variant_guppy_m_blue_grass",
+   "lot": 9,
+   "pack": "A",
+   "category": "variant_texture",
+   "name": "Guppy mâle — blue_grass",
+   "taxon": "Poecilia reticulata",
+   "sizeCm": 5,
+   "kind": "variante",
+   "trisLod": [
+    0,
+    0,
+    0
+   ],
+   "textures": "baseColor 1024² + masque ORM",
+   "estKB": 60,
+   "priority": "P2",
+   "dependsOn": [
+    "E-VARIETE"
+   ],
+   "lods": 0,
+   "notes": "même géométrie que guppy-m ; albinos = yeux rosés (matériau œil)",
+   "status": "proposé"
+  },
+  {
+   "id": "variant_guppy_f_sauvage_gris",
+   "lot": 9,
+   "pack": "A",
+   "category": "variant_texture",
+   "name": "Guppy femelle — sauvage_gris",
+   "taxon": "Poecilia reticulata",
+   "sizeCm": 5,
+   "kind": "variante",
+   "trisLod": [
+    0,
+    0,
+    0
+   ],
+   "textures": "baseColor 1024²",
+   "estKB": 50,
+   "priority": "P3",
+   "dependsOn": [
+    "E-VARIETE"
+   ],
+   "lods": 0,
+   "notes": "femelles peu ornées",
+   "status": "proposé"
+  },
+  {
+   "id": "variant_guppy_f_albinos",
+   "lot": 9,
+   "pack": "A",
+   "category": "variant_texture",
+   "name": "Guppy femelle — albinos",
+   "taxon": "Poecilia reticulata",
+   "sizeCm": 5,
+   "kind": "variante",
+   "trisLod": [
+    0,
+    0,
+    0
+   ],
+   "textures": "baseColor 1024²",
+   "estKB": 50,
+   "priority": "P3",
+   "dependsOn": [
+    "E-VARIETE"
+   ],
+   "lods": 0,
+   "notes": "femelles peu ornées",
+   "status": "proposé"
+  },
+  {
+   "id": "variant_guppy_f_full_red",
+   "lot": 9,
+   "pack": "A",
+   "category": "variant_texture",
+   "name": "Guppy femelle — full_red",
+   "taxon": "Poecilia reticulata",
+   "sizeCm": 5,
+   "kind": "variante",
+   "trisLod": [
+    0,
+    0,
+    0
+   ],
+   "textures": "baseColor 1024²",
+   "estKB": 50,
+   "priority": "P3",
+   "dependsOn": [
+    "E-VARIETE"
+   ],
+   "lods": 0,
+   "notes": "femelles peu ornées",
+   "status": "proposé"
+  },
+  {
+   "id": "variant_betta_tail_halfmoon",
+   "lot": 9,
+   "pack": "A",
+   "category": "variant_mesh",
+   "name": "Combattant — queue halfmoon",
+   "taxon": "Betta splendens",
+   "sizeCm": 6,
+   "kind": "variante",
+   "trisLod": [
+    1800,
+    700,
+    250
+   ],
+   "textures": "masque de nageoire partagé",
+   "estKB": 80,
+   "priority": "P2",
+   "dependsOn": [
+    "E-VARIETE"
+   ],
+   "lods": 3,
+   "notes": "remplace `fin_caudal`, `fin_dorsal`, `fin_anal`, `fin_pelvic_*` ; mêmes os",
+   "status": "proposé"
+  },
+  {
+   "id": "variant_betta_tail_plakat",
+   "lot": 9,
+   "pack": "A",
+   "category": "variant_mesh",
+   "name": "Combattant — queue plakat",
+   "taxon": "Betta splendens",
+   "sizeCm": 6,
+   "kind": "variante",
+   "trisLod": [
+    1800,
+    700,
+    250
+   ],
+   "textures": "masque de nageoire partagé",
+   "estKB": 80,
+   "priority": "P2",
+   "dependsOn": [
+    "E-VARIETE"
+   ],
+   "lods": 3,
+   "notes": "remplace `fin_caudal`, `fin_dorsal`, `fin_anal`, `fin_pelvic_*` ; mêmes os",
+   "status": "proposé"
+  },
+  {
+   "id": "variant_betta_tail_crowntail",
+   "lot": 9,
+   "pack": "A",
+   "category": "variant_mesh",
+   "name": "Combattant — queue crowntail",
+   "taxon": "Betta splendens",
+   "sizeCm": 6,
+   "kind": "variante",
+   "trisLod": [
+    1800,
+    700,
+    250
+   ],
+   "textures": "masque de nageoire partagé",
+   "estKB": 80,
+   "priority": "P2",
+   "dependsOn": [
+    "E-VARIETE"
+   ],
+   "lods": 3,
+   "notes": "remplace `fin_caudal`, `fin_dorsal`, `fin_anal`, `fin_pelvic_*` ; mêmes os",
+   "status": "proposé"
+  },
+  {
+   "id": "variant_betta_dumbo",
+   "lot": 9,
+   "pack": "A",
+   "category": "variant_mesh",
+   "name": "Combattant — « dumbo » (pectorales géantes)",
+   "taxon": "Betta splendens",
+   "sizeCm": 6,
+   "kind": "variante",
+   "trisLod": [
+    600,
+    250,
+    80
+   ],
+   "textures": "—",
+   "estKB": 30,
+   "priority": "P3",
+   "dependsOn": [
+    "E-VARIETE"
+   ],
+   "lods": 3,
+   "notes": "remplace `fin_pectoral_l/r`",
+   "status": "proposé"
+  },
+  {
+   "id": "variant_betta_koi",
+   "lot": 9,
+   "pack": "A",
+   "category": "variant_texture",
+   "name": "Combattant — koi (motif)",
+   "taxon": "Betta splendens",
+   "sizeCm": 6,
+   "kind": "variante",
+   "trisLod": [
+    0,
+    0,
+    0
+   ],
+   "textures": "baseColor 1024²",
+   "estKB": 55,
+   "priority": "P3",
+   "dependsOn": [
+    "E-VARIETE"
+   ],
+   "lods": 0,
+   "notes": "",
+   "status": "proposé"
+  },
+  {
+   "id": "variant_discus_pigeon_blood",
+   "lot": 9,
+   "pack": "A",
+   "category": "variant_texture",
+   "name": "Discus — pigeon_blood",
+   "taxon": "Symphysodon aequifasciatus",
+   "sizeCm": 14,
+   "kind": "variante",
+   "trisLod": [
+    0,
+    0,
+    0
+   ],
+   "textures": "baseColor 2048² (grand poisson)",
+   "estKB": 140,
+   "priority": "P2",
+   "dependsOn": [
+    "E-VARIETE"
+   ],
+   "lods": 0,
+   "notes": "souches d’élevage de Symphysodon ; pas de taxons distincts",
+   "status": "proposé"
+  },
+  {
+   "id": "variant_discus_turquoise",
+   "lot": 9,
+   "pack": "A",
+   "category": "variant_texture",
+   "name": "Discus — turquoise",
+   "taxon": "Symphysodon aequifasciatus",
+   "sizeCm": 14,
+   "kind": "variante",
+   "trisLod": [
+    0,
+    0,
+    0
+   ],
+   "textures": "baseColor 2048² (grand poisson)",
+   "estKB": 140,
+   "priority": "P2",
+   "dependsOn": [
+    "E-VARIETE"
+   ],
+   "lods": 0,
+   "notes": "souches d’élevage de Symphysodon ; pas de taxons distincts",
+   "status": "proposé"
+  },
+  {
+   "id": "variant_discus_red_melon",
+   "lot": 9,
+   "pack": "A",
+   "category": "variant_texture",
+   "name": "Discus — red_melon",
+   "taxon": "Symphysodon aequifasciatus",
+   "sizeCm": 14,
+   "kind": "variante",
+   "trisLod": [
+    0,
+    0,
+    0
+   ],
+   "textures": "baseColor 2048² (grand poisson)",
+   "estKB": 140,
+   "priority": "P2",
+   "dependsOn": [
+    "E-VARIETE"
+   ],
+   "lods": 0,
+   "notes": "souches d’élevage de Symphysodon ; pas de taxons distincts",
+   "status": "proposé"
+  },
+  {
+   "id": "variant_discus_blue_diamond",
+   "lot": 9,
+   "pack": "A",
+   "category": "variant_texture",
+   "name": "Discus — blue_diamond",
+   "taxon": "Symphysodon aequifasciatus",
+   "sizeCm": 14,
+   "kind": "variante",
+   "trisLod": [
+    0,
+    0,
+    0
+   ],
+   "textures": "baseColor 2048² (grand poisson)",
+   "estKB": 140,
+   "priority": "P2",
+   "dependsOn": [
+    "E-VARIETE"
+   ],
+   "lods": 0,
+   "notes": "souches d’élevage de Symphysodon ; pas de taxons distincts",
+   "status": "proposé"
+  },
+  {
+   "id": "goldfish_comet",
+   "lot": 9,
+   "pack": "A",
+   "category": "fish",
+   "name": "Poisson rouge comète",
+   "taxon": "Carassius auratus",
+   "sizeCm": 24,
+   "kind": "nouveau",
+   "trisLod": [
+    8000,
+    3000,
+    1000
+   ],
+   "textures": "1024²→2048²",
+   "estKB": 420,
+   "priority": "P2",
+   "dependsOn": [
+    "E-VARIETE"
+   ],
+   "lods": 3,
+   "notes": "corps du commun + queue longue ; peut être une variante de maillage",
+   "status": "proposé"
+  },
+  {
+   "id": "goldfish_fantail",
+   "lot": 9,
+   "pack": "A",
+   "category": "fish",
+   "name": "Poisson rouge fantail (corps court, queue double)",
+   "taxon": "Carassius auratus",
+   "sizeCm": 16,
+   "kind": "nouveau",
+   "trisLod": [
+    8000,
+    3000,
+    1000
+   ],
+   "textures": "2048²",
+   "estKB": 420,
+   "priority": "P2",
+   "dependsOn": [
+    "E-VARIETE"
+   ],
+   "lods": 3,
+   "notes": "base de l’oranda et du télescope",
+   "status": "proposé"
+  },
+  {
+   "id": "goldfish_ranchu",
+   "lot": 9,
+   "pack": "A",
+   "category": "fish",
+   "name": "Poisson rouge ranchu (sans dorsale, dos voûté)",
+   "taxon": "Carassius auratus",
+   "sizeCm": 14,
+   "kind": "nouveau",
+   "trisLod": [
+    8000,
+    3000,
+    1000
+   ],
+   "textures": "2048²",
+   "estKB": 420,
+   "priority": "P3",
+   "dependsOn": [
+    "E-VARIETE"
+   ],
+   "lods": 3,
+   "notes": "nage lente ; bien-être : ne pas le cacher",
+   "status": "proposé"
+  },
+  {
+   "id": "variant_goldfish_oranda_wen",
+   "lot": 9,
+   "pack": "A",
+   "category": "variant_morph",
+   "name": "Oranda (capuchon « wen ») sur le fantail",
+   "taxon": "Carassius auratus",
+   "sizeCm": 16,
+   "kind": "variante",
+   "trisLod": [
+    0,
+    0,
+    0
+   ],
+   "textures": "morph target `wen`",
+   "estKB": 20,
+   "priority": "P3",
+   "dependsOn": [
+    "E-VARIETE"
+   ],
+   "lods": 0,
+   "notes": "",
+   "status": "proposé"
+  },
+  {
+   "id": "variant_goldfish_telescope",
+   "lot": 9,
+   "pack": "A",
+   "category": "variant_morph",
+   "name": "Télescope (yeux saillants) sur le fantail",
+   "taxon": "Carassius auratus",
+   "sizeCm": 16,
+   "kind": "variante",
+   "trisLod": [
+    0,
+    0,
+    0
+   ],
+   "textures": "morph target `eyes_telescope`",
+   "estKB": 20,
+   "priority": "P3",
+   "dependsOn": [
+    "E-VARIETE"
+   ],
+   "lods": 0,
+   "notes": "",
+   "status": "proposé"
+  },
+  {
+   "id": "variant_neocaridina_yellow",
+   "lot": 9,
+   "pack": "A",
+   "category": "variant_texture",
+   "name": "Neocaridina davidi — yellow",
+   "taxon": "Neocaridina davidi",
+   "sizeCm": 3,
+   "kind": "variante",
+   "trisLod": [
+    0,
+    0,
+    0
+   ],
+   "textures": "baseColor 512² (+ matériau translucide)",
+   "estKB": 35,
+   "priority": "P2",
+   "dependsOn": [
+    "E-VARIETE"
+   ],
+   "lods": 0,
+   "notes": "même espèce ; chocolate = type sauvage (retour de croisement)",
+   "status": "proposé"
+  },
+  {
+   "id": "variant_neocaridina_orange",
+   "lot": 9,
+   "pack": "A",
+   "category": "variant_texture",
+   "name": "Neocaridina davidi — orange",
+   "taxon": "Neocaridina davidi",
+   "sizeCm": 3,
+   "kind": "variante",
+   "trisLod": [
+    0,
+    0,
+    0
+   ],
+   "textures": "baseColor 512² (+ matériau translucide)",
+   "estKB": 35,
+   "priority": "P2",
+   "dependsOn": [
+    "E-VARIETE"
+   ],
+   "lods": 0,
+   "notes": "même espèce ; chocolate = type sauvage (retour de croisement)",
+   "status": "proposé"
+  },
+  {
+   "id": "variant_neocaridina_blue_dream",
+   "lot": 9,
+   "pack": "A",
+   "category": "variant_texture",
+   "name": "Neocaridina davidi — blue_dream",
+   "taxon": "Neocaridina davidi",
+   "sizeCm": 3,
+   "kind": "variante",
+   "trisLod": [
+    0,
+    0,
+    0
+   ],
+   "textures": "baseColor 512² (+ matériau translucide)",
+   "estKB": 35,
+   "priority": "P2",
+   "dependsOn": [
+    "E-VARIETE"
+   ],
+   "lods": 0,
+   "notes": "même espèce ; chocolate = type sauvage (retour de croisement)",
+   "status": "proposé"
+  },
+  {
+   "id": "variant_neocaridina_rili",
+   "lot": 9,
+   "pack": "A",
+   "category": "variant_texture",
+   "name": "Neocaridina davidi — rili",
+   "taxon": "Neocaridina davidi",
+   "sizeCm": 3,
+   "kind": "variante",
+   "trisLod": [
+    0,
+    0,
+    0
+   ],
+   "textures": "baseColor 512² (+ matériau translucide)",
+   "estKB": 35,
+   "priority": "P2",
+   "dependsOn": [
+    "E-VARIETE"
+   ],
+   "lods": 0,
+   "notes": "même espèce ; chocolate = type sauvage (retour de croisement)",
+   "status": "proposé"
+  },
+  {
+   "id": "variant_neocaridina_chocolate",
+   "lot": 9,
+   "pack": "A",
+   "category": "variant_texture",
+   "name": "Neocaridina davidi — chocolate",
+   "taxon": "Neocaridina davidi",
+   "sizeCm": 3,
+   "kind": "variante",
+   "trisLod": [
+    0,
+    0,
+    0
+   ],
+   "textures": "baseColor 512² (+ matériau translucide)",
+   "estKB": 35,
+   "priority": "P2",
+   "dependsOn": [
+    "E-VARIETE"
+   ],
+   "lods": 0,
+   "notes": "même espèce ; chocolate = type sauvage (retour de croisement)",
+   "status": "proposé"
+  },
+  {
+   "id": "variant_caridina_crystal_red",
+   "lot": 9,
+   "pack": "A",
+   "category": "variant_texture",
+   "name": "Caridina cf. cantonensis — crystal red",
+   "taxon": "Caridina cantonensis",
+   "sizeCm": 3,
+   "kind": "variante",
+   "trisLod": [
+    0,
+    0,
+    0
+   ],
+   "textures": "baseColor 512²",
+   "estKB": 35,
+   "priority": "P3",
+   "dependsOn": [
+    "E-VARIETE",
+    "E-ESPECE"
+   ],
+   "lods": 0,
+   "notes": "eau très douce et acide : nouvelle fiche espèce requise",
+   "status": "proposé"
+  },
+  {
+   "id": "plant_bucephalandra",
+   "lot": 10,
+   "pack": "B",
+   "category": "plant",
+   "name": "Bucephalandra spp.",
+   "taxon": "Bucephalandra spp.",
+   "sizeCm": 12,
+   "kind": "nouveau",
+   "trisLod": [
+    6000,
+    2500,
+    800
+   ],
+   "textures": "1024² partagée entre stades et LOD",
+   "estKB": 450,
+   "priority": "P1",
+   "dependsOn": [
+    "E-FLORE"
+   ],
+   "lods": 3,
+   "notes": "type epiphyte ; stades young/mature/dense",
+   "status": "proposé"
+  },
+  {
+   "id": "plant_taxiphyllum_barbieri",
+   "lot": 10,
+   "pack": "B",
+   "category": "plant",
+   "name": "Taxiphyllum barbieri",
+   "taxon": "Taxiphyllum barbieri",
+   "sizeCm": 6,
+   "kind": "nouveau",
+   "trisLod": [
+    2500,
+    1000,
+    300
+   ],
+   "textures": "1024² partagée entre stades et LOD",
+   "estKB": 450,
+   "priority": "P1",
+   "dependsOn": [
+    "E-FLORE",
+    "E-MOUSSE"
+   ],
+   "lods": 3,
+   "notes": "type moss ; stades young/mature/dense",
+   "status": "proposé"
+  },
+  {
+   "id": "plant_vesicularia_montagnei",
+   "lot": 10,
+   "pack": "B",
+   "category": "plant",
+   "name": "Vesicularia montagnei",
+   "taxon": "Vesicularia montagnei",
+   "sizeCm": 6,
+   "kind": "nouveau",
+   "trisLod": [
+    2500,
+    1000,
+    300
+   ],
+   "textures": "1024² partagée entre stades et LOD",
+   "estKB": 450,
+   "priority": "P1",
+   "dependsOn": [
+    "E-FLORE",
+    "E-MOUSSE"
+   ],
+   "lods": 3,
+   "notes": "type moss ; stades young/mature/dense",
+   "status": "proposé"
+  },
+  {
+   "id": "plant_riccia_fluitans",
+   "lot": 10,
+   "pack": "B",
+   "category": "plant",
+   "name": "Riccia fluitans",
+   "taxon": "Riccia fluitans",
+   "sizeCm": 3,
+   "kind": "nouveau",
+   "trisLod": [
+    2500,
+    1000,
+    300
+   ],
+   "textures": "1024² partagée entre stades et LOD",
+   "estKB": 450,
+   "priority": "P2",
+   "dependsOn": [
+    "E-FLORE",
+    "E-FLOTTANTE"
+   ],
+   "lods": 3,
+   "notes": "type floating ; stades young/mature/dense",
+   "status": "proposé"
+  },
+  {
+   "id": "plant_monte_carlo",
+   "lot": 10,
+   "pack": "B",
+   "category": "plant",
+   "name": "Micranthemum tweediei ‘Monte Carlo’",
+   "taxon": "Micranthemum tweediei ‘Monte Carlo’",
+   "sizeCm": 4,
+   "kind": "nouveau",
+   "trisLod": [
+    2500,
+    1000,
+    300
+   ],
+   "textures": "1024² partagée entre stades et LOD",
+   "estKB": 450,
+   "priority": "P1",
+   "dependsOn": [
+    "E-FLORE",
+    "E-TAPIS"
+   ],
+   "lods": 3,
+   "notes": "type carpet ; stades young/mature/dense",
+   "status": "proposé"
+  },
+  {
+   "id": "plant_hemianthus_callitrichoides",
+   "lot": 10,
+   "pack": "B",
+   "category": "plant",
+   "name": "Hemianthus callitrichoides",
+   "taxon": "Hemianthus callitrichoides",
+   "sizeCm": 4,
+   "kind": "nouveau",
+   "trisLod": [
+    2500,
+    1000,
+    300
+   ],
+   "textures": "1024² partagée entre stades et LOD",
+   "estKB": 450,
+   "priority": "P1",
+   "dependsOn": [
+    "E-FLORE",
+    "E-TAPIS"
+   ],
+   "lods": 3,
+   "notes": "type carpet ; stades young/mature/dense",
+   "status": "proposé"
+  },
+  {
+   "id": "plant_glossostigma",
+   "lot": 10,
+   "pack": "B",
+   "category": "plant",
+   "name": "Glossostigma elatinoides",
+   "taxon": "Glossostigma elatinoides",
+   "sizeCm": 4,
+   "kind": "nouveau",
+   "trisLod": [
+    2500,
+    1000,
+    300
+   ],
+   "textures": "1024² partagée entre stades et LOD",
+   "estKB": 450,
+   "priority": "P1",
+   "dependsOn": [
+    "E-FLORE",
+    "E-TAPIS"
+   ],
+   "lods": 3,
+   "notes": "type carpet ; stades young/mature/dense",
+   "status": "proposé"
+  },
+  {
+   "id": "plant_staurogyne_repens",
+   "lot": 10,
+   "pack": "B",
+   "category": "plant",
+   "name": "Staurogyne repens",
+   "taxon": "Staurogyne repens",
+   "sizeCm": 4,
+   "kind": "nouveau",
+   "trisLod": [
+    2500,
+    1000,
+    300
+   ],
+   "textures": "1024² partagée entre stades et LOD",
+   "estKB": 450,
+   "priority": "P1",
+   "dependsOn": [
+    "E-FLORE",
+    "E-TAPIS"
+   ],
+   "lods": 3,
+   "notes": "type carpet ; stades young/mature/dense",
+   "status": "proposé"
+  },
+  {
+   "id": "plant_alternanthera_reineckii",
+   "lot": 10,
+   "pack": "B",
+   "category": "plant",
+   "name": "Alternanthera reineckii",
+   "taxon": "Alternanthera reineckii",
+   "sizeCm": 35,
+   "kind": "nouveau",
+   "trisLod": [
+    6000,
+    2500,
+    800
+   ],
+   "textures": "1024² partagée entre stades et LOD",
+   "estKB": 700,
+   "priority": "P1",
+   "dependsOn": [
+    "E-FLORE"
+   ],
+   "lods": 3,
+   "notes": "type stem ; stades young/mature/dense + emersed",
+   "status": "proposé"
+  },
+  {
+   "id": "plant_limnophila_sessiliflora",
+   "lot": 10,
+   "pack": "B",
+   "category": "plant",
+   "name": "Limnophila sessiliflora",
+   "taxon": "Limnophila sessiliflora",
+   "sizeCm": 35,
+   "kind": "nouveau",
+   "trisLod": [
+    6000,
+    2500,
+    800
+   ],
+   "textures": "1024² partagée entre stades et LOD",
+   "estKB": 700,
+   "priority": "P1",
+   "dependsOn": [
+    "E-FLORE"
+   ],
+   "lods": 3,
+   "notes": "type stem ; stades young/mature/dense + emersed",
+   "status": "proposé"
+  },
+  {
+   "id": "plant_hygrophila_polysperma",
+   "lot": 10,
+   "pack": "B",
+   "category": "plant",
+   "name": "Hygrophila polysperma",
+   "taxon": "Hygrophila polysperma",
+   "sizeCm": 35,
+   "kind": "nouveau",
+   "trisLod": [
+    6000,
+    2500,
+    800
+   ],
+   "textures": "1024² partagée entre stades et LOD",
+   "estKB": 700,
+   "priority": "P2",
+   "dependsOn": [
+    "E-FLORE"
+   ],
+   "lods": 3,
+   "notes": "type stem ; stades young/mature/dense + emersed",
+   "status": "proposé"
+  },
+  {
+   "id": "plant_nymphaea_lotus",
+   "lot": 10,
+   "pack": "B",
+   "category": "plant",
+   "name": "Nymphaea lotus",
+   "taxon": "Nymphaea lotus",
+   "sizeCm": 30,
+   "kind": "nouveau",
+   "trisLod": [
+    6000,
+    2500,
+    800
+   ],
+   "textures": "1024² partagée entre stades et LOD",
+   "estKB": 700,
+   "priority": "P2",
+   "dependsOn": [
+    "E-FLORE"
+   ],
+   "lods": 3,
+   "notes": "type bulb ; stades young/mature/dense + emersed",
+   "status": "proposé"
+  },
+  {
+   "id": "plant_ceratophyllum_demersum",
+   "lot": 10,
+   "pack": "B",
+   "category": "plant",
+   "name": "Ceratophyllum demersum",
+   "taxon": "Ceratophyllum demersum",
+   "sizeCm": 35,
+   "kind": "nouveau",
+   "trisLod": [
+    6000,
+    2500,
+    800
+   ],
+   "textures": "1024² partagée entre stades et LOD",
+   "estKB": 700,
+   "priority": "P1",
+   "dependsOn": [
+    "E-FLORE"
+   ],
+   "lods": 3,
+   "notes": "type stem ; stades young/mature/dense + emersed",
+   "status": "proposé"
+  },
+  {
+   "id": "plant_pistia_stratiotes",
+   "lot": 10,
+   "pack": "B",
+   "category": "plant",
+   "name": "Pistia stratiotes",
+   "taxon": "Pistia stratiotes",
+   "sizeCm": 3,
+   "kind": "nouveau",
+   "trisLod": [
+    2500,
+    1000,
+    300
+   ],
+   "textures": "1024² partagée entre stades et LOD",
+   "estKB": 450,
+   "priority": "P2",
+   "dependsOn": [
+    "E-FLORE",
+    "E-FLOTTANTE"
+   ],
+   "lods": 3,
+   "notes": "type floating ; stades young/mature/dense",
+   "status": "proposé"
+  },
+  {
+   "id": "plant_salvinia_natans",
+   "lot": 10,
+   "pack": "B",
+   "category": "plant",
+   "name": "Salvinia natans",
+   "taxon": "Salvinia natans",
+   "sizeCm": 3,
+   "kind": "nouveau",
+   "trisLod": [
+    2500,
+    1000,
+    300
+   ],
+   "textures": "1024² partagée entre stades et LOD",
+   "estKB": 450,
+   "priority": "P2",
+   "dependsOn": [
+    "E-FLORE",
+    "E-FLOTTANTE"
+   ],
+   "lods": 3,
+   "notes": "type floating ; stades young/mature/dense",
+   "status": "proposé"
+  },
+  {
+   "id": "plant_limnobium_laevigatum",
+   "lot": 10,
+   "pack": "B",
+   "category": "plant",
+   "name": "Limnobium laevigatum",
+   "taxon": "Limnobium laevigatum",
+   "sizeCm": 3,
+   "kind": "nouveau",
+   "trisLod": [
+    2500,
+    1000,
+    300
+   ],
+   "textures": "1024² partagée entre stades et LOD",
+   "estKB": 450,
+   "priority": "P2",
+   "dependsOn": [
+    "E-FLORE",
+    "E-FLOTTANTE"
+   ],
+   "lods": 3,
+   "notes": "type floating ; stades young/mature/dense",
+   "status": "proposé"
+  },
+  {
+   "id": "plant_lemna_minor",
+   "lot": 10,
+   "pack": "B",
+   "category": "plant",
+   "name": "Lemna minor",
+   "taxon": "Lemna minor",
+   "sizeCm": 3,
+   "kind": "nouveau",
+   "trisLod": [
+    2500,
+    1000,
+    300
+   ],
+   "textures": "1024² partagée entre stades et LOD",
+   "estKB": 450,
+   "priority": "P2",
+   "dependsOn": [
+    "E-FLORE",
+    "E-FLOTTANTE"
+   ],
+   "lods": 3,
+   "notes": "type floating ; stades young/mature/dense",
+   "status": "proposé"
+  },
+  {
+   "id": "variant_javafern_trident",
+   "lot": 10,
+   "pack": "B",
+   "category": "plant_variant",
+   "name": "Microsorum pteropus ‘Trident’ (cultivar de la fougère de Java)",
+   "taxon": "Microsorum pteropus",
+   "sizeCm": 25,
+   "kind": "variante",
+   "trisLod": [
+    5000,
+    2000,
+    700
+   ],
+   "textures": "réutilise la texture de `javafern`",
+   "estKB": 120,
+   "priority": "P3",
+   "dependsOn": [
+    "E-FLORE"
+   ],
+   "lods": 3,
+   "notes": "cultivar : pas une espèce distincte → variante de `javafern`",
+   "status": "proposé"
+  },
+  {
+   "id": "micro_daphnia",
+   "lot": 11,
+   "pack": "C",
+   "category": "microfauna",
+   "name": "Daphnie",
+   "taxon": "Daphnia magna / pulex",
+   "sizeCm": 0.3,
+   "kind": "nouveau",
+   "trisLod": [
+    1500,
+    600,
+    200
+   ],
+   "textures": "512²",
+   "estKB": 100,
+   "priority": "P2",
+   "dependsOn": [
+    "E-LOUPE",
+    "E-MICROFAUNE"
+   ],
+   "lods": 1,
+   "notes": "rendu normal : particules/sprites ; GLB seulement pour la loupe et les cas visibles à l’œil nu (gammare, physe, planorbe)",
+   "status": "proposé"
+  },
+  {
+   "id": "micro_artemia",
+   "lot": 11,
+   "pack": "C",
+   "category": "microfauna",
+   "name": "Artémia adulte",
+   "taxon": "Artemia franciscana",
+   "sizeCm": 1.0,
+   "kind": "nouveau",
+   "trisLod": [
+    1500,
+    600,
+    200
+   ],
+   "textures": "512²",
+   "estKB": 100,
+   "priority": "P2",
+   "dependsOn": [
+    "E-LOUPE",
+    "E-MICROFAUNE"
+   ],
+   "lods": 1,
+   "notes": "rendu normal : particules/sprites ; GLB seulement pour la loupe et les cas visibles à l’œil nu (gammare, physe, planorbe)",
+   "status": "proposé"
+  },
+  {
+   "id": "micro_copepod",
+   "lot": 11,
+   "pack": "C",
+   "category": "microfauna",
+   "name": "Copépode et cyclope",
+   "taxon": "Tigriopus / Cyclops (variante)",
+   "sizeCm": 0.15,
+   "kind": "nouveau",
+   "trisLod": [
+    1500,
+    600,
+    200
+   ],
+   "textures": "512²",
+   "estKB": 100,
+   "priority": "P2",
+   "dependsOn": [
+    "E-LOUPE",
+    "E-MICROFAUNE"
+   ],
+   "lods": 1,
+   "notes": "rendu normal : particules/sprites ; GLB seulement pour la loupe et les cas visibles à l’œil nu (gammare, physe, planorbe)",
+   "status": "proposé"
+  },
+  {
+   "id": "micro_ostracod",
+   "lot": 11,
+   "pack": "C",
+   "category": "microfauna",
+   "name": "Ostracode",
+   "taxon": "Cypris / Heterocypris",
+   "sizeCm": 0.1,
+   "kind": "nouveau",
+   "trisLod": [
+    1500,
+    600,
+    200
+   ],
+   "textures": "512²",
+   "estKB": 100,
+   "priority": "P3",
+   "dependsOn": [
+    "E-LOUPE",
+    "E-MICROFAUNE"
+   ],
+   "lods": 1,
+   "notes": "rendu normal : particules/sprites ; GLB seulement pour la loupe et les cas visibles à l’œil nu (gammare, physe, planorbe)",
+   "status": "proposé"
+  },
+  {
+   "id": "micro_planaria",
+   "lot": 11,
+   "pack": "C",
+   "category": "microfauna",
+   "name": "Planaire",
+   "taxon": "Dugesia spp.",
+   "sizeCm": 0.8,
+   "kind": "nouveau",
+   "trisLod": [
+    1500,
+    600,
+    200
+   ],
+   "textures": "512²",
+   "estKB": 100,
+   "priority": "P3",
+   "dependsOn": [
+    "E-LOUPE",
+    "E-MICROFAUNE"
+   ],
+   "lods": 1,
+   "notes": "rendu normal : particules/sprites ; GLB seulement pour la loupe et les cas visibles à l’œil nu (gammare, physe, planorbe)",
+   "status": "proposé"
+  },
+  {
+   "id": "micro_hydra",
+   "lot": 11,
+   "pack": "C",
+   "category": "microfauna",
+   "name": "Hydre",
+   "taxon": "Hydra viridissima / vulgaris",
+   "sizeCm": 1.0,
+   "kind": "nouveau",
+   "trisLod": [
+    1500,
+    600,
+    200
+   ],
+   "textures": "512²",
+   "estKB": 100,
+   "priority": "P3",
+   "dependsOn": [
+    "E-LOUPE",
+    "E-MICROFAUNE"
+   ],
+   "lods": 1,
+   "notes": "rendu normal : particules/sprites ; GLB seulement pour la loupe et les cas visibles à l’œil nu (gammare, physe, planorbe)",
+   "status": "proposé"
+  },
+  {
+   "id": "micro_gammarus",
+   "lot": 11,
+   "pack": "C",
+   "category": "microfauna",
+   "name": "Gammare / amphipode",
+   "taxon": "Gammarus / Hyalella (+ variante marine)",
+   "sizeCm": 1.2,
+   "kind": "nouveau",
+   "trisLod": [
+    1500,
+    600,
+    200
+   ],
+   "textures": "512²",
+   "estKB": 100,
+   "priority": "P3",
+   "dependsOn": [
+    "E-LOUPE",
+    "E-MICROFAUNE"
+   ],
+   "lods": 1,
+   "notes": "rendu normal : particules/sprites ; GLB seulement pour la loupe et les cas visibles à l’œil nu (gammare, physe, planorbe)",
+   "status": "proposé"
+  },
+  {
+   "id": "micro_physa",
+   "lot": 11,
+   "pack": "C",
+   "category": "microfauna",
+   "name": "Physe",
+   "taxon": "Physella acuta",
+   "sizeCm": 1.0,
+   "kind": "nouveau",
+   "trisLod": [
+    1500,
+    600,
+    200
+   ],
+   "textures": "512²",
+   "estKB": 100,
+   "priority": "P3",
+   "dependsOn": [
+    "E-LOUPE",
+    "E-MICROFAUNE"
+   ],
+   "lods": 1,
+   "notes": "rendu normal : particules/sprites ; GLB seulement pour la loupe et les cas visibles à l’œil nu (gammare, physe, planorbe)",
+   "status": "proposé"
+  },
+  {
+   "id": "micro_planorbis",
+   "lot": 11,
+   "pack": "C",
+   "category": "microfauna",
+   "name": "Planorbe",
+   "taxon": "Planorbella / Gyraulus",
+   "sizeCm": 0.8,
+   "kind": "nouveau",
+   "trisLod": [
+    1500,
+    600,
+    200
+   ],
+   "textures": "512²",
+   "estKB": 100,
+   "priority": "P3",
+   "dependsOn": [
+    "E-LOUPE",
+    "E-MICROFAUNE"
+   ],
+   "lods": 1,
+   "notes": "rendu normal : particules/sprites ; GLB seulement pour la loupe et les cas visibles à l’œil nu (gammare, physe, planorbe)",
+   "status": "proposé"
+  },
+  {
+   "id": "micro_sprites_atlas",
+   "lot": 11,
+   "pack": "C",
+   "category": "microfauna_sprites",
+   "name": "Atlas de sprites pour les particules de plancton",
+   "taxon": "—",
+   "sizeCm": 0,
+   "kind": "nouveau",
+   "trisLod": [
+    0,
+    0,
+    0
+   ],
+   "textures": "1 atlas 1024² (8 organismes × 3 poses)",
+   "estKB": 60,
+   "priority": "P2",
+   "dependsOn": [
+    "E-MICROFAUNE"
+   ],
+   "lods": 0,
+   "notes": "rendu normal des populations",
+   "status": "proposé"
+  },
+  {
+   "id": "food_pellet",
+   "lot": 12,
+   "pack": "C",
+   "category": "food",
+   "name": "Granulé",
+   "taxon": "—",
+   "sizeCm": 1,
+   "kind": "nouveau",
+   "trisLod": [
+    300,
+    120,
+    40
+   ],
+   "textures": "256²",
+   "estKB": 12,
+   "priority": "P1",
+   "dependsOn": [
+    "E-NOURRITURE"
+   ],
+   "lods": 3,
+   "notes": "remplace les points actuels",
+   "status": "proposé"
+  },
+  {
+   "id": "food_wafer",
+   "lot": 12,
+   "pack": "C",
+   "category": "food",
+   "name": "Pastille de fond",
+   "taxon": "—",
+   "sizeCm": 1,
+   "kind": "nouveau",
+   "trisLod": [
+    300,
+    120,
+    40
+   ],
+   "textures": "256²",
+   "estKB": 20,
+   "priority": "P1",
+   "dependsOn": [
+    "E-NOURRITURE"
+   ],
+   "lods": 3,
+   "notes": "remplace les points actuels",
+   "status": "proposé"
+  },
+  {
+   "id": "food_flake_cluster",
+   "lot": 12,
+   "pack": "C",
+   "category": "food",
+   "name": "Amas de paillettes",
+   "taxon": "—",
+   "sizeCm": 1,
+   "kind": "nouveau",
+   "trisLod": [
+    300,
+    120,
+    40
+   ],
+   "textures": "256²",
+   "estKB": 20,
+   "priority": "P1",
+   "dependsOn": [
+    "E-NOURRITURE"
+   ],
+   "lods": 3,
+   "notes": "remplace les points actuels",
+   "status": "proposé"
+  },
+  {
+   "id": "food_frozen_cube",
+   "lot": 12,
+   "pack": "C",
+   "category": "food",
+   "name": "Cube de nourriture congelée (fond progressif)",
+   "taxon": "—",
+   "sizeCm": 1,
+   "kind": "nouveau",
+   "trisLod": [
+    300,
+    120,
+    40
+   ],
+   "textures": "256²",
+   "estKB": 30,
+   "priority": "P1",
+   "dependsOn": [
+    "E-NOURRITURE"
+   ],
+   "lods": 3,
+   "notes": "remplace les points actuels",
+   "status": "proposé"
+  },
+  {
+   "id": "feces_strand",
+   "lot": 12,
+   "pack": "C",
+   "category": "organic",
+   "name": "Déjection (2 variantes)",
+   "taxon": "—",
+   "sizeCm": 0.5,
+   "kind": "nouveau",
+   "trisLod": [
+    120,
+    50,
+    20
+   ],
+   "textures": "—",
+   "estKB": 8,
+   "priority": "P2",
+   "dependsOn": [
+    "E-DEBRIS"
+   ],
+   "lods": 3,
+   "notes": "",
+   "status": "proposé"
+  },
+  {
+   "id": "leaf_catappa",
+   "lot": 12,
+   "pack": "C",
+   "category": "organic",
+   "name": "Feuille / cône morts — catappa",
+   "taxon": "—",
+   "sizeCm": 8,
+   "kind": "nouveau",
+   "trisLod": [
+    400,
+    160,
+    60
+   ],
+   "textures": "512² (3 états de décomposition)",
+   "estKB": 45,
+   "priority": "P2",
+   "dependsOn": [
+    "E-DEBRIS"
+   ],
+   "lods": 3,
+   "notes": "tanins déjà simulés (`w.tannin`)",
+   "status": "proposé"
+  },
+  {
+   "id": "leaf_oak",
+   "lot": 12,
+   "pack": "C",
+   "category": "organic",
+   "name": "Feuille / cône morts — oak",
+   "taxon": "—",
+   "sizeCm": 8,
+   "kind": "nouveau",
+   "trisLod": [
+    400,
+    160,
+    60
+   ],
+   "textures": "512² (3 états de décomposition)",
+   "estKB": 45,
+   "priority": "P2",
+   "dependsOn": [
+    "E-DEBRIS"
+   ],
+   "lods": 3,
+   "notes": "tanins déjà simulés (`w.tannin`)",
+   "status": "proposé"
+  },
+  {
+   "id": "leaf_alder_cone",
+   "lot": 12,
+   "pack": "C",
+   "category": "organic",
+   "name": "Feuille / cône morts — alder_cone",
+   "taxon": "—",
+   "sizeCm": 8,
+   "kind": "nouveau",
+   "trisLod": [
+    400,
+    160,
+    60
+   ],
+   "textures": "512² (3 états de décomposition)",
+   "estKB": 45,
+   "priority": "P2",
+   "dependsOn": [
+    "E-DEBRIS"
+   ],
+   "lods": 3,
+   "notes": "tanins déjà simulés (`w.tannin`)",
+   "status": "proposé"
+  },
+  {
+   "id": "plant_debris_cards",
+   "lot": 12,
+   "pack": "C",
+   "category": "organic",
+   "name": "Débris végétaux (cartes de feuilles en décomposition)",
+   "taxon": "—",
+   "sizeCm": 3,
+   "kind": "nouveau",
+   "trisLod": [
+    200,
+    80,
+    30
+   ],
+   "textures": "512²",
+   "estKB": 25,
+   "priority": "P2",
+   "dependsOn": [
+    "E-DEBRIS"
+   ],
+   "lods": 3,
+   "notes": "",
+   "status": "proposé"
+  },
+  {
+   "id": "exuvia_shrimp",
+   "lot": 12,
+   "pack": "C",
+   "category": "organic",
+   "name": "Mue de crevette",
+   "taxon": "—",
+   "sizeCm": 3,
+   "kind": "nouveau",
+   "trisLod": [
+    800,
+    320,
+    100
+   ],
+   "textures": "256² translucide",
+   "estKB": 30,
+   "priority": "P2",
+   "dependsOn": [
+    "E-DEBRIS"
+   ],
+   "lods": 3,
+   "notes": "déjà prévue au contrat invertébrés (objet `exuvia`)",
+   "status": "proposé"
+  },
+  {
+   "id": "shell_empty_conical",
+   "lot": 12,
+   "pack": "C",
+   "category": "organic",
+   "name": "Coquille vide conique",
+   "taxon": "—",
+   "sizeCm": 3,
+   "kind": "nouveau",
+   "trisLod": [
+    600,
+    250,
+    80
+   ],
+   "textures": "512²",
+   "estKB": 30,
+   "priority": "P3",
+   "dependsOn": [
+    "E-DEBRIS"
+   ],
+   "lods": 3,
+   "notes": "",
+   "status": "proposé"
+  },
+  {
+   "id": "shell_empty_round",
+   "lot": 12,
+   "pack": "C",
+   "category": "organic",
+   "name": "Coquille vide ronde",
+   "taxon": "—",
+   "sizeCm": 2,
+   "kind": "nouveau",
+   "trisLod": [
+    600,
+    250,
+    80
+   ],
+   "textures": "512²",
+   "estKB": 30,
+   "priority": "P3",
+   "dependsOn": [
+    "E-DEBRIS"
+   ],
+   "lods": 3,
+   "notes": "",
+   "status": "proposé"
+  },
+  {
+   "id": "skeleton_fish_tetra_like",
+   "lot": 12,
+   "pack": "C",
+   "category": "organic",
+   "name": "Squelette de poisson (tetra_like)",
+   "taxon": "—",
+   "sizeCm": 8,
+   "kind": "nouveau",
+   "trisLod": [
+    1500,
+    600,
+    200
+   ],
+   "textures": "512²",
+   "estKB": 55,
+   "priority": "P3",
+   "dependsOn": [
+    "E-CADAVRE"
+   ],
+   "lods": 3,
+   "notes": "dernier stade de décomposition ; option de sensibilité (réglage « scènes dures »)",
+   "status": "proposé"
+  },
+  {
+   "id": "skeleton_fish_cichlid_like",
+   "lot": 12,
+   "pack": "C",
+   "category": "organic",
+   "name": "Squelette de poisson (cichlid_like)",
+   "taxon": "—",
+   "sizeCm": 8,
+   "kind": "nouveau",
+   "trisLod": [
+    1500,
+    600,
+    200
+   ],
+   "textures": "512²",
+   "estKB": 55,
+   "priority": "P3",
+   "dependsOn": [
+    "E-CADAVRE"
+   ],
+   "lods": 3,
+   "notes": "dernier stade de décomposition ; option de sensibilité (réglage « scènes dures »)",
+   "status": "proposé"
+  },
+  {
+   "id": "skeleton_fish_elongate",
+   "lot": 12,
+   "pack": "C",
+   "category": "organic",
+   "name": "Squelette de poisson (elongate)",
+   "taxon": "—",
+   "sizeCm": 8,
+   "kind": "nouveau",
+   "trisLod": [
+    1500,
+    600,
+    200
+   ],
+   "textures": "512²",
+   "estKB": 55,
+   "priority": "P3",
+   "dependsOn": [
+    "E-CADAVRE"
+   ],
+   "lods": 3,
+   "notes": "dernier stade de décomposition ; option de sensibilité (réglage « scènes dures »)",
+   "status": "proposé"
+  },
+  {
+   "id": "algae_hair_tuft",
+   "lot": 12,
+   "pack": "C",
+   "category": "algae",
+   "name": "Touffe d’algue — hair",
+   "taxon": "—",
+   "sizeCm": 4,
+   "kind": "nouveau",
+   "trisLod": [
+    800,
+    320,
+    100
+   ],
+   "textures": "512² (cartes alpha)",
+   "estKB": 35,
+   "priority": "P1",
+   "dependsOn": [
+    "E-ALGUE"
+   ],
+   "lods": 3,
+   "notes": "instanciées sur roches, bois, plantes ; quantité = états `TankBio`",
+   "status": "proposé"
+  },
+  {
+   "id": "algae_bba_tuft",
+   "lot": 12,
+   "pack": "C",
+   "category": "algae",
+   "name": "Touffe d’algue — bba",
+   "taxon": "—",
+   "sizeCm": 4,
+   "kind": "nouveau",
+   "trisLod": [
+    800,
+    320,
+    100
+   ],
+   "textures": "512² (cartes alpha)",
+   "estKB": 35,
+   "priority": "P1",
+   "dependsOn": [
+    "E-ALGUE"
+   ],
+   "lods": 3,
+   "notes": "instanciées sur roches, bois, plantes ; quantité = états `TankBio`",
+   "status": "proposé"
+  },
+  {
+   "id": "algae_staghorn_tuft",
+   "lot": 12,
+   "pack": "C",
+   "category": "algae",
+   "name": "Touffe d’algue — staghorn",
+   "taxon": "—",
+   "sizeCm": 4,
+   "kind": "nouveau",
+   "trisLod": [
+    800,
+    320,
+    100
+   ],
+   "textures": "512² (cartes alpha)",
+   "estKB": 35,
+   "priority": "P1",
+   "dependsOn": [
+    "E-ALGUE"
+   ],
+   "lods": 3,
+   "notes": "instanciées sur roches, bois, plantes ; quantité = états `TankBio`",
+   "status": "proposé"
+  },
+  {
+   "id": "algae_valonia",
+   "lot": 12,
+   "pack": "C",
+   "category": "algae",
+   "name": "Algue bulle (Valonia) — marin",
+   "taxon": "Valonia ventricosa",
+   "sizeCm": 3,
+   "kind": "nouveau",
+   "trisLod": [
+    500,
+    200,
+    60
+   ],
+   "textures": "512²",
+   "estKB": 25,
+   "priority": "P3",
+   "dependsOn": [
+    "E-ALGUE"
+   ],
+   "lods": 3,
+   "notes": "",
+   "status": "proposé"
+  },
+  {
+   "id": "grime_biofilm",
+   "lot": 12,
+   "pack": "C",
+   "category": "texture_overlay",
+   "name": "Texture évolutive — grime_biofilm",
+   "taxon": "—",
+   "sizeCm": 0,
+   "kind": "nouveau",
+   "trisLod": [
+    0,
+    0,
+    0
+   ],
+   "textures": "1024² tuilable, alpha + normale (KTX2)",
+   "estKB": 70,
+   "priority": "P1",
+   "dependsOn": [
+    "E-GRIME"
+   ],
+   "lods": 0,
+   "notes": "superposée par shader selon `diatom`, `cyano`, `algaeG`, `detS`, dépôts",
+   "status": "proposé"
+  },
+  {
+   "id": "grime_diatom_brown",
+   "lot": 12,
+   "pack": "C",
+   "category": "texture_overlay",
+   "name": "Texture évolutive — grime_diatom_brown",
+   "taxon": "—",
+   "sizeCm": 0,
+   "kind": "nouveau",
+   "trisLod": [
+    0,
+    0,
+    0
+   ],
+   "textures": "1024² tuilable, alpha + normale (KTX2)",
+   "estKB": 70,
+   "priority": "P1",
+   "dependsOn": [
+    "E-GRIME"
+   ],
+   "lods": 0,
+   "notes": "superposée par shader selon `diatom`, `cyano`, `algaeG`, `detS`, dépôts",
+   "status": "proposé"
+  },
+  {
+   "id": "grime_cyano_sheet",
+   "lot": 12,
+   "pack": "C",
+   "category": "texture_overlay",
+   "name": "Texture évolutive — grime_cyano_sheet",
+   "taxon": "—",
+   "sizeCm": 0,
+   "kind": "nouveau",
+   "trisLod": [
+    0,
+    0,
+    0
+   ],
+   "textures": "1024² tuilable, alpha + normale (KTX2)",
+   "estKB": 70,
+   "priority": "P1",
+   "dependsOn": [
+    "E-GRIME"
+   ],
+   "lods": 0,
+   "notes": "superposée par shader selon `diatom`, `cyano`, `algaeG`, `detS`, dépôts",
+   "status": "proposé"
+  },
+  {
+   "id": "grime_green_spot_glass",
+   "lot": 12,
+   "pack": "C",
+   "category": "texture_overlay",
+   "name": "Texture évolutive — grime_green_spot_glass",
+   "taxon": "—",
+   "sizeCm": 0,
+   "kind": "nouveau",
+   "trisLod": [
+    0,
+    0,
+    0
+   ],
+   "textures": "1024² tuilable, alpha + normale (KTX2)",
+   "estKB": 70,
+   "priority": "P1",
+   "dependsOn": [
+    "E-GRIME"
+   ],
+   "lods": 0,
+   "notes": "superposée par shader selon `diatom`, `cyano`, `algaeG`, `detS`, dépôts",
+   "status": "proposé"
+  },
+  {
+   "id": "grime_limescale",
+   "lot": 12,
+   "pack": "C",
+   "category": "texture_overlay",
+   "name": "Texture évolutive — grime_limescale",
+   "taxon": "—",
+   "sizeCm": 0,
+   "kind": "nouveau",
+   "trisLod": [
+    0,
+    0,
+    0
+   ],
+   "textures": "1024² tuilable, alpha + normale (KTX2)",
+   "estKB": 70,
+   "priority": "P1",
+   "dependsOn": [
+    "E-GRIME"
+   ],
+   "lods": 0,
+   "notes": "superposée par shader selon `diatom`, `cyano`, `algaeG`, `detS`, dépôts",
+   "status": "proposé"
+  },
+  {
+   "id": "grime_mulm_substrate",
+   "lot": 12,
+   "pack": "C",
+   "category": "texture_overlay",
+   "name": "Texture évolutive — grime_mulm_substrate",
+   "taxon": "—",
+   "sizeCm": 0,
+   "kind": "nouveau",
+   "trisLod": [
+    0,
+    0,
+    0
+   ],
+   "textures": "1024² tuilable, alpha + normale (KTX2)",
+   "estKB": 70,
+   "priority": "P1",
+   "dependsOn": [
+    "E-GRIME"
+   ],
+   "lods": 0,
+   "notes": "superposée par shader selon `diatom`, `cyano`, `algaeG`, `detS`, dépôts",
+   "status": "proposé"
+  },
+  {
+   "id": "tool_net_fine",
+   "lot": 13,
+   "pack": "D",
+   "category": "tool",
+   "name": "Épuisette fine",
+   "taxon": "—",
+   "sizeCm": 20,
+   "kind": "nouveau",
+   "trisLod": [
+    2500,
+    1000,
+    300
+   ],
+   "textures": "512² ou 1024²",
+   "estKB": 60,
+   "priority": "P3",
+   "dependsOn": [
+    "E-OUTILS"
+   ],
+   "lods": 1,
+   "notes": "1 seul LOD utile (affiché au moment de l’action)",
+   "status": "proposé"
+  },
+  {
+   "id": "tool_net_coarse",
+   "lot": 13,
+   "pack": "D",
+   "category": "tool",
+   "name": "Épuisette large",
+   "taxon": "—",
+   "sizeCm": 20,
+   "kind": "nouveau",
+   "trisLod": [
+    2500,
+    1000,
+    300
+   ],
+   "textures": "512² ou 1024²",
+   "estKB": 60,
+   "priority": "P3",
+   "dependsOn": [
+    "E-OUTILS"
+   ],
+   "lods": 1,
+   "notes": "1 seul LOD utile (affiché au moment de l’action)",
+   "status": "proposé"
+  },
+  {
+   "id": "tool_siphon_gravel",
+   "lot": 13,
+   "pack": "D",
+   "category": "tool",
+   "name": "Siphon avec cloche de nettoyage du sol",
+   "taxon": "—",
+   "sizeCm": 20,
+   "kind": "nouveau",
+   "trisLod": [
+    2500,
+    1000,
+    300
+   ],
+   "textures": "512² ou 1024²",
+   "estKB": 60,
+   "priority": "P3",
+   "dependsOn": [
+    "E-OUTILS"
+   ],
+   "lods": 1,
+   "notes": "1 seul LOD utile (affiché au moment de l’action)",
+   "status": "proposé"
+  },
+  {
+   "id": "tool_scraper_blade",
+   "lot": 13,
+   "pack": "D",
+   "category": "tool",
+   "name": "Raclette à lame",
+   "taxon": "—",
+   "sizeCm": 20,
+   "kind": "nouveau",
+   "trisLod": [
+    2500,
+    1000,
+    300
+   ],
+   "textures": "512² ou 1024²",
+   "estKB": 60,
+   "priority": "P3",
+   "dependsOn": [
+    "E-OUTILS"
+   ],
+   "lods": 1,
+   "notes": "1 seul LOD utile (affiché au moment de l’action)",
+   "status": "proposé"
+  },
+  {
+   "id": "tool_algae_magnet",
+   "lot": 13,
+   "pack": "D",
+   "category": "tool",
+   "name": "Aimant nettoyeur (2 pièces)",
+   "taxon": "—",
+   "sizeCm": 20,
+   "kind": "nouveau",
+   "trisLod": [
+    2500,
+    1000,
+    300
+   ],
+   "textures": "512² ou 1024²",
+   "estKB": 60,
+   "priority": "P3",
+   "dependsOn": [
+    "E-OUTILS"
+   ],
+   "lods": 1,
+   "notes": "1 seul LOD utile (affiché au moment de l’action)",
+   "status": "proposé"
+  },
+  {
+   "id": "tool_tweezers_long",
+   "lot": 13,
+   "pack": "D",
+   "category": "tool",
+   "name": "Pince d’aquascaping",
+   "taxon": "—",
+   "sizeCm": 20,
+   "kind": "nouveau",
+   "trisLod": [
+    2500,
+    1000,
+    300
+   ],
+   "textures": "512² ou 1024²",
+   "estKB": 60,
+   "priority": "P3",
+   "dependsOn": [
+    "E-OUTILS"
+   ],
+   "lods": 1,
+   "notes": "1 seul LOD utile (affiché au moment de l’action)",
+   "status": "proposé"
+  },
+  {
+   "id": "tool_scissors_curved",
+   "lot": 13,
+   "pack": "D",
+   "category": "tool",
+   "name": "Ciseaux courbes",
+   "taxon": "—",
+   "sizeCm": 20,
+   "kind": "nouveau",
+   "trisLod": [
+    2500,
+    1000,
+    300
+   ],
+   "textures": "512² ou 1024²",
+   "estKB": 60,
+   "priority": "P3",
+   "dependsOn": [
+    "E-OUTILS"
+   ],
+   "lods": 1,
+   "notes": "1 seul LOD utile (affiché au moment de l’action)",
+   "status": "proposé"
+  },
+  {
+   "id": "tool_pipette",
+   "lot": 13,
+   "pack": "D",
+   "category": "tool",
+   "name": "Pipette",
+   "taxon": "—",
+   "sizeCm": 20,
+   "kind": "nouveau",
+   "trisLod": [
+    2500,
+    1000,
+    300
+   ],
+   "textures": "512² ou 1024²",
+   "estKB": 60,
+   "priority": "P3",
+   "dependsOn": [
+    "E-OUTILS"
+   ],
+   "lods": 1,
+   "notes": "1 seul LOD utile (affiché au moment de l’action)",
+   "status": "proposé"
+  },
+  {
+   "id": "tool_bucket",
+   "lot": 13,
+   "pack": "D",
+   "category": "tool",
+   "name": "Seau 10 L",
+   "taxon": "—",
+   "sizeCm": 20,
+   "kind": "nouveau",
+   "trisLod": [
+    2500,
+    1000,
+    300
+   ],
+   "textures": "512² ou 1024²",
+   "estKB": 60,
+   "priority": "P3",
+   "dependsOn": [
+    "E-OUTILS"
+   ],
+   "lods": 1,
+   "notes": "1 seul LOD utile (affiché au moment de l’action)",
+   "status": "proposé"
+  },
+  {
+   "id": "tool_hose",
+   "lot": 13,
+   "pack": "D",
+   "category": "tool",
+   "name": "Tuyau",
+   "taxon": "—",
+   "sizeCm": 20,
+   "kind": "nouveau",
+   "trisLod": [
+    2500,
+    1000,
+    300
+   ],
+   "textures": "512² ou 1024²",
+   "estKB": 60,
+   "priority": "P3",
+   "dependsOn": [
+    "E-OUTILS"
+   ],
+   "lods": 1,
+   "notes": "1 seul LOD utile (affiché au moment de l’action)",
+   "status": "proposé"
+  },
+  {
+   "id": "tool_thermometer",
+   "lot": 13,
+   "pack": "D",
+   "category": "tool",
+   "name": "Thermomètre",
+   "taxon": "—",
+   "sizeCm": 20,
+   "kind": "nouveau",
+   "trisLod": [
+    2500,
+    1000,
+    300
+   ],
+   "textures": "512² ou 1024²",
+   "estKB": 60,
+   "priority": "P3",
+   "dependsOn": [
+    "E-OUTILS"
+   ],
+   "lods": 1,
+   "notes": "1 seul LOD utile (affiché au moment de l’action)",
+   "status": "proposé"
+  },
+  {
+   "id": "tool_test_kit",
+   "lot": 13,
+   "pack": "D",
+   "category": "tool",
+   "name": "Coffret de tests colorimétriques + éprouvettes",
+   "taxon": "—",
+   "sizeCm": 20,
+   "kind": "nouveau",
+   "trisLod": [
+    2500,
+    1000,
+    300
+   ],
+   "textures": "512² ou 1024²",
+   "estKB": 60,
+   "priority": "P3",
+   "dependsOn": [
+    "E-OUTILS"
+   ],
+   "lods": 1,
+   "notes": "1 seul LOD utile (affiché au moment de l’action)",
+   "status": "proposé"
+  },
+  {
+   "id": "tool_medicine_bottle",
+   "lot": 13,
+   "pack": "D",
+   "category": "tool",
+   "name": "Flacon de traitement (3 étiquettes)",
+   "taxon": "—",
+   "sizeCm": 20,
+   "kind": "nouveau",
+   "trisLod": [
+    2500,
+    1000,
+    300
+   ],
+   "textures": "512² ou 1024²",
+   "estKB": 60,
+   "priority": "P3",
+   "dependsOn": [
+    "E-OUTILS"
+   ],
+   "lods": 1,
+   "notes": "1 seul LOD utile (affiché au moment de l’action)",
+   "status": "proposé"
+  },
+  {
+   "id": "tool_transport_bag",
+   "lot": 13,
+   "pack": "D",
+   "category": "tool",
+   "name": "Sac de transport (translucide)",
+   "taxon": "—",
+   "sizeCm": 20,
+   "kind": "nouveau",
+   "trisLod": [
+    2500,
+    1000,
+    300
+   ],
+   "textures": "512² ou 1024²",
+   "estKB": 60,
+   "priority": "P3",
+   "dependsOn": [
+    "E-OUTILS"
+   ],
+   "lods": 1,
+   "notes": "1 seul LOD utile (affiché au moment de l’action)",
+   "status": "proposé"
+  },
+  {
+   "id": "breeder_box",
+   "lot": 13,
+   "pack": "D",
+   "category": "equipment",
+   "name": "Pondoir suspendu / boîte d’élevage",
+   "taxon": "—",
+   "sizeCm": 20,
+   "kind": "nouveau",
+   "trisLod": [
+    3000,
+    1200,
+    400
+   ],
+   "textures": "1024²",
+   "estKB": 80,
+   "priority": "P3",
+   "dependsOn": [
+    "E-PONDOIR"
+   ],
+   "lods": 3,
+   "notes": "compartiment de bac : mécanique à concevoir",
+   "status": "proposé"
+  },
+  {
+   "id": "snail_trap",
+   "lot": 13,
+   "pack": "D",
+   "category": "equipment",
+   "name": "Piège à escargots",
+   "taxon": "—",
+   "sizeCm": 10,
+   "kind": "nouveau",
+   "trisLod": [
+    1500,
+    600,
+    200
+   ],
+   "textures": "512²",
+   "estKB": 40,
+   "priority": "P3",
+   "dependsOn": [
+    "E-PIEGE"
+   ],
+   "lods": 3,
+   "notes": "",
+   "status": "proposé"
+  },
+  {
+   "id": "quarantine_tank_kit",
+   "lot": 13,
+   "pack": "D",
+   "category": "tank",
+   "name": "Kit bac de quarantaine (bac nu, filtre à mousse, cache)",
+   "taxon": "—",
+   "sizeCm": 40,
+   "kind": "nouveau",
+   "trisLod": [
+    3000,
+    1200,
+    400
+   ],
+   "textures": "1024²",
+   "estKB": 90,
+   "priority": "P3",
+   "dependsOn": [
+    "E-CADRE"
+   ],
+   "lods": 3,
+   "notes": "le bac existe déjà dans la simulation (Quarantaine 40 L) ; kit visuel",
+   "status": "proposé"
+  },
+  {
+   "id": "env_tank_materials",
+   "lot": 14,
+   "pack": "D",
+   "category": "environment",
+   "name": "Jeu de matériaux de bac (verre, silicone, cadres noir/blanc/inox, joints)",
+   "taxon": "—",
+   "sizeCm": 0,
+   "kind": "nouveau",
+   "trisLod": [
+    0,
+    0,
+    0
+   ],
+   "textures": "4 jeux 1024²",
+   "estKB": 300,
+   "priority": "P2",
+   "dependsOn": [
+    "E-BAC-PARAM"
+   ],
+   "lods": 0,
+   "notes": "les bacs ont des dimensions variables : pas de GLB de bac entier",
+   "status": "proposé"
+  },
+  {
+   "id": "env_tank_trim_kit",
+   "lot": 14,
+   "pack": "D",
+   "category": "environment",
+   "name": "Kit de pièces de bac (renforts, coins, charnières, couvercles)",
+   "taxon": "—",
+   "sizeCm": 0,
+   "kind": "nouveau",
+   "trisLod": [
+    8000,
+    3000,
+    1000
+   ],
+   "textures": "1024²",
+   "estKB": 250,
+   "priority": "P2",
+   "dependsOn": [
+    "E-BAC-PARAM"
+   ],
+   "lods": 3,
+   "notes": "",
+   "status": "proposé"
+  },
+  {
+   "id": "env_cabinet_chene",
+   "lot": 14,
+   "pack": "D",
+   "category": "environment",
+   "name": "Meuble modulaire — chene",
+   "taxon": "—",
+   "sizeCm": 0,
+   "kind": "nouveau",
+   "trisLod": [
+    12000,
+    5000,
+    1500
+   ],
+   "textures": "1024² partagée",
+   "estKB": 600,
+   "priority": "P2",
+   "dependsOn": [
+    "E-MEUBLE"
+   ],
+   "lods": 3,
+   "notes": "pièces modulaires (côtés, portes, pieds, poignées) assemblées par largeur ; décantation visible porte ouverte",
+   "status": "proposé"
+  },
+  {
+   "id": "env_cabinet_blanc_moderne",
+   "lot": 14,
+   "pack": "D",
+   "category": "environment",
+   "name": "Meuble modulaire — blanc_moderne",
+   "taxon": "—",
+   "sizeCm": 0,
+   "kind": "nouveau",
+   "trisLod": [
+    12000,
+    5000,
+    1500
+   ],
+   "textures": "1024² partagée",
+   "estKB": 600,
+   "priority": "P2",
+   "dependsOn": [
+    "E-MEUBLE"
+   ],
+   "lods": 3,
+   "notes": "pièces modulaires (côtés, portes, pieds, poignées) assemblées par largeur ; décantation visible porte ouverte",
+   "status": "proposé"
+  },
+  {
+   "id": "env_cabinet_acier",
+   "lot": 14,
+   "pack": "D",
+   "category": "environment",
+   "name": "Meuble modulaire — acier",
+   "taxon": "—",
+   "sizeCm": 0,
+   "kind": "nouveau",
+   "trisLod": [
+    12000,
+    5000,
+    1500
+   ],
+   "textures": "1024² partagée",
+   "estKB": 600,
+   "priority": "P2",
+   "dependsOn": [
+    "E-MEUBLE"
+   ],
+   "lods": 3,
+   "notes": "pièces modulaires (côtés, portes, pieds, poignées) assemblées par largeur ; décantation visible porte ouverte",
+   "status": "proposé"
+  },
+  {
+   "id": "env_cabinet_rack_fishroom",
+   "lot": 14,
+   "pack": "D",
+   "category": "environment",
+   "name": "Meuble modulaire — rack_fishroom",
+   "taxon": "—",
+   "sizeCm": 0,
+   "kind": "nouveau",
+   "trisLod": [
+    12000,
+    5000,
+    1500
+   ],
+   "textures": "1024² partagée",
+   "estKB": 600,
+   "priority": "P2",
+   "dependsOn": [
+    "E-MEUBLE"
+   ],
+   "lods": 3,
+   "notes": "pièces modulaires (côtés, portes, pieds, poignées) assemblées par largeur ; décantation visible porte ouverte",
+   "status": "proposé"
+  },
+  {
+   "id": "env_plumbing_kit",
+   "lot": 14,
+   "pack": "D",
+   "category": "environment",
+   "name": "Kit de tuyauterie (PVC, coudes, tés, vannes, passe-cloisons, durite)",
+   "taxon": "—",
+   "sizeCm": 0,
+   "kind": "nouveau",
+   "trisLod": [
+    6000,
+    2500,
+    800
+   ],
+   "textures": "512²",
+   "estKB": 180,
+   "priority": "P3",
+   "dependsOn": [
+    "E-PLOMBERIE"
+   ],
+   "lods": 3,
+   "notes": "instanciable",
+   "status": "proposé"
+  },
+  {
+   "id": "env_cable_kit",
+   "lot": 14,
+   "pack": "D",
+   "category": "environment",
+   "name": "Câblage : prises, multiprise, fiches ; câbles générés par courbe",
+   "taxon": "—",
+   "sizeCm": 0,
+   "kind": "nouveau",
+   "trisLod": [
+    3000,
+    1200,
+    400
+   ],
+   "textures": "512²",
+   "estKB": 70,
+   "priority": "P3",
+   "dependsOn": [
+    "E-PLOMBERIE"
+   ],
+   "lods": 3,
+   "notes": "",
+   "status": "proposé"
+  },
+  {
+   "id": "env_light_hardware",
+   "lot": 14,
+   "pack": "D",
+   "category": "environment",
+   "name": "Fixations d’éclairage : câbles de suspension, rails, bras",
+   "taxon": "—",
+   "sizeCm": 0,
+   "kind": "nouveau",
+   "trisLod": [
+    3000,
+    1200,
+    400
+   ],
+   "textures": "512²",
+   "estKB": 90,
+   "priority": "P3",
+   "dependsOn": [
+    "E-PLOMBERIE"
+   ],
+   "lods": 3,
+   "notes": "",
+   "status": "proposé"
+  },
+  {
+   "id": "env_room_salon",
+   "lot": 14,
+   "pack": "D",
+   "category": "room",
+   "name": "Pièce — salon contemporain",
+   "taxon": "—",
+   "sizeCm": 0,
+   "kind": "nouveau",
+   "trisLod": [
+    120000,
+    60000,
+    25000
+   ],
+   "textures": "jeu de textures 2048² + cubemap 256²",
+   "estKB": 9000,
+   "priority": "P3",
+   "dependsOn": [
+    "E-PIECE"
+   ],
+   "lods": 3,
+   "notes": "caméra extérieure ; budget par pièce ≤ 12 Mo",
+   "status": "proposé"
+  },
+  {
+   "id": "env_room_fishroom",
+   "lot": 14,
+   "pack": "D",
+   "category": "room",
+   "name": "Pièce — fishroom (racks, bacs multiples)",
+   "taxon": "—",
+   "sizeCm": 0,
+   "kind": "nouveau",
+   "trisLod": [
+    120000,
+    60000,
+    25000
+   ],
+   "textures": "jeu de textures 2048² + cubemap 256²",
+   "estKB": 9000,
+   "priority": "P3",
+   "dependsOn": [
+    "E-PIECE"
+   ],
+   "lods": 3,
+   "notes": "cadre naturel du multi-bacs",
+   "status": "proposé"
+  },
+  {
+   "id": "cat_hyphessobrycon_herbertaxelrodi",
+   "lot": 15,
+   "pack": "E",
+   "category": "fish",
+   "name": "Hyphessobrycon herbertaxelrodi",
+   "taxon": "Hyphessobrycon herbertaxelrodi",
+   "sizeCm": 0,
+   "kind": "nouveau",
+   "trisLod": [
+    3000,
+    1200,
+    400
+   ],
+   "textures": "1024² (2048² si ≥ 10 cm)",
+   "estKB": 330,
+   "priority": "P2",
+   "dependsOn": [
+    "E-ESPECE"
+   ],
+   "lods": 3,
+   "notes": "fiche espèce sourcée avant tout modèle ; dimorphisme sexuel à décider",
+   "status": "proposé"
+  },
+  {
+   "id": "cat_nannostomus_beckfordi",
+   "lot": 15,
+   "pack": "E",
+   "category": "fish",
+   "name": "Nannostomus beckfordi",
+   "taxon": "Nannostomus beckfordi",
+   "sizeCm": 0,
+   "kind": "nouveau",
+   "trisLod": [
+    3000,
+    1200,
+    400
+   ],
+   "textures": "1024² (2048² si ≥ 10 cm)",
+   "estKB": 330,
+   "priority": "P2",
+   "dependsOn": [
+    "E-ESPECE"
+   ],
+   "lods": 3,
+   "notes": "fiche espèce sourcée avant tout modèle ; dimorphisme sexuel à décider",
+   "status": "proposé"
+  },
+  {
+   "id": "cat_boraras_brigittae",
+   "lot": 15,
+   "pack": "E",
+   "category": "fish",
+   "name": "Boraras brigittae",
+   "taxon": "Boraras brigittae",
+   "sizeCm": 0,
+   "kind": "nouveau",
+   "trisLod": [
+    3000,
+    1200,
+    400
+   ],
+   "textures": "1024² (2048² si ≥ 10 cm)",
+   "estKB": 330,
+   "priority": "P2",
+   "dependsOn": [
+    "E-ESPECE"
+   ],
+   "lods": 3,
+   "notes": "fiche espèce sourcée avant tout modèle ; dimorphisme sexuel à décider",
+   "status": "proposé"
+  },
+  {
+   "id": "cat_celestichthys_margaritatus",
+   "lot": 15,
+   "pack": "E",
+   "category": "fish",
+   "name": "Celestichthys margaritatus",
+   "taxon": "Celestichthys margaritatus",
+   "sizeCm": 0,
+   "kind": "nouveau",
+   "trisLod": [
+    3000,
+    1200,
+    400
+   ],
+   "textures": "1024² (2048² si ≥ 10 cm)",
+   "estKB": 330,
+   "priority": "P2",
+   "dependsOn": [
+    "E-ESPECE"
+   ],
+   "lods": 3,
+   "notes": "fiche espèce sourcée avant tout modèle ; dimorphisme sexuel à décider",
+   "status": "proposé"
+  },
+  {
+   "id": "cat_crossocheilus_oblongus",
+   "lot": 15,
+   "pack": "E",
+   "category": "fish",
+   "name": "Crossocheilus oblongus",
+   "taxon": "Crossocheilus oblongus",
+   "sizeCm": 0,
+   "kind": "nouveau",
+   "trisLod": [
+    8000,
+    3000,
+    1000
+   ],
+   "textures": "1024² (2048² si ≥ 10 cm)",
+   "estKB": 330,
+   "priority": "P2",
+   "dependsOn": [
+    "E-ESPECE"
+   ],
+   "lods": 3,
+   "notes": "fiche espèce sourcée avant tout modèle ; dimorphisme sexuel à décider",
+   "status": "proposé"
+  },
+  {
+   "id": "cat_chromobotia_macracanthus",
+   "lot": 15,
+   "pack": "E",
+   "category": "fish",
+   "name": "Chromobotia macracanthus",
+   "taxon": "Chromobotia macracanthus",
+   "sizeCm": 0,
+   "kind": "nouveau",
+   "trisLod": [
+    8000,
+    3000,
+    1000
+   ],
+   "textures": "1024² (2048² si ≥ 10 cm)",
+   "estKB": 330,
+   "priority": "P2",
+   "dependsOn": [
+    "E-ESPECE"
+   ],
+   "lods": 3,
+   "notes": "fiche espèce sourcée avant tout modèle ; dimorphisme sexuel à décider",
+   "status": "proposé"
+  },
+  {
+   "id": "cat_trichopodus_leerii",
+   "lot": 15,
+   "pack": "E",
+   "category": "fish",
+   "name": "Trichopodus leerii",
+   "taxon": "Trichopodus leerii",
+   "sizeCm": 0,
+   "kind": "nouveau",
+   "trisLod": [
+    8000,
+    3000,
+    1000
+   ],
+   "textures": "1024² (2048² si ≥ 10 cm)",
+   "estKB": 330,
+   "priority": "P2",
+   "dependsOn": [
+    "E-ESPECE"
+   ],
+   "lods": 3,
+   "notes": "fiche espèce sourcée avant tout modèle ; dimorphisme sexuel à décider",
+   "status": "proposé"
+  },
+  {
+   "id": "cat_melanotaenia_boesemani",
+   "lot": 15,
+   "pack": "E",
+   "category": "fish",
+   "name": "Melanotaenia boesemani",
+   "taxon": "Melanotaenia boesemani",
+   "sizeCm": 0,
+   "kind": "nouveau",
+   "trisLod": [
+    8000,
+    3000,
+    1000
+   ],
+   "textures": "1024² (2048² si ≥ 10 cm)",
+   "estKB": 330,
+   "priority": "P2",
+   "dependsOn": [
+    "E-ESPECE"
+   ],
+   "lods": 3,
+   "notes": "fiche espèce sourcée avant tout modèle ; dimorphisme sexuel à décider",
+   "status": "proposé"
+  },
+  {
+   "id": "cat_xenotoca_eiseni",
+   "lot": 15,
+   "pack": "E",
+   "category": "fish",
+   "name": "Xenotoca eiseni",
+   "taxon": "Xenotoca eiseni",
+   "sizeCm": 0,
+   "kind": "nouveau",
+   "trisLod": [
+    3000,
+    1200,
+    400
+   ],
+   "textures": "1024² (2048² si ≥ 10 cm)",
+   "estKB": 330,
+   "priority": "P2",
+   "dependsOn": [
+    "E-ESPECE"
+   ],
+   "lods": 3,
+   "notes": "fiche espèce sourcée avant tout modèle ; dimorphisme sexuel à décider",
+   "status": "proposé"
+  },
+  {
+   "id": "cat_carinotetraodon_travancoricus",
+   "lot": 15,
+   "pack": "E",
+   "category": "fish",
+   "name": "Carinotetraodon travancoricus",
+   "taxon": "Carinotetraodon travancoricus",
+   "sizeCm": 0,
+   "kind": "nouveau",
+   "trisLod": [
+    3000,
+    1200,
+    400
+   ],
+   "textures": "1024² (2048² si ≥ 10 cm)",
+   "estKB": 330,
+   "priority": "P2",
+   "dependsOn": [
+    "E-ESPECE"
+   ],
+   "lods": 3,
+   "notes": "fiche espèce sourcée avant tout modèle ; dimorphisme sexuel à décider",
+   "status": "proposé"
+  },
+  {
+   "id": "cat_heros_severus",
+   "lot": 15,
+   "pack": "E",
+   "category": "fish",
+   "name": "Heros severus",
+   "taxon": "Heros severus",
+   "sizeCm": 0,
+   "kind": "nouveau",
+   "trisLod": [
+    8000,
+    3000,
+    1000
+   ],
+   "textures": "1024² (2048² si ≥ 10 cm)",
+   "estKB": 330,
+   "priority": "P2",
+   "dependsOn": [
+    "E-ESPECE"
+   ],
+   "lods": 3,
+   "notes": "fiche espèce sourcée avant tout modèle ; dimorphisme sexuel à décider",
+   "status": "proposé"
+  },
+  {
+   "id": "cat_aulonocara_baenschi",
+   "lot": 15,
+   "pack": "E",
+   "category": "fish",
+   "name": "Aulonocara baenschi",
+   "taxon": "Aulonocara baenschi",
+   "sizeCm": 0,
+   "kind": "nouveau",
+   "trisLod": [
+    8000,
+    3000,
+    1000
+   ],
+   "textures": "1024² (2048² si ≥ 10 cm)",
+   "estKB": 330,
+   "priority": "P2",
+   "dependsOn": [
+    "E-ESPECE"
+   ],
+   "lods": 3,
+   "notes": "fiche espèce sourcée avant tout modèle ; dimorphisme sexuel à décider",
+   "status": "proposé"
+  },
+  {
+   "id": "cat_amphiprion_clarkii",
+   "lot": 15,
+   "pack": "E",
+   "category": "fish",
+   "name": "Amphiprion clarkii",
+   "taxon": "Amphiprion clarkii",
+   "sizeCm": 0,
+   "kind": "nouveau",
+   "trisLod": [
+    8000,
+    3000,
+    1000
+   ],
+   "textures": "1024² (2048² si ≥ 10 cm)",
+   "estKB": 330,
+   "priority": "P2",
+   "dependsOn": [
+    "E-ESPECE"
+   ],
+   "lods": 3,
+   "notes": "",
+   "status": "proposé"
+  },
+  {
+   "id": "cat_premnas_biaculeatus",
+   "lot": 15,
+   "pack": "E",
+   "category": "fish",
+   "name": "Premnas biaculeatus",
+   "taxon": "Premnas biaculeatus",
+   "sizeCm": 0,
+   "kind": "nouveau",
+   "trisLod": [
+    8000,
+    3000,
+    1000
+   ],
+   "textures": "1024² (2048² si ≥ 10 cm)",
+   "estKB": 330,
+   "priority": "P2",
+   "dependsOn": [
+    "E-ESPECE"
+   ],
+   "lods": 3,
+   "notes": "",
+   "status": "proposé"
+  },
+  {
+   "id": "cat_chrysiptera_cyanea",
+   "lot": 15,
+   "pack": "E",
+   "category": "fish",
+   "name": "Chrysiptera cyanea",
+   "taxon": "Chrysiptera cyanea",
+   "sizeCm": 0,
+   "kind": "nouveau",
+   "trisLod": [
+    8000,
+    3000,
+    1000
+   ],
+   "textures": "1024² (2048² si ≥ 10 cm)",
+   "estKB": 330,
+   "priority": "P2",
+   "dependsOn": [
+    "E-ESPECE"
+   ],
+   "lods": 3,
+   "notes": "",
+   "status": "proposé"
+  },
+  {
+   "id": "cat_ecsenius_bicolor",
+   "lot": 15,
+   "pack": "E",
+   "category": "fish",
+   "name": "Ecsenius bicolor",
+   "taxon": "Ecsenius bicolor",
+   "sizeCm": 0,
+   "kind": "nouveau",
+   "trisLod": [
+    8000,
+    3000,
+    1000
+   ],
+   "textures": "1024² (2048² si ≥ 10 cm)",
+   "estKB": 330,
+   "priority": "P2",
+   "dependsOn": [
+    "E-ESPECE"
+   ],
+   "lods": 3,
+   "notes": "",
+   "status": "proposé"
+  },
+  {
+   "id": "cat_valenciennea_strigata",
+   "lot": 15,
+   "pack": "E",
+   "category": "fish",
+   "name": "Valenciennea strigata",
+   "taxon": "Valenciennea strigata",
+   "sizeCm": 0,
+   "kind": "nouveau",
+   "trisLod": [
+    8000,
+    3000,
+    1000
+   ],
+   "textures": "1024² (2048² si ≥ 10 cm)",
+   "estKB": 330,
+   "priority": "P2",
+   "dependsOn": [
+    "E-ESPECE"
+   ],
+   "lods": 3,
+   "notes": "",
+   "status": "proposé"
+  },
+  {
+   "id": "cat_opistognathus_aurifrons",
+   "lot": 15,
+   "pack": "E",
+   "category": "fish",
+   "name": "Opistognathus aurifrons",
+   "taxon": "Opistognathus aurifrons",
+   "sizeCm": 0,
+   "kind": "nouveau",
+   "trisLod": [
+    8000,
+    3000,
+    1000
+   ],
+   "textures": "1024² (2048² si ≥ 10 cm)",
+   "estKB": 330,
+   "priority": "P2",
+   "dependsOn": [
+    "E-ESPECE"
+   ],
+   "lods": 3,
+   "notes": "",
+   "status": "proposé"
+  },
+  {
+   "id": "cat_zebrasoma_xanthurum",
+   "lot": 15,
+   "pack": "E",
+   "category": "fish",
+   "name": "Zebrasoma xanthurum",
+   "taxon": "Zebrasoma xanthurum",
+   "sizeCm": 0,
+   "kind": "nouveau",
+   "trisLod": [
+    8000,
+    3000,
+    1000
+   ],
+   "textures": "1024² (2048² si ≥ 10 cm)",
+   "estKB": 330,
+   "priority": "P2",
+   "dependsOn": [
+    "E-ESPECE"
+   ],
+   "lods": 3,
+   "notes": "",
+   "status": "proposé"
+  },
+  {
+   "id": "cat_hippocampus_erectus",
+   "lot": 15,
+   "pack": "E",
+   "category": "fish",
+   "name": "Hippocampus erectus",
+   "taxon": "Hippocampus erectus",
+   "sizeCm": 0,
+   "kind": "nouveau",
+   "trisLod": [
+    8000,
+    3000,
+    1000
+   ],
+   "textures": "1024² (2048² si ≥ 10 cm)",
+   "estKB": 330,
+   "priority": "P2",
+   "dependsOn": [
+    "E-ESPECE"
+   ],
+   "lods": 3,
+   "notes": "",
+   "status": "proposé"
+  },
+  {
+   "id": "cat_atyopsis_moluccensis",
+   "lot": 15,
+   "pack": "E",
+   "category": "invert",
+   "name": "Atyopsis moluccensis",
+   "taxon": "Atyopsis moluccensis",
+   "sizeCm": 0,
+   "kind": "nouveau",
+   "trisLod": [
+    3000,
+    1200,
+    400
+   ],
+   "textures": "1024²",
+   "estKB": 420,
+   "priority": "P2",
+   "dependsOn": [
+    "E-ESPECE"
+   ],
+   "lods": 3,
+   "notes": "contrat invertébrés",
+   "status": "proposé"
+  },
+  {
+   "id": "cat_clea_helena",
+   "lot": 15,
+   "pack": "E",
+   "category": "invert",
+   "name": "Clea helena",
+   "taxon": "Clea helena",
+   "sizeCm": 0,
+   "kind": "nouveau",
+   "trisLod": [
+    3000,
+    1200,
+    400
+   ],
+   "textures": "1024²",
+   "estKB": 420,
+   "priority": "P2",
+   "dependsOn": [
+    "E-ESPECE"
+   ],
+   "lods": 3,
+   "notes": "contrat invertébrés",
+   "status": "proposé"
+  },
+  {
+   "id": "cat_lysmata_wurdemanni",
+   "lot": 15,
+   "pack": "E",
+   "category": "invert",
+   "name": "Lysmata wurdemanni",
+   "taxon": "Lysmata wurdemanni",
+   "sizeCm": 0,
+   "kind": "nouveau",
+   "trisLod": [
+    3000,
+    1200,
+    400
+   ],
+   "textures": "1024²",
+   "estKB": 420,
+   "priority": "P2",
+   "dependsOn": [
+    "E-ESPECE"
+   ],
+   "lods": 3,
+   "notes": "contrat invertébrés",
+   "status": "proposé"
+  },
+  {
+   "id": "cat_mithraculus_sculptus",
+   "lot": 15,
+   "pack": "E",
+   "category": "invert",
+   "name": "Mithraculus sculptus",
+   "taxon": "Mithraculus sculptus",
+   "sizeCm": 0,
+   "kind": "nouveau",
+   "trisLod": [
+    3000,
+    1200,
+    400
+   ],
+   "textures": "1024²",
+   "estKB": 420,
+   "priority": "P2",
+   "dependsOn": [
+    "E-ESPECE"
+   ],
+   "lods": 3,
+   "notes": "contrat invertébrés",
+   "status": "proposé"
+  },
+  {
+   "id": "cat_tylomelania",
+   "lot": 15,
+   "pack": "E",
+   "category": "invert",
+   "name": "Tylomelania sp.",
+   "taxon": "Tylomelania sp.",
+   "sizeCm": 0,
+   "kind": "nouveau",
+   "trisLod": [
+    3000,
+    1200,
+    400
+   ],
+   "textures": "1024²",
+   "estKB": 420,
+   "priority": "P2",
+   "dependsOn": [
+    "E-ESPECE"
+   ],
+   "lods": 3,
+   "notes": "contrat invertébrés",
+   "status": "proposé"
+  },
+  {
+   "id": "cat_discosoma",
+   "lot": 15,
+   "pack": "E",
+   "category": "coral",
+   "name": "Discosoma sp.",
+   "taxon": "Discosoma sp.",
+   "sizeCm": 0,
+   "kind": "nouveau",
+   "trisLod": [
+    6000,
+    2500,
+    800
+   ],
+   "textures": "1024² × 3 stades",
+   "estKB": 1200,
+   "priority": "P2",
+   "dependsOn": [
+    "E-ESPECE"
+   ],
+   "lods": 3,
+   "notes": "contrat coraux (3 stades, masques R/G/B)",
+   "status": "proposé"
+  },
+  {
+   "id": "cat_ricordea_yuma",
+   "lot": 15,
+   "pack": "E",
+   "category": "coral",
+   "name": "Ricordea yuma",
+   "taxon": "Ricordea yuma",
+   "sizeCm": 0,
+   "kind": "nouveau",
+   "trisLod": [
+    6000,
+    2500,
+    800
+   ],
+   "textures": "1024² × 3 stades",
+   "estKB": 1200,
+   "priority": "P2",
+   "dependsOn": [
+    "E-ESPECE"
+   ],
+   "lods": 3,
+   "notes": "contrat coraux (3 stades, masques R/G/B)",
+   "status": "proposé"
+  },
+  {
+   "id": "cat_caulastrea_furcata",
+   "lot": 15,
+   "pack": "E",
+   "category": "coral",
+   "name": "Caulastrea furcata",
+   "taxon": "Caulastrea furcata",
+   "sizeCm": 0,
+   "kind": "nouveau",
+   "trisLod": [
+    6000,
+    2500,
+    800
+   ],
+   "textures": "1024² × 3 stades",
+   "estKB": 1200,
+   "priority": "P2",
+   "dependsOn": [
+    "E-ESPECE"
+   ],
+   "lods": 3,
+   "notes": "contrat coraux (3 stades, masques R/G/B)",
+   "status": "proposé"
+  },
+  {
+   "id": "cat_seriatopora_hystrix",
+   "lot": 15,
+   "pack": "E",
+   "category": "coral",
+   "name": "Seriatopora hystrix",
+   "taxon": "Seriatopora hystrix",
+   "sizeCm": 0,
+   "kind": "nouveau",
+   "trisLod": [
+    6000,
+    2500,
+    800
+   ],
+   "textures": "1024² × 3 stades",
+   "estKB": 1200,
+   "priority": "P2",
+   "dependsOn": [
+    "E-ESPECE"
+   ],
+   "lods": 3,
+   "notes": "contrat coraux (3 stades, masques R/G/B)",
+   "status": "proposé"
+  },
+  {
+   "id": "cat_clavularia_viridis",
+   "lot": 15,
+   "pack": "E",
+   "category": "coral",
+   "name": "Clavularia viridis",
+   "taxon": "Clavularia viridis",
+   "sizeCm": 0,
+   "kind": "nouveau",
+   "trisLod": [
+    6000,
+    2500,
+    800
+   ],
+   "textures": "1024² × 3 stades",
+   "estKB": 1200,
+   "priority": "P2",
+   "dependsOn": [
+    "E-ESPECE"
+   ],
+   "lods": 3,
+   "notes": "contrat coraux (3 stades, masques R/G/B)",
+   "status": "proposé"
+  },
+  {
+   "id": "rework_tex2048_ancistrus",
+   "lot": 16,
+   "pack": "F",
+   "category": "fish_retrofit",
+   "name": "Texture 2048² pour grand poisson — ancistrus",
+   "taxon": "ancistrus",
+   "sizeCm": 0,
+   "kind": "reprise",
+   "trisLod": [
+    0,
+    0,
+    0
+   ],
+   "textures": "baseColor/normal/ORM 2048² (KTX2)",
+   "estKB": 150,
+   "priority": "P1",
+   "dependsOn": [
+    "E-LOD-TEX"
+   ],
+   "lods": 0,
+   "notes": "les 55 poissons livrés ont tous des textures 1024² alors que le contrat demandait 2048² pour les grands poissons ; à confirmer visuellement avant reprise",
+   "status": "proposé"
+  },
+  {
+   "id": "rework_tex2048_angel",
+   "lot": 16,
+   "pack": "F",
+   "category": "fish_retrofit",
+   "name": "Texture 2048² pour grand poisson — angel",
+   "taxon": "angel",
+   "sizeCm": 0,
+   "kind": "reprise",
+   "trisLod": [
+    0,
+    0,
+    0
+   ],
+   "textures": "baseColor/normal/ORM 2048² (KTX2)",
+   "estKB": 150,
+   "priority": "P1",
+   "dependsOn": [
+    "E-LOD-TEX"
+   ],
+   "lods": 0,
+   "notes": "les 55 poissons livrés ont tous des textures 1024² alors que le contrat demandait 2048² pour les grands poissons ; à confirmer visuellement avant reprise",
+   "status": "proposé"
+  },
+  {
+   "id": "rework_tex2048_discus",
+   "lot": 16,
+   "pack": "F",
+   "category": "fish_retrofit",
+   "name": "Texture 2048² pour grand poisson — discus",
+   "taxon": "discus",
+   "sizeCm": 0,
+   "kind": "reprise",
+   "trisLod": [
+    0,
+    0,
+    0
+   ],
+   "textures": "baseColor/normal/ORM 2048² (KTX2)",
+   "estKB": 150,
+   "priority": "P1",
+   "dependsOn": [
+    "E-LOD-TEX"
+   ],
+   "lods": 0,
+   "notes": "les 55 poissons livrés ont tous des textures 1024² alors que le contrat demandait 2048² pour les grands poissons ; à confirmer visuellement avant reprise",
+   "status": "proposé"
+  },
+  {
+   "id": "rework_tex2048_piranha",
+   "lot": 16,
+   "pack": "F",
+   "category": "fish_retrofit",
+   "name": "Texture 2048² pour grand poisson — piranha",
+   "taxon": "piranha",
+   "sizeCm": 0,
+   "kind": "reprise",
+   "trisLod": [
+    0,
+    0,
+    0
+   ],
+   "textures": "baseColor/normal/ORM 2048² (KTX2)",
+   "estKB": 150,
+   "priority": "P1",
+   "dependsOn": [
+    "E-LOD-TEX"
+   ],
+   "lods": 0,
+   "notes": "les 55 poissons livrés ont tous des textures 1024² alors que le contrat demandait 2048² pour les grands poissons ; à confirmer visuellement avant reprise",
+   "status": "proposé"
+  },
+  {
+   "id": "rework_tex2048_oscar",
+   "lot": 16,
+   "pack": "F",
+   "category": "fish_retrofit",
+   "name": "Texture 2048² pour grand poisson — oscar",
+   "taxon": "oscar",
+   "sizeCm": 0,
+   "kind": "reprise",
+   "trisLod": [
+    0,
+    0,
+    0
+   ],
+   "textures": "baseColor/normal/ORM 2048² (KTX2)",
+   "estKB": 150,
+   "priority": "P1",
+   "dependsOn": [
+    "E-LOD-TEX"
+   ],
+   "lods": 0,
+   "notes": "les 55 poissons livrés ont tous des textures 1024² alors que le contrat demandait 2048² pour les grands poissons ; à confirmer visuellement avant reprise",
+   "status": "proposé"
+  },
+  {
+   "id": "rework_tex2048_xipho-m",
+   "lot": 16,
+   "pack": "F",
+   "category": "fish_retrofit",
+   "name": "Texture 2048² pour grand poisson — xipho-m",
+   "taxon": "xipho-m",
+   "sizeCm": 0,
+   "kind": "reprise",
+   "trisLod": [
+    0,
+    0,
+    0
+   ],
+   "textures": "baseColor/normal/ORM 2048² (KTX2)",
+   "estKB": 150,
+   "priority": "P1",
+   "dependsOn": [
+    "E-LOD-TEX"
+   ],
+   "lods": 0,
+   "notes": "les 55 poissons livrés ont tous des textures 1024² alors que le contrat demandait 2048² pour les grands poissons ; à confirmer visuellement avant reprise",
+   "status": "proposé"
+  },
+  {
+   "id": "rework_tex2048_xipho-f",
+   "lot": 16,
+   "pack": "F",
+   "category": "fish_retrofit",
+   "name": "Texture 2048² pour grand poisson — xipho-f",
+   "taxon": "xipho-f",
+   "sizeCm": 0,
+   "kind": "reprise",
+   "trisLod": [
+    0,
+    0,
+    0
+   ],
+   "textures": "baseColor/normal/ORM 2048² (KTX2)",
+   "estKB": 150,
+   "priority": "P1",
+   "dependsOn": [
+    "E-LOD-TEX"
+   ],
+   "lods": 0,
+   "notes": "les 55 poissons livrés ont tous des textures 1024² alors que le contrat demandait 2048² pour les grands poissons ; à confirmer visuellement avant reprise",
+   "status": "proposé"
+  },
+  {
+   "id": "rework_tex2048_molly-m",
+   "lot": 16,
+   "pack": "F",
+   "category": "fish_retrofit",
+   "name": "Texture 2048² pour grand poisson — molly-m",
+   "taxon": "molly-m",
+   "sizeCm": 0,
+   "kind": "reprise",
+   "trisLod": [
+    0,
+    0,
+    0
+   ],
+   "textures": "baseColor/normal/ORM 2048² (KTX2)",
+   "estKB": 150,
+   "priority": "P1",
+   "dependsOn": [
+    "E-LOD-TEX"
+   ],
+   "lods": 0,
+   "notes": "les 55 poissons livrés ont tous des textures 1024² alors que le contrat demandait 2048² pour les grands poissons ; à confirmer visuellement avant reprise",
+   "status": "proposé"
+  },
+  {
+   "id": "rework_tex2048_molly-f",
+   "lot": 16,
+   "pack": "F",
+   "category": "fish_retrofit",
+   "name": "Texture 2048² pour grand poisson — molly-f",
+   "taxon": "molly-f",
+   "sizeCm": 0,
+   "kind": "reprise",
+   "trisLod": [
+    0,
+    0,
+    0
+   ],
+   "textures": "baseColor/normal/ORM 2048² (KTX2)",
+   "estKB": 150,
+   "priority": "P1",
+   "dependsOn": [
+    "E-LOD-TEX"
+   ],
+   "lods": 0,
+   "notes": "les 55 poissons livrés ont tous des textures 1024² alors que le contrat demandait 2048² pour les grands poissons ; à confirmer visuellement avant reprise",
+   "status": "proposé"
+  },
+  {
+   "id": "rework_tex2048_poisson_rouge",
+   "lot": 16,
+   "pack": "F",
+   "category": "fish_retrofit",
+   "name": "Texture 2048² pour grand poisson — poisson_rouge",
+   "taxon": "poisson_rouge",
+   "sizeCm": 0,
+   "kind": "reprise",
+   "trisLod": [
+    0,
+    0,
+    0
+   ],
+   "textures": "baseColor/normal/ORM 2048² (KTX2)",
+   "estKB": 150,
+   "priority": "P1",
+   "dependsOn": [
+    "E-LOD-TEX"
+   ],
+   "lods": 0,
+   "notes": "les 55 poissons livrés ont tous des textures 1024² alors que le contrat demandait 2048² pour les grands poissons ; à confirmer visuellement avant reprise",
+   "status": "proposé"
+  },
+  {
+   "id": "rework_tex2048_labidochromis",
+   "lot": 16,
+   "pack": "F",
+   "category": "fish_retrofit",
+   "name": "Texture 2048² pour grand poisson — labidochromis",
+   "taxon": "labidochromis",
+   "sizeCm": 0,
+   "kind": "reprise",
+   "trisLod": [
+    0,
+    0,
+    0
+   ],
+   "textures": "baseColor/normal/ORM 2048² (KTX2)",
+   "estKB": 150,
+   "priority": "P1",
+   "dependsOn": [
+    "E-LOD-TEX"
+   ],
+   "lods": 0,
+   "notes": "les 55 poissons livrés ont tous des textures 1024² alors que le contrat demandait 2048² pour les grands poissons ; à confirmer visuellement avant reprise",
+   "status": "proposé"
+  },
+  {
+   "id": "rework_tex2048_pangio",
+   "lot": 16,
+   "pack": "F",
+   "category": "fish_retrofit",
+   "name": "Texture 2048² pour grand poisson — pangio",
+   "taxon": "pangio",
+   "sizeCm": 0,
+   "kind": "reprise",
+   "trisLod": [
+    0,
+    0,
+    0
+   ],
+   "textures": "baseColor/normal/ORM 2048² (KTX2)",
+   "estKB": 150,
+   "priority": "P1",
+   "dependsOn": [
+    "E-LOD-TEX"
+   ],
+   "lods": 0,
+   "notes": "les 55 poissons livrés ont tous des textures 1024² alors que le contrat demandait 2048² pour les grands poissons ; à confirmer visuellement avant reprise",
+   "status": "proposé"
+  },
+  {
+   "id": "rework_tex2048_blenny_fasciatus",
+   "lot": 16,
+   "pack": "F",
+   "category": "fish_retrofit",
+   "name": "Texture 2048² pour grand poisson — blenny_fasciatus",
+   "taxon": "blenny_fasciatus",
+   "sizeCm": 0,
+   "kind": "reprise",
+   "trisLod": [
+    0,
+    0,
+    0
+   ],
+   "textures": "baseColor/normal/ORM 2048² (KTX2)",
+   "estKB": 150,
+   "priority": "P1",
+   "dependsOn": [
+    "E-LOD-TEX"
+   ],
+   "lods": 0,
+   "notes": "les 55 poissons livrés ont tous des textures 1024² alors que le contrat demandait 2048² pour les grands poissons ; à confirmer visuellement avant reprise",
+   "status": "proposé"
+  },
+  {
+   "id": "rework_tex2048_halichoeres",
+   "lot": 16,
+   "pack": "F",
+   "category": "fish_retrofit",
+   "name": "Texture 2048² pour grand poisson — halichoeres",
+   "taxon": "halichoeres",
+   "sizeCm": 0,
+   "kind": "reprise",
+   "trisLod": [
+    0,
+    0,
+    0
+   ],
+   "textures": "baseColor/normal/ORM 2048² (KTX2)",
+   "estKB": 150,
+   "priority": "P1",
+   "dependsOn": [
+    "E-LOD-TEX"
+   ],
+   "lods": 0,
+   "notes": "les 55 poissons livrés ont tous des textures 1024² alors que le contrat demandait 2048² pour les grands poissons ; à confirmer visuellement avant reprise",
+   "status": "proposé"
+  },
+  {
+   "id": "rework_tex2048_yellowtang",
+   "lot": 16,
+   "pack": "F",
+   "category": "fish_retrofit",
+   "name": "Texture 2048² pour grand poisson — yellowtang",
+   "taxon": "yellowtang",
+   "sizeCm": 0,
+   "kind": "reprise",
+   "trisLod": [
+    0,
+    0,
+    0
+   ],
+   "textures": "baseColor/normal/ORM 2048² (KTX2)",
+   "estKB": 150,
+   "priority": "P1",
+   "dependsOn": [
+    "E-LOD-TEX"
+   ],
+   "lods": 0,
+   "notes": "les 55 poissons livrés ont tous des textures 1024² alors que le contrat demandait 2048² pour les grands poissons ; à confirmer visuellement avant reprise",
+   "status": "proposé"
+  },
+  {
+   "id": "rework_tex2048_bluetang",
+   "lot": 16,
+   "pack": "F",
+   "category": "fish_retrofit",
+   "name": "Texture 2048² pour grand poisson — bluetang",
+   "taxon": "bluetang",
+   "sizeCm": 0,
+   "kind": "reprise",
+   "trisLod": [
+    0,
+    0,
+    0
+   ],
+   "textures": "baseColor/normal/ORM 2048² (KTX2)",
+   "estKB": 150,
+   "priority": "P1",
+   "dependsOn": [
+    "E-LOD-TEX"
+   ],
+   "lods": 0,
+   "notes": "les 55 poissons livrés ont tous des textures 1024² alors que le contrat demandait 2048² pour les grands poissons ; à confirmer visuellement avant reprise",
+   "status": "proposé"
+  },
+  {
+   "id": "review_fish",
+   "lot": 16,
+   "pack": "F",
+   "category": "audit",
+   "name": "Contre-expertise visuelle — Poissons (55 dossiers)",
+   "taxon": "—",
+   "sizeCm": 0,
+   "kind": "audit",
+   "trisLod": [
+    0,
+    0,
+    0
+   ],
+   "textures": "—",
+   "estKB": 0,
+   "priority": "P1",
+   "dependsOn": [
+    "E-PLANCHE"
+   ],
+   "lods": 0,
+   "notes": "55 éléments à passer en revue avec la grille du contrat (anatomie, yeux, transparence des nageoires, écailles, PBR, silhouettes, animations)",
+   "status": "proposé"
+  },
+  {
+   "id": "review_invert",
+   "lot": 16,
+   "pack": "F",
+   "category": "audit",
+   "name": "Contre-expertise visuelle — Invertébrés (12)",
+   "taxon": "—",
+   "sizeCm": 0,
+   "kind": "audit",
+   "trisLod": [
+    0,
+    0,
+    0
+   ],
+   "textures": "—",
+   "estKB": 0,
+   "priority": "P1",
+   "dependsOn": [
+    "E-PLANCHE"
+   ],
+   "lods": 0,
+   "notes": "12 éléments à passer en revue avec la grille du contrat (anatomie, yeux, transparence des nageoires, écailles, PBR, silhouettes, animations)",
+   "status": "proposé"
+  },
+  {
+   "id": "review_coral",
+   "lot": 16,
+   "pack": "F",
+   "category": "audit",
+   "name": "Contre-expertise visuelle — Coraux (8 groupes)",
+   "taxon": "—",
+   "sizeCm": 0,
+   "kind": "audit",
+   "trisLod": [
+    0,
+    0,
+    0
+   ],
+   "textures": "—",
+   "estKB": 0,
+   "priority": "P1",
+   "dependsOn": [
+    "E-PLANCHE"
+   ],
+   "lods": 0,
+   "notes": "8 éléments à passer en revue avec la grille du contrat (anatomie, yeux, transparence des nageoires, écailles, PBR, silhouettes, animations)",
+   "status": "proposé"
+  },
+  {
+   "id": "review_plant",
+   "lot": 16,
+   "pack": "F",
+   "category": "audit",
+   "name": "Contre-expertise visuelle — Plantes (11 espèces × 3 stades)",
+   "taxon": "—",
+   "sizeCm": 0,
+   "kind": "audit",
+   "trisLod": [
+    0,
+    0,
+    0
+   ],
+   "textures": "—",
+   "estKB": 0,
+   "priority": "P1",
+   "dependsOn": [
+    "E-PLANCHE"
+   ],
+   "lods": 0,
+   "notes": "11 éléments à passer en revue avec la grille du contrat (anatomie, yeux, transparence des nageoires, écailles, PBR, silhouettes, animations)",
+   "status": "proposé"
+  },
+  {
+   "id": "review_hardscape",
+   "lot": 16,
+   "pack": "F",
+   "category": "audit",
+   "name": "Contre-expertise visuelle — Roches et bois (10 matières)",
+   "taxon": "—",
+   "sizeCm": 0,
+   "kind": "audit",
+   "trisLod": [
+    0,
+    0,
+    0
+   ],
+   "textures": "—",
+   "estKB": 0,
+   "priority": "P1",
+   "dependsOn": [
+    "E-PLANCHE"
+   ],
+   "lods": 0,
+   "notes": "10 éléments à passer en revue avec la grille du contrat (anatomie, yeux, transparence des nageoires, écailles, PBR, silhouettes, animations)",
+   "status": "proposé"
+  }
+ ]
+}
