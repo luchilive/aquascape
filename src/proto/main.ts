@@ -398,14 +398,28 @@ function itemUidAt(ev: PointerEvent): { uid: string; point: THREE.Vector3 } | nu
   for (const [uid, obj] of pairs) { const h = ray.intersectObject(obj, true)[0]; if (h && (!best || h.distance < best.d)) best = { uid, point: h.point.clone(), d: h.distance }; }
   return best;
 }
-canvas.addEventListener('pointerdown', (ev) => {
-  if (!ev.shiftKey || viewer || wall) return;
-  const h = itemUidAt(ev); if (!h) return;
-  const it = tank.items.find((i) => i.uid === h.uid); if (!it) return;
+function startDrag(ev: PointerEvent): boolean {
+  if (viewer || wall) return false;
+  const h = itemUidAt(ev); if (!h) return false;
+  const it = tank.items.find((i) => i.uid === h.uid); if (!it) return false;
   const wx = it.x - L / 2, wz = -Dp / 2 + it.z * Dp;
   drag = { uid: h.uid, plane: new THREE.Plane(new THREE.Vector3(0, 1, 0), -h.point.y), dx: wx - h.point.x, dz: wz - h.point.z, moved: false };
-  controls.enabled = false; canvas.setPointerCapture(ev.pointerId); ev.preventDefault(); ev.stopPropagation();
+  controls.enabled = false; canvas.setPointerCapture(ev.pointerId); return true;
+}
+// Souris : Maj + glisser. Tactile : appui long (0,45 s) sur le décor sans bouger, puis glisser ; un geste qui bouge avant reste une rotation de la caméra.
+let press: { id: number; x: number; y: number; timer: number } | null = null;
+const cancelPress = () => { if (press) { clearTimeout(press.timer); press = null; } };
+canvas.addEventListener('pointerdown', (ev) => {
+  if (ev.pointerType === 'touch') {
+    cancelPress(); const e0 = { id: ev.pointerId, x: ev.clientX, y: ev.clientY };
+    press = { ...e0, timer: window.setTimeout(() => { press = null; if (startDrag(new PointerEvent('pointerdown', { pointerId: e0.id, clientX: e0.x, clientY: e0.y }))) navigator.vibrate?.(15); }, 450) };
+    return;
+  }
+  if (!ev.shiftKey) return;
+  if (startDrag(ev)) { ev.preventDefault(); ev.stopPropagation(); }
 }, true);
+canvas.addEventListener('pointermove', (ev) => { if (press && Math.hypot(ev.clientX - press.x, ev.clientY - press.y) > 8) cancelPress(); });
+canvas.addEventListener('pointerup', cancelPress); canvas.addEventListener('pointercancel', cancelPress);
 canvas.addEventListener('pointermove', (ev) => {
   if (!drag) return;
   ptr.set(ev.clientX / innerWidth * 2 - 1, -(ev.clientY / innerHeight) * 2 + 1); ray.setFromCamera(ptr, camera);
