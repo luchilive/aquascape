@@ -34,6 +34,7 @@ import { makeInternet } from './internet';
 import { viewer, startPrimary, startViewer } from './screen2';
 import { makeJournal } from './journal';
 import { makeVacances } from './vacances';
+import { makeFonds, initialFond, FONDS } from './fonds';
 import { makeScreens, loadSettings, saveSettings, type Settings } from './screens';
 import type { Fish } from '../core/types';
 
@@ -54,7 +55,7 @@ const nGuppy = Math.min(24, Math.max(0, +(qp.get('guppys') ?? 0) || 0)); if (nGu
 for (const part of (qp.get('fish') ?? '').split(',')) { const [sp, n] = part.split(':'); if (sp && +n > 0) buyFish(g, tank, sp, Math.min(200, +n), true); }
 const L = D0.innerL, Dp = D0.innerD, H = D0.innerH; const waterY = waterHeight(tank);
 const world = buildWorld(renderer, L, H, Dp, waterY);
-initGLB(renderer);
+initGLB(renderer); renderer.localClippingEnabled = true;
 for (const id of Object.keys(GLB_FILES)) void loadGLB(id, 0).then(() => { for (const [k, e] of fishMap) if (glbKey(e.f.sp, e.f.sex) === id && !(e.inst as GlbFish).tick) { world.root.remove(e.inst.group); fishMap.delete(k); } });
 const scene = world.scene;
 
@@ -203,6 +204,7 @@ let modeIdx = Math.max(0, MODES.findIndex((m) => m.id === (qp.get('mode') ?? S0.
 
 // ── Jour / nuit ──
 let dayTarget = qp.get('time') === 'night' || S0.amb === 'night' ? 0 : 1; let day = dayTarget; let autoDay = qp.has('auto') || S0.amb === 'auto'; let clockDay = S0.amb === 'clock';
+const fonds = makeFonds(world); void fonds.set(initialFond());
 world.setDay(day);
 
 // ── Interface ──
@@ -258,6 +260,7 @@ if (qp.has('settings')) setTimeout(() => screens.settings(true), 500);
 group('Rendu', MODES.map((m, i) => [m.id, `${i + 1} · ${m.label}`]), (id) => setMode(MODES.findIndex((m) => m.id === id)), 'mode');
 group('Ambiance', [['day', 'Jour'], ['night', 'Nuit'], ['auto', 'Cycle'], ['clock', 'Heure réelle']], (id) => setAmb(id as Settings['amb']), 'amb');
 group('Caméra', [['fixe', 'Classique'], ['plein', 'Fond d’écran'], ['libre', 'Libre']], (id) => setCam(id as typeof camMode), 'cam');
+group('Fond du bac', FONDS, (id) => { void fonds.set(id).then(btnState); btnState(); }, 'fond');
 group('Qualité', PROFILES.map((q) => [q.id, q.label]), (id) => applyProfile(id), 'qual');
 group('Affichage', [['wall', 'Fond d’écran'], ['desk', 'Bureau'], ['fs', 'Plein écran'], ['hide', 'Masquer']], (id) => { if (id === 'desk') { if (wall) setCam(camMode === 'bureau' ? 'cine' : 'bureau'); else toggleWall(true, true); } else if (id === 'wall') toggleWall(); else if (id === 'fs') toggleFS(); else toggleUI(); }, 'disp');
 // ── Dock de navigation (direction E) : les écrans ; les contrôles de vue sont derrière « Vue » ──
@@ -295,7 +298,7 @@ function lampTint(t: typeof tank): string | null {
   for (const it of t.items) { if (it.kind !== 'equip') continue; const def = eqById(it.def); if (def.kind === 'light' && def.smart && it.eq?.on && it.eq.broken !== 'dead' && !(t.outage ?? 0)) return lampColor(hr, def.spectrum === 'marine', it.eq.tone ?? 0, it.eq.on_h ?? 8, it.eq.off_h ?? 20); }
   return null;
 }
-function btnState() { for (const b of bar.querySelectorAll('button')) { const bb = b as HTMLButtonElement; const g2 = bb.dataset.g, id = bb.dataset.id; bb.classList.toggle('on', (g2 === 'mode' && id === MODES[modeIdx].id) || (g2 === 'qual' && id === prof.id) || (g2 === 'cam' && id === camMode) || (g2 === 'amb' && ((id === 'clock' && clockDay) || (id === 'auto' && autoDay) || (!autoDay && !clockDay && ((id === 'day' && dayTarget === 1) || (id === 'night' && dayTarget === 0)))))); } }
+function btnState() { for (const b of bar.querySelectorAll('button')) { const bb = b as HTMLButtonElement; const g2 = bb.dataset.g, id = bb.dataset.id; bb.classList.toggle('on', (g2 === 'mode' && id === MODES[modeIdx].id) || (g2 === 'qual' && id === prof.id) || (g2 === 'fond' && id === fonds.current) || (g2 === 'cam' && id === camMode) || (g2 === 'amb' && ((id === 'clock' && clockDay) || (id === 'auto' && autoDay) || (!autoDay && !clockDay && ((id === 'day' && dayTarget === 1) || (id === 'night' && dayTarget === 0)))))); } }
 function setAmb(id: Settings['amb']) { autoDay = id === 'auto'; clockDay = id === 'clock'; if (id === 'day') dayTarget = 1; if (id === 'night') dayTarget = 0; btnState(); persist(); }
 let idleMs = S0.idle * 1000; let clockAlways = S0.clock; let showInfo = S0.info;
 function persist() { saveSettings({ mode: MODES[modeIdx].id, prof: prof.id, amb: clockDay ? 'clock' : autoDay ? 'auto' : dayTarget > 0.5 ? 'day' : 'night', cam: camMode === 'libre' || wall ? camMode : camMode, idle: idleMs / 1000, clock: clockAlways, info: showInfo }); }
