@@ -333,7 +333,7 @@ function addEquipment0(g: Game, t: Tank, id: string, prepaid = false): Res {
   const d = eqById(id); if (!hasUnlocked(g, d.lvl)) return no(`Débloqué au niveau ${d.lvl}.`);
   if (d.water !== 'both' && d.water !== t.waterType) return no(`Cet équipement est prévu pour l’eau ${d.water === 'salt' ? 'de mer' : 'douce'}.`);
   if (!prepaid && !canAfford(g, d.price)) return no(`Il manque ${eur(d.price - g.money)}.`);
-  if (['probe_ph', 'probe_o2', 'probe_sal', 'ro', 'skimmer', 'ato', 'co2', 'feeder'].includes(d.id) && t.items.some((i) => i.kind === 'equip' && i.def === d.id)) return no('Vous en avez déjà un dans cet aquarium.');
+  if ((['probe_ph', 'probe_o2', 'probe_sal', 'ro', 'skimmer', 'co2', 'feeder'].includes(d.id) && t.items.some((i) => i.kind === 'equip' && i.def === d.id)) || (d.kind === 'ato' && t.items.some((i) => i.kind === 'equip' && eqById(i.def).kind === 'ato'))) return no('Vous en avez déjà un dans cet aquarium.');
   const D = derive(t);
   const count = t.items.filter((i) => i.kind === 'equip' && eqById(i.def).kind === d.kind).length;
   const nPlace = t.items.filter((i) => i.kind === 'equip' && eqById(i.def).place === d.place).length;   // appareils au même endroit : on les espace (sonde, CO₂, pompe ne se superposent plus)
@@ -536,11 +536,13 @@ export function removeDead(g: Game, t: Tank): Res {
   if (!dead.length) return no('Aucune dépouille.');
   t.fish = t.fish.filter((f) => f.state !== 'dead'); return ok(`${dead.length} dépouille(s) retirée(s).`);
 }
+/** Part des boutures taillées qui reste dans le bac sous forme de débris de feuilles (le reste est revendu, donc retiré). Était 30 % ; 10 % depuis le 13 déc. 2026. PARAMÈTRE DE CONCEPTION, non sourcé. */
+const TRIM_RESIDUE = 0.1;
 function trimPlants0(g: Game, t: Tank): Res {
   let earned = 0, n = 0;
   for (const it of t.items) if (it.kind === 'plant' && (it.bio ?? 0) > 0.7) {
     const p = plantById(it.def); const cut = (it.bio ?? 0) - 0.5; it.bio = 0.5; n++;
-    const v = p.price * 0.6 * cut / 0.4; earned += v; t.bio.detS += cut * p.maxH * 150 * 0.3;
+    const v = p.price * 0.6 * cut / 0.4; earned += v; t.bio.detS += cut * p.maxH * 150 * TRIM_RESIDUE;
   }
   if (!n) return no('Aucune plante assez développée (taille > 70 % requise).');
   earn(g, earned); markDirty(t); awardXP(g, 3);
