@@ -116,6 +116,8 @@ export function loadGLB(id: string, lod: number): Promise<void> {
 }
 export const glbLoader = () => loader;
 export const hasGLB = (id: string) => tpl.has(id + ':0');
+/** Modèle de base (niveau de détail 0) d'un poisson ou invertébré déjà chargé : sert aux vignettes de la boutique. */
+export const glbTemplate = (id: string): THREE.Object3D | null => tpl.get(id + ':0')?.scene ?? null;
 const readyLod = (id: string, lod: number) => tpl.has(id + ':' + lod) && Object.keys(GLB_FILES[id]?.shells ?? {}).every((v) => shellTpl.has(`${id}:${v}:${lod}`));
 
 

@@ -65,4 +65,11 @@ export function makeGLBProp(def: string, size: number, seed: number): THREE.Obje
   const t = tpl.get(`${def}:${size}:${propForm(seed)}`); if (!t) return null;
   const root = SkeletonUtils.clone(t.scene); finish(root); const grp = new THREE.Group(); grp.add(root); return grp;
 }
+/** Modèle de vignette (boutique) : plante au stade adulte, ou roche / racine (forme 0, taille moyenne) ; null si le fichier manque. `noVertexColors` = masque de flexion, pas une couleur. */
+export async function decorForThumb(kind: 'plant' | 'hard', id: string): Promise<{ scene: THREE.Object3D; noVertexColors: boolean } | null> {
+  const l = glbLoader(); if (!l) return null;
+  const path = kind === 'plant' ? (PLANT_FILE[id] ? `models/${id}/${PLANT_FILE[id]}_mature_lod0.glb` : null) : (PROP_FILE[id] ? propFile(id, 1, 0) : null);
+  if (!path) return null;
+  try { const g = await l.loadAsync(base + path); return { scene: g.scene, noVertexColors: kind === 'plant' && MASK_COLOR0.has(id) }; } catch { return null; }
+}
 export const updateDecor = (dt: number) => { for (const m of mixers) m.update(dt); };

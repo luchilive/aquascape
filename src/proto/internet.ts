@@ -1,3 +1,4 @@
+import type { Thumbs } from './thumbs';
 // Navigateur Internet fictif. Chaque site a son identité, son état d'avancement et un lien avec le moteur.
 // Tout est fictif : aucune transaction réelle, aucune API payante. Le registre SITES prépare les sites futurs.
 import { gaugeHtml } from '../core/gauge';
@@ -35,12 +36,13 @@ const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 
 export interface Internet { toggle(show?: boolean): void; close(): void; readonly open: boolean }
 
-export function makeInternet(getG: () => Game, getTank: () => Tank, host: HTMLElement, onOpen: () => void, onChange: () => void): Internet {
+export function makeInternet(getG: () => Game, getTank: () => Tank, host: HTMLElement, onOpen: () => void, onChange: () => void, thumbs?: Thumbs): Internet {
   const el = document.createElement('div'); el.className = 'pe net'; host.append(el);
   const st = document.createElement('style');
   st.textContent = `.net .bar{display:flex;gap:10px;align-items:center;margin-bottom:12px}.net .url{flex:1;font-family:ui-monospace,Menlo,monospace;font-size:13px;color:#d6e4e6;background:rgba(0,0,0,.35);border:1px solid rgba(140,180,190,.25);border-radius:999px;padding:7px 16px}
   .net .site{border-radius:18px;padding:18px 22px;border:1px solid var(--tn)}.net .site h2{color:var(--tn)}.net .tag.cat{border-color:var(--tn)}
   .net .tbl{width:100%;border-collapse:collapse;font-size:13px}.net .tbl td,.net .tbl th{padding:5px 8px;border-bottom:1px solid rgba(140,180,190,.14);text-align:left;vertical-align:top}
+  .net .th{width:100%;max-width:190px;height:auto;aspect-ratio:3/2;object-fit:contain;align-self:center;border-radius:12px;background:radial-gradient(circle at 50% 40%,rgba(120,170,180,.28),rgba(10,24,30,.55))}
   .net .home{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}.net .home .it{cursor:pointer}.net .badge{font-size:11px;padding:2px 9px;border-radius:999px;border:1px solid rgba(140,180,190,.35)}`;
   st.textContent += INFO_CSS; document.head.append(st); const infoOpen = new Set<string>();
   let page = 'home'; let sel = 'neon'; let msg = ''; let good = true;
@@ -79,7 +81,8 @@ export function makeInternet(getG: () => Game, getTank: () => Tank, host: HTMLEl
     const tabs = tabs0.filter(([id]) => id === 'cmd' || id === 'vendre' || cat.some((o) => o.kind === KIND_OF[id]));
     const offers = (kind: string) => cat.filter((o) => o.kind === kind && (!o.water || o.water === t.waterType));
     const card = (o: typeof cat[0]) => { const s = o.kind === 'fish' ? SPECIES.find((x) => x.id === o.defId) : undefined; const n = cart.get(o.id) ?? 0; const dflt = Math.max(1, s && s.school >= 4 ? s.school : 1);
-      return `<div class="it"><div class="nm">${o.name}<button class="ib${infoOpen.has(o.id) ? ' on' : ''}" data-info="${o.id}" title="Informations sur ce produit" aria-label="Informations">i</button>${o.promo ? ` <span class="badge" style="color:#9fdc8a">−${Math.round(o.promo * 100)} %</span>` : ''}</div>${s ? `<div class="ds">${s.latin} · adulte ${s.adult} cm${s.school >= 4 ? ` · banc ≥ ${s.school}` : ''}</div>` : `<div class="ds">${o.unit}</div>`}
+      const th = thumbs && (o.kind === 'fish' || o.kind === 'plant' || o.kind === 'hard') ? thumbs.html(o.kind, o.defId) : '';
+      return `<div class="it">${th}<div class="nm">${o.name}<button class="ib${infoOpen.has(o.id) ? ' on' : ''}" data-info="${o.id}" title="Informations sur ce produit" aria-label="Informations">i</button>${o.promo ? ` <span class="badge" style="color:#9fdc8a">−${Math.round(o.promo * 100)} %</span>` : ''}</div>${s ? `<div class="ds">${s.latin} · adulte ${s.adult} cm${s.school >= 4 ? ` · banc ≥ ${s.school}` : ''}</div>` : `<div class="ds">${o.unit}</div>`}
         <div class="tags"><span class="tag">${o.stock > 0 ? `${o.stock} en stock` : 'rupture'}</span>${o.lvl > 1 ? `<span class="tag">niveau ${o.lvl}</span>` : ''}${o.arrival ? '<span class="tag ok">arrivage du jour</span>' : ''}</div>
         ${infoOpen.has(o.id) ? infoHtml(o.kind, o.defId) : ''}
         ${o.used ? usedHtml(o.used) : ''}

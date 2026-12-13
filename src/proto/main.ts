@@ -32,6 +32,7 @@ import { makePanels } from './panels';
 import { makeAtelier } from './atelier';
 import { makeEntretien } from './entretien';
 import { makeInternet } from './internet';
+import { makeThumbs } from './thumbs';
 import { viewer, startPrimary, startViewer } from './screen2';
 import { makeJournal } from './journal';
 import { makeVacances } from './vacances';
@@ -293,7 +294,7 @@ const saveFiles = session.mode === 'partie' && !viewer ? {
 const panels = makePanels(() => g, () => tank, document.getElementById('ui') as HTMLElement, () => { dash.toggle(false); screens?.closeSettings(); atelier.close(); net.close(); });
 const quetes = session.mode === 'partie' && !viewer ? makeQuetes(() => g, () => tank, document.getElementById('ui') as HTMLElement, (w) => dockGo(w), persistGame) : { open: false, toggle(_s?: boolean) { /* démo et second écran : pas de missions */ }, update() { /* idem */ }, render() { /* idem */ } };
 const atelier = makeAtelier(() => g, () => tank, document.getElementById('ui') as HTMLElement, () => { dash.toggle(false); screens?.closeSettings(); panels.closeAll(); net.close(); }, persistGame, () => { persistGame(); setTimeout(() => location.reload(), 350); });
-const net = makeInternet(() => g, () => tank, document.getElementById('ui') as HTMLElement, () => { dash.toggle(false); screens?.closeSettings(); panels.closeAll(); atelier.close(); }, persistGame);
+const net = makeInternet(() => g, () => tank, document.getElementById('ui') as HTMLElement, () => { dash.toggle(false); screens?.closeSettings(); panels.closeAll(); atelier.close(); }, persistGame, makeThumbs(renderer));
 if (session.mode === 'partie') { if (viewer) startViewer(g, tank, (s) => { const n = $('v2'); n.textContent = s === 'ok' ? '' : s === 'attente' ? 'Second écran : en attente de la fenêtre principale…' : 'Second écran : cette partie n’affiche pas le même aquarium. Rechargez cette fenêtre.'; n.style.display = s === 'ok' ? 'none' : 'block'; }); else startPrimary(() => g); }
 // Sauvegarde automatique de la vraie partie : toutes les 20 s, à chaque achat, quand l'onglet se masque et à la fermeture.
 if (session.mode === 'partie') { setInterval(persistGame, 20000); addEventListener('beforeunload', persistGame); document.addEventListener('visibilitychange', () => { if (document.hidden) persistGame(); }); }
