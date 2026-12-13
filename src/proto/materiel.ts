@@ -7,12 +7,14 @@ import { PLANTS, hardById } from '../data/materials';
 import { markDirty, derive } from '../sim/tank';
 import { brassageDe, lignesMateriel, type LigneMateriel } from '../sim/materiel';
 import { fmt } from '../core/util';
+import type { Carte3D } from './carte3d';
+import type { CarteMode } from '../sim/carte';
 
 export interface Materiel { toggle(show?: boolean): void; close(): void; readonly open: boolean; refresh(): void }
 const esc = (s: string) => s.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]!));
 const ETAT: Record<string, string> = { marche: 'en marche', arret: 'arrêté', panne: 'EN PANNE', coupure: 'sans courant' };
 
-export function makeMateriel(getG: () => Game, getTank: () => Tank, host: HTMLElement, onOpen: () => void, onChange: () => void): Materiel {
+export function makeMateriel(getG: () => Game, getTank: () => Tank, host: HTMLElement, onOpen: () => void, onChange: () => void, carte?: Carte3D): Materiel {
   const el = document.createElement('div'); el.className = 'pe mat'; host.append(el);
   const st = document.createElement('style');
   st.textContent = `.mat .br{border:1px solid #3d5862;padding:10px 12px;margin:6px 0 14px}.mat .br.ok{border-color:#5f9e74}.mat .br.bad{border-color:#c0603c}.mat .br.warn{border-color:#c9a23c}
@@ -20,7 +22,9 @@ export function makeMateriel(getG: () => Game, getTank: () => Tank, host: HTMLEl
 .mat .eq{border:1px solid #3d5862;padding:9px 11px;margin:8px 0}.mat .eq .t{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.mat .eq .t b{font-size:13px;color:#e6f0f1}
 .mat .eq .s{font-size:11px;color:#9db6ba}.mat .eq .s.panne{color:#e07a5a}.mat .eq .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:6px}
 .mat .eq label{font-size:11px;color:#9db6ba;display:flex;gap:6px;align-items:center}.mat input[type=range]{width:120px}.mat .btn{font:inherit;font-size:11px;padding:4px 9px;background:transparent;color:#d6e4e6;border:1px solid #3d5862;cursor:pointer}.mat .btn:hover{background:#26404a}.mat .btn:disabled{opacity:.4;cursor:default}
-.mat .hint{font-size:11px;color:#7f9ca2;margin-top:4px}`;
+.mat .hint{font-size:11px;color:#7f9ca2;margin-top:4px}
+.mat .cm{border:1px solid #3d5862;padding:10px 12px;margin:6px 0 14px}.mat .cm .modes{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.mat .cm .btn.on{background:#2a4a52;border-color:#7fb7bd;color:#fff}
+.mat .cm .lg{display:flex;gap:8px;align-items:center;font-size:12px;color:#d6e4e6;margin:3px 0}.mat .cm .lg i{width:14px;height:14px;border-radius:3px;flex:none}.mat .cm .lg i.vert{background:#4caf6a}.mat .cm .lg i.jaune{background:#e8be3c}.mat .cm .lg i.rouge{background:#d64e46}`;
   document.head.append(st);
   let msg = ''; let tab: 'mat' | 'decor' = 'mat';
 
@@ -54,12 +58,21 @@ export function makeMateriel(getG: () => Game, getTank: () => Tank, host: HTMLEl
         <div class="row"><button class="btn" data-flip="${i.uid}">Retourner</button><button class="btn" data-del="${i.uid}">Retirer du bac</button></div></div>`).join('');
   }
 
+  function carteHtml(): string {
+    if (!carte) return '';
+    const m = carte.mode; const L = carte.legende();
+    const bt = (id: CarteMode | null, nom: string) => `<button class="btn${m === id ? ' on' : ''}" data-carte="${id ?? ''}">${nom}</button>`;
+    return `<div class="cm"><h3 style="margin:0 0 2px">Carte du bac</h3><div class="sub">Colorie le bac en vert, jaune ou rouge pour voir d’un coup d’œil où ça va et où ça ne va pas.</div>
+      <div class="modes">${bt(null, 'Aucune')}${bt('brassage', 'Brassage')}${bt('lumiere', 'Lumière')}${bt('temperature', 'Température')}</div>
+      ${L ? `${L.bandes.map((b) => `<div class="lg"><i class="${b.couleur}"></i>${esc(b.texte)}</div>`).join('')}<div class="s" style="font-size:12px;color:#d6e4e6;margin-top:6px">${esc(L.resume)}</div><div class="hint">${esc(L.note)}</div>` : ''}</div>`;
+  }
+
   function render() {
     const t = getTank(); const D = derive(t); const lignes = lignesMateriel(t); const b = brassageDe(t);
     const cls = b.verdict === 'suffisant' && b.zonesCalmes <= 0.35 && !b.coraux?.faibles ? 'ok' : b.verdict === 'insuffisant' || b.verdict === 'aucun' ? 'bad' : 'warn';
     const titre = b.verdict === 'suffisant' ? 'Brassage suffisant' : b.verdict === 'insuffisant' ? 'Brassage insuffisant' : b.verdict === 'excessif' ? 'Courant très fort' : 'Aucun brassage';
     const tabs = `<div class="tabs"><button class="tab${tab === 'mat' ? ' on' : ''}" data-tab="mat">Matériel</button><button class="tab${tab === 'decor' ? ' on' : ''}" data-tab="decor">Décor</button></div>`;
-    const corps = tab === 'decor' ? decorHtml(t, D) : `<div class="br ${cls}"><h3>${titre}</h3>
+    const corps = tab === 'decor' ? decorHtml(t, D) : `${carteHtml()}<div class="br ${cls}"><h3>${titre}</h3>
         <div class="kv"><span>Débit total <b>${fmt(b.debitL, 0)} L/h</b></span><span>Renouvellement <b>${fmt(b.renouvellement, 1)} × / h</b></span><span>Visé <b>${b.cible.min}–${b.cible.max} ×</b></span><span>Zones calmes <b>${Math.round(b.zonesCalmes * 100)} %</b></span><span>Agitation de surface <b>${Math.round(Math.min(1, b.agitation) * 100)} %</b></span></div>
         ${barHtml('Brassage atteint', Math.min(1, b.renouvellement / Math.max(1, b.cible.min)), `${fmt(b.renouvellement, 1)} / ${b.cible.min} ×`, b.verdict === 'suffisant' ? '' : 'wait')}
         <div class="s" style="font-size:12px;color:#d6e4e6;margin-top:6px">${esc(b.conseil)}</div>
@@ -68,6 +81,7 @@ export function makeMateriel(getG: () => Game, getTank: () => Tank, host: HTMLEl
     el.innerHTML = `<div class="head"><div><h2>Matériel et décor</h2><div class="sub">${esc(t.name)} · ${lignes.length} appareil${lignes.length > 1 ? 's' : ''} · ${t.items.filter((i) => i.kind !== 'equip').length} élément${t.items.filter((i) => i.kind !== 'equip').length > 1 ? 's' : ''} de décor</div></div><button class="x" id="mx">Fermer</button></div>${tabs}${corps}<div class="sub" style="color:#d6e4e6">${esc(msg)}</div>`;
     const q = <T extends HTMLElement>(s: string) => el.querySelector(s) as T | null;
     q('#mx')!.onclick = () => toggle(false);
+    for (const x of Array.from(el.querySelectorAll<HTMLElement>('[data-carte]'))) x.onclick = () => { carte?.set((x.dataset.carte || null) as CarteMode | null); render(); };
     for (const x of Array.from(el.querySelectorAll<HTMLElement>('[data-tab]'))) x.onclick = () => { tab = x.dataset.tab as typeof tab; render(); };
     for (const x of Array.from(el.querySelectorAll<HTMLInputElement>('[data-dx],[data-dz]'))) x.onchange = () => {
       const u = x.dataset.dx ?? x.dataset.dz!; const it = t.items.find((i) => i.uid === u); if (!it) return;
@@ -89,8 +103,8 @@ export function makeMateriel(getG: () => Game, getTank: () => Tank, host: HTMLEl
       moveItem(t, u, x.dataset.mx ? +x.value : it.x, x.dataset.my ? +x.value : it.y, it.z); onChange(); render();
     };
   }
-  function toggle(show?: boolean) { const on = show ?? !el.classList.contains('on'); if (on) { onOpen(); msg = ''; render(); } el.classList.toggle('on', on); }
+  function toggle(show?: boolean) { const on = show ?? !el.classList.contains('on'); if (on) { onOpen(); msg = ''; render(); } el.classList.toggle('on', on); if (!on) carte?.set(null); }
   // rafraîchit les chiffres pendant que le panneau est ouvert, sauf si un curseur est en cours de réglage
-  setInterval(() => { if (el.classList.contains('on') && !(document.activeElement instanceof HTMLInputElement && el.contains(document.activeElement))) render(); }, 2500);
-  return { toggle, close: () => el.classList.remove('on'), get open() { return el.classList.contains('on'); }, refresh: () => { if (el.classList.contains('on')) render(); } };
+  setInterval(() => { if (el.classList.contains('on')) carte?.refresh(); if (el.classList.contains('on') && !(document.activeElement instanceof HTMLInputElement && el.contains(document.activeElement))) render(); }, 2500);
+  return { toggle, close: () => { el.classList.remove('on'); carte?.set(null); }, get open() { return el.classList.contains('on'); }, refresh: () => { if (el.classList.contains('on')) render(); } };
 }

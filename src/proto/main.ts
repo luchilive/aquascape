@@ -37,6 +37,7 @@ import { makeJournal } from './journal';
 import { makeVacances } from './vacances';
 import { describePerso } from '../sim/persona';
 import { makeMateriel } from './materiel';
+import { makeCarte3D } from './carte3d';
 import { makeFonds, initialFond, FONDS } from './fonds';
 import { makeScreens, loadSettings, saveSettings, type Settings } from './screens';
 import type { Fish } from '../core/types';
@@ -268,7 +269,8 @@ let screens: ReturnType<typeof makeScreens>;
 const journal = makeJournal(() => g, () => tank, document.getElementById('ui') as HTMLElement, () => { dash.toggle(false); screens?.closeSettings(); panels.closeAll(); net.close(); atelier.close(); }, () => persistGame());
 const vacances = makeVacances(() => g, () => tank, document.getElementById('ui') as HTMLElement, () => { dash.toggle(false); screens?.closeSettings(); panels.closeAll(); net.close(); atelier.close(); journal.close(); }, () => persistGame());
 const entretien = makeEntretien(() => g, () => tank, document.getElementById('ui') as HTMLElement, () => { dash.toggle(false); screens?.closeSettings(); panels.closeAll(); net.close(); atelier.close(); journal.close(); vacances.close(); }, () => persistGame());
-const materiel = makeMateriel(() => g, () => tank, document.getElementById('ui') as HTMLElement, () => { dash.toggle(false); screens?.closeSettings(); panels.closeAll(); net.close(); atelier.close(); journal.close(); vacances.close(); entretien.close(); }, () => persistGame());
+const carte = makeCarte3D(world.root, L, () => tank);
+const materiel = makeMateriel(() => g, () => tank, document.getElementById('ui') as HTMLElement, () => { dash.toggle(false); screens?.closeSettings(); panels.closeAll(); net.close(); atelier.close(); journal.close(); vacances.close(); entretien.close(); }, () => { persistGame(); carte.refresh(); }, carte);
 let replacing = false;   // import en cours : plus aucune sauvegarde automatique ne doit réécrire l'ancienne partie
 const persistGame = () => { if (session.mode === 'partie' && !viewer && !replacing) save(g); };
 const effets = makeEffets(world.root, () => (tank.filled ? waterHeight(tank) : 0));
