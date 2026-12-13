@@ -1,7 +1,11 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import { buildShowTank, simulateWithCare } from './preset';
 import { activeTank, simulate, siphon } from './game';
 import { setTimeScale } from '../core/types';
+// Horloge figée à midi et tirages aléatoires à graine fixe : ces tests dépendaient de l'heure réelle et du hasard (un échec ponctuel du test « siphon » en venait).
+const realRandom = Math.random, realNow = Date.now;
+beforeEach(() => { Date.now = () => Date.UTC(2026, 11, 12, 12, 0, 0); let x = 90210; Math.random = () => (x = (x * 1664525 + 1013904223) >>> 0) / 4294967296; });
+afterEach(() => { Math.random = realRandom; Date.now = realNow; });
 const run = (kind: 'fresh' | 'salt', days: number, det: number | null, mut?: (t: ReturnType<typeof activeTank>) => void) => {
   setTimeScale('hybrid'); const g = buildShowTank(kind); const t = activeTank(g); t.fish = []; t.bio.cyano = 0; if (mut) mut(t);
   let now = Date.now(), peak = 0; for (let k = 0; k < days * 4; k++) { if (det != null) t.bio.detS = Math.max(t.bio.detS, det * t.water.L); simulate(g, 6 * 3600, now, false); now += 6 * 3600e3; peak = Math.max(peak, t.bio.cyano ?? 0); }
