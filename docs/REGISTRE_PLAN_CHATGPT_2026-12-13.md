@@ -6,10 +6,10 @@
 
 | Ticket | État | Preuve / remarque | Test d'acceptation à écrire |
 |---|---|---|---|
-| C01 rasbora, ponte | **Confirmé** | `rasbora` : `repro.type = 'egg-scatter'` ; aucun dépôt sous feuille. | La ponte exige un support (plante), pas de garde. |
-| C02 pseudochromis | **Confirmé** | `pseudo` : `repro.type = 'mouth'` (incubation buccale). Source du plan : garde des œufs par le mâle dans un abri. | Le mâle garde une masse d'œufs, pas d'incubation buccale. |
-| C03 labidochromis | **Confirmé** | `labidochromis` : `egg-pair` (œufs gardés). Le plan cite l'incubation buccale ; le type `mouth` existe déjà (kauderni, pseudo). | Œufs portés par la mère, pas posés sur une pierre. |
-| C04 Neocaridina | **Confirmé** | `neocaridina` : `livebearer`. Œufs portés sous l'abdomen à vérifier dans `src/sim` (invertébrés vivipares, âges mélangés, 11 déc.). | Œufs portés visibles puis éclosion en juvéniles. |
+| C01 rasbora, ponte | **Corrigé (lot 1)** | Mode `egg-adhesive`, `site: 'leaf'`, sans garde ; la ponte exige du couvert **de plantes** (`plantCover`), pas seulement des roches. Seuils d'abri inchangés (paramètres de conception). Test `repro_modes.test.ts`. | Fait |
+| C02 pseudochromis | **Corrigé (lot 1)** | Mode `egg-pair`, `site: 'cave'`, `guardSex: 'm'` : le mâle garde la ponte (`by` = le mâle). Plus d'incubation buccale. Testé. Réserve : le test élargit temporairement pH et température de la fiche, le bac de mer de démonstration (pH ≈ 8,0 ; 24,7 °C) étant en dessous de la plage 8,1–8,4 / 24–28. | Fait |
+| C03 labidochromis | **Corrigé (lot 1)** | Mode `mouth`, `carrier: 'f'` : œufs incubés en bouche, ils suivent la femelle, ne sont ni mangés ni moisis, sont perdus si elle meurt, éclosent en jeunes (survie 40 % : paramètre de conception). L'apogon de Banggai passe en `carrier: 'm'` (incubation par le mâle). Testé sur la logique des pontes ; la ponte spontanée en bac d'eau dure n'est pas testée. | Fait |
+| C04 Neocaridina | **Corrigé (lot 1)** | Mode `egg-carry` : les femelles portent des œufs, puis des jeunes naissent ; le tableau de bord affiche « Œufs portés » et « éclosion ». **Non fait** : œufs visibles sous l'abdomen (demande un modèle 3D de Codex). Même minuterie qu'avant (paramètres de conception). | Fait, sauf rendu 3D |
 | C05 nom du corydoras | **À arbitrer** | `cory` : *Corydoras aeneus*, id inchangé quoi qu'on décide ; risque faible. | Alias conservé, aucune sauvegarde ni GLB cassé. |
 | C06 fiches V4 | **À faire** | 58 fiches `provisional` (test interdit `verified`). Rien n'a été repris de la V4. | Matrice des 58 identifiants, valeur / ND / source. |
 | C07 contradictions | **À vérifier** | Chirurgien bleu : `life = 13` ; discus 14 cm, piranha 35 cm dans les fiches. Je ne tranche pas sans source. | Type de mesure (SL/TL) noté par fiche. |
@@ -22,13 +22,13 @@
 | C14 nutriments coraux | **Confirmé (connu)** | Plafonds NO₃ / PO₄ = paramètres de conception ; règle « pire contrainte » (`corals.ts`). | Réponse progressive et réversible. |
 | C15 physique récifale | **À vérifier** | Unités de lumière et de courant décrites comme échelles du moteur, pas des mesures. | Comparaison récif stable, carence, manque de brassage. |
 | C16 ancistrus | **Partiel** | Mort possible selon la graine (concurrence des corydoras). Aucune hausse de résistance. | Plusieurs graines, nourriture atteignable contre ingérée. |
-| C17 aliments | **Confirmé** | `nut` = 0,95 / 1 / 1,05 / 1,15 / 1 / 0,9 : coefficient relatif, pas une fraction 0–1. **Erreur dans le PDF d'hier** : sa colonne disait « (0–1) ». | Renommer ou documenter le champ. |
+| C17 aliments | **Corrigé (lot 1)** | Champ `nut` documenté comme coefficient relatif (non une fraction 0–1) ; PDF corrigé. La séparation énergie / protéines / lipides reste à faire. | Fait (documentation) |
 | C18 fréquences d'incidents | **Confirmé (connu)** | 22 incidents, fréquences = conception ; coupure ~1 par mois non réelle. | Test de stabilité sur 15 jours, plusieurs graines. |
 | C19 traitements | **Confirmé** | 2 produits génériques (`med_ich`, `med_bact`). Velours distinct ; pas de substances séparées. | Substances, cibles et risques séparés. |
 | C20 nuisibles | **À vérifier** | Retraits manuels non relus ici. | Accessibilité, repousse. |
-| C21 prix du sel | **Confirmé** | `salt` : 2,20 € pour 5 kg = 0,44 €/kg contre ~4,5 €/kg observés par le plan. Conditionnement à vérifier avant correction. | Prix par kg cohérent, stock débité une fois. |
+| C21 prix du sel | **Corrigé (lot 1)** | 22 € pour 5 kg (4,4 €/kg), au lieu de 2,20 €. Conditionnement (5 kg) inchangé ; l'équilibre économique n'est pas re-simulé. | Fait |
 | C22 volumes | **À arbitrer** | Dimensions brutes : 45 / 144 / 330 / 585 / 1 020 L contre 40 / 120 / 250 / 500 / 1 000 annoncés ; le moteur calcule un volume réel (`tankVolumes`). Afficher les deux. | Doses calculées sur le volume d'eau réel. |
-| C23 sentinelles | **Confirmé** | `lid_glass` et `ro` : `mtbf = 1 000 000 000`. | Remplacer par un état « sans usure ». |
+| C23 sentinelles | **Corrigé (lot 1)** | Champ explicite `wearless` pour le couvercle et l'osmoseur (plus de milliard d'heures) ; usure, panne, tableau de bord et fiche produit l'utilisent. | Fait |
 | C24 équilibrage | **À faire** | Missions 15 / 60 / 180 € non équilibrées ; budgets 1 200 à 4 000 € non simulés. | Simulation de parcours par budget. |
 | C25 sauvegardes | **Partiel** | Copies de secours, validation, migrations par révision, export/import avec somme de contrôle, détection de conflit entre fenêtres (`core/store.ts`) ; testés. Restauration depuis un fichier corrompu : testée en partie. | Ancienne sauvegarde migrée, import corrompu rejeté. |
 | C26 autorité unique | **Partiel** | Conflit de révision entre fenêtres ; second écran en lecture seule. Double clic sur un achat et deux onglets : non testés. | Deux fenêtres + double clic = une opération. |
@@ -67,6 +67,9 @@
 | A30 secours et vacances | Partiel | Panneau Vacances avec prévision ; pas d'onduleur au catalogue. |
 | A31 accessibilité | À vérifier | |
 | A32 compagnon iPhone | Absent | Transfert par code seulement. |
+
+## Lot 1 : réalisé le 13 déc. (310 tests passent)
+C01 à C04, C17, C21 et C23 sont traités (voir lignes ci-dessus). Le texte suivant est le lot tel qu'il avait été proposé.
 
 ## Lot proposé en premier (petit, vérifiable, sans arbitrage artistique)
 1. **C23** : remplacer les durées de vie sentinelles par un état explicite « sans usure ».

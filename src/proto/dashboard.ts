@@ -147,7 +147,7 @@ export function makeDashboard(tank: () => Tank, host: HTMLElement): Dashboard {
     for (const it of t.items) if (it.kind === 'equip' && it.eq) { const d = eqById(it.def), st = it.eq;
       if (st.sav) { rows.push(barHtml(`${d.fr} — chez le SAV`, 0, 'voir Atelier › Appareils & SAV', 'wait')); continue; }
       if (d.cap && st.stock != null && (d.kind === 'co2' || d.kind === 'ato' || d.kind === 'feeder')) rows.push(barHtml(`${d.fr} — réserve`, st.stock / d.cap, `${f(st.stock, d.kind === 'ato' ? 1 : 0)} / ${d.cap} ${d.kind === 'ato' ? 'L' : 'g'}`, st.stock / d.cap < 0.15 ? 'wait' : ''));
-      if (d.mtbf < 1e8) rows.push(barHtml(`${d.fr} — usure`, st.wear, `${Math.round(st.wear * 100)} % · ${Math.round(st.hours)} h de service`, st.broken || st.wear > 0.8 ? 'wait' : '')); }
+      if (!d.wearless) rows.push(barHtml(`${d.fr} — usure`, st.wear, `${Math.round(st.wear * 100)} % · ${Math.round(st.hours)} h de service`, st.broken || st.wear > 0.8 ? 'wait' : '')); }
     if ((t.bio.aiptasia ?? 0) > 0.05) rows.push(barHtml('Petites anémones indésirables (Aiptasia)', t.bio.aiptasia ?? 0, (t.bio.aiptasia ?? 0) > 0.3 ? 'nombreuses : gênent les coraux' : 'peu nombreuses ; baissent d’elles-mêmes si l’eau est pauvre', (t.bio.aiptasia ?? 0) > 0.3 ? 'wait' : ''));
     if ((t.bio.snails ?? 0) > 0.05) rows.push(barHtml('Escargots de plantes', t.bio.snails ?? 0, (t.bio.snails ?? 0) > 0.5 ? 'très nombreux : beaucoup de déchets ou de restes' : 'broutent les algues ; leur nombre suit la nourriture disponible', ''));
     if ((t.bio.flat ?? 0) > 0.05) rows.push(barHtml('Vers plats', t.bio.flat ?? 0, (t.bio.flat ?? 0) > 0.3 ? 'nombreux : gênent les coraux' : 'peu nombreux ; baissent d’eux-mêmes si l’eau est pauvre', (t.bio.flat ?? 0) > 0.3 ? 'wait' : ''));
@@ -161,9 +161,9 @@ export function makeDashboard(tank: () => Tank, host: HTMLElement): Dashboard {
     for (const [spId, fs] of young) { const s = speciesById(spId); const p = fs.reduce((q, x) => q + Math.min(1, x.len / (x.lenMax * 0.78)), 0) / fs.length; const len = fs.reduce((q, x) => q + x.len, 0) / fs.length;
       const mat = s.repro?.matDays ? Math.max(0, ...fs.map((x) => (s.repro.matDays * 24 - x.ageH) / 24)) : 0;
       rows.push(barHtml(`Jeunes ${s.fr} (${fs.length})`, p, `${f(len, 1)} cm sur ≈ ${f(fs[0].lenMax, 1)} cm adultes${mat > 0 ? ` · maturité sexuelle dans ≈ ${f(mat, 0)} j de bac` : ''}`)); }
-    for (const x of t.fish) if (x.state !== 'dead' && x.preg) { const s = speciesById(x.sp); const tot = (s.repro?.gestDays ?? 0) * 24; if (tot > 0) rows.push(barHtml(`Gestation — ${s.fr}`, 1 - x.preg.t / tot, `mise bas dans ≈ ${x.preg.t < 1 ? '< 1' : f(x.preg.t, 0)} h de bac · ${x.preg.n} alevins attendus`)); }
+    for (const x of t.fish) if (x.state !== 'dead' && x.preg) { const s = speciesById(x.sp); const tot = (s.repro?.gestDays ?? 0) * 24; if (tot > 0) rows.push(barHtml(`${s.repro.type === 'egg-carry' ? 'Œufs portés' : 'Gestation'} — ${s.fr}`, 1 - x.preg.t / tot, `${s.repro.type === 'egg-carry' ? 'éclosion' : 'mise bas'} dans ≈ ${x.preg.t < 1 ? '< 1' : f(x.preg.t, 0)} h de bac · ${x.preg.n} ${s.repro.type === 'egg-carry' ? 'jeunes' : 'alevins'} attendus`)); }
     if (t.quarantine) { const qf = t.fish.filter((x) => x.state !== 'dead'); if (qf.length) { const mn = Math.min(...qf.map((x) => x.quarantineH ?? 0)) / 24; rows.push(barHtml('Quarantaine — observation du dernier arrivé', mn / QUAR_DAYS, `${f(mn, 1)} j de bac · repère ≈ ${QUAR_DAYS} j (à adapter : repère de conception)`)); } }
-    for (const c of t.clutches ?? []) { const t0 = c.t0 ?? Math.max(c.t, 1); rows.push(barHtml(`Ponte de ${speciesById(c.sp).fr} (${c.n} œufs)`, 1 - c.t / t0, `éclosion dans ${c.t < 1 ? '< 1' : Math.round(c.t)} h`)); }
+    for (const c of t.clutches ?? []) { const t0 = c.t0 ?? Math.max(c.t, 1); rows.push(barHtml(`${c.carried ? 'Œufs incubés en bouche' : 'Ponte'} — ${speciesById(c.sp).fr} (${c.n} œufs)`, 1 - c.t / t0, `éclosion dans ${c.t < 1 ? '< 1' : Math.round(c.t)} h`)); }
     return rows.length ? `<div class="card" style="margin-top:12px"><h3>Minuteries du bac</h3>${rows.join('')}</div>` : '';
   }
   function render() {

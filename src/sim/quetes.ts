@@ -31,7 +31,7 @@ export function periodOf(per: Per, now: number): { key: string; start: number; e
 interface Def { id: string; titre: string; pourquoi: string; metric: string; target: Partial<Record<Per, number>>; needs?: (t: Tank) => boolean; state?: (g: Game) => number }
 const hasFish = (t: Tank) => t.fish.some((f) => f.state !== 'dead');
 const hasPlants = (t: Tank) => t.items.some((i) => i.kind === 'plant');
-const hasGear = (t: Tank) => t.items.some((i) => i.kind === 'equip' && eqById(i.def).mtbf < 1e8);
+const hasGear = (t: Tank) => t.items.some((i) => i.kind === 'equip' && !eqById(i.def).wearless);
 const filled = (t: Tank) => t.filled;
 const DEFS: Def[] = [
   { id: 'feed', titre: 'Nourrir les poissons', pourquoi: 'Des repas réguliers et mesurés valent mieux qu’un gros repas.', metric: 'feed', target: { d: 2, w: 10, m: 40 }, needs: hasFish },

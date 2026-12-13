@@ -115,7 +115,11 @@ export interface Food { id: number; kind: string; x: number; y: number; z: numbe
 export interface TankDims { l: number; h: number; d: number; glass: number; }
 export interface SubstrateState { def: string; depth: number; slope: number; liters: number; age: number; }
 
-export interface Clutch { id: number; sp: string; x: number; y: number; z: number; n: number; t: number; t0?: number; by: number; guard: boolean }
+export interface Clutch { id: number; sp: string; x: number; y: number; z: number; n: number; t: number; t0?: number; by: number; guard: boolean;
+  /** Support de ponte (rasbora : face inférieure d'une feuille ; pseudochromis : abri). */
+  site?: 'leaf' | 'cave' | 'open';
+  /** Œufs incubés en bouche : ils suivent le porteur (`by`), ne sont ni mangés ni moisis, et sont perdus si le porteur meurt ou s'affaiblit. */
+  carried?: boolean }
 export interface Tank {
   id: string; name: string; waterType: WaterType; dims: TankDims;
   model: string;               // 'start1000' | 'std60' | 'custom' …

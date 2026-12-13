@@ -15,7 +15,9 @@ export interface EqDef {
   sump?: number;                                    // volume d'eau ajouté (L)
   cap?: number;                                     // capacité consommable (g, L)
   skim?: number;                                    // L/h traités
-  mtbf: number;                                     // heures de fonctionnement moyennes avant panne probable
+  mtbf: number;                                     // heures de fonctionnement moyennes avant panne probable (paramètre de conception) ; ignoré si `wearless`
+  /** Pièce passive sans usure ni panne simulées (vitre, par exemple). Remplace l'ancienne durée de vie « infinie » de 1 milliard d'heures. */
+  wearless?: boolean;
   desc: string;
 }
 export const EQUIPMENT: EqDef[] = [
@@ -51,16 +53,18 @@ export const EQUIPMENT: EqDef[] = [
   { id: 'ato60', kind: 'ato', fr: 'Osmolateur + grande réserve 60 L', water: 'both', lvl: 2, price: 340, w: 12, h: 20, d: 12, watts: 4, place: 'rim', vmin: 20, vmax: 5000, cap: 60, mtbf: 24000, desc: 'Version à grande réserve (3 fois plus d’autonomie, pour les grands bacs ou les absences longues). Compense l’évaporation avec de l’eau pure dès que le niveau baisse. Garde la salinité stable ; réserve à remplir.' },
   { id: 'feeder', kind: 'feeder', fr: 'Distributeur automatique', water: 'both', lvl: 1, price: 58, w: 12, h: 14, d: 10, watts: 1, place: 'rim', vmin: 20, vmax: 5000, cap: 60, mtbf: 20000, desc: 'Distribue une ration à heures fixes. Programmable ; sa réserve est limitée.' },
   { id: 'co2', kind: 'co2', fr: 'Kit injection CO₂', water: 'fresh', lvl: 2, price: 190, w: 8, h: 8, d: 8, watts: 4, place: 'wall', vmin: 30, vmax: 1500, cap: 500, mtbf: 20000, desc: 'Bouteille, détendeur, électrovanne et diffuseur : ajoute du CO₂ pendant la photopériode. Attention au surdosage qui asphyxie les poissons.' },
-  { id: 'lid_glass', kind: 'lid', fr: 'Couvercle vitré sur mesure', water: 'both', lvl: 1, price: 45, w: 100, h: 1, d: 40, watts: 0, place: 'top', vmin: 10, vmax: 5000, mtbf: 1e9, desc: 'Vitres de couverture avec découpes pour les câbles et le tuyau de nourrissage. Empêche les poissons sauteurs de quitter le bac (réduit fortement le risque, ne l’annule pas) et limite l’évaporation.' },
+  { id: 'lid_glass', kind: 'lid', fr: 'Couvercle vitré sur mesure', water: 'both', lvl: 1, price: 45, w: 100, h: 1, d: 40, watts: 0, place: 'top', vmin: 10, vmax: 5000, mtbf: 0, wearless: true, desc: 'Vitres de couverture avec découpes pour les câbles et le tuyau de nourrissage. Empêche les poissons sauteurs de quitter le bac (réduit fortement le risque, ne l’annule pas) et limite l’évaporation.' },
   { id: 'uv', kind: 'uv', fr: 'Stérilisateur UV 36 W', water: 'both', lvl: 2, price: 185, w: 14, h: 52, d: 14, watts: 36, place: 'cabinet', vmin: 200, vmax: 1500, flow: 1200, mtbf: 8000, desc: 'Détruit algues en suspension et pathogènes dans l’eau qui le traverse. Lampe à remplacer régulièrement.' },
   { id: 'probe_ph', kind: 'probe', fr: 'Sonde pH', water: 'both', lvl: 2, price: 120, w: 3, h: 16, d: 3, watts: 1, place: 'wall', vmin: 20, vmax: 5000, mtbf: 8000, desc: 'Affiche le pH en continu (étalonnage à refaire de temps en temps).' },
   { id: 'probe_o2', kind: 'probe', fr: 'Sonde oxygène dissous', water: 'both', lvl: 3, price: 260, w: 3, h: 16, d: 3, watts: 1, place: 'wall', vmin: 20, vmax: 5000, mtbf: 8000, desc: 'Mesure l’oxygène dissous en continu.' },
   { id: 'probe_sal', kind: 'probe', fr: 'Sonde de salinité', water: 'salt', lvl: 1, price: 110, w: 3, h: 16, d: 3, watts: 1, place: 'wall', vmin: 20, vmax: 5000, mtbf: 8000, desc: 'Affiche la salinité en continu.' },
-  { id: 'ro', kind: 'ro', fr: 'Osmoseur 4 étages', water: 'both', lvl: 1, price: 140, w: 30, h: 40, d: 12, watts: 0, place: 'cabinet', vmin: 20, vmax: 5000, mtbf: 1e9, desc: 'Produit de l’eau pure : permet de couper l’eau du robinet pour obtenir des eaux très douces, et d’alimenter l’osmolateur sans sels.' },
+  { id: 'ro', kind: 'ro', fr: 'Osmoseur 4 étages', water: 'both', lvl: 1, price: 140, w: 30, h: 40, d: 12, watts: 0, place: 'cabinet', vmin: 20, vmax: 5000, mtbf: 0, wearless: true, desc: 'Produit de l’eau pure : permet de couper l’eau du robinet pour obtenir des eaux très douces, et d’alimenter l’osmolateur sans sels.' },
 ];
 export const eqById = (id: string) => EQUIPMENT.find((e) => e.id === id)!;
 
-export interface FoodDef { id: string; fr: string; per: number; price: number; pkg: number; kind: string; mass: number; sink: number; float: number; size: number; herb: number; nut: number; desc: string }
+export interface FoodDef { id: string; fr: string; per: number; price: number; pkg: number; kind: string; mass: number; sink: number; float: number; size: number; herb: number;
+  /** Valeur nutritive RELATIVE (coefficient multiplicatif sur la masse ingérée, 1 = aliment de référence) ; ce n'est pas une fraction entre 0 et 1. Paramètre de conception, non sourcé. */
+  nut: number; desc: string }
 // per = masse d'une particule (mg) ; sink cm/s ; float = temps de flottaison s ; size mm
 export const FOODS: FoodDef[] = [
   { id: 'flakes', fr: 'Flocons', per: 1, price: 6, pkg: 100, kind: 'flakes', mass: 1, sink: 0.7, float: 8, size: 4, herb: 0.4, nut: 0.95, desc: 'Flocons multi-usages : flottent quelques secondes puis coulent doucement.' },
@@ -78,7 +82,7 @@ export const CONSUMABLES: ConsDef[] = [
   { id: 'conditioner', fr: 'Conditionneur d’eau', price: 7, qty: 20, unit: 'doses', group: 'eau', lvl: 1, desc: 'Neutralise le chlore et les chloramines du robinet. Une dose par 100 L neuve.' },
   { id: 'bact', fr: 'Bactéries de démarrage', price: 14, qty: 4, unit: 'flacons', group: 'bio', lvl: 1, desc: 'Culture de bactéries nitrifiantes vivantes pour accélérer le cycle de l’azote (1 flacon par 250 L).' },
   { id: 'nh4', fr: 'Source d’ammoniaque (chlorure d’ammonium)', price: 9, qty: 10, unit: 'doses', group: 'bio', lvl: 1, desc: 'Permet de cycler un bac sans poisson. Une dose = 250 mg d’azote ammoniacal (+0,25 mg/L dans 1 000 L).' },
-  { id: 'salt', fr: 'Sel marin récifal', price: 2.2, qty: 5, unit: 'kg', group: 'eau', water: 'salt', lvl: 1, desc: 'Mélange de sels pour eau de mer. ≈ 33 g par litre pour 35 ‰.' },
+  { id: 'salt', fr: 'Sel marin récifal', price: 22, qty: 5, unit: 'kg', group: 'eau', water: 'salt', lvl: 1, desc: 'Mélange de sels pour eau de mer. ≈ 33 g par litre pour 35 ‰.' },
   { id: 'khup', fr: 'Bicarbonate (KH+)', price: 8, qty: 20, unit: 'doses', group: 'eau', lvl: 1, desc: 'Augmente l’alcalinité (+1 dKH par 100 L et par dose environ).' },
   { id: 'ghup', fr: 'Minéraux (GH+)', price: 9, qty: 20, unit: 'doses', group: 'eau', water: 'fresh', lvl: 1, desc: 'Ajoute calcium et magnésium en eau douce.' },
   { id: 'phdown', fr: 'Acide (pH−)', price: 8, qty: 20, unit: 'doses', group: 'eau', lvl: 1, desc: 'Abaisse l’alcalinité et le pH — à doser très lentement.' },

@@ -23,7 +23,17 @@ export interface Look {
 }
 
 export interface Repro {
-  type: 'livebearer' | 'egg-scatter' | 'egg-pair' | 'mouth' | 'none';
+  /** Mode de reproduction = comportement distinct dans le moteur (`sim/fish.ts`), pas une simple étiquette :
+   *  livebearer = gestation interne puis naissance de jeunes ; egg-carry = œufs portés par la femelle (crevettes), développement direct, éclosion en jeunes ;
+   *  egg-scatter = œufs semés, sans soin ; egg-adhesive = œufs collés sur un support (face inférieure d'une feuille), sans garde ;
+   *  egg-pair = ponte en couple avec garde (par la femelle, ou par le mâle si `guardSex: 'm'`) ; mouth = œufs incubés en bouche par `carrier` ; none = non simulée. */
+  type: 'livebearer' | 'egg-carry' | 'egg-scatter' | 'egg-adhesive' | 'egg-pair' | 'mouth' | 'none';
+  /** Support de ponte (pour la forme du décor et le message) ; les seuils d'abri restent `needCover`. */
+  site?: 'leaf' | 'cave' | 'open';
+  /** Sexe du parent qui garde la ponte (défaut : la femelle qui a pondu). */
+  guardSex?: 'f' | 'm';
+  /** Sexe du parent qui incube les œufs en bouche (type `mouth`). */
+  carrier?: 'f' | 'm';
   gestDays?: number; brood?: [number, number]; matDays: number; cooldownDays?: number;
   fryLen?: number; implemented: boolean;
   /** Pontes (œufs) : nombre d'œufs, durée avant éclosion (h), garde parentale, nécessite un support/abri. */
@@ -123,7 +133,7 @@ export const SPECIES: SpeciesDef[] = [
     temp: [22, 25, 28], ph: [5.5, 7.5], gh: [2, 12], o2min: 4, nh3: 0.03, no2: 0.4, no3: 60,
     herb: 0.3, eats: ['flakes', 'micro'], mouth: 0, predator: false, zone: [0.4, 0.2], school: 8, aggr: 0.02, terr: 0,
     noct: 0, speed: 2.8, hide: 0.3, flow: 0.25, suscept: 0.55, hardy: 0.5, graze: 0, minL: 100,
-    repro: { type: 'egg-scatter', matDays: 300, eggs: [30, 80], hatchH: 30, needCover: 0.2, fryLen: 0.3, implemented: true },
+    repro: { type: 'egg-adhesive', site: 'leaf', matDays: 300, eggs: [30, 80], hatchH: 30, needCover: 0.2, fryLen: 0.3, implemented: true },
     look: { hgt: 0.3, belly: 0.5, head: 0.4, back: 0.5, tail: std(), dors: { a: 0.4, b: 0.55, h: 0.12 }, anal: { a: 0.55, b: 0.75, h: 0.08 },
       cols: { top: '#c9854a', mid: '#e9a56a', low: '#f4c897', fin: 'rgba(255,170,100,0.55)' },
       pat: [{ t: 'patch', x: 0.7, y: 0.02, r: 0.2, c: '#14141c' }] },
@@ -438,7 +448,7 @@ export const SPECIES: SpeciesDef[] = [
     temp: [24, 25.5, 27], ph: [7.8, 8.6], gh: [10, 25], o2min: 4, nh3: 0.03, no2: 0.3, no3: 40,
     herb: 0.5, eats: ['flakes', 'pellets', 'frozen', 'nori'], mouth: 0.2, predator: false, zone: [0.35, 0.25], school: 3, aggr: 0.35, terr: 28,
     noct: 0, speed: 2.0, hide: 0.4, flow: 0.3, suscept: 0.45, hardy: 0.7, graze: 0.1, minL: 100,
-    repro: { type: 'egg-pair', matDays: 300, eggs: [10, 40], hatchH: 96, guard: true, needCover: 0.15, fryLen: 0.5, implemented: true },
+    repro: { type: 'mouth', carrier: 'f', matDays: 300, eggs: [10, 40], hatchH: 96, guard: true, needCover: 0.15, fryLen: 0.5, implemented: true },
     look: { hgt: 0.28, belly: 0.5, head: 0.5, back: 0.48, tail: { type: 'trunc', len: 0.2, span: 0.28, c: '#f0d828' }, dors: { a: 0.4, b: 0.68, h: 0.16 },
       cols: { top: '#e8c818', mid: '#f0d828', low: '#f6e668', fin: 'rgba(240,220,60,0.8)' },
       pat: [{ t: 'hstripe', y: -0.28, w: 0.05, c: '#14141a', a: 0.3, b: 1 }] },
@@ -517,7 +527,7 @@ export const SPECIES: SpeciesDef[] = [
     temp: [24, 26, 28], ph: [8.1, 8.4], sal: [33, 37], o2min: 5, nh3: 0.02, no2: 0.1, no3: 15,
     herb: 0, eats: ['frozen', 'micro', 'flakes'], mouth: 0.14, predator: false, zone: [0.65, 0.25], school: 1, aggr: 0.35, terr: 22,
     noct: 0.3, speed: 1.4, hide: 0.8, flow: 0.4, suscept: 0.4, hardy: 0.5, graze: 0, minL: 200,
-    repro: { type: 'mouth', matDays: 500, eggs: [100, 250], hatchH: 168, guard: true, needCover: 0.15, fryLen: 0.4, implemented: true },
+    repro: { type: 'egg-pair', site: 'cave', guardSex: 'm', matDays: 500, eggs: [100, 250], hatchH: 168, guard: true, needCover: 0.15, fryLen: 0.4, implemented: true },
     look: { hgt: 0.2, belly: 0.4, head: 0.5, back: 0.5, tail: std('round'), dors: { a: 0.2, b: 0.8, h: 0.11 }, anal: { a: 0.45, b: 0.85, h: 0.1 },
       cols: { top: '#a8208a', mid: '#cf2fa8', low: '#e85fc4', fin: 'rgba(210,60,170,0.65)', eye: '#111' },
       pat: [{ t: 'hstripe', y: -0.1, w: 0.05, c: '#8d1a74', a: 0.1, b: 0.85 }] },
@@ -570,7 +580,7 @@ export const SPECIES: SpeciesDef[] = [
     temp: [24, 26, 28], ph: [8.1, 8.4], sal: [32, 36], o2min: 5, nh3: 0.02, no2: 0.1, no3: 20,
     herb: 0.05, eats: ['frozen', 'micro', 'pellets'], mouth: 0.15, predator: false, zone: [0.5, 0.3], school: 3, aggr: 0.1, terr: 0,
     noct: 0.2, speed: 1.1, hide: 0.5, flow: 0.2, suscept: 0.55, hardy: 0.5, graze: 0, minL: 200,
-    repro: { type: 'mouth', matDays: 360, eggs: [20, 60], hatchH: 240, guard: true, needCover: 0.1, fryLen: 0.9, implemented: true },
+    repro: { type: 'mouth', carrier: 'm', matDays: 360, eggs: [20, 60], hatchH: 240, guard: true, needCover: 0.1, fryLen: 0.9, implemented: true },
     look: { hgt: 0.42, belly: 0.5, head: 0.5, back: 0.48, tail: { type: 'fork', len: 0.28, span: 0.38 }, dors: { a: 0.4, b: 0.68, h: 0.16 },
       cols: { top: '#cfd2d0', mid: '#e8e8e4', low: '#f6f6f2', fin: 'rgba(240,240,240,0.7)' },
       pat: [{ t: 'bars', xs: [0.3, 0.55, 0.82], w: 0.08, c: '#14141a', o: 'full' }] },
@@ -676,7 +686,7 @@ export const SPECIES: SpeciesDef[] = [
     temp: [18, 23, 28], ph: [6.5, 8.0], gh: [4, 14], o2min: 4, nh3: 0.02, no2: 0.1, no3: 40,
     herb: 0.7, eats: ['flakes', 'micro', 'wafer', 'nori'], mouth: 0, predator: false, zone: [0.96, 0.04], school: 1, aggr: 0, terr: 10,
     noct: 0.3, speed: 0.5, hide: 0.5, flow: 0.15, suscept: 0, hardy: 0.35, graze: 0.5, minL: 20,
-    repro: { type: 'livebearer', gestDays: 21, brood: [8, 28], matDays: 100, cooldownDays: 25, fryLen: 0.3, implemented: true },
+    repro: { type: 'egg-carry', gestDays: 21, brood: [8, 28], matDays: 100, cooldownDays: 25, fryLen: 0.3, implemented: true },
     look: { hgt: 0.2, belly: 0.5, head: 0.7, back: 0.55, tail: { type: 'fan', len: 0.25, span: 0.18 }, cols: { top: '#a8231b', mid: '#d2392b', low: '#e8806a', fin: 'rgba(220,90,70,0.6)', eye: '#101010' } },
     desc: 'Petite crevette d’eau douce qui broute les algues et les films de nourriture. Se reproduit facilement dans un bac stable : les femelles portent leurs œufs sous l’abdomen.',
     tips: ['Très sensible aux médicaments, au cuivre et aux écarts de qualité d’eau.', 'Tous les poissons dont la bouche dépasse 1 cm la mangent : cachettes (mousse, plantes) indispensables.', 'Eau stable, cycle de l’azote établi.'],

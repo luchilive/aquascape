@@ -125,8 +125,8 @@ export function stepTank(g: Game, t: Tank, dt: number, env: Env): void {
     const { def, st } = e;
     const running = st.on && st.broken !== 'dead' && !blackout;
     if (running) {
-      st.hours += hp; st.wear = Math.min(1, st.wear + hp / (def.mtbf * 0.5));
-      if (!st.broken && def.mtbf < 1e8 && Math.random() < 1 - Math.exp(-2 * st.hours / (def.mtbf * def.mtbf) * hp)) {
+      st.hours += hp; if (!def.wearless) st.wear = Math.min(1, st.wear + hp / (def.mtbf * 0.5));
+      if (!st.broken && !def.wearless && Math.random() < 1 - Math.exp(-2 * st.hours / (def.mtbf * def.mtbf) * hp)) {
         st.broken = def.kind === 'heater' && Math.random() < 0.4 ? 'stuck' : 'dead';
         markDirty(t);
         logTo(g, 'bad', `${def.fr} : panne${st.broken === 'stuck' ? ' (bloqué en chauffe !)' : ''} — ${t.name}`, t, env.now);

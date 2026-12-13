@@ -12,7 +12,7 @@ export interface Derived {
   innerLiters: number; disp: number; cap: number; sump: number;
   area: number; wallArea: number;                   // m²
   bioSA: number; filterSA: number; staticSA: number; denitPot: number;
-  cover: number; liveRock: number; rockKg: number;
+  cover: number; /** part du couvert due aux seules plantes (supports de ponte sous les feuilles) */ plantCover: number; liveRock: number; rockKg: number;
   dissolveKg: number; woodTannin: number; soilL: number;
   eq: EqRef[]; flow: FlowField; floorDf: number; floorDb: number;
   plantItems: PlacedItem[];
@@ -79,7 +79,7 @@ export function derive(t: Tank): Derived {
   dirty.delete(t);
   const inn = innerDims(t.dims);
   const innerLiters = inn.l * inn.d * inn.h / 1000;
-  let disp = 0, bioSA = 0, cover = 0, liveRock = 0, rockKg = 0, dissolveKg = 0, woodTannin = 0, soilL = 0, denitPot = 0, denitLive = 0;
+  let disp = 0, bioSA = 0, cover = 0, plantCover = 0, liveRock = 0, rockKg = 0, dissolveKg = 0, woodTannin = 0, soilL = 0, denitPot = 0, denitLive = 0;
   let filterSA = 0, sump = 0;
   const eq: EqRef[] = [];
   const plantItems: PlacedItem[] = [];
@@ -103,7 +103,7 @@ export function derive(t: Tank): Derived {
       if (h.tannin > 0) woodTannin += s.mass * h.tannin * (it.bio ?? 1);
     } else if (it.kind === 'plant') {
       plantItems.push(it);
-      const p = plantById(it.def); cover += 0.12 * (it.bio ?? 0.3) * (p.type === 'stem' || p.type === 'grass' ? 1.4 : 0.8);
+      const p = plantById(it.def); { const c = 0.12 * (it.bio ?? 0.3) * (p.type === 'stem' || p.type === 'grass' ? 1.4 : 0.8); cover += c; plantCover += c; }
     } else if (it.kind === 'equip') {
       const def = eqById(it.def); const st = it.eq!;
       eq.push({ item: it, def, st });
@@ -122,7 +122,7 @@ export function derive(t: Tank): Derived {
     innerL: inn.l, innerD: inn.d, innerH: inn.h, innerLiters, disp,
     cap: Math.max(1, (inn.h - 3.5) * inn.l * inn.d / 1000 - disp), sump,
     area, wallArea, bioSA: bioSA + glassSA, filterSA, staticSA: bioSA + glassSA, denitPot,
-    cover: clamp(cover, 0, 1.2), liveRock, rockKg, dissolveKg, woodTannin, soilL, eq,
+    cover: clamp(cover, 0, 1.2), plantCover: clamp(plantCover, 0, 1.2), liveRock, rockKg, dissolveKg, woodTannin, soilL, eq,
     flow: undefined as unknown as FlowField, floorDf: df, floorDb: db, plantItems,
   };
   cache.set(t, D);

@@ -193,7 +193,7 @@ export function stepFishLife(g: Game, t: Tank, dtReal: number, hm: number, hb: n
     if (f.health <= 0) { f.state = 'dead'; f.cause = cause || 'cause inconnue'; f.deadH = 0; R.deaths.push(f); continue; }
     // — reproduction (vivipares)
     const rp = s.repro;
-    if (rp.type === 'livebearer' && rp.implemented) {
+    if ((rp.type === 'livebearer' || rp.type === 'egg-carry') && rp.implemented) {
       if (f.cd) f.cd = Math.max(0, f.cd - hb);
       const matF = s.invert ? 0.85 + 0.3 * ((f.id * 0.6180339887) % 1) : 1;   // maturité étalée d'un individu à l'autre (invertébrés)
       const mature = f.ageH > rp.matDays * 24 * matF && isAdult(f, s);
@@ -231,16 +231,20 @@ export function stepFishLife(g: Game, t: Tank, dtReal: number, hm: number, hb: n
     if (f.cd) f.cd = Math.max(0, f.cd - hb);
     const mature = f.ageH > rp.matDays * 24 && isAdult(f, s);
     if (!mature || f.cd || f.reserve < 0.55 || f.health < 60 || f.stress > 45) continue;
-    if (D.cover < (rp.needCover ?? 0)) continue;
+    if ((rp.site === 'leaf' ? D.plantCover : D.cover) < (rp.needCover ?? 0)) continue;   // œufs collés sous les feuilles : il faut des plantes, pas seulement des roches
     if (C.T < s.temp[0] + 1 || C.T > s.temp[2] - 1 || C.ph < s.ph[0] || C.ph > s.ph[1] || (s.sal && (C.sal < s.sal[0] || C.sal > s.sal[1]))) continue;
     if (C.no2N > 0.05 || C.nh3 > 0.01) continue;
     const male = alive.find((m) => m.sp === f.sp && m.sex === 'm' && m.id !== f.id && m.ageH > rp.matDays * 24 * 0.8 && m.health > 50 && m.stress < 60);
     if (!male) continue;
-    if (rp.guard && alive.filter((q) => q.sp === f.sp).length > 2 && s.terr > 0 && t.clutches.some((c) => c.sp === f.sp && c.guard)) continue;
+    // porteur (incubation buccale) et gardien : selon l'espèce, la femelle ou le mâle
+    const carrier = rp.type === 'mouth' ? (rp.carrier === 'm' ? male : f) : null;
+    if (carrier && t.clutches.some((c) => c.carried && c.by === carrier.id)) continue;   // un porteur n'incube qu'une ponte à la fois
+    const guardian = rp.guardSex === 'm' ? male : f;
+    if (rp.guard && !carrier && alive.filter((q) => q.sp === f.sp).length > 2 && s.terr > 0 && t.clutches.some((c) => c.sp === f.sp && c.guard)) continue;
     // fréquence volontairement basse : en bac communautaire, la plupart des espèces pondent rarement
     if (Math.random() < 1 - Math.exp(-hb * 0.0009 * (1 + (f.reserve - 0.55)))) {
       const [a, b] = rp.eggs; const n = Math.round(rr(a, b) * clamp(f.len / f.lenMax, 0.6, 1.1));
-      t.clutches.push({ id: g.nid++, sp: f.sp, x: f.x, y: Math.min(f.y, floorAt(t, f.z) + 12), z: f.z, n, t: rp.hatchH ?? 48, t0: rp.hatchH ?? 48, by: f.id, guard: !!rp.guard });
+      t.clutches.push({ id: g.nid++, sp: f.sp, x: f.x, y: Math.min(f.y, floorAt(t, f.z) + 12), z: f.z, n, t: rp.hatchH ?? 48, t0: rp.hatchH ?? 48, by: (carrier ?? guardian).id, guard: !!rp.guard && !carrier, site: rp.site, carried: !!carrier });
       f.cd = (rp.cooldownDays ?? 14) * 24; f.reserve = Math.max(0.2, f.reserve - 0.25);
       R.spawns.push({ sp: f.sp, n });
     }
@@ -251,12 +255,16 @@ export function stepFishLife(g: Game, t: Tank, dtReal: number, hm: number, hb: n
   for (const c of t.clutches) {
     const s = speciesById(c.sp), rp = s.repro;
     const parent = alive.find((q) => q.id === c.by && q.health > 30);
+    if (c.carried) {   // incubation buccale : les œufs suivent le porteur ; sans porteur en état de les garder, ils sont perdus
+      if (!parent) { c.n = 0; c.t = -1; R.lost.push({ sp: c.sp, n: 0, why: 'porteur mort ou affaibli' }); continue; }
+      c.x = parent.x; c.y = parent.y; c.z = parent.z;
+    }
     const guarded = c.guard && !!parent && parent.stress < 70;
     const eaters = alive.filter((q) => q.len >= 1.5 && !(guarded && q.id === c.by)).length;
     const eatRate = 0.0045 * eaters / (1 + 4 * clamp(D.cover, 0, 1)) * (guarded ? 0.08 : 1);
-    let loss = 1 - Math.exp(-eatRate * hb);
+    let loss = c.carried ? 0 : 1 - Math.exp(-eatRate * hb);
     // moisissure : l'eau chargée en nitrites/ammoniac tue les œufs, la garde les nettoie en partie
-    if (C.no2N > 0.2 || C.nh3 > 0.02) loss = Math.max(loss, 1 - Math.exp(-hb * 0.03 * (guarded ? 0.4 : 1)));
+    if (!c.carried && (C.no2N > 0.2 || C.nh3 > 0.02)) loss = Math.max(loss, 1 - Math.exp(-hb * 0.03 * (guarded ? 0.4 : 1)));
     const dead = Math.min(c.n, Math.round(c.n * loss + (Math.random() < (c.n * loss) % 1 ? 1 : 0)));
     c.n -= dead; c.t -= hb * (C.T < s.temp[0] ? 0.7 : 1);
     if (c.n <= 0) { c.t = -1; R.lost.push({ sp: c.sp, n: 0, why: guarded ? 'moisissure' : 'mangés' }); continue; }
@@ -264,7 +272,7 @@ export function stepFishLife(g: Game, t: Tank, dtReal: number, hm: number, hb: n
       // capacité d'accueil de l'espèce : plus le bac est peuplé de cette espèce (rapporté à son volume minimum et à la taille du banc), moins les alevins survivent
       const cap = Math.max(4, Math.floor(C.V / s.minL * Math.max(s.school, 2)));
       const room = clamp(1 - (counts[c.sp] ?? 0) / cap, 0, 1);
-      const k = Math.min(HATCH_CAP, Math.round(c.n * (c.guard ? 0.15 : 0.04) * room), Math.max(0, cap - (counts[c.sp] ?? 0)), Math.max(0, 400 - nAlive));   // jamais au-delà de la capacité d'accueil
+      const k = Math.min(HATCH_CAP, Math.round(c.n * (c.carried ? 0.4 : c.guard ? 0.15 : 0.04) * room), Math.max(0, cap - (counts[c.sp] ?? 0)), Math.max(0, 400 - nAlive));   // jamais au-delà de la capacité d'accueil
       for (let i = 0; i < k; i++) {
         const fry = makeFish(g, t, c.sp, { len: rp.fryLen ?? 0.4, ageH: 0, at: { x: c.x + rr(-3, 3), y: c.y + rr(0, 4), z: clamp(c.z + rr(-0.05, 0.05), 0, 1) } });
         fry.reserve = 0.8; fry.gut = gutCap(fry, s) * 0.3; R.births.push(fry);
