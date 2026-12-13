@@ -342,7 +342,7 @@ function addEquipment0(g: Game, t: Tank, id: string, prepaid = false): Res {
   else if (d.place === 'cabinet') { x = D.innerL * (0.12 + 0.18 * count); y = D.innerH - 8; rot = 180; }
   else if (d.place === 'wall') { y = d.kind === 'heater' ? floorAt(t, 0) + 28 : D.innerH * 0.55; x = d.kind === 'heater' ? D.innerL * 0.06 + count * 12 : D.innerL * (0.1 + 0.8 * (count % 2)); rot = d.kind === 'pump' ? (count % 2 ? 180 : 0) : 90; }
   else if (d.place === 'rim') { x = D.innerL * (0.85 - 0.12 * count); y = D.innerH; }
-  else if (d.place === 'floor') { x = D.innerL * 0.9; y = floorAt(t, 0.9); }
+  else if (d.place === 'floor') { x = D.innerL * Math.max(0.1, 0.9 - 0.22 * t.items.filter((i) => i.kind === 'equip' && eqById(i.def).kind === 'air').length * (d.kind === 'air' ? 1 : 0)); y = floorAt(t, 0.9); }
   const it: PlacedItem = { uid: uid('e'), kind: 'equip', def: id, size: 0, x, y, z: d.place === 'floor' ? 0.9 : 0.05, rot, flip: false, seed: Math.floor(Math.random() * 1e6), eq: newEquipState(d), since: Date.now() };
   if (d.kind === 'filter') it.rot = 0;
   if (d.kind === 'feeder') { it.z = 0.5; }

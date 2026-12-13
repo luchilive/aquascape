@@ -1,6 +1,6 @@
 import type { WaterType } from '../core/types';
 
-export type EqKind = 'filter' | 'heater' | 'chiller' | 'pump' | 'light' | 'skimmer' | 'ato' | 'feeder' | 'co2' | 'uv' | 'probe' | 'ro' | 'lid';
+export type EqKind = 'filter' | 'heater' | 'chiller' | 'pump' | 'light' | 'skimmer' | 'ato' | 'feeder' | 'co2' | 'uv' | 'probe' | 'ro' | 'lid' | 'air';
 export interface EqDef {
   id: string; kind: EqKind; fr: string; water: WaterType | 'both'; lvl: number; price: number;
   w: number; h: number; d: number;                  // dimensions cm
@@ -15,6 +15,7 @@ export interface EqDef {
   sump?: number;                                    // volume d'eau ajouté (L)
   cap?: number;                                     // capacité consommable (g, L)
   skim?: number;                                    // L/h traités
+  air?: number;                                     // débit d'air du bulleur (L/h)
   mtbf: number;                                     // heures de fonctionnement moyennes avant panne probable (paramètre de conception) ; ignoré si `wearless`
   /** Pièce passive sans usure ni panne simulées (vitre, par exemple). Remplace l'ancienne durée de vie « infinie » de 1 milliard d'heures. */
   wearless?: boolean;
@@ -41,6 +42,10 @@ export const EQUIPMENT: EqDef[] = [
   { id: 'pump2000', kind: 'pump', fr: 'Pompe de brassage 2 000 L/h', water: 'both', lvl: 1, price: 48, w: 8, h: 8, d: 10, watts: 5, place: 'wall', vmin: 60, vmax: 350, flow: 2000, mtbf: 30000, desc: 'Petite pompe de circulation orientable avec ventouse.' },
   { id: 'pump6000', kind: 'pump', fr: 'Pompe de brassage 6 000 L/h', water: 'both', lvl: 1, price: 150, w: 12, h: 12, d: 14, watts: 22, place: 'wall', vmin: 250, vmax: 1200, flow: 6000, mtbf: 30000, desc: 'Pompe de circulation. Orientation et position déterminent les zones de courant et de stagnation.' },
   { id: 'wave12000', kind: 'pump', fr: 'Pompe vague 12 000 L/h', water: 'both', lvl: 3, price: 390, w: 16, h: 16, d: 14, watts: 40, place: 'wall', vmin: 600, vmax: 2500, flow: 12000, mtbf: 30000, desc: 'Brassage intense pour récifs et poissons de courant.' },
+  // Bulleurs (pompe à air + diffuseur) : agitent la surface et dégazent ; ne font pas de courant utile
+  { id: 'air100', kind: 'air', fr: 'Bulleur simple (pompe à air + pierre) 100 L/h', water: 'both', lvl: 1, price: 16, w: 4, h: 4, d: 4, watts: 3, place: 'floor', vmin: 10, vmax: 150, air: 100, mtbf: 15000, desc: 'Pompe à air silencieuse et pierre poreuse : un filet de bulles qui agite la surface et ravive l’eau. Utile en quarantaine, avec des médicaments ou par forte chaleur.' },
+  { id: 'air300', kind: 'air', fr: 'Bulleur double 300 L/h', water: 'both', lvl: 1, price: 34, w: 5, h: 4, d: 5, watts: 6, place: 'floor', vmin: 80, vmax: 400, air: 300, mtbf: 15000, desc: 'Deux sorties d’air : un rideau de bulles plus dense pour les bacs moyens.' },
+  { id: 'airbar', kind: 'air', fr: 'Rampe à bulles 60 cm, 600 L/h', water: 'both', lvl: 2, price: 62, w: 60, h: 2, d: 2, watts: 10, place: 'floor', vmin: 200, vmax: 900, air: 600, mtbf: 15000, desc: 'Barre diffuseuse le long de la vitre arrière : un rideau de fines bulles. Attention : un fort bullage fait dégazer le CO₂ d’un bac planté.' },
   // Éclairage
   { id: 'led_fresh100', kind: 'light', fr: 'Rampe LED eau douce 100 cm', water: 'fresh', lvl: 1, price: 150, w: 100, h: 4, d: 8, watts: 70, place: 'top', vmin: 60, vmax: 5000, par: 55, spectrum: 'fresh', len: 100, mtbf: 30000, desc: 'Rampe LED blanche chaude. Éclairage modéré pour plantes d’ombre et de mi-lumière.' },
   { id: 'led_plant100', kind: 'light', fr: 'Rampe LED plantes 100 cm', water: 'fresh', lvl: 2, price: 260, w: 100, h: 4, d: 8, watts: 110, place: 'top', vmin: 60, vmax: 5000, par: 105, spectrum: 'plant', len: 100, mtbf: 30000, desc: 'Spectre croissance pour plantes exigeantes (avec CO₂). Intensité forte, risque d’algues si les nutriments sont déséquilibrés.' },

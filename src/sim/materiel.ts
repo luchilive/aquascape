@@ -30,6 +30,7 @@ export function efficaciteDe(def: EqDef, st: EquipState): { k: number; detail: s
     case 'heater': return { k: 1 - 0.12 * w, detail: 'puissance de chauffe réduite par l’usure' };
     case 'chiller': return { k: 1 - 0.1 * w, detail: 'puissance de refroidissement réduite par l’usure' };
     case 'skimmer': return { k: (1 - 0.5 * c) * (1 - 0.2 * w), detail: `encrassement ${Math.round(c * 100)} % · usure ${Math.round(w * 100)} %` };
+    case 'air': return { k: 1 - 0.15 * w, detail: 'débit d’air réduit par l’usure de la membrane' };
     case 'uv': return { k: 1 - 0.5 * w, detail: 'le tube UV faiblit avec les heures' };
     default: return { k: st.broken === 'stuck' ? 0.5 : 1, detail: st.broken === 'stuck' ? 'bloqué' : 'pas de perte mesurée' };
   }
@@ -46,7 +47,7 @@ export function lignesMateriel(t: Tank): LigneMateriel[] {
     const debit = def.kind === 'filter' || def.kind === 'pump' ? (def.flow ?? 0) * k : undefined;
     out.push({ item, def, st, etat, usure: Math.round(st.wear * 100), efficacite: Math.round(k * 100), detail,
       encrassement: def.kind === 'filter' || def.kind === 'skimmer' ? Math.round(st.clog * 100) : undefined, debit,
-      deplacable: def.kind === 'pump' || def.kind === 'filter' });
+      deplacable: def.kind === 'pump' || def.kind === 'filter' || def.kind === 'air' });
   }
   return out;
 }

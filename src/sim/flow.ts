@@ -73,6 +73,8 @@ export function computeFlow(t: Tank, D: Derived): FlowField {
   let agit = 0;
   for (const J of jets) { if (J.y > Math.max(8, D.innerH - 16)) agit += J.q / Math.max(60, t.water.L) * 0.06; else agit += J.q / Math.max(60, t.water.L) * 0.012; }
   for (const e of D.eq) if (e.st.on && e.st.broken !== 'dead' && (t.outage ?? 0) <= 0 && e.def.kind === 'skimmer') agit += 0.25;
+  // bulleurs : agitation de surface proportionnelle au débit d'air rapporté au volume (coefficient = paramètre de conception, à comparer à 0,25 pour un écumeur) ; pas de courant utile
+  for (const e of D.eq) if (e.st.on && e.st.broken !== 'dead' && (t.outage ?? 0) <= 0 && e.def.kind === 'air') agit += Math.min(0.5, (e.def.air ?? 0) * (e.st.power ?? 1) * (1 - 0.15 * e.st.wear) / Math.max(60, t.water.L) * 0.25);
   return { vx, vy, sp, turnover: flowL / Math.max(1, t.water.L + D.sump), avg: tot / Math.max(1, n), stagnant: stag / Math.max(1, n), agitation: clamp(agit, 0, 1.6), jets, flowL };
 }
 export function flowAt(F: FlowField, innerL: number, innerH: number, x: number, y: number): { vx: number; vy: number; sp: number } {
