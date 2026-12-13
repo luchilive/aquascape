@@ -409,7 +409,7 @@ function startDrag(ev: PointerEvent): boolean {
   const it = tank.items.find((i) => i.uid === h.uid); if (!it) return false;
   const wx = it.x - L / 2, wz = -Dp / 2 + it.z * Dp;
   drag = { uid: h.uid, plane: new THREE.Plane(new THREE.Vector3(0, 1, 0), -h.point.y), dx: wx - h.point.x, dz: wz - h.point.z, moved: false };
-  controls.enabled = false; canvas.setPointerCapture(ev.pointerId); return true;
+  controls.enabled = false; try { canvas.setPointerCapture(ev.pointerId); } catch { /* appui long : le doigt a pu se lever entre-temps */ } return true;
 }
 // Souris : Maj + glisser. Tactile : appui long (0,45 s) sur le décor sans bouger, puis glisser ; un geste qui bouge avant reste une rotation de la caméra.
 let press: { id: number; x: number; y: number; timer: number } | null = null;
