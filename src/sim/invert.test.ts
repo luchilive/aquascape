@@ -1,8 +1,9 @@
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import { buildShowTank, simulateWithCare } from './preset';
-import { buyFish, dose } from './game';
+import { buyFish, dose, simulate } from './game';
 import { FEATURES } from './step';
 import { SPECIES } from '../data/species';
+import { EQUIPMENT } from '../data/equipment';
 
 const realRandom = Math.random; const realNow = Date.now;
 beforeEach(() => { Date.now = () => 1_700_000_000_000; FEATURES.outages = false; FEATURES.jumps = false; FEATURES.leaks = false; let x = 4242; Math.random = () => (x = (x * 1664525 + 1013904223) >>> 0) / 4294967296; });
@@ -10,9 +11,9 @@ afterEach(() => { Math.random = realRandom; Date.now = realNow; });
 const DAY = 86400;
 
 describe('invertébrés', () => {
-  it('4 invertébrés jouables, aucun ne nage en banc ni n’est prédateur', () => {
+  it('12 invertébrés jouables, aucun ne nage en banc ni n’est prédateur', () => {
     const inv = SPECIES.filter((s) => s.invert);
-    expect(inv.map((s) => s.id).sort()).toEqual(['lysmata', 'neocaridina', 'neritina', 'paguristes']);
+    expect(inv.map((s) => s.id).sort()).toEqual(['alpheus', 'caridina', 'entacmaea', 'lysmata', 'melanoides', 'mespilia', 'nassarius', 'neocaridina', 'neritina', 'paguristes', 'tridacna', 'trochus']);
     for (const s of inv) { expect(s.predator).toBe(false); expect(s.school).toBe(1); }
   });
   it('les crevettes cerises se reproduisent, restent bornées à 60 et ne contractent jamais l’ich', () => {
@@ -62,5 +63,19 @@ describe('colonie de crevettes : âges mélangés', () => {
     let now = Date.now(), worst = 0, minN = 999;
     for (let d = 0; d < 40; d++) { simulateWithCare(g, DAY, now, true); now += DAY * 1000; const sh = t.fish.filter((f) => f.sp === 'neocaridina' && f.state !== 'dead'); if (d > 6) { worst = Math.max(worst, sh.filter((f) => f.health < 60).length / Math.max(1, sh.length)); minN = Math.min(minN, sh.length); } }
     expect(minN).toBeGreaterThan(40); expect(worst).toBeLessThan(0.25);
+  }, 120_000);
+});
+
+describe('bénitier et anémone (lot 6 de Codex)', () => {
+  const mk = () => { const g = buildShowTank('salt'); const t = g.tanks[0]; g.money = 1e6; t.fish = []; return { g, t }; };
+  const run = (g: ReturnType<typeof mk>['g'], days: number) => { let now = Date.now(); for (let h = 0; h < days * 4; h++) { simulate(g, 6 * 3600, now, false); now += 6 * 3600 * 1000; const w = g.tanks[0].water; w.sal = 35; w.temp = 26; } };   // salinité et température tenues par le test (sans soin, évaporation et panne de chauffage les dérégleraient)
+  it('restent en place et vivent tant que l’éclairage est suffisant ; manquent de lumière sinon', () => {
+    const a = mk(); expect(buyFish(a.g, a.t, 'tridacna', 1, true).ok).toBe(true); expect(buyFish(a.g, a.t, 'entacmaea', 1, true).ok).toBe(true);
+    const x0 = a.t.fish.map((f) => f.x); run(a.g, 6);
+    expect(a.t.fish.map((f) => f.x)).toEqual(x0); expect(a.t.fish.every((f) => f.state !== 'dead')).toBe(true);
+    const stressLit = Math.max(...a.t.fish.map((f) => f.stress));
+    const b = mk(); for (const it of b.t.items) if (it.kind === 'equip' && EQUIPMENT.find((e) => e.id === it.def)?.kind === 'light') it.eq!.on = false;   // éclairage éteint
+    buyFish(b.g, b.t, 'tridacna', 1, true); run(b.g, 6);
+    expect(b.t.fish[0].stress).toBeGreaterThan(stressLit);
   }, 120_000);
 });

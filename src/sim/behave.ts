@@ -45,6 +45,7 @@ export function stepMovement(g: Game, t: Tank, dt: number, env: Env) {
       f.y += clamp(target - f.y, -1, 1) * Math.min(1, dt * 0.6) * 4; f.vx *= 0.9; continue;
     }
     f.stateT -= dt;
+    if (sp.sessile) { f.vx = f.vy = f.vz = 0; f.y = floorAt(t, f.z) + 0.2; f.state = 'rest'; continue; }   // fixé sur place (bénitier, anémone)
     const P = sp.persona ?? 0; if (P) widenOnce(f);
     const E = P ? effective(f, fullness(f, sp)) : { bold: f.traits.bold, app: f.traits.app, soc: f.traits.soc };   // traits fixes ; faim et stress ne changent que la réaction
     let dx = 0, dy = 0, dz = 0, spd = sp.speed * fl * 0.5 * f.traits.act;

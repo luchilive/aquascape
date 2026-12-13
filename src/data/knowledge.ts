@@ -52,6 +52,14 @@ export const SPECIES_META: SpeciesMeta[] = [
   { id: 'neritina', taxon: 'Neritina natalensis', synonyms: [], status: 'provisional', evidence: [REF('12', 'invertébré ajouté le 9 déc. 2026', 'Valeurs indicatives, aucune source consultée.')] },
   { id: 'paguristes', taxon: 'Paguristes cadenati', synonyms: [], status: 'provisional', evidence: [REF('13', 'invertébré ajouté le 11 déc. 2026', 'Valeurs indicatives, aucune source consultée.')] },
   { id: 'lysmata', taxon: 'Lysmata amboinensis', synonyms: [], status: 'provisional', evidence: [REF('13', 'invertébré ajouté le 9 déc. 2026', 'Valeurs indicatives, aucune source consultée.')] },
+  { id: 'caridina', taxon: 'Caridina multidentata', synonyms: [], status: 'provisional', evidence: [REF('12', 'invertébré ajouté le 13 déc. 2026 (lot 6 de Codex)', 'Valeurs indicatives, aucune source consultée.')] },
+  { id: 'melanoides', taxon: 'Melanoides tuberculata', synonyms: [], status: 'provisional', evidence: [REF('12', 'invertébré ajouté le 13 déc. 2026 (lot 6 de Codex)', 'Valeurs indicatives, aucune source consultée.')] },
+  { id: 'alpheus', taxon: 'Alpheus sp.', synonyms: [], status: 'provisional', evidence: [REF('13', 'invertébré ajouté le 13 déc. 2026 (lot 6 de Codex)', 'Valeurs indicatives, aucune source consultée.')] },
+  { id: 'trochus', taxon: 'Trochus sp.', synonyms: [], status: 'provisional', evidence: [REF('13', 'invertébré ajouté le 13 déc. 2026 (lot 6 de Codex)', 'Valeurs indicatives, aucune source consultée.')] },
+  { id: 'nassarius', taxon: 'Nassarius sp.', synonyms: [], status: 'provisional', evidence: [REF('13', 'invertébré ajouté le 13 déc. 2026 (lot 6 de Codex)', 'Valeurs indicatives, aucune source consultée.')] },
+  { id: 'mespilia', taxon: 'Mespilia globulus', synonyms: [], status: 'provisional', evidence: [REF('13', 'invertébré ajouté le 13 déc. 2026 (lot 6 de Codex)', 'Valeurs indicatives, aucune source consultée.')] },
+  { id: 'tridacna', taxon: 'Tridacna sp.', synonyms: [], status: 'provisional', evidence: [REF('13', 'invertébré ajouté le 13 déc. 2026 (lot 6 de Codex)', 'Valeurs indicatives, aucune source consultée.')] },
+  { id: 'entacmaea', taxon: 'Entacmaea quadricolor', synonyms: [], status: 'provisional', evidence: [REF('13', 'invertébré ajouté le 13 déc. 2026 (lot 6 de Codex)', 'Valeurs indicatives, aucune source consultée.')] },
   { id: 'cory_paleatus', taxon: 'Corydoras paleatus', synonyms: [], status: 'provisional', evidence: [REF('12', 'tailles et températures du catalogue de travail (lots 4-5 de Codex, 13 déc. 2026)', 'Autres valeurs : paramètres de conception, aucune source consultée.')] },
   { id: 'cory_sterbai', taxon: 'Corydoras sterbai', synonyms: [], status: 'provisional', evidence: [REF('12', 'tailles et températures du catalogue de travail (lots 4-5 de Codex, 13 déc. 2026)', 'Autres valeurs : paramètres de conception, aucune source consultée.')] },
   { id: 'otocinclus', taxon: 'Otocinclus vittatus', synonyms: [], status: 'provisional', evidence: [REF('12', 'tailles et températures du catalogue de travail (lots 4-5 de Codex, 13 déc. 2026)', 'Autres valeurs : paramètres de conception, aucune source consultée.')] },
@@ -118,14 +126,6 @@ const ROWS: Row[] = [
   // Fond et cichlidés (§12)
   // Marins (§13)
   // Invertébrés et macroalgues (§14)
-  ['caridina', 'Caridina multidentata', 'Crevette amano', 'invertebrate', 'fresh', null, null, 'Algues ; développement larvaire distinct.'],
-  ['melanoides', 'Melanoides tuberculata', 'Mélanie', 'invertebrate', 'fresh', null, null, 'Fouille le sol.'],
-  ['alpheus', 'Alpheus spp.', 'Crevette pistolet', 'invertebrate', 'salt', null, null, 'Terrier, symbiose avec certains gobies.'],
-  ['trochus', 'Trochus spp.', 'Troque', 'invertebrate', 'salt', null, null, 'Brouteur.'],
-  ['nassarius', 'Nassarius spp.', 'Nassarius', 'invertebrate', 'salt', null, null, 'Charognard du sable.'],
-  ['mespilia', 'Mespilia globulus', 'Oursin globuleux', 'invertebrate', 'salt', null, null, 'Algues, déplace les objets.'],
-  ['tridacna', 'Tridacna spp.', 'Bénitier', 'invertebrate', 'salt', null, null, 'Photosymbiose, calcification.'],
-  ['entacmaea', 'Entacmaea quadricolor', 'Anémone bulle', 'invertebrate', 'salt', null, null, 'Mobile, urticante.'],
   // Coraux, par groupe aquariophile (§15) : regroupements, pas des taxons
   ['soft_sarcophyton', 'Sarcophyton / Sinularia', 'Coraux mous (cuir)', 'coral', 'salt', null, null, 'Lumière faible à moyenne.'],
   ['soft_xenia', 'Xenia / Clavularia', 'Xenia', 'coral', 'salt', null, null, 'Colonisation.'],

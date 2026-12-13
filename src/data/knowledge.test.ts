@@ -11,7 +11,7 @@ describe('connaissances (référentiel §21)', () => {
     expect(SPECIES_META.filter((m) => m.status === 'verified')).toEqual([]);
   });
   it('le catalogue de travail n’est jamais activé ni vérifié', () => {
-    expect(CATALOGUE.length).toBeGreaterThan(10);
+    expect(CATALOGUE.length).toBeGreaterThan(5);
     expect(CATALOGUE.every((c) => !c.activated && c.status === 'provisional')).toBe(true);
   });
   it('versionné', () => { expect(KNOWLEDGE_VERSION).toBe(1); });

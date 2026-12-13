@@ -18,7 +18,7 @@ export const fullness = (f: Fish, s?: SpeciesDef) => f.gut / Math.max(0.01, gutC
 
 export interface ChemSnap {
   T: number; ph: number; gh: number; sal: number; o2: number; co2: number; nh3: number; no2N: number; no3ppm: number; chlorine: number;
-  dT: number; dpH: number; dSal: number; V: number; loadG: number; med: number; medKind: string; meds: Record<string, number>; cover: number; lit: number;
+  dT: number; dpH: number; dSal: number; V: number; loadG: number; med: number; medKind: string; meds: Record<string, number>; cover: number; lit: number; litNoon: number;
 }
 
 export function makeFish(g: Game, t: Tank, spId: string, o: { len?: number; ageH?: number; at?: { x: number; y: number; z: number }; carrier?: boolean } = {}): Fish {
@@ -101,6 +101,7 @@ export function stepFishLife(g: Game, t: Tank, dtReal: number, hm: number, hb: n
     f.reserve += (dig * 0.85 - maint) / Math.max(1, mass * 1000 * RESERVE_CAP);
     const surplus = Math.max(0, f.reserve - 1.0);
     f.reserve = clamp(f.reserve, -0.2, 1.0);
+    if (s.photo) { const lt = clamp((C.litNoon - 0.25) / 0.35, 0, 1); f.reserve = Math.max(f.reserve, Math.min(0.9, 0.2 + 0.8 * s.photo * lt) * (1 - 0.001)); if (lt < 1) f.reserve -= (1 - lt) * 0.0008 * hm * s.photo; }   // photosymbiose (paramètre de conception) : avec assez de lumière à midi, la réserve est tenue par la lumière ; sinon elle s'épuise
     R.tanN += dig * 0.05 + mass * 0.000012 * hm * qT;
     R.detW += dig * 0.22;
     R.po4 += dig * 0.012 * 3.07 / 1;
@@ -133,6 +134,7 @@ export function stepFishLife(g: Game, t: Tank, dtReal: number, hm: number, hb: n
     if (C.med > 0.3 && s.hardy < 0.45) { addS(8 * C.med); }
     const load = C.loadG / Math.max(1, C.V);
     if (load > 1.0) addS(Math.min(35, (load - 1.0) * 28), 'surpopulation');
+    if (s.photo && C.litNoon < 0.5) addS(Math.min(40, (0.5 - C.litNoon) * 80 * s.photo), 'manque de lumière');
     if (C.V < s.minL) addS(Math.min(25, 22 * (1 - C.V / s.minL)), 'volume insuffisant');
     const nCon = counts[f.sp] ?? 1;
     if (s.school > 1 && nCon < s.school) addS(15 * (1 - nCon / s.school) * tr, 'banc trop petit');

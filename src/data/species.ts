@@ -45,6 +45,10 @@ export interface SpeciesDef {
   /** Propension à sauter hors du bac, 0 (jamais) à 1 (sauteur notoire). PARAMÈTRE DE CONCEPTION, non validé : seules les tendances sont étayées (guppy sauteur ; cardinal, rasbora, corydoras à faible risque : articles d'aquariophilie grand public consultés le 12/12/2026, voir docs/ETAT_43_DECISIONS.md) ; les valeurs marines sont des estimations. */
   /** Force de la personnalité individuelle (0 = traits quasi uniformes, 1 = fortement marquée) : appétit, audace et sociabilité modulent des déplacements existants. Conception, non sourcé. */
   persona?: number;
+  /** Fixé sur place (bénitier, anémone) : ne se déplace pas. */
+  sessile?: boolean;
+  /** Dépendance à la lumière (photosymbiose), 0..1 : l'énergie vient de la lumière du bac ; trop peu de lumière = faim et stress. PARAMÈTRE DE CONCEPTION, non sourcé. */
+  photo?: number;
   /** Taille adulte du mâle / taille adulte de l'espèce (la fiche donne la femelle) ; absent = presque pas de dimorphisme. Conception, d'après les tailles du référentiel. */
   maleScale?: number;
   jump?: number;
@@ -705,6 +709,95 @@ export const SPECIES: SpeciesDef[] = [
     look: { hgt: 0.5, belly: 0.5, head: 0.4, back: 0.7, flat: true, tail: { type: 'round', len: 0.05, span: 0.1 }, cols: { top: '#b8452c', mid: '#cf5a3a', low: '#e3a089', fin: 'rgba(200,100,70,0.5)', eye: '#101010' } },
     desc: 'Petit bernard-l’ermite de récif qui nettoie les algues filamenteuses et les restes. Il vit dans une coquille vide qu’il change en grandissant.',
     tips: ['Prévoir des coquilles vides de rechange (une par bernard-l’ermite au moins) : à court de coquilles, il peut tuer un escargot pour prendre la sienne.', 'Très sensible au cuivre et aux médicaments.', 'Pas de reproduction en bac.'],
+  },
+  // Lot 6 de Codex (13 déc. 2026) : invertébrés. Tailles et températures : catalogue de travail V1 ; reste = PARAMÈTRES DE CONCEPTION non sourcés.
+  {
+    id: 'caridina', fr: 'Crevette amano', latin: 'Caridina multidentata', water: 'fresh', family: 'Atyidés', origin: 'Japon, Taïwan', invert: true,
+    lvl: 2, price: 5, adult: 5, juv: 1.5, life: 3, growDays: 200, ma: 0.02,
+    temp: [18, 23, 28], ph: [6.5, 8.0], gh: [4, 14], o2min: 4, nh3: 0.02, no2: 0.1, no3: 40,
+    herb: 0.9, eats: ['flakes', 'micro', 'wafer', 'nori'], mouth: 0, predator: false, zone: [0.96, 0.04], school: 1, aggr: 0, terr: 0,
+    noct: 0.3, speed: 0.6, hide: 0.5, flow: 0.15, suscept: 0, hardy: 0.35, graze: 0.8, minL: 40,
+    repro: { type: 'none', matDays: 200, implemented: false },
+    look: { hgt: 0.3, belly: 0.5, head: 0.5, back: 0.5, tail: { type: 'round', len: 0.05, span: 0.1 }, cols: { top: '#7a6a58', mid: '#a89c88', low: '#d8d0c0', fin: 'rgba(190,180,150,0.5)' } },
+    desc: 'Crevette brouteuse, l’une des meilleures contre les algues filamenteuses. Ne se reproduit pas en eau douce : ses larves ont besoin d’eau saumâtre.',
+    tips: ['Très sensible aux médicaments et au cuivre.', 'Les poissons à grande bouche la mangent : cachettes indispensables.', 'Eau stable, cycle de l’azote établi.'],
+  },
+  {
+    id: 'melanoides', fr: 'Mélanie', latin: 'Melanoides tuberculata', water: 'fresh', family: 'Thiaridés', origin: 'Afrique, Asie, régions tropicales', invert: true, shelled: true,
+    lvl: 1, price: 2, adult: 3.4, juv: 1, life: 3, growDays: 200, ma: 0.04,
+    temp: [18, 24, 30], ph: [7.0, 8.5], gh: [8, 25], o2min: 3, nh3: 0.05, no2: 0.3, no3: 80,
+    herb: 0.5, eats: ['flakes', 'wafer', 'nori'], mouth: 0, predator: false, zone: [0.97, 0.03], school: 1, aggr: 0, terr: 0,
+    noct: 0.7, speed: 0.15, hide: 0.1, flow: 0.1, suscept: 0, hardy: 0.7, graze: 0.5, minL: 20,
+    repro: { type: 'livebearer', gestDays: 25, brood: [3, 10], matDays: 100, cooldownDays: 20, fryLen: 0.2, implemented: true },
+    look: { hgt: 0.3, belly: 0.5, head: 0.5, back: 0.5, tail: { type: 'round', len: 0.05, span: 0.1 }, cols: { top: '#7a6a58', mid: '#a89c88', low: '#d8d0c0', fin: 'rgba(190,180,150,0.5)' } },
+    desc: 'Escargot à coquille en cône, actif la nuit, qui fouille le sol et le brasse. Très prolifique dans un bac riche en déchets : il remue le sable et mange les restes.',
+    tips: ['La population explose si l’eau est riche en nourriture et en déchets.', 'Il aère le sable en le fouillant.', 'Craint les médicaments.'],
+  },
+  {
+    id: 'alpheus', fr: 'Crevette pistolet', latin: 'Alpheus sp.', water: 'salt', family: 'Alphéidés', origin: 'Indo-Pacifique', invert: true,
+    lvl: 3, price: 34, adult: 4, juv: 1.5, life: 4, growDays: 240, ma: 0.014,
+    temp: [24, 26, 28], ph: [8.1, 8.4], sal: [33, 36], o2min: 5, nh3: 0.02, no2: 0.1, no3: 20,
+    herb: 0.1, eats: ['frozen', 'pellets', 'flakes'], mouth: 0, predator: false, zone: [0.97, 0.03], school: 1, aggr: 0, terr: 0,
+    noct: 0.4, speed: 0.5, hide: 0.8, flow: 0.2, suscept: 0, hardy: 0.35, graze: 0, minL: 100,
+    repro: { type: 'none', matDays: 400, implemented: false },
+    look: { hgt: 0.3, belly: 0.5, head: 0.5, back: 0.5, tail: { type: 'round', len: 0.05, span: 0.1 }, cols: { top: '#7a6a58', mid: '#a89c88', low: '#d8d0c0', fin: 'rgba(190,180,150,0.5)' } },
+    desc: 'Crevette fouisseuse qui creuse un terrier dans le sable, souvent partagé avec un gobie. Son claquement de pince est célèbre. Craint les médicaments et les variations de salinité.',
+    tips: ['Sable épais et roches pour creuser.', 'Association avec le gobie jaune non simulée.', 'Ne supporte ni cuivre ni écarts de salinité.'],
+  },
+  {
+    id: 'trochus', fr: 'Troque', latin: 'Trochus sp.', water: 'salt', family: 'Trochidés', origin: 'Indo-Pacifique', invert: true, shelled: true,
+    lvl: 2, price: 5, adult: 4, juv: 1.5, life: 4, growDays: 300, ma: 0.05,
+    temp: [23, 26, 28], ph: [8.1, 8.4], sal: [33, 36], o2min: 4.5, nh3: 0.03, no2: 0.15, no3: 30,
+    herb: 1, eats: ['nori', 'wafer'], mouth: 0, predator: false, zone: [0.9, 0.08], school: 1, aggr: 0, terr: 0,
+    noct: 0.4, speed: 0.15, hide: 0.1, flow: 0.15, suscept: 0, hardy: 0.55, graze: 1.0, minL: 60,
+    repro: { type: 'none', matDays: 400, implemented: false },
+    look: { hgt: 0.3, belly: 0.5, head: 0.5, back: 0.5, tail: { type: 'round', len: 0.05, span: 0.1 }, cols: { top: '#7a6a58', mid: '#a89c88', low: '#d8d0c0', fin: 'rgba(190,180,150,0.5)' } },
+    desc: 'Escargot brouteur d’algues, robuste, qui nettoie la roche et les vitres d’un bac récifal. Si on le retourne sur le dos, il peine à se remettre.',
+    tips: ['Excellent contre les algues de roche et de vitre.', 'Craint les médicaments et le cuivre.', 'Les bernard-l’ermite peuvent lui prendre sa coquille.'],
+  },
+  {
+    id: 'nassarius', fr: 'Nassarius', latin: 'Nassarius sp.', water: 'salt', family: 'Nassariidés', origin: 'Indo-Pacifique', invert: true, shelled: true,
+    lvl: 2, price: 4, adult: 2, juv: 0.8, life: 3, growDays: 200, ma: 0.05,
+    temp: [23, 26, 28], ph: [8.1, 8.4], sal: [33, 36], o2min: 4.5, nh3: 0.03, no2: 0.15, no3: 30,
+    herb: 0.1, eats: ['frozen', 'pellets', 'flakes'], mouth: 0, predator: false, zone: [0.98, 0.02], school: 1, aggr: 0, terr: 0,
+    noct: 0.6, speed: 0.2, hide: 0.1, flow: 0.15, suscept: 0, hardy: 0.55, graze: 0.2, minL: 60,
+    repro: { type: 'none', matDays: 400, implemented: false },
+    look: { hgt: 0.3, belly: 0.5, head: 0.5, back: 0.5, tail: { type: 'round', len: 0.05, span: 0.1 }, cols: { top: '#7a6a58', mid: '#a89c88', low: '#d8d0c0', fin: 'rgba(190,180,150,0.5)' } },
+    desc: 'Petit escargot charognard du sable : il s’enfouit et ressort pour trouver les restes de nourriture. Un bon nettoyeur du fond.',
+    tips: ['Sable fin pour s’enfouir.', 'Mange les restes de nourriture au fond.', 'Craint les médicaments.'],
+  },
+  {
+    id: 'mespilia', fr: 'Oursin globuleux', latin: 'Mespilia globulus', water: 'salt', family: 'Temnopleuridés', origin: 'Indo-Pacifique', invert: true,
+    lvl: 3, price: 24, adult: 6, juv: 2.5, life: 6, growDays: 300, ma: 0.07,
+    temp: [24, 26, 28], ph: [8.1, 8.4], sal: [33, 36], o2min: 5, nh3: 0.015, no2: 0.08, no3: 15,
+    herb: 1, eats: ['nori', 'wafer'], mouth: 0, predator: false, zone: [0.92, 0.06], school: 1, aggr: 0, terr: 0,
+    noct: 0.4, speed: 0.1, hide: 0.2, flow: 0.3, suscept: 0, hardy: 0.35, graze: 1.2, minL: 300,
+    repro: { type: 'none', matDays: 600, implemented: false },
+    look: { hgt: 0.3, belly: 0.5, head: 0.5, back: 0.5, tail: { type: 'round', len: 0.05, span: 0.1 }, cols: { top: '#7a6a58', mid: '#a89c88', low: '#d8d0c0', fin: 'rgba(190,180,150,0.5)' } },
+    desc: 'Oursin brouteur d’algues, mais il se couvre de débris et peut déplacer de petits objets. Très sensible à la salinité, aux médicaments et au cuivre.',
+    tips: ['Bac mûr avec des algues à brouter.', 'Ne supporte pas les variations de salinité.', 'Les déplacements d’objets ne sont pas simulés.'],
+  },
+  {
+    id: 'tridacna', fr: 'Bénitier', latin: 'Tridacna sp.', water: 'salt', family: 'Tridacnidés', origin: 'Indo-Pacifique', invert: true, sessile: true, photo: 0.9,
+    lvl: 4, price: 95, adult: 16, juv: 6, life: 20, growDays: 900, ma: 0.12,
+    temp: [25, 26.5, 28], ph: [8.1, 8.4], sal: [33, 36], o2min: 5, nh3: 0.01, no2: 0.05, no3: 8,
+    herb: 0, eats: ['micro'], mouth: 0, predator: false, zone: [0.99, 0.01], school: 1, aggr: 0, terr: 0,
+    noct: 0, speed: 0, hide: 0, flow: 0.4, suscept: 0, hardy: 0.25, graze: 0, minL: 400,
+    repro: { type: 'none', matDays: 2000, implemented: false },
+    look: { hgt: 0.3, belly: 0.5, head: 0.5, back: 0.5, tail: { type: 'round', len: 0.05, span: 0.1 }, cols: { top: '#7a6a58', mid: '#a89c88', low: '#d8d0c0', fin: 'rgba(190,180,150,0.5)' } },
+    desc: 'Bivalve géant, posé sur le fond, dont le manteau coloré abrite des algues symbiotiques. Il tire presque toute son énergie de la lumière : un éclairage puissant et une eau très stable sont indispensables.',
+    tips: ['Éclairage marin puissant, tous les jours.', 'Eau stable : nitrates quasi nuls.', 'Ne le déplacez pas : il se fixe.'],
+  },
+  {
+    id: 'entacmaea', fr: 'Anémone bulle', latin: 'Entacmaea quadricolor', water: 'salt', family: 'Actiniidés', origin: 'Indo-Pacifique', invert: true, sessile: true, photo: 0.7,
+    lvl: 4, price: 55, adult: 13, juv: 5, life: 20, growDays: 700, ma: 0.05,
+    temp: [24, 26, 28], ph: [8.1, 8.4], sal: [33, 36], o2min: 5, nh3: 0.01, no2: 0.05, no3: 10,
+    herb: 0, eats: ['frozen', 'micro'], mouth: 0, predator: false, zone: [0.97, 0.03], school: 1, aggr: 0, terr: 0,
+    noct: 0, speed: 0, hide: 0, flow: 0.4, suscept: 0, hardy: 0.3, graze: 0, minL: 400,
+    repro: { type: 'none', matDays: 2000, implemented: false },
+    look: { hgt: 0.3, belly: 0.5, head: 0.5, back: 0.5, tail: { type: 'round', len: 0.05, span: 0.1 }, cols: { top: '#7a6a58', mid: '#a89c88', low: '#d8d0c0', fin: 'rgba(190,180,150,0.5)' } },
+    desc: 'Anémone aux tentacules renflés, qui héberge volontiers un poisson-clown. Elle vit de la lumière de ses algues symbiotiques et se contracte quand elle est stressée.',
+    tips: ['Éclairage marin fort et eau très stable.', 'Bac mûr : elle n’aime ni les écarts ni la nitrate.', 'L’association avec les poissons-clowns n’est pas simulée.'],
   },
 ];
 

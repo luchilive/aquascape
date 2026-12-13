@@ -435,7 +435,7 @@ export function stepTank(g: Game, t: Tank, dt: number, env: Env): void {
   pv.T = w.temp; pv.ph = w.ph; pv.sal = w.sal; prevMap.set(t, pv);
   const C: ChemSnap = {
     T: w.temp, ph: w.ph, gh: ghOf(w), sal: w.sal, o2: w.o2, co2: w.co2, nh3: nh3ppm(w.tan, w.temp, w.ph), no2N: w.no2, no3ppm: no3ppm(w.no3), chlorine: w.chlorine,
-    dT: pv.dT, dpH: pv.dpH, dSal: pv.dSal, V, loadG, med: b.med, medKind: b.medKind, meds: medsOf(b), cover: D.cover, lit: ambientLit(t, env.hour),
+    dT: pv.dT, dpH: pv.dpH, dSal: pv.dSal, V, loadG, med: b.med, medKind: b.medKind, meds: medsOf(b), cover: D.cover, lit: ambientLit(t, env.hour), litNoon: lightLevel(t, 13),
   };
   const R = stepFishLife(g, t, dt, hm, hb, hp, C, env.online);
   if (R.shellSwaps.length && env.online) logTo(g, 'info', R.shellSwaps.length > 1 ? `Des bernards-l’ermites changent de coquille dans ${t.name}.` : `Un bernard-l’ermite change de coquille dans ${t.name}.`, t, env.now);
