@@ -1,0 +1,143 @@
+{
+  "id": "food_pellet",
+  "category": "food",
+  "latin": null,
+  "base": "e2ca863",
+  "pack": "C",
+  "status": "pilote à valider",
+  "units": "cm",
+  "sizeCm": 1,
+  "origin": "centre de la boîte au contact",
+  "axes": "+Y haut, +Z avant",
+  "notes": "Paramètre de conception pour les dimensions, couleurs, effectifs et stades. Sur feuille, 0,2 cm par œuf nominal.",
+  "animations": [],
+  "source": "tools/models/pilotes3/food_pellet.blend",
+  "license": "Original AquaScape, aucune ressource externe intégrée",
+  "provenance": [
+    {
+      "title": "Ocean Nutrition Atison’s Betta Food",
+      "url": "https://www.akouashop.com/nourriture-poissons-aquarium/nourritures-pour-betta/ocean-nutrition-atison-s-betta-food-15-gr-nourriture-en-granules-flottants-pour-combattant.html",
+      "author": "non vérifié",
+      "license": "non vérifiée, consultation documentaire uniquement"
+    }
+  ],
+  "texture": {
+    "name": "pellet",
+    "format": "KTX2 ETC1S sRGB",
+    "width": 128,
+    "height": 128,
+    "bytes": 3141,
+    "sha256": "fefbeba658d27266c384b5d1f05fe0f9f5048f7490a6eaab236d79fea9120091",
+    "embedded": true
+  },
+  "lods": [
+    {
+      "file": "food_pellet_lod0.glb",
+      "root": "food_pellet_lod0",
+      "triangles": 288,
+      "bounds": {
+        "min": [
+          -0.5,
+          0,
+          -0.4713287949562073
+        ],
+        "max": [
+          0.5,
+          0.7448942065238953,
+          0.4713287949562073
+        ]
+      },
+      "bytes": 11724,
+      "sha256": "4bccf04f62fc1294263324c3f27a9029e910deb2da7bcd4bab70d0b89406e96d",
+      "raw": {
+        "errors": 0,
+        "warnings": 2,
+        "infos": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 0,
+        "infos": 0,
+        "codes": []
+      }
+    },
+    {
+      "file": "food_pellet_lod1.glb",
+      "root": "food_pellet_lod1",
+      "triangles": 120,
+      "bounds": {
+        "min": [
+          -0.5,
+          0,
+          -0.4713287949562073
+        ],
+        "max": [
+          0.5,
+          0.7448942065238953,
+          0.4713287949562073
+        ]
+      },
+      "bytes": 8352,
+      "sha256": "2179e79b7ef003a1ee92c6247ec513445ac832a906affca27901aa80230a9e89",
+      "raw": {
+        "errors": 0,
+        "warnings": 2,
+        "infos": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 0,
+        "infos": 0,
+        "codes": []
+      }
+    },
+    {
+      "file": "food_pellet_lod2.glb",
+      "root": "food_pellet_lod2",
+      "triangles": 40,
+      "bounds": {
+        "min": [
+          -0.5,
+          0,
+          -0.4713287949562073
+        ],
+        "max": [
+          0.5,
+          0.7448942065238953,
+          0.4713287949562073
+        ]
+      },
+      "bytes": 6792,
+      "sha256": "634bd1e8f1b7376bb24822a8c7f0b687db8ea9d0be2f92dad2dfb85e0eaee657",
+      "raw": {
+        "errors": 0,
+        "warnings": 2,
+        "infos": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 0,
+        "infos": 0,
+        "codes": []
+      }
+    }
+  ]
+}

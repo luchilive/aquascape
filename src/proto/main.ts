@@ -22,6 +22,7 @@ import { buildSubstrate, buildRock, buildWood, buildPlant } from './scape';
 import { makeFish, type FishInstance } from './fish3d';
 import { floorAt } from '../sim/tank';
 import { initGLB, loadGLB, makeGLBFish, GLB_FILES, glbKey, type GlbFish } from './glbfish';
+import { stadeOf } from './stades';
 import { preloadCorals, makeCoralView, type CoralView } from './corals3d';
 import { preloadDecor, makeGLBPlant, makeGLBProp, updateDecor } from './glbdecor';
 import { Post, MODES } from './post';
@@ -34,6 +35,8 @@ import { makeEntretien } from './entretien';
 import { makeInternet } from './internet';
 import { makeThumbs } from './thumbs';
 import { makeAir3D } from './air3d';
+import { makeVie3D } from './vie3d';
+import { makeSalissures3D } from './salissures3d';
 import { viewer, startPrimary, startViewer } from './screen2';
 import { makeJournal } from './journal';
 import { makeVacances } from './vacances';
@@ -62,7 +65,7 @@ for (const part of (qp.get('fish') ?? '').split(',')) { const [sp, n] = part.spl
 const L = D0.innerL, Dp = D0.innerD, H = D0.innerH; const waterY = waterHeight(tank);
 const world = buildWorld(renderer, L, H, Dp, waterY);
 initGLB(renderer); renderer.localClippingEnabled = true;
-for (const id of Object.keys(GLB_FILES)) void loadGLB(id, 0).then(() => { for (const [k, e] of fishMap) if (glbKey(e.f.sp, e.f.sex) === id && !(e.inst as GlbFish).tick) { world.root.remove(e.inst.group); fishMap.delete(k); } });
+for (const id of Object.keys(GLB_FILES)) void loadGLB(id, 0).then(() => { for (const [k, e] of fishMap) if (stadeOf(e.f, glbKey(e.f.sp, e.f.sex)).key === id && !(e.inst as GlbFish).tick) { world.root.remove(e.inst.group); fishMap.delete(k); } });
 const scene = world.scene;
 
 // Décor depuis les objets réellement placés dans le bac
@@ -161,12 +164,14 @@ function syncCorals() {
 syncCorals(); if (qp.has('coraux')) { const w = window as unknown as { __corals?: unknown; __cam?: unknown; __ctl?: unknown }; w.__corals = coralMap; setTimeout(() => { w.__cam = camera; w.__ctl = controls; }, 0); }
 
 // ── Poissons : un individu simulé = un poisson affiché ──
-const fishMap = new Map<number, { inst: FishInstance; f: Fish; q: THREE.Quaternion; sw: number }>();
+const fishMap = new Map<number, { inst: FishInstance; f: Fish; q: THREE.Quaternion; sw: number; stage: string }>();
 function syncFish() {
   const seen = new Set<number>();
   for (const f of tank.fish) {
     seen.add(f.id); let e = fishMap.get(f.id);
-    if (!e) { const sp = speciesById(f.sp); const sd = (f.id * 0.37) % 1; const inst: FishInstance = (useGLB ? makeGLBFish(glbKey(f.sp, f.sex), sd) : null) ?? makeFish(sp, sd); inst.group.userData.fid = f.id; inst.body.userData.fid = f.id; world.root.add(inst.group); e = { inst, f, q: new THREE.Quaternion(), sw: 0.5 }; fishMap.set(f.id, e); }
+    const st = stadeOf(f, glbKey(f.sp, f.sex));   // larve → juvénile de famille → adulte (campagne 3) ; le modèle est changé quand le poisson passe un stade
+    if (e && e.stage !== st.key && useGLB) { const ni = makeGLBFish(st.key, (f.id * 0.37) % 1); if (ni) { const q = e.q; world.root.remove(e.inst.group); ni.group.userData.fid = f.id; ni.body.userData.fid = f.id; world.root.add(ni.group); e = { inst: ni, f, q, sw: e.sw, stage: st.key }; fishMap.set(f.id, e); } }
+    if (!e) { const sp = speciesById(f.sp); const sd = (f.id * 0.37) % 1; const glb = useGLB ? makeGLBFish(st.key, sd) : null; const inst: FishInstance = glb ?? makeFish(sp, sd); inst.group.userData.fid = f.id; inst.body.userData.fid = f.id; world.root.add(inst.group); e = { inst, f, q: new THREE.Quaternion(), sw: 0.5, stage: glb ? st.key : glbKey(f.sp, f.sex) }; fishMap.set(f.id, e); }
     e.f = f;
   }
   for (const [id, e] of fishMap) if (!seen.has(id)) { world.root.remove(e.inst.group); fishMap.delete(id); }
@@ -191,7 +196,7 @@ function updateFish(dt: number, t: number) {
     const wx = f.x - L / 2, wy = f.y, wz = -Dp / 2 + f.z * Dp;
     const vx = f.vx, vy = f.vy, vz = f.vz * Dp; const sp = Math.hypot(vx, vy, vz);
     const isInv = !!(e.inst as GlbFish).invert;   // invertébré : posé sur son support (pieds à l'origine du modèle), cap seul
-    grp.position.set(wx, isInv ? floorAt(tank, f.z) + Math.max(0, wy - floorAt(tank, f.z) - 1.5) : dead ? Math.min(waterY - 1.5, wy + 0.0) : wy, wz); grp.scale.setScalar(Math.max(0.5, f.len));
+    grp.position.set(wx, isInv ? floorAt(tank, f.z) + Math.max(0, wy - floorAt(tank, f.z) - 1.5) : dead ? Math.min(waterY - 1.5, wy + 0.0) : wy, wz); grp.scale.setScalar(Math.max(e.stage.startsWith('larva_') ? 0.12 : 0.5, f.len));
     if (isInv) { if (sp >= 0.2 && !dead) tmpQ.setFromEuler(tmpE.set(0, Math.atan2(-vz, vx), 0)); else tmpQ.copy(e.q); } else if (dead) { tmpQ.setFromEuler(tmpE.set(Math.PI, 0.4, 0.1)); } else {
       const yaw = Math.atan2(-vz, vx); const pitch = Math.atan2(vy, Math.hypot(vx, vz)) * 0.6; const roll = clamp(-(vz * 0.02), -0.3, 0.3);
       tmpQ.setFromEuler(tmpE.set(roll, yaw, pitch, 'YZX'));
@@ -272,6 +277,8 @@ const journal = makeJournal(() => g, () => tank, document.getElementById('ui') a
 const vacances = makeVacances(() => g, () => tank, document.getElementById('ui') as HTMLElement, () => { dash.toggle(false); screens?.closeSettings(); panels.closeAll(); net.close(); atelier.close(); journal.close(); }, () => persistGame());
 const entretien = makeEntretien(() => g, () => tank, document.getElementById('ui') as HTMLElement, () => { dash.toggle(false); screens?.closeSettings(); panels.closeAll(); net.close(); atelier.close(); journal.close(); vacances.close(); }, () => persistGame());
 const air3d = makeAir3D(world.root, L, Dp, () => tank);
+const vie3d = makeVie3D(world.root, L, Dp, () => tank, () => fishMap);
+const salissures = makeSalissures3D(world.root, L, Dp, H, () => tank);
 const carte = makeCarte3D(world.root, L, () => tank);
 const materiel = makeMateriel(() => g, () => tank, document.getElementById('ui') as HTMLElement, () => { dash.toggle(false); screens?.closeSettings(); panels.closeAll(); net.close(); atelier.close(); journal.close(); vacances.close(); entretien.close(); }, () => { persistGame(); carte.refresh(); }, carte);
 let replacing = false;   // import en cours : plus aucune sauvegarde automatique ne doit réécrire l'ancienne partie
@@ -469,7 +476,7 @@ function loop(now: number) {
   if (clockDay) { const d0 = new Date(); const hr = d0.getHours() + d0.getMinutes() / 60; const sm = (a: number, b: number, x: number) => clamp((x - a) / (b - a), 0, 1); dayTarget = sm(6, 8.5, hr) * (1 - sm(19, 21.5, hr)); }
   else if (autoDay) { const h = (T / 60) % 1; dayTarget = clamp(0.5 + 0.9 * Math.sin(h * Math.PI * 2 - Math.PI / 2) * -1, 0, 1) ; }
   day = lerp(day, dayTarget, 1 - Math.exp(-dt * 0.9)); world.setDay(day); { const sm = lampTint(tank); world.setTint(sm, day); } post.day = day; post.exposure = 0.95 + 0.25 * (1 - day) * 0 + 0.1 * day;
-  world.setWet(tank.filled); world.setWaterY(tank.filled ? waterHeight(tank) : 0); world.update(T, dt); updateFish(dt, T); nourrir.update(); drainEvents(); effets.update(dt); updateDecor(dt); air3d.update(T); for (const e of coralMap.values()) e.v.update(e.co, T, camera.position.distanceTo(e.v.group.position), 0.3); { const gs = studio as GlbFish | null; if (gs && gs.tick) gs.tick(dt, { state: qp.get('state') ?? 'cruise', spd: +(qp.get('spd') ?? 0.35), dist: 60, sick: 0, shell: (window as unknown as { __shell?: string }).__shell, swaps: (window as unknown as { __swaps?: number }).__swaps }); /* ?state=flee|forage|dead & ?spd=0 : voir chaque animation en studio */ } updateCamera(dt, T);
+  world.setWet(tank.filled); world.setWaterY(tank.filled ? waterHeight(tank) : 0); world.update(T, dt); updateFish(dt, T); nourrir.update(); drainEvents(); effets.update(dt); updateDecor(dt); vie3d.update(dt); salissures.update(dt); air3d.update(T); for (const e of coralMap.values()) e.v.update(e.co, T, camera.position.distanceTo(e.v.group.position), 0.3); { const gs = studio as GlbFish | null; if (gs && gs.tick) gs.tick(dt, { state: qp.get('state') ?? 'cruise', spd: +(qp.get('spd') ?? 0.35), dist: 60, sick: 0, shell: (window as unknown as { __shell?: string }).__shell, swaps: (window as unknown as { __swaps?: number }).__swaps }); /* ?state=flee|forage|dead & ?spd=0 : voir chaque animation en studio */ } updateCamera(dt, T);
   const mp = world.motes.material as THREE.ShaderMaterial; const px = renderer.domElement.height / 1080; (mp.uniforms.uPx as { value: number }).value = px * (post.mode.px === 1 ? 1 : 1 / Math.max(1, post.mode.px * 0.9) * 1.6);
   (world.bubbles.material as THREE.ShaderMaterial).uniforms.uPx.value = (mp.uniforms.uPx as { value: number }).value;
   post.render(scene, camera, T);
@@ -482,7 +489,7 @@ const memLog: { t: number; geo: number; tex: number; heap: number; calls: number
 function memSample() { const m = renderer.info.memory; const pm = (performance as unknown as { memory?: { usedJSHeapSize: number } }).memory; memLog.push({ t: Date.now(), geo: m.geometries, tex: m.textures, heap: pm ? pm.usedJSHeapSize / 1048576 : 0, calls: renderer.info.render.calls }); if (memLog.length > 1500) memLog.shift(); }
 setInterval(memSample, 60000); setTimeout(memSample, 3000);
 (window as unknown as { __proto: unknown }).__proto = { showFish, memLog, toggleWall, applyProfile, setMode, setCam, scene, camera, renderer, post, world, tank, g, dash, panels, setDay: (k: number) => { dayTarget = k; day = k; autoDay = false; } };
-Object.assign((window as unknown as { __proto: object }).__proto, { effets, fishMap, dockGo });
+Object.assign((window as unknown as { __proto: object }).__proto, { effets, fishMap, dockGo, controls });
 (window as unknown as { __snap: (n: string) => Promise<string> }).__snap = (n: string) => new Promise((res) => requestAnimationFrame(() => { post.render(scene, camera, T); const url = canvas.toDataURL('image/png'); fetch('/__snap?name=' + n, { method: 'POST', body: url }).then(() => res('ok')); }));
 requestAnimationFrame((t) => { last = t; loop(t); });
 setTimeout(() => (window as unknown as { hideLoad?: () => void }).hideLoad?.(), 600);

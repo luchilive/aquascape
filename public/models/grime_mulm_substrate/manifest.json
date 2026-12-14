@@ -1,0 +1,41 @@
+{
+  "id": "grime_mulm_substrate",
+  "category": "texture_overlay",
+  "name": "Texture évolutive — grime_mulm_substrate",
+  "taxon": "—",
+  "pack": "C",
+  "base": "e2ca863",
+  "status": "à valider en jeu",
+  "sizeCm": 0,
+  "units": "cm",
+  "license": "Original AquaScape, aucune ressource externe intégrée",
+  "provenance": [
+    {
+      "title": "What is the tan layer in my substrate ??? - Plants, Algae, and Fertilizers - Aquarium Co-Op Forum",
+      "url": "https://forum.aquariumcoop.com/topic/6767-what-is-the-tan-layer-in-my-substrate/",
+      "author": "non vérifié",
+      "license": "non vérifiée, référence documentaire uniquement"
+    }
+  ],
+  "notes": "Paramètres de conception. Valeurs nominales au repos.",
+  "source": "tools/models/serie29/",
+  "chrome": [
+    {
+      "id": "grime_mulm_substrate",
+      "textures": 2
+    }
+  ],
+  "texture": {
+    "file": "grime_mulm_substrate_baseColor.ktx2",
+    "bytes": 54549,
+    "sha256": "21f2d2354adbe8775ec113b1e7399e46c296f94783c8365fb5bc4a98667e61f2"
+  },
+  "normalOptional": {
+    "file": "grime_mulm_substrate_normal.ktx2",
+    "bytes": 737599,
+    "sha256": "0fc6875af638d0b63caef366ce389dae7e08aec1fad04322a39cb5b137b94a09"
+  },
+  "lods": [],
+  "sizePx": 1024,
+  "maskDetailPx": 256
+}

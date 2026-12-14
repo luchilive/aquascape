@@ -1,0 +1,253 @@
+{
+  "id": "fry_characin",
+  "category": "fish_juvenile",
+  "name": "Juvénile — famille characin (Tétras (néon, cardinal, nez rouge…))",
+  "taxon": "—",
+  "pack": "A1",
+  "base": "e2ca863",
+  "status": "à valider en jeu",
+  "sizeCm": 1.5,
+  "units": "cm",
+  "license": "Original AquaScape, aucune ressource externe intégrée",
+  "provenance": [
+    {
+      "title": "Black Neon Tetra Spawning - General Chat - Aquarium Co-Op Forum",
+      "url": "https://forum.aquariumcoop.com/topic/694-black-neon-tetra-spawning/",
+      "author": "non vérifié",
+      "license": "non vérifiée, référence documentaire uniquement"
+    }
+  ],
+  "notes": "Paramètres de conception. Valeurs nominales au repos.",
+  "source": "tools/models/serie29/",
+  "chrome": [
+    {
+      "file": "fish_juv_characin_lod0.glb",
+      "draw": 8,
+      "tris": 1194,
+      "clips": 8
+    },
+    {
+      "file": "fish_juv_characin_lod1.glb",
+      "draw": 8,
+      "tris": 524,
+      "clips": 8
+    },
+    {
+      "file": "fish_juv_characin_lod2.glb",
+      "draw": 8,
+      "tris": 222,
+      "clips": 8
+    }
+  ],
+  "axes": "+Y haut, +Z avant",
+  "origin": "mi-corps",
+  "texture": {
+    "file": "fry.ktx2",
+    "bytes": 24986,
+    "sha256": "fb555a75014fe0db4da6d2df7bd4a17fa399a004182cdcbf9888a3f7987c63df",
+    "embedded": true
+  },
+  "lods": [
+    {
+      "i": 4,
+      "id": "fry_characin",
+      "name": "fish_juv_characin_lod0",
+      "file": "fish_juv_characin_lod0.glb",
+      "stage": "",
+      "lod": 0,
+      "tex": "fry",
+      "tris": 1018,
+      "bytes": 77844,
+      "sha256": "a8cb83d2dcda55ce8e6490a90a386af2eeb6b4d3927192cd8af1da84ead22995",
+      "xyzCm": [
+        0.44755795713350466,
+        0.6002274692580839,
+        1.5
+      ],
+      "bones": [
+        "root",
+        "head",
+        "spine_01",
+        "spine_02",
+        "spine_03",
+        "spine_04",
+        "spine_05",
+        "spine_06",
+        "spine_07",
+        "spine_08",
+        "joint_fin_caudal",
+        "joint_fin_dorsal",
+        "joint_fin_anal",
+        "joint_fin_adipose",
+        "joint_fin_pectoral_l",
+        "joint_fin_pectoral_r",
+        "joint_fin_pelvic_l",
+        "joint_fin_pelvic_r",
+        "joint_mouth"
+      ],
+      "clips": [
+        "swim_slow",
+        "swim_fast",
+        "idle_hover",
+        "turn_left",
+        "turn_right",
+        "eat",
+        "sick",
+        "dead"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 9,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 7,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 4,
+      "id": "fry_characin",
+      "name": "fish_juv_characin_lod1",
+      "file": "fish_juv_characin_lod1.glb",
+      "stage": "",
+      "lod": 1,
+      "tex": "fry",
+      "tris": 434,
+      "bytes": 69008,
+      "sha256": "1c803b79baf5fb5e166c02d5302d2a8b7924d426a447bd762e495bba265c310e",
+      "xyzCm": [
+        0.44755795713350466,
+        0.6002274692580839,
+        1.5
+      ],
+      "bones": [
+        "root",
+        "head",
+        "spine_01",
+        "spine_02",
+        "spine_03",
+        "spine_04",
+        "spine_05",
+        "spine_06",
+        "spine_07",
+        "spine_08",
+        "joint_fin_caudal",
+        "joint_fin_dorsal",
+        "joint_fin_anal",
+        "joint_fin_adipose",
+        "joint_fin_pectoral_l",
+        "joint_fin_pectoral_r",
+        "joint_fin_pelvic_l",
+        "joint_fin_pelvic_r",
+        "joint_mouth"
+      ],
+      "clips": [
+        "swim_slow",
+        "swim_fast",
+        "idle_hover",
+        "turn_left",
+        "turn_right",
+        "eat",
+        "sick",
+        "dead"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 9,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 7,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 4,
+      "id": "fry_characin",
+      "name": "fish_juv_characin_lod2",
+      "file": "fish_juv_characin_lod2.glb",
+      "stage": "",
+      "lod": 2,
+      "tex": "fry",
+      "tris": 176,
+      "bytes": 65636,
+      "sha256": "0d34b097905202e714005eedda23042bac5aeeef4bf341aa0cd818b62a1345a8",
+      "xyzCm": [
+        0.44755795713350466,
+        0.6002274692580839,
+        1.5
+      ],
+      "bones": [
+        "root",
+        "head",
+        "spine_01",
+        "spine_02",
+        "spine_03",
+        "spine_04",
+        "spine_05",
+        "spine_06",
+        "spine_07",
+        "spine_08",
+        "joint_fin_caudal",
+        "joint_fin_dorsal",
+        "joint_fin_anal",
+        "joint_fin_adipose",
+        "joint_fin_pectoral_l",
+        "joint_fin_pectoral_r",
+        "joint_fin_pelvic_l",
+        "joint_fin_pelvic_r",
+        "joint_mouth"
+      ],
+      "clips": [
+        "swim_slow",
+        "swim_fast",
+        "idle_hover",
+        "turn_left",
+        "turn_right",
+        "eat",
+        "sick",
+        "dead"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 9,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 7,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    }
+  ],
+  "blender": [
+    "fish_juv_characin.blend"
+  ]
+}

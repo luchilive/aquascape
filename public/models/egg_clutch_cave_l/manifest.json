@@ -1,0 +1,158 @@
+{
+  "id": "egg_clutch_cave_l",
+  "category": "egg",
+  "latin": null,
+  "base": "e2ca863",
+  "pack": "A1",
+  "status": "à valider",
+  "units": "cm",
+  "sizeCm": 3,
+  "origin": "centre de la base",
+  "axes": "+Z normale au support, +Y haut",
+  "notes": "Paramètres de conception pour les dimensions, couleurs, matériaux et effectifs.",
+  "animations": [],
+  "source": "tools/models/suite3/egg_clutch_cave_l.blend",
+  "license": "Original AquaScape, aucune ressource externe intégrée",
+  "provenance": [
+    {
+      "title": "Сюрприз от анциструсов, икра! - Размножение и разведение рыбок - Форум FanFishka.ru",
+      "url": "https://fanfishka.ru/forum/topic/7435-syurpriz-ot-ancistrusov-ikra/",
+      "author": "non vérifié",
+      "license": "non vérifiée, consultation documentaire uniquement"
+    }
+  ],
+  "texture": {
+    "name": "roe",
+    "format": "KTX2 ETC1S sRGB",
+    "width": 256,
+    "height": 256,
+    "bytes": 15468,
+    "sha256": "edb40b4f65202b7bdeb5aa5cae7f7a80386f8fbf1ed855443a20893c4d0aaa62",
+    "embedded": true
+  },
+  "uStage": [
+    [
+      0,
+      0
+    ],
+    [
+      0.5,
+      0
+    ],
+    [
+      0,
+      0.5
+    ]
+  ],
+  "count": 18,
+  "lods": [
+    {
+      "file": "egg_clutch_cave_l_lod0.glb",
+      "root": "egg_clutch_cave_l_lod0",
+      "triangles": 1008,
+      "bounds": {
+        "min": [
+          -1.5,
+          -1.3622666597366333,
+          0
+        ],
+        "max": [
+          1.5,
+          1.3622666597366333,
+          0.6168058514595032
+        ]
+      },
+      "bytes": 36628,
+      "sha256": "78dd0ab0330a8c751d0d1f1e0706020e4d6855c8dbee49534fc5cec8161038ff",
+      "raw": {
+        "errors": 0,
+        "warnings": 2,
+        "infos": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 0,
+        "infos": 0,
+        "codes": []
+      }
+    },
+    {
+      "file": "egg_clutch_cave_l_lod1.glb",
+      "root": "egg_clutch_cave_l_lod1",
+      "triangles": 432,
+      "bounds": {
+        "min": [
+          -1.5,
+          -1.3622666597366333,
+          0
+        ],
+        "max": [
+          1.5,
+          1.3622666597366333,
+          0.6168058514595032
+        ]
+      },
+      "bytes": 26532,
+      "sha256": "4b69b0060fab2b9c73bacfa16865fb5fcfb66214007a451034c4ba81121dae79",
+      "raw": {
+        "errors": 0,
+        "warnings": 2,
+        "infos": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 0,
+        "infos": 0,
+        "codes": []
+      }
+    },
+    {
+      "file": "egg_clutch_cave_l_lod2.glb",
+      "root": "egg_clutch_cave_l_lod2",
+      "triangles": 144,
+      "bounds": {
+        "min": [
+          -1.5,
+          -1.3622666597366333,
+          0
+        ],
+        "max": [
+          1.5,
+          1.3622666597366333,
+          0.6168058514595032
+        ]
+      },
+      "bytes": 21800,
+      "sha256": "3cae259d17923e1046a2a583c8e6b528defc042d0228a89dcfd65577481c8891",
+      "raw": {
+        "errors": 0,
+        "warnings": 2,
+        "infos": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 0,
+        "infos": 0,
+        "codes": []
+      }
+    }
+  ]
+}

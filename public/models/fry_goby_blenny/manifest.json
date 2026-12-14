@@ -1,0 +1,253 @@
+{
+  "id": "fry_goby_blenny",
+  "category": "fish_juvenile",
+  "name": "Juvénile — famille goby_blenny (Gobies, blennies, mandarin)",
+  "taxon": "—",
+  "pack": "A1",
+  "base": "e2ca863",
+  "status": "à valider en jeu",
+  "sizeCm": 1.5,
+  "units": "cm",
+  "license": "Original AquaScape, aucune ressource externe intégrée",
+  "provenance": [
+    {
+      "title": "Genus Gobiopterus\n ·  iNaturalist",
+      "url": "https://www.inaturalist.org/taxa/88560-Gobiopterus",
+      "author": "non vérifié",
+      "license": "non vérifiée, référence documentaire uniquement"
+    }
+  ],
+  "notes": "Paramètres de conception. Valeurs nominales au repos.",
+  "source": "tools/models/serie29/",
+  "chrome": [
+    {
+      "file": "fish_juv_goby_blenny_lod0.glb",
+      "draw": 8,
+      "tris": 1178,
+      "clips": 8
+    },
+    {
+      "file": "fish_juv_goby_blenny_lod1.glb",
+      "draw": 8,
+      "tris": 512,
+      "clips": 8
+    },
+    {
+      "file": "fish_juv_goby_blenny_lod2.glb",
+      "draw": 8,
+      "tris": 214,
+      "clips": 8
+    }
+  ],
+  "axes": "+Y haut, +Z avant",
+  "origin": "mi-corps",
+  "texture": {
+    "file": "fry.ktx2",
+    "bytes": 24986,
+    "sha256": "fb555a75014fe0db4da6d2df7bd4a17fa399a004182cdcbf9888a3f7987c63df",
+    "embedded": true
+  },
+  "lods": [
+    {
+      "i": 11,
+      "id": "fry_goby_blenny",
+      "name": "fish_juv_goby_blenny_lod0",
+      "file": "fish_juv_goby_blenny_lod0.glb",
+      "stage": "",
+      "lod": 0,
+      "tex": "fry",
+      "tris": 1010,
+      "bytes": 77908,
+      "sha256": "24b05e3a8d4619605bc6177735e990b4918b50fe3ebd59b918c2a8e616588f79",
+      "xyzCm": [
+        0.4904079337965799,
+        0.47910334772933666,
+        1.5
+      ],
+      "bones": [
+        "root",
+        "head",
+        "spine_01",
+        "spine_02",
+        "spine_03",
+        "spine_04",
+        "spine_05",
+        "spine_06",
+        "spine_07",
+        "spine_08",
+        "joint_fin_caudal",
+        "joint_fin_dorsal",
+        "joint_fin_anal",
+        "joint_fin_adipose",
+        "joint_fin_pectoral_l",
+        "joint_fin_pectoral_r",
+        "joint_fin_pelvic_l",
+        "joint_fin_pelvic_r",
+        "joint_mouth"
+      ],
+      "clips": [
+        "swim_slow",
+        "swim_fast",
+        "idle_hover",
+        "turn_left",
+        "turn_right",
+        "eat",
+        "sick",
+        "dead"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 9,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 7,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 11,
+      "id": "fry_goby_blenny",
+      "name": "fish_juv_goby_blenny_lod1",
+      "file": "fish_juv_goby_blenny_lod1.glb",
+      "stage": "",
+      "lod": 1,
+      "tex": "fry",
+      "tris": 428,
+      "bytes": 68952,
+      "sha256": "e3f8d4212d0394fd5e6adccee7ddf3a11c7099f09fc84ee1e5c71582b98e9c6b",
+      "xyzCm": [
+        0.4904079337965799,
+        0.47910334772933666,
+        1.5
+      ],
+      "bones": [
+        "root",
+        "head",
+        "spine_01",
+        "spine_02",
+        "spine_03",
+        "spine_04",
+        "spine_05",
+        "spine_06",
+        "spine_07",
+        "spine_08",
+        "joint_fin_caudal",
+        "joint_fin_dorsal",
+        "joint_fin_anal",
+        "joint_fin_adipose",
+        "joint_fin_pectoral_l",
+        "joint_fin_pectoral_r",
+        "joint_fin_pelvic_l",
+        "joint_fin_pelvic_r",
+        "joint_mouth"
+      ],
+      "clips": [
+        "swim_slow",
+        "swim_fast",
+        "idle_hover",
+        "turn_left",
+        "turn_right",
+        "eat",
+        "sick",
+        "dead"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 9,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 7,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 11,
+      "id": "fry_goby_blenny",
+      "name": "fish_juv_goby_blenny_lod2",
+      "file": "fish_juv_goby_blenny_lod2.glb",
+      "stage": "",
+      "lod": 2,
+      "tex": "fry",
+      "tris": 172,
+      "bytes": 65596,
+      "sha256": "ac30925ee92ce99ddf08d0340611d8533a1be73a2747dc9a560fdf082202f8b7",
+      "xyzCm": [
+        0.4904079337965799,
+        0.47910334772933666,
+        1.5
+      ],
+      "bones": [
+        "root",
+        "head",
+        "spine_01",
+        "spine_02",
+        "spine_03",
+        "spine_04",
+        "spine_05",
+        "spine_06",
+        "spine_07",
+        "spine_08",
+        "joint_fin_caudal",
+        "joint_fin_dorsal",
+        "joint_fin_anal",
+        "joint_fin_adipose",
+        "joint_fin_pectoral_l",
+        "joint_fin_pectoral_r",
+        "joint_fin_pelvic_l",
+        "joint_fin_pelvic_r",
+        "joint_mouth"
+      ],
+      "clips": [
+        "swim_slow",
+        "swim_fast",
+        "idle_hover",
+        "turn_left",
+        "turn_right",
+        "eat",
+        "sick",
+        "dead"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 9,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 7,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    }
+  ],
+  "blender": [
+    "fish_juv_goby_blenny.blend"
+  ]
+}

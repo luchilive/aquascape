@@ -1,0 +1,143 @@
+{
+  "id": "food_frozen_cube",
+  "category": "food",
+  "latin": null,
+  "base": "e2ca863",
+  "pack": "C",
+  "status": "à valider",
+  "units": "cm",
+  "sizeCm": 1,
+  "origin": "centre de la base",
+  "axes": "+Y haut, +Z avant",
+  "notes": "Paramètres de conception pour les dimensions, couleurs, matériaux et effectifs.",
+  "animations": [],
+  "source": "tools/models/suite3/food_frozen_cube.blend",
+  "license": "Original AquaScape, aucune ressource externe intégrée",
+  "provenance": [
+    {
+      "title": "10 Best Goldfish Foods You Need to Try | What to Feed Goldfish\n– Aquarium Co-Op",
+      "url": "https://www.aquariumcoop.com/blogs/aquarium/goldfish-food",
+      "author": "non vérifié",
+      "license": "non vérifiée, consultation documentaire uniquement"
+    }
+  ],
+  "texture": {
+    "name": "food_frozen_cube",
+    "format": "KTX2 ETC1S sRGB",
+    "width": 256,
+    "height": 256,
+    "bytes": 15202,
+    "sha256": "53974c894bbb2b954c41149a761d201df2db14b1dcb60247f165de2ce2618b29",
+    "embedded": true
+  },
+  "lods": [
+    {
+      "file": "food_frozen_cube_lod0.glb",
+      "root": "food_frozen_cube_lod0",
+      "triangles": 300,
+      "bounds": {
+        "min": [
+          -0.5,
+          0,
+          -0.466569721698761
+        ],
+        "max": [
+          0.5,
+          0.7884630560874939,
+          0.466569721698761
+        ]
+      },
+      "bytes": 24124,
+      "sha256": "d16c85d2aa3f042a8313f4645aad8963ebe02de1771013dd05dbe80b8558befc",
+      "raw": {
+        "errors": 0,
+        "warnings": 2,
+        "infos": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 0,
+        "infos": 0,
+        "codes": []
+      }
+    },
+    {
+      "file": "food_frozen_cube_lod1.glb",
+      "root": "food_frozen_cube_lod1",
+      "triangles": 108,
+      "bounds": {
+        "min": [
+          -0.5,
+          0,
+          -0.466569721698761
+        ],
+        "max": [
+          0.5,
+          0.7884630560874939,
+          0.466569721698761
+        ]
+      },
+      "bytes": 20268,
+      "sha256": "03b30cb9c577d0f29dc8dafdd378bcc6c25375ce477c68a3642ad865ed790692",
+      "raw": {
+        "errors": 0,
+        "warnings": 2,
+        "infos": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 0,
+        "infos": 0,
+        "codes": []
+      }
+    },
+    {
+      "file": "food_frozen_cube_lod2.glb",
+      "root": "food_frozen_cube_lod2",
+      "triangles": 12,
+      "bounds": {
+        "min": [
+          -0.5,
+          0,
+          -0.466569721698761
+        ],
+        "max": [
+          0.5,
+          0.7884630560874939,
+          0.466569721698761
+        ]
+      },
+      "bytes": 18248,
+      "sha256": "410f05a7b7f7ff6e7eea62c9ad1f014a0151246d36ebd72071e4bad802e89ddf",
+      "raw": {
+        "errors": 0,
+        "warnings": 2,
+        "infos": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 0,
+        "infos": 0,
+        "codes": []
+      }
+    }
+  ]
+}

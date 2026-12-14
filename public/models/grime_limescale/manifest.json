@@ -1,0 +1,41 @@
+{
+  "id": "grime_limescale",
+  "category": "texture_overlay",
+  "name": "Texture évolutive — grime_limescale",
+  "taxon": "—",
+  "pack": "C",
+  "base": "e2ca863",
+  "status": "à valider en jeu",
+  "sizeCm": 0,
+  "units": "cm",
+  "license": "Original AquaScape, aucune ressource externe intégrée",
+  "provenance": [
+    {
+      "title": "Эффективный метод - как очистить аквариум от известкового налета",
+      "url": "https://maksimov.com.ua/en/ukhod-za-akvariumom/kak-ochistit-akvarium-ot-izvestkovogo-naleta",
+      "author": "non vérifié",
+      "license": "non vérifiée, référence documentaire uniquement"
+    }
+  ],
+  "notes": "Paramètres de conception. Valeurs nominales au repos.",
+  "source": "tools/models/serie29/",
+  "chrome": [
+    {
+      "id": "grime_limescale",
+      "textures": 2
+    }
+  ],
+  "texture": {
+    "file": "grime_limescale_baseColor.ktx2",
+    "bytes": 40890,
+    "sha256": "58fcc9c72e3070f31df78fbe8ffaec0453f185afee8cc3978b77c6c0af21b11f"
+  },
+  "normalOptional": {
+    "file": "grime_limescale_normal.ktx2",
+    "bytes": 370205,
+    "sha256": "a318780ccb3277aed75e8fc4e33fb47e2e96b66b9d0cb7251f3af18060029ddd"
+  },
+  "lods": [],
+  "sizePx": 1024,
+  "maskDetailPx": 512
+}

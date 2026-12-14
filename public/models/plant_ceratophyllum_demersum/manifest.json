@@ -1,0 +1,501 @@
+{
+  "id": "plant_ceratophyllum_demersum",
+  "category": "plant",
+  "name": "Ceratophyllum demersum",
+  "taxon": "Ceratophyllum demersum",
+  "pack": "B",
+  "base": "e2ca863",
+  "status": "à valider en jeu",
+  "sizeCm": 35,
+  "units": "cm",
+  "license": "Original AquaScape, aucune ressource externe intégrée",
+  "provenance": [
+    {
+      "title": "Hornwort | Pest Hub | Hawke's Bay Regional Council",
+      "url": "https://www.hbrc.govt.nz/environment/pest-control/pest-hub/pests/pest/83?habitat=1",
+      "author": "non vérifié",
+      "license": "non vérifiée, référence documentaire uniquement"
+    }
+  ],
+  "notes": "Paramètres de conception. Valeurs nominales au repos.",
+  "source": "tools/models/serie29/",
+  "chrome": [
+    {
+      "file": "plant_ceratophyllum_demersum_dense_lod0.glb",
+      "draw": 1,
+      "tris": 1848,
+      "clips": 1
+    },
+    {
+      "file": "plant_ceratophyllum_demersum_mature_lod0.glb",
+      "draw": 1,
+      "tris": 1232,
+      "clips": 1
+    },
+    {
+      "file": "plant_ceratophyllum_demersum_young_lod0.glb",
+      "draw": 1,
+      "tris": 616,
+      "clips": 1
+    },
+    {
+      "file": "plant_ceratophyllum_demersum_dense_lod1.glb",
+      "draw": 1,
+      "tris": 864,
+      "clips": 1
+    },
+    {
+      "file": "plant_ceratophyllum_demersum_mature_lod1.glb",
+      "draw": 1,
+      "tris": 576,
+      "clips": 1
+    },
+    {
+      "file": "plant_ceratophyllum_demersum_young_lod1.glb",
+      "draw": 1,
+      "tris": 288,
+      "clips": 1
+    },
+    {
+      "file": "plant_ceratophyllum_demersum_dense_lod2.glb",
+      "draw": 1,
+      "tris": 252,
+      "clips": 1
+    },
+    {
+      "file": "plant_ceratophyllum_demersum_mature_lod2.glb",
+      "draw": 1,
+      "tris": 168,
+      "clips": 1
+    },
+    {
+      "file": "plant_ceratophyllum_demersum_young_lod2.glb",
+      "draw": 1,
+      "tris": 84,
+      "clips": 1
+    }
+  ],
+  "axes": "+Y haut, +Z avant",
+  "origin": "base",
+  "texture": {
+    "file": "plant_ceratophyllum_demersum.ktx2",
+    "bytes": 99514,
+    "sha256": "174b75ee8e20abf506b5847344bb6557fbcf6aaa19dfaf660f6da385d949846f",
+    "embedded": true
+  },
+  "lods": [
+    {
+      "i": 22,
+      "id": "plant_ceratophyllum_demersum",
+      "name": "plant_ceratophyllum_demersum_dense_lod0",
+      "file": "plant_ceratophyllum_demersum_dense_lod0.glb",
+      "stage": "dense",
+      "lod": 0,
+      "tex": "plant_ceratophyllum_demersum",
+      "tris": 1848,
+      "bytes": 215420,
+      "sha256": "0d867734c9297e75569dee2e386068d6105ebbc7e56f6a1191b262ce0dbdab4c",
+      "xyzCm": [
+        22.012454810730397,
+        35,
+        22.707562737688335
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 22,
+      "id": "plant_ceratophyllum_demersum",
+      "name": "plant_ceratophyllum_demersum_dense_lod1",
+      "file": "plant_ceratophyllum_demersum_dense_lod1.glb",
+      "stage": "dense",
+      "lod": 1,
+      "tex": "plant_ceratophyllum_demersum",
+      "tris": 864,
+      "bytes": 152324,
+      "sha256": "7c69ed6e6c5907fbb121f62f0b2fae8b134eed10fb8c97e048473de4816690c6",
+      "xyzCm": [
+        22.012454810730397,
+        35,
+        22.707562737688335
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 22,
+      "id": "plant_ceratophyllum_demersum",
+      "name": "plant_ceratophyllum_demersum_dense_lod2",
+      "file": "plant_ceratophyllum_demersum_dense_lod2.glb",
+      "stage": "dense",
+      "lod": 2,
+      "tex": "plant_ceratophyllum_demersum",
+      "tris": 252,
+      "bytes": 116956,
+      "sha256": "40f6f2cd77250135e5eed609c54597e92d643bcf6cad784f48d8d1a5e8fca8bd",
+      "xyzCm": [
+        22.012454810730397,
+        35,
+        22.707562737688335
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 22,
+      "id": "plant_ceratophyllum_demersum",
+      "name": "plant_ceratophyllum_demersum_mature_lod0",
+      "file": "plant_ceratophyllum_demersum_mature_lod0.glb",
+      "stage": "mature",
+      "lod": 0,
+      "tex": "plant_ceratophyllum_demersum",
+      "tris": 1232,
+      "bytes": 178300,
+      "sha256": "7cc7b887748dc4b28a8a06205536d2130f1cb032332aa1f111277e51a07db604",
+      "xyzCm": [
+        19.150835685335444,
+        30.45,
+        14.678035379050598
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 22,
+      "id": "plant_ceratophyllum_demersum",
+      "name": "plant_ceratophyllum_demersum_mature_lod1",
+      "file": "plant_ceratophyllum_demersum_mature_lod1.glb",
+      "stage": "mature",
+      "lod": 1,
+      "tex": "plant_ceratophyllum_demersum",
+      "tris": 576,
+      "bytes": 136584,
+      "sha256": "40c8281b3769241db2867bbb2038723d447815cb62922d9baa394332c502e6d0",
+      "xyzCm": [
+        19.150835685335444,
+        30.45,
+        14.678035379050598
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 22,
+      "id": "plant_ceratophyllum_demersum",
+      "name": "plant_ceratophyllum_demersum_mature_lod2",
+      "file": "plant_ceratophyllum_demersum_mature_lod2.glb",
+      "stage": "mature",
+      "lod": 2,
+      "tex": "plant_ceratophyllum_demersum",
+      "tris": 168,
+      "bytes": 113212,
+      "sha256": "517c900d53c5134ae428e6063352392f8b3b9adf34e7bd1121dce894ad8d64db",
+      "xyzCm": [
+        19.150835685335444,
+        30.45,
+        14.678035379050598
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 22,
+      "id": "plant_ceratophyllum_demersum",
+      "name": "plant_ceratophyllum_demersum_young_lod0",
+      "file": "plant_ceratophyllum_demersum_young_lod0.glb",
+      "stage": "young",
+      "lod": 0,
+      "tex": "plant_ceratophyllum_demersum",
+      "tris": 616,
+      "bytes": 141800,
+      "sha256": "44e109e397a2935da40acae82d6bf26a2bf5dd35273e3cdd0aed3e7068a129c7",
+      "xyzCm": [
+        9.489355613314972,
+        18.900000000000002,
+        8.118946326851617
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 22,
+      "id": "plant_ceratophyllum_demersum",
+      "name": "plant_ceratophyllum_demersum_young_lod1",
+      "file": "plant_ceratophyllum_demersum_young_lod1.glb",
+      "stage": "young",
+      "lod": 1,
+      "tex": "plant_ceratophyllum_demersum",
+      "tris": 288,
+      "bytes": 121008,
+      "sha256": "238c8f26c50943a832117241777cd83985b9b9820c0485e24dda22bc7c860d81",
+      "xyzCm": [
+        9.489355613314972,
+        18.900000000000002,
+        8.118946326851617
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 22,
+      "id": "plant_ceratophyllum_demersum",
+      "name": "plant_ceratophyllum_demersum_young_lod2",
+      "file": "plant_ceratophyllum_demersum_young_lod2.glb",
+      "stage": "young",
+      "lod": 2,
+      "tex": "plant_ceratophyllum_demersum",
+      "tris": 84,
+      "bytes": 109468,
+      "sha256": "d8afdef2e9fb30b853b618af958329e854005e9c64e74f5a77d0a60e77d4c6f9",
+      "xyzCm": [
+        9.489355613314972,
+        18.900000000000002,
+        8.118946326851617
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    }
+  ],
+  "blender": [
+    "plant_ceratophyllum_demersum_dense.blend",
+    "plant_ceratophyllum_demersum_mature.blend",
+    "plant_ceratophyllum_demersum_young.blend"
+  ],
+  "omitted": "emersed",
+  "reason": "Espèce immergée",
+  "reference": "https://extension.msstate.edu/sites/default/files/publications/publications/P3735-7_Coontail.pdf"
+}

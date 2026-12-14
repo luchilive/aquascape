@@ -12,7 +12,12 @@ const PLANT_FILE: Record<string, string> = {
   ludwigia: 'plant_ludwigia-repens', cabomba: 'plant_cabomba-caroliniana', rotala: 'plant_rotala-rotundifolia',
   eleocharis: 'plant_eleocharis-parvula', chaeto: 'plant_chaetomorpha-linum', caulerpa: 'plant_caulerpa-prolifera',
 };
-const MASK_COLOR0 = new Set(['ludwigia', 'cabomba', 'rotala', 'eleocharis', 'chaeto', 'caulerpa']);
+// Campagne 3 (pack B) : dossier = plant_<id> ; l'attribut COLOR_0 y est aussi un masque d'animation, pas une couleur.
+const NEW_PLANTS = ['bucephalandra', 'taxiphyllum_barbieri', 'vesicularia_montagnei', 'monte_carlo', 'hemianthus_callitrichoides', 'glossostigma', 'staurogyne_repens', 'alternanthera_reineckii', 'limnophila_sessiliflora', 'ceratophyllum_demersum'];
+const PLANT_DIR: Record<string, string> = {};
+for (const id of NEW_PLANTS) { PLANT_FILE[id] = `plant_${id}`; PLANT_DIR[id] = `plant_${id}`; }
+const plantDir = (id: string) => PLANT_DIR[id] ?? id;
+const MASK_COLOR0 = new Set(['ludwigia', 'cabomba', 'rotala', 'eleocharis', 'chaeto', 'caulerpa', ...NEW_PLANTS]);
 const STAGES = ['young', 'mature', 'dense'] as const;
 /** Roches et bois GLB de Codex (lot décors-sols) : préfixe de fichier et nombre de tailles livrées ; la taille demandée est ramenée à la plus grande disponible. */
 const PROP_FILE: Record<string, string> = {
@@ -37,7 +42,7 @@ function load(key: string, path: string) {
 }
 /** Précharge tout ce que le bac utilise (appel idempotent). */
 export function preloadDecor(plants: string[], props: { def: string; size: number; seed: number }[]) {
-  for (const id of new Set(plants)) { const f = PLANT_FILE[id]; if (f) for (const st of STAGES) load(`${id}:${st}`, `models/${id}/${f}_${st}_lod0.glb`); }
+  for (const id of new Set(plants)) { const f = PLANT_FILE[id]; if (f) for (const st of STAGES) load(`${id}:${st}`, `models/${plantDir(id)}/${f}_${st}_lod0.glb`); }
   for (const p of props) { const f = PROP_FILE[p.def]; if (f) { const fm = propForm(p.seed); load(`${p.def}:${p.size}:${fm}`, propFile(p.def, p.size, fm)); } }
 }
 const finish = (root: THREE.Object3D, noVertexColors = false) => {
@@ -68,7 +73,7 @@ export function makeGLBProp(def: string, size: number, seed: number): THREE.Obje
 /** Modèle de vignette (boutique) : plante au stade adulte, ou roche / racine (forme 0, taille moyenne) ; null si le fichier manque. `noVertexColors` = masque de flexion, pas une couleur. */
 export async function decorForThumb(kind: 'plant' | 'hard', id: string): Promise<{ scene: THREE.Object3D; noVertexColors: boolean } | null> {
   const l = glbLoader(); if (!l) return null;
-  const path = kind === 'plant' ? (PLANT_FILE[id] ? `models/${id}/${PLANT_FILE[id]}_mature_lod0.glb` : null) : (PROP_FILE[id] ? propFile(id, 1, 0) : null);
+  const path = kind === 'plant' ? (PLANT_FILE[id] ? `models/${plantDir(id)}/${PLANT_FILE[id]}_mature_lod0.glb` : null) : (PROP_FILE[id] ? propFile(id, 1, 0) : null);
   if (!path) return null;
   try { const g = await l.loadAsync(base + path); return { scene: g.scene, noVertexColors: kind === 'plant' && MASK_COLOR0.has(id) }; } catch { return null; }
 }

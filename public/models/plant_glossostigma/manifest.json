@@ -1,0 +1,498 @@
+{
+  "id": "plant_glossostigma",
+  "category": "plant",
+  "name": "Glossostigma elatinoides",
+  "taxon": "Glossostigma elatinoides",
+  "pack": "B",
+  "base": "e2ca863",
+  "status": "à valider en jeu",
+  "sizeCm": 4,
+  "units": "cm",
+  "license": "Original AquaScape, aucune ressource externe intégrée",
+  "provenance": [
+    {
+      "title": "B22 GLOSSOSTIGMA — Eddie's Aquarium Centre | Aquarium Store Albany NY | Pond Construction Saratoga | Plunge Pools Albany NY",
+      "url": "https://www.eddiesaqua.com/bunch-plants/b22-glossostigma",
+      "author": "non vérifié",
+      "license": "non vérifiée, référence documentaire uniquement"
+    }
+  ],
+  "notes": "Paramètres de conception. Valeurs nominales au repos.",
+  "source": "tools/models/serie29/",
+  "chrome": [
+    {
+      "file": "plant_glossostigma_dense_lod0.glb",
+      "draw": 1,
+      "tris": 1056,
+      "clips": 1
+    },
+    {
+      "file": "plant_glossostigma_mature_lod0.glb",
+      "draw": 1,
+      "tris": 878,
+      "clips": 1
+    },
+    {
+      "file": "plant_glossostigma_young_lod0.glb",
+      "draw": 1,
+      "tris": 522,
+      "clips": 1
+    },
+    {
+      "file": "plant_glossostigma_dense_lod1.glb",
+      "draw": 1,
+      "tris": 384,
+      "clips": 1
+    },
+    {
+      "file": "plant_glossostigma_mature_lod1.glb",
+      "draw": 1,
+      "tris": 318,
+      "clips": 1
+    },
+    {
+      "file": "plant_glossostigma_young_lod1.glb",
+      "draw": 1,
+      "tris": 186,
+      "clips": 1
+    },
+    {
+      "file": "plant_glossostigma_dense_lod2.glb",
+      "draw": 1,
+      "tris": 240,
+      "clips": 1
+    },
+    {
+      "file": "plant_glossostigma_mature_lod2.glb",
+      "draw": 1,
+      "tris": 198,
+      "clips": 1
+    },
+    {
+      "file": "plant_glossostigma_young_lod2.glb",
+      "draw": 1,
+      "tris": 114,
+      "clips": 1
+    }
+  ],
+  "axes": "+Y haut, +Z avant",
+  "origin": "base",
+  "texture": {
+    "file": "plant_glossostigma.ktx2",
+    "bytes": 108177,
+    "sha256": "132a1069eeab2ee931ef753dade38f720d9237ccf9166f702abb226c897e76da",
+    "embedded": true
+  },
+  "lods": [
+    {
+      "i": 18,
+      "id": "plant_glossostigma",
+      "name": "plant_glossostigma_dense_lod0",
+      "file": "plant_glossostigma_dense_lod0.glb",
+      "stage": "dense",
+      "lod": 0,
+      "tex": "plant_glossostigma",
+      "tris": 1056,
+      "bytes": 137828,
+      "sha256": "ce473336593b815fb90f43c7f7b1547b1520780eda6e32dd0a6561682963d15d",
+      "xyzCm": [
+        4,
+        1.3347730025339861,
+        3.490430296028299
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 18,
+      "id": "plant_glossostigma",
+      "name": "plant_glossostigma_dense_lod1",
+      "file": "plant_glossostigma_dense_lod1.glb",
+      "stage": "dense",
+      "lod": 1,
+      "tex": "plant_glossostigma",
+      "tris": 384,
+      "bytes": 125404,
+      "sha256": "ce965a80a81f05502ee9cf4240861ffd993a7499beaee527937e70c3c5fbf6a5",
+      "xyzCm": [
+        4,
+        1.3347730025339861,
+        3.490430296028299
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 18,
+      "id": "plant_glossostigma",
+      "name": "plant_glossostigma_dense_lod2",
+      "file": "plant_glossostigma_dense_lod2.glb",
+      "stage": "dense",
+      "lod": 2,
+      "tex": "plant_glossostigma",
+      "tris": 240,
+      "bytes": 121992,
+      "sha256": "6781b17e75e252c0c3d64eb010a8a39347f7c47d601435d315bfea060a30d3a1",
+      "xyzCm": [
+        4,
+        1.3347730025339861,
+        3.490430296028299
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 18,
+      "id": "plant_glossostigma",
+      "name": "plant_glossostigma_mature_lod0",
+      "file": "plant_glossostigma_mature_lod0.glb",
+      "stage": "mature",
+      "lod": 0,
+      "tex": "plant_glossostigma",
+      "tris": 878,
+      "bytes": 133804,
+      "sha256": "8457d5d802c7733e99c1ee5c72a2931cfff6917d703bd94da1b7c1aa0f716a03",
+      "xyzCm": [
+        3.48,
+        1.3058520547711845,
+        3.4148020415839153
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 18,
+      "id": "plant_glossostigma",
+      "name": "plant_glossostigma_mature_lod1",
+      "file": "plant_glossostigma_mature_lod1.glb",
+      "stage": "mature",
+      "lod": 1,
+      "tex": "plant_glossostigma",
+      "tris": 318,
+      "bytes": 123388,
+      "sha256": "4899c8585d58e266e80a92e0a00454c9d173ac36c64002ffd1f33454ce705210",
+      "xyzCm": [
+        3.48,
+        1.3058520547711845,
+        3.4148020415839153
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 18,
+      "id": "plant_glossostigma",
+      "name": "plant_glossostigma_mature_lod2",
+      "file": "plant_glossostigma_mature_lod2.glb",
+      "stage": "mature",
+      "lod": 2,
+      "tex": "plant_glossostigma",
+      "tris": 198,
+      "bytes": 120744,
+      "sha256": "7397332a06670f791330925aeccf08f22045b0a81b89a0bc12df8dc1c2ea54bd",
+      "xyzCm": [
+        3.48,
+        1.3058520547711845,
+        3.4148020415839153
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 18,
+      "id": "plant_glossostigma",
+      "name": "plant_glossostigma_young_lod0",
+      "file": "plant_glossostigma_young_lod0.glb",
+      "stage": "young",
+      "lod": 0,
+      "tex": "plant_glossostigma",
+      "tris": 522,
+      "bytes": 125844,
+      "sha256": "021def2dc08531f7e53ce372871ebdbbda3c4fb0474d6b53c110de4d48882e71",
+      "xyzCm": [
+        1.5447611412581328,
+        0.7736987412642079,
+        2.16
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 18,
+      "id": "plant_glossostigma",
+      "name": "plant_glossostigma_young_lod1",
+      "file": "plant_glossostigma_young_lod1.glb",
+      "stage": "young",
+      "lod": 1,
+      "tex": "plant_glossostigma",
+      "tris": 186,
+      "bytes": 119640,
+      "sha256": "47da718114855eaecdaf024519cd26a589538799eb123fc9ef37dc71f099a029",
+      "xyzCm": [
+        1.5447611412581328,
+        0.7736987412642079,
+        2.16
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 18,
+      "id": "plant_glossostigma",
+      "name": "plant_glossostigma_young_lod2",
+      "file": "plant_glossostigma_young_lod2.glb",
+      "stage": "young",
+      "lod": 2,
+      "tex": "plant_glossostigma",
+      "tris": 114,
+      "bytes": 117956,
+      "sha256": "9919239881a15b39bd5892023c0a3a880bce778bc464e26681ab9641602395b9",
+      "xyzCm": [
+        1.5447611412581328,
+        0.7736987412642079,
+        2.16
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    }
+  ],
+  "blender": [
+    "plant_glossostigma_dense.blend",
+    "plant_glossostigma_mature.blend",
+    "plant_glossostigma_young.blend"
+  ]
+}

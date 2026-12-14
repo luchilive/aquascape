@@ -1,0 +1,253 @@
+{
+  "id": "fry_cyprinid",
+  "category": "fish_juvenile",
+  "name": "Juvénile — famille cyprinid (Danios, rasboras, barbus, poisson rouge)",
+  "taxon": "—",
+  "pack": "A1",
+  "base": "e2ca863",
+  "status": "à valider en jeu",
+  "sizeCm": 1.5,
+  "units": "cm",
+  "license": "Original AquaScape, aucune ressource externe intégrée",
+  "provenance": [
+    {
+      "title": "Baby Fish Zebra Danio | eBay",
+      "url": "https://www.ebay.com/itm/353646466438",
+      "author": "non vérifié",
+      "license": "non vérifiée, référence documentaire uniquement"
+    }
+  ],
+  "notes": "Paramètres de conception. Valeurs nominales au repos.",
+  "source": "tools/models/serie29/",
+  "chrome": [
+    {
+      "file": "fish_juv_cyprinid_lod0.glb",
+      "draw": 8,
+      "tris": 1178,
+      "clips": 8
+    },
+    {
+      "file": "fish_juv_cyprinid_lod1.glb",
+      "draw": 8,
+      "tris": 512,
+      "clips": 8
+    },
+    {
+      "file": "fish_juv_cyprinid_lod2.glb",
+      "draw": 8,
+      "tris": 214,
+      "clips": 8
+    }
+  ],
+  "axes": "+Y haut, +Z avant",
+  "origin": "mi-corps",
+  "texture": {
+    "file": "fry.ktx2",
+    "bytes": 24986,
+    "sha256": "fb555a75014fe0db4da6d2df7bd4a17fa399a004182cdcbf9888a3f7987c63df",
+    "embedded": true
+  },
+  "lods": [
+    {
+      "i": 5,
+      "id": "fry_cyprinid",
+      "name": "fish_juv_cyprinid_lod0",
+      "file": "fish_juv_cyprinid_lod0.glb",
+      "stage": "",
+      "lod": 0,
+      "tex": "fry",
+      "tris": 1010,
+      "bytes": 78268,
+      "sha256": "f2ed080694e9768e0bfacc2eb3fab3cd61214cbd0cadce55f0d8b3aca4bac494",
+      "xyzCm": [
+        0.46850416467513645,
+        0.5781210277836057,
+        1.5
+      ],
+      "bones": [
+        "root",
+        "head",
+        "spine_01",
+        "spine_02",
+        "spine_03",
+        "spine_04",
+        "spine_05",
+        "spine_06",
+        "spine_07",
+        "spine_08",
+        "joint_fin_caudal",
+        "joint_fin_dorsal",
+        "joint_fin_anal",
+        "joint_fin_adipose",
+        "joint_fin_pectoral_l",
+        "joint_fin_pectoral_r",
+        "joint_fin_pelvic_l",
+        "joint_fin_pelvic_r",
+        "joint_mouth"
+      ],
+      "clips": [
+        "swim_slow",
+        "swim_fast",
+        "idle_hover",
+        "turn_left",
+        "turn_right",
+        "eat",
+        "sick",
+        "dead"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 9,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 7,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 5,
+      "id": "fry_cyprinid",
+      "name": "fish_juv_cyprinid_lod1",
+      "file": "fish_juv_cyprinid_lod1.glb",
+      "stage": "",
+      "lod": 1,
+      "tex": "fry",
+      "tris": 428,
+      "bytes": 69028,
+      "sha256": "3fad15ef322c4d5129dc1f9812ea3aa5810651a87358828e0b87617f191483e3",
+      "xyzCm": [
+        0.46850416467513645,
+        0.5781210277836057,
+        1.5
+      ],
+      "bones": [
+        "root",
+        "head",
+        "spine_01",
+        "spine_02",
+        "spine_03",
+        "spine_04",
+        "spine_05",
+        "spine_06",
+        "spine_07",
+        "spine_08",
+        "joint_fin_caudal",
+        "joint_fin_dorsal",
+        "joint_fin_anal",
+        "joint_fin_adipose",
+        "joint_fin_pectoral_l",
+        "joint_fin_pectoral_r",
+        "joint_fin_pelvic_l",
+        "joint_fin_pelvic_r",
+        "joint_mouth"
+      ],
+      "clips": [
+        "swim_slow",
+        "swim_fast",
+        "idle_hover",
+        "turn_left",
+        "turn_right",
+        "eat",
+        "sick",
+        "dead"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 9,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 7,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 5,
+      "id": "fry_cyprinid",
+      "name": "fish_juv_cyprinid_lod2",
+      "file": "fish_juv_cyprinid_lod2.glb",
+      "stage": "",
+      "lod": 2,
+      "tex": "fry",
+      "tris": 172,
+      "bytes": 65536,
+      "sha256": "b912f43c6c38930bd3fafcf255157669135abaf79162d864b4c13624e6c45f22",
+      "xyzCm": [
+        0.46850416467513645,
+        0.5781210277836057,
+        1.5
+      ],
+      "bones": [
+        "root",
+        "head",
+        "spine_01",
+        "spine_02",
+        "spine_03",
+        "spine_04",
+        "spine_05",
+        "spine_06",
+        "spine_07",
+        "spine_08",
+        "joint_fin_caudal",
+        "joint_fin_dorsal",
+        "joint_fin_anal",
+        "joint_fin_adipose",
+        "joint_fin_pectoral_l",
+        "joint_fin_pectoral_r",
+        "joint_fin_pelvic_l",
+        "joint_fin_pelvic_r",
+        "joint_mouth"
+      ],
+      "clips": [
+        "swim_slow",
+        "swim_fast",
+        "idle_hover",
+        "turn_left",
+        "turn_right",
+        "eat",
+        "sick",
+        "dead"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 9,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 7,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    }
+  ],
+  "blender": [
+    "fish_juv_cyprinid.blend"
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "id": "algae_bba_tuft",
+  "category": "algae",
+  "latin": null,
+  "base": "e2ca863",
+  "pack": "C",
+  "status": "à valider",
+  "units": "cm",
+  "sizeCm": 4,
+  "origin": "pied",
+  "axes": "+Y haut, +Z avant",
+  "notes": "Paramètres de conception pour les dimensions, couleurs, matériaux et effectifs.",
+  "animations": [],
+  "source": "tools/models/suite3/algae_bba_tuft.blend",
+  "license": "Original AquaScape, aucune ressource externe intégrée",
+  "provenance": [
+    {
+      "title": "Black Beard Algae in Your Aquarium – Petnanny Store",
+      "url": "https://www.petnannystore.com/blogs/aquarium-maintenance/black-beard-algae",
+      "author": "non vérifié",
+      "license": "non vérifiée, consultation documentaire uniquement"
+    }
+  ],
+  "texture": {
+    "name": "algae_bba_tuft",
+    "format": "KTX2 ETC1S sRGB",
+    "width": 512,
+    "height": 512,
+    "bytes": 31066,
+    "sha256": "492973ac059a54900f9cf047c511edda6d5c09b510d73cb270b64f4739e9cff2",
+    "embedded": true
+  },
+  "lods": [
+    {
+      "file": "algae_bba_tuft_lod0.glb",
+      "root": "algae_bba_tuft_lod0",
+      "triangles": 48,
+      "bounds": {
+        "min": [
+          -4.309532642364502,
+          0,
+          -4.371883392333984
+        ],
+        "max": [
+          4.384618759155273,
+          4,
+          4.363781929016113
+        ]
+      },
+      "bytes": 34992,
+      "sha256": "df54c69d65832e3660b335c57d22748500b40fa2c50f0deb0618133c6e840d4f",
+      "raw": {
+        "errors": 0,
+        "warnings": 2,
+        "infos": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 0,
+        "infos": 0,
+        "codes": []
+      }
+    },
+    {
+      "file": "algae_bba_tuft_lod1.glb",
+      "root": "algae_bba_tuft_lod1",
+      "triangles": 20,
+      "bounds": {
+        "min": [
+          -3.9641191959381104,
+          0,
+          -4.371883392333984
+        ],
+        "max": [
+          4.730032444000244,
+          4,
+          4.363781929016113
+        ]
+      },
+      "bytes": 34344,
+      "sha256": "84e00621f64fbbaa2dd9acead6aa766cf9cc54b915d3223d943e2131bb8a2b6d",
+      "raw": {
+        "errors": 0,
+        "warnings": 2,
+        "infos": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 0,
+        "infos": 0,
+        "codes": []
+      }
+    },
+    {
+      "file": "algae_bba_tuft_lod2.glb",
+      "root": "algae_bba_tuft_lod2",
+      "triangles": 6,
+      "bounds": {
+        "min": [
+          -3.710416555404663,
+          0,
+          -4.881738185882568
+        ],
+        "max": [
+          4.983735084533691,
+          4,
+          3.8539271354675293
+        ]
+      },
+      "bytes": 33872,
+      "sha256": "fe100293126a549294b5a50171e6344594a7b6f482cebce58c5fdf8ecfb4c5de",
+      "raw": {
+        "errors": 0,
+        "warnings": 2,
+        "infos": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 0,
+        "infos": 0,
+        "codes": []
+      }
+    }
+  ]
+}

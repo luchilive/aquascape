@@ -7,7 +7,7 @@ import { patch } from './shading';
 import type { FishInstance } from './fish3d';
 
 /** Modèles GLB produits par Codex (1 unité = 1 cm, +Y haut, +Z avant), avec repli procédural tant qu'ils ne sont pas chargés. */
-export const GLB_FILES: Record<string, { adultCm: number; file: (lod: number) => string; invert?: boolean; kind?: 'shrimp' | 'snail' | 'hermit' | 'urchin' | 'clam' | 'anemone'; shells?: Record<string, (lod: number) => string> }> = {
+export const GLB_FILES: Record<string, { adultCm: number; maskColor0?: boolean; file: (lod: number) => string; invert?: boolean; kind?: 'shrimp' | 'snail' | 'hermit' | 'urchin' | 'clam' | 'anemone'; shells?: Record<string, (lod: number) => string> }> = {
   neon: { adultCm: 3.5, file: (l) => `models/neon/fish_paracheirodon-innesi_lod${l}.glb` },
   cardinal: { adultCm: 4.5, file: (l) => `models/cardinal/fish_paracheirodon-axelrodi_lod${l}.glb` },
   rasbora: { adultCm: 4.5, file: (l) => `models/rasbora/fish_trigonostigma-heteromorpha_lod${l}.glb` },
@@ -82,6 +82,19 @@ export const GLB_FILES: Record<string, { adultCm: number; file: (lod: number) =>
   mespilia: { adultCm: 6, invert: true, kind: 'urchin', file: (l) => `models/mespilia/invert_mespilia_lod${l}.glb` },
   tridacna: { adultCm: 16, invert: true, kind: 'clam', file: (l) => `models/tridacna/invert_tridacna_lod${l}.glb` },
   entacmaea: { adultCm: 13, invert: true, kind: 'anemone', file: (l) => `models/entacmaea/invert_entacmaea_lod${l}.glb` },
+  // Campagne 3 / pack A1 (Codex, 13 déc. 2026, non validés par Lucas) : juvéniles par famille (19 os, 8 clips, 1 maillage de nageoires) et larves à sac vitellin (sans os ; COLOR_0 = résorption du vitellus, pas une couleur).
+  fry_characin: { adultCm: 1.5, file: (l) => `models/fry_characin/fish_juv_characin_lod${l}.glb` },
+  fry_cyprinid: { adultCm: 1.5, file: (l) => `models/fry_cyprinid/fish_juv_cyprinid_lod${l}.glb` },
+  fry_livebearer: { adultCm: 1.5, file: (l) => `models/fry_livebearer/fish_juv_livebearer_lod${l}.glb` },
+  fry_cichlid: { adultCm: 1.5, file: (l) => `models/fry_cichlid/fish_juv_cichlid_lod${l}.glb` },
+  fry_catfish: { adultCm: 1.5, file: (l) => `models/fry_catfish/fish_juv_catfish_lod${l}.glb` },
+  fry_anabantoid: { adultCm: 1.5, file: (l) => `models/fry_anabantoid/fish_juv_anabantoid_lod${l}.glb` },
+  fry_pomacentrid: { adultCm: 1.5, file: (l) => `models/fry_pomacentrid/fish_juv_pomacentrid_lod${l}.glb` },
+  fry_goby_blenny: { adultCm: 1.5, file: (l) => `models/fry_goby_blenny/fish_juv_goby_blenny_lod${l}.glb` },
+  fry_marine_generic: { adultCm: 1.5, file: (l) => `models/fry_marine_generic/fish_juv_marine_generic_lod${l}.glb` },
+  larva_yolksac_s: { adultCm: 0.1, maskColor0: true, file: (l) => `models/larva_yolksac_s/larva_yolksac_s_lod${l}.glb` },
+  larva_yolksac_m: { adultCm: 0.3, maskColor0: true, file: (l) => `models/larva_yolksac_m/larva_yolksac_m_lod${l}.glb` },
+  larva_yolksac_l: { adultCm: 0.6, maskColor0: true, file: (l) => `models/larva_yolksac_l/larva_yolksac_l_lod${l}.glb` },
   bluetang: { adultCm: 30, file: (l) => `models/bluetang/fish_paracanthurus-hepatus_lod${l}.glb` },
 };
 /** Clé de modèle : le guppy a un GLB par sexe. */
@@ -91,14 +104,16 @@ interface Tpl { scene: THREE.Group; clips: Map<string, THREE.AnimationClip>; }
 const tpl = new Map<string, Tpl>();
 const shellTpl = new Map<string, THREE.Group>();   // clé "id:variante:lod"          // clé "id:lod"
 const pending = new Map<string, Promise<void>>();
-let loader: GLTFLoader | null = null;
+let loader: GLTFLoader | null = null; let ktxLoader: KTX2Loader | null = null;
+/** Chargeur de textures KTX2 partagé (salissures, atlas) ; null avant `initGLB`. */
+export const ktx2 = () => ktxLoader;
 const base = import.meta.env.BASE_URL || '/';
 
 /** ?vardebug : variation exagérée pour voir les zones couvertes par le masque. */
 const VAR_DEBUG = typeof location !== 'undefined' && new URLSearchParams(location.search).has('vardebug');
 
 export function initGLB(renderer: THREE.WebGLRenderer) {
-  const ktx = new KTX2Loader().setTranscoderPath(base + 'basis/').detectSupport(renderer);
+  const ktx = new KTX2Loader().setTranscoderPath(base + 'basis/').detectSupport(renderer); ktxLoader = ktx;
   loader = new GLTFLoader().setKTX2Loader(ktx).setMeshoptDecoder(MeshoptDecoder);
 }
 
@@ -173,7 +188,7 @@ export function makeGLBFish(id: string, seed: number): GlbFish | null {
       const m = o as THREE.Mesh; if (!m.isMesh) return; m.frustumCulled = false; m.castShadow = lod === 0;
       const src = m.material as THREE.MeshStandardMaterial;
       // la coquille de la néritine est déjà saturée (ocre / brun) : la hausse appliquée à la crevette la tirerait vers le jaune vif
-      let c = matCache.get(src); if (!c) { c = src.clone(); c.userData.fishU = { uVarHue: varU.hue, uVarVal: varU.val }; if (inv && c.transparent) c.forceSinglePass = true;   // contrat du pilote : membranes BLEND en un seul passage (3 → 2 appels couleur)
+      let c = matCache.get(src); if (!c) { c = src.clone(); if (def.maskColor0) c.vertexColors = false; c.userData.fishU = { uVarHue: varU.hue, uVarVal: varU.val }; if (inv && c.transparent) c.forceSinglePass = true;   // contrat du pilote : membranes BLEND en un seul passage (3 → 2 appels couleur)
       patch(c, inv ? { caustics: true, fogScale: 0.1, sat: def.kind === 'snail' ? 1.15 : 1.6 } : { caustics: true, fogScale: 0.35, variation: true }); matCache.set(src, c); mats.push(c); }
       m.material = c;
     });

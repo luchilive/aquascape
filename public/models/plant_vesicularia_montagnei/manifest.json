@@ -1,0 +1,498 @@
+{
+  "id": "plant_vesicularia_montagnei",
+  "category": "plant",
+  "name": "Vesicularia montagnei",
+  "taxon": "Vesicularia montagnei",
+  "pack": "B",
+  "base": "e2ca863",
+  "status": "à valider en jeu",
+  "sizeCm": 6,
+  "units": "cm",
+  "license": "Original AquaScape, aucune ressource externe intégrée",
+  "provenance": [
+    {
+      "title": "Christmas Moss | Vesicularia Montagnei - Microaquaticshop.com.au\n – Micro Aquatic Shop",
+      "url": "https://microaquaticshop.com.au/products/aquarium-plants-christmas-moss-vesicularia-montagnei?srsltid=AfmBOopd3tz4wIF0ASM1KEke0nTxlWk4hipUBBRiEzB9P0oFbYqeiGpj",
+      "author": "non vérifié",
+      "license": "non vérifiée, référence documentaire uniquement"
+    }
+  ],
+  "notes": "Paramètres de conception. Valeurs nominales au repos.",
+  "source": "tools/models/serie29/",
+  "chrome": [
+    {
+      "file": "plant_vesicularia_montagnei_dense_lod0.glb",
+      "draw": 1,
+      "tris": 2432,
+      "clips": 1
+    },
+    {
+      "file": "plant_vesicularia_montagnei_mature_lod0.glb",
+      "draw": 1,
+      "tris": 1824,
+      "clips": 1
+    },
+    {
+      "file": "plant_vesicularia_montagnei_young_lod0.glb",
+      "draw": 1,
+      "tris": 1216,
+      "clips": 1
+    },
+    {
+      "file": "plant_vesicularia_montagnei_dense_lod1.glb",
+      "draw": 1,
+      "tris": 560,
+      "clips": 1
+    },
+    {
+      "file": "plant_vesicularia_montagnei_mature_lod1.glb",
+      "draw": 1,
+      "tris": 420,
+      "clips": 1
+    },
+    {
+      "file": "plant_vesicularia_montagnei_young_lod1.glb",
+      "draw": 1,
+      "tris": 280,
+      "clips": 1
+    },
+    {
+      "file": "plant_vesicularia_montagnei_dense_lod2.glb",
+      "draw": 1,
+      "tris": 192,
+      "clips": 1
+    },
+    {
+      "file": "plant_vesicularia_montagnei_mature_lod2.glb",
+      "draw": 1,
+      "tris": 144,
+      "clips": 1
+    },
+    {
+      "file": "plant_vesicularia_montagnei_young_lod2.glb",
+      "draw": 1,
+      "tris": 96,
+      "clips": 1
+    }
+  ],
+  "axes": "+Y haut, +Z avant",
+  "origin": "base",
+  "texture": {
+    "file": "plant_vesicularia_montagnei.ktx2",
+    "bytes": 104059,
+    "sha256": "dc9ab1ee474ff15ad1e1313f3675b00ec757ac7a7aa3a355d25e87935ad65a06",
+    "embedded": true
+  },
+  "lods": [
+    {
+      "i": 15,
+      "id": "plant_vesicularia_montagnei",
+      "name": "plant_vesicularia_montagnei_dense_lod0",
+      "file": "plant_vesicularia_montagnei_dense_lod0.glb",
+      "stage": "dense",
+      "lod": 0,
+      "tex": "plant_vesicularia_montagnei",
+      "tris": 2432,
+      "bytes": 210132,
+      "sha256": "f272a2e125f7a29746f7e7c55b2d35a45dc81aed3dba8600f0939caac58d1861",
+      "xyzCm": [
+        6.95284673199608,
+        6,
+        5.729224652086974
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 15,
+      "id": "plant_vesicularia_montagnei",
+      "name": "plant_vesicularia_montagnei_dense_lod1",
+      "file": "plant_vesicularia_montagnei_dense_lod1.glb",
+      "stage": "dense",
+      "lod": 1,
+      "tex": "plant_vesicularia_montagnei",
+      "tris": 560,
+      "bytes": 132572,
+      "sha256": "07c31d77421ee69f3faf5d7696cd942e06ae301c9f6c0318cc96f2e330aebe0f",
+      "xyzCm": [
+        6.95284673199608,
+        6,
+        5.729224652086974
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 15,
+      "id": "plant_vesicularia_montagnei",
+      "name": "plant_vesicularia_montagnei_dense_lod2",
+      "file": "plant_vesicularia_montagnei_dense_lod2.glb",
+      "stage": "dense",
+      "lod": 2,
+      "tex": "plant_vesicularia_montagnei",
+      "tris": 192,
+      "bytes": 117840,
+      "sha256": "a8c1757aeda40f41f3a0d465b399bc286daa6e0fbfc5388c63ed25eb8d5127a9",
+      "xyzCm": [
+        6.95284673199608,
+        6,
+        5.729224652086974
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 15,
+      "id": "plant_vesicularia_montagnei",
+      "name": "plant_vesicularia_montagnei_mature_lod0",
+      "file": "plant_vesicularia_montagnei_mature_lod0.glb",
+      "stage": "mature",
+      "lod": 0,
+      "tex": "plant_vesicularia_montagnei",
+      "tris": 1824,
+      "bytes": 185008,
+      "sha256": "ec894a7994321d44199acca298e1a182e93580ffc7c8cfb150f917c3054e6da2",
+      "xyzCm": [
+        5.893202845963214,
+        5.22,
+        4.984425447315667
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 15,
+      "id": "plant_vesicularia_montagnei",
+      "name": "plant_vesicularia_montagnei_mature_lod1",
+      "file": "plant_vesicularia_montagnei_mature_lod1.glb",
+      "stage": "mature",
+      "lod": 1,
+      "tex": "plant_vesicularia_montagnei",
+      "tris": 420,
+      "bytes": 127004,
+      "sha256": "a1668094b8dd67d7933e8f8dc177244665064be9c30f7d096c2d9b09205241b9",
+      "xyzCm": [
+        5.893202845963214,
+        5.22,
+        4.984425447315667
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 15,
+      "id": "plant_vesicularia_montagnei",
+      "name": "plant_vesicularia_montagnei_mature_lod2",
+      "file": "plant_vesicularia_montagnei_mature_lod2.glb",
+      "stage": "mature",
+      "lod": 2,
+      "tex": "plant_vesicularia_montagnei",
+      "tris": 144,
+      "bytes": 115992,
+      "sha256": "c64f8559c513b5d475b4505fe99af315738d7510ef228b6c0db8a0eb234876e4",
+      "xyzCm": [
+        5.893202845963214,
+        5.22,
+        4.984425447315667
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 15,
+      "id": "plant_vesicularia_montagnei",
+      "name": "plant_vesicularia_montagnei_young_lod0",
+      "file": "plant_vesicularia_montagnei_young_lod0.glb",
+      "stage": "young",
+      "lod": 0,
+      "tex": "plant_vesicularia_montagnei",
+      "tris": 1216,
+      "bytes": 160052,
+      "sha256": "dfa8305587acc1d7b1ca75a47bfaf1477c1f0b34b9caf9e4cfa503158d1f2713",
+      "xyzCm": [
+        3.8258566560250444,
+        3.24,
+        3.235880008293929
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 15,
+      "id": "plant_vesicularia_montagnei",
+      "name": "plant_vesicularia_montagnei_young_lod1",
+      "file": "plant_vesicularia_montagnei_young_lod1.glb",
+      "stage": "young",
+      "lod": 1,
+      "tex": "plant_vesicularia_montagnei",
+      "tris": 280,
+      "bytes": 121384,
+      "sha256": "abb973ed0dd4c0cb413080747cfb6cfe504c1015e865c82e95dae849aa7c2860",
+      "xyzCm": [
+        3.8258566560250444,
+        3.24,
+        3.235880008293929
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 15,
+      "id": "plant_vesicularia_montagnei",
+      "name": "plant_vesicularia_montagnei_young_lod2",
+      "file": "plant_vesicularia_montagnei_young_lod2.glb",
+      "stage": "young",
+      "lod": 2,
+      "tex": "plant_vesicularia_montagnei",
+      "tris": 96,
+      "bytes": 114012,
+      "sha256": "c426a0c7c2bb53d2abd7a6b52e031cca957b9d93d2278877a5ca7355bcafc9af",
+      "xyzCm": [
+        3.8258566560250444,
+        3.24,
+        3.235880008293929
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    }
+  ],
+  "blender": [
+    "plant_vesicularia_montagnei_dense.blend",
+    "plant_vesicularia_montagnei_mature.blend",
+    "plant_vesicularia_montagnei_young.blend"
+  ]
+}

@@ -1,0 +1,253 @@
+{
+  "id": "fry_pomacentrid",
+  "category": "fish_juvenile",
+  "name": "Juvénile — famille pomacentrid (Poisson-clown, demoiselles)",
+  "taxon": "—",
+  "pack": "A1",
+  "base": "e2ca863",
+  "status": "à valider en jeu",
+  "sizeCm": 1.5,
+  "units": "cm",
+  "license": "Original AquaScape, aucune ressource externe intégrée",
+  "provenance": [
+    {
+      "title": "孵化-小丑魚主題館-農業知識入口網",
+      "url": "https://kmweb.moa.gov.tw/subject/subject.php?id=11208",
+      "author": "non vérifié",
+      "license": "non vérifiée, référence documentaire uniquement"
+    }
+  ],
+  "notes": "Paramètres de conception. Valeurs nominales au repos.",
+  "source": "tools/models/serie29/",
+  "chrome": [
+    {
+      "file": "fish_juv_pomacentrid_lod0.glb",
+      "draw": 8,
+      "tris": 1178,
+      "clips": 8
+    },
+    {
+      "file": "fish_juv_pomacentrid_lod1.glb",
+      "draw": 8,
+      "tris": 512,
+      "clips": 8
+    },
+    {
+      "file": "fish_juv_pomacentrid_lod2.glb",
+      "draw": 8,
+      "tris": 214,
+      "clips": 8
+    }
+  ],
+  "axes": "+Y haut, +Z avant",
+  "origin": "mi-corps",
+  "texture": {
+    "file": "fry.ktx2",
+    "bytes": 24986,
+    "sha256": "fb555a75014fe0db4da6d2df7bd4a17fa399a004182cdcbf9888a3f7987c63df",
+    "embedded": true
+  },
+  "lods": [
+    {
+      "i": 10,
+      "id": "fry_pomacentrid",
+      "name": "fish_juv_pomacentrid_lod0",
+      "file": "fish_juv_pomacentrid_lod0.glb",
+      "stage": "",
+      "lod": 0,
+      "tex": "fry",
+      "tris": 1010,
+      "bytes": 77848,
+      "sha256": "5121ca686d628b067e1e6b121ffab4d3f043fdd6acbd0396d8bb43c0e9af99cc",
+      "xyzCm": [
+        0.48429632221589364,
+        0.7709775759736917,
+        1.5
+      ],
+      "bones": [
+        "root",
+        "head",
+        "spine_01",
+        "spine_02",
+        "spine_03",
+        "spine_04",
+        "spine_05",
+        "spine_06",
+        "spine_07",
+        "spine_08",
+        "joint_fin_caudal",
+        "joint_fin_dorsal",
+        "joint_fin_anal",
+        "joint_fin_adipose",
+        "joint_fin_pectoral_l",
+        "joint_fin_pectoral_r",
+        "joint_fin_pelvic_l",
+        "joint_fin_pelvic_r",
+        "joint_mouth"
+      ],
+      "clips": [
+        "swim_slow",
+        "swim_fast",
+        "idle_hover",
+        "turn_left",
+        "turn_right",
+        "eat",
+        "sick",
+        "dead"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 9,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 7,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 10,
+      "id": "fry_pomacentrid",
+      "name": "fish_juv_pomacentrid_lod1",
+      "file": "fish_juv_pomacentrid_lod1.glb",
+      "stage": "",
+      "lod": 1,
+      "tex": "fry",
+      "tris": 428,
+      "bytes": 68936,
+      "sha256": "0faf19aa98241ed99aabfa44b7654744a83d64cbc9cfde5cfbdee3d3a9ca10f2",
+      "xyzCm": [
+        0.48429632221589364,
+        0.7709775759736917,
+        1.5
+      ],
+      "bones": [
+        "root",
+        "head",
+        "spine_01",
+        "spine_02",
+        "spine_03",
+        "spine_04",
+        "spine_05",
+        "spine_06",
+        "spine_07",
+        "spine_08",
+        "joint_fin_caudal",
+        "joint_fin_dorsal",
+        "joint_fin_anal",
+        "joint_fin_adipose",
+        "joint_fin_pectoral_l",
+        "joint_fin_pectoral_r",
+        "joint_fin_pelvic_l",
+        "joint_fin_pelvic_r",
+        "joint_mouth"
+      ],
+      "clips": [
+        "swim_slow",
+        "swim_fast",
+        "idle_hover",
+        "turn_left",
+        "turn_right",
+        "eat",
+        "sick",
+        "dead"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 9,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 7,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 10,
+      "id": "fry_pomacentrid",
+      "name": "fish_juv_pomacentrid_lod2",
+      "file": "fish_juv_pomacentrid_lod2.glb",
+      "stage": "",
+      "lod": 2,
+      "tex": "fry",
+      "tris": 172,
+      "bytes": 65596,
+      "sha256": "acdcafa953f0807e74b7f6a26d3b9fd94609f814c100e9e75dab617629f10d54",
+      "xyzCm": [
+        0.48429632221589364,
+        0.7709775759736917,
+        1.5
+      ],
+      "bones": [
+        "root",
+        "head",
+        "spine_01",
+        "spine_02",
+        "spine_03",
+        "spine_04",
+        "spine_05",
+        "spine_06",
+        "spine_07",
+        "spine_08",
+        "joint_fin_caudal",
+        "joint_fin_dorsal",
+        "joint_fin_anal",
+        "joint_fin_adipose",
+        "joint_fin_pectoral_l",
+        "joint_fin_pectoral_r",
+        "joint_fin_pelvic_l",
+        "joint_fin_pelvic_r",
+        "joint_mouth"
+      ],
+      "clips": [
+        "swim_slow",
+        "swim_fast",
+        "idle_hover",
+        "turn_left",
+        "turn_right",
+        "eat",
+        "sick",
+        "dead"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 9,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 7,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    }
+  ],
+  "blender": [
+    "fish_juv_pomacentrid.blend"
+  ]
+}

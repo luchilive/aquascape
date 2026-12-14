@@ -1,0 +1,41 @@
+{
+  "id": "grime_green_spot_glass",
+  "category": "texture_overlay",
+  "name": "Texture évolutive — grime_green_spot_glass",
+  "taxon": "—",
+  "pack": "C",
+  "base": "e2ca863",
+  "status": "à valider en jeu",
+  "sizeCm": 0,
+  "units": "cm",
+  "license": "Original AquaScape, aucune ressource externe intégrée",
+  "provenance": [
+    {
+      "title": "Akvaarion levät",
+      "url": "https://www.akvaariolinna.fi/i/akvaarion-levat/471/",
+      "author": "non vérifié",
+      "license": "non vérifiée, référence documentaire uniquement"
+    }
+  ],
+  "notes": "Paramètres de conception. Valeurs nominales au repos.",
+  "source": "tools/models/serie29/",
+  "chrome": [
+    {
+      "id": "grime_green_spot_glass",
+      "textures": 2
+    }
+  ],
+  "texture": {
+    "file": "grime_green_spot_glass_baseColor.ktx2",
+    "bytes": 23643,
+    "sha256": "dd0bd5f126035da18308cdd33bae53ef39eee5d9cad223cd5836efc14d448a24"
+  },
+  "normalOptional": {
+    "file": "grime_green_spot_glass_normal.ktx2",
+    "bytes": 109370,
+    "sha256": "d961d42fd1ea08d58db2d2ddcea7074a69712fa8580dabd008083349ec690807"
+  },
+  "lods": [],
+  "sizePx": 1024,
+  "maskDetailPx": 512
+}

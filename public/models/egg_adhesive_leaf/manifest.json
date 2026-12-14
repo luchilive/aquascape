@@ -1,0 +1,158 @@
+{
+  "id": "egg_adhesive_leaf",
+  "category": "egg",
+  "latin": null,
+  "base": "e2ca863",
+  "pack": "A1",
+  "status": "pilote à valider",
+  "units": "cm",
+  "sizeCm": 0.2,
+  "origin": "centre de la boîte au contact",
+  "axes": "+Z normale au support, +Y haut",
+  "notes": "Paramètre de conception pour les dimensions, couleurs, effectifs et stades. Sur feuille, 0,2 cm par œuf nominal.",
+  "animations": [],
+  "source": "tools/models/pilotes3/egg_adhesive_leaf.blend",
+  "license": "Original AquaScape, aucune ressource externe intégrée",
+  "provenance": [
+    {
+      "title": "Razbora klinowa (Trigonostigma heteromorpha). Rozród",
+      "url": "https://www.multihobby.net/?p=92",
+      "author": "non vérifié",
+      "license": "non vérifiée, consultation documentaire uniquement"
+    }
+  ],
+  "texture": {
+    "name": "roe",
+    "format": "KTX2 ETC1S sRGB",
+    "width": 256,
+    "height": 256,
+    "bytes": 15468,
+    "sha256": "edb40b4f65202b7bdeb5aa5cae7f7a80386f8fbf1ed855443a20893c4d0aaa62",
+    "embedded": true
+  },
+  "uStage": [
+    [
+      0,
+      0
+    ],
+    [
+      0.5,
+      0
+    ],
+    [
+      0,
+      0.5
+    ]
+  ],
+  "count": 5,
+  "lods": [
+    {
+      "file": "egg_adhesive_leaf_lod0.glb",
+      "root": "egg_adhesive_leaf_lod0",
+      "triangles": 400,
+      "bounds": {
+        "min": [
+          -0.2927187979221344,
+          -0.20037893950939178,
+          0
+        ],
+        "max": [
+          0.2927187979221344,
+          0.20037893950939178,
+          0.2016921490430832
+        ]
+      },
+      "bytes": 25336,
+      "sha256": "77b4c04aab182001167bee29a315867e15bba773cf5de65256f736f6c8621899",
+      "raw": {
+        "errors": 0,
+        "warnings": 2,
+        "infos": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 0,
+        "infos": 0,
+        "codes": []
+      }
+    },
+    {
+      "file": "egg_adhesive_leaf_lod1.glb",
+      "root": "egg_adhesive_leaf_lod1",
+      "triangles": 160,
+      "bounds": {
+        "min": [
+          -0.2927187979221344,
+          -0.20037893950939178,
+          0
+        ],
+        "max": [
+          0.2927187979221344,
+          0.20037893950939178,
+          0.2016921490430832
+        ]
+      },
+      "bytes": 21288,
+      "sha256": "67d9a8a95d06835c6321be6fd2a7f2cf390b7bb27b8a143e0710b04bd2a79d31",
+      "raw": {
+        "errors": 0,
+        "warnings": 2,
+        "infos": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 0,
+        "infos": 0,
+        "codes": []
+      }
+    },
+    {
+      "file": "egg_adhesive_leaf_lod2.glb",
+      "root": "egg_adhesive_leaf_lod2",
+      "triangles": 60,
+      "bounds": {
+        "min": [
+          -0.2927187979221344,
+          -0.20037893950939178,
+          0
+        ],
+        "max": [
+          0.2927187979221344,
+          0.20037893950939178,
+          0.2016921490430832
+        ]
+      },
+      "bytes": 19636,
+      "sha256": "dfedd397615362d99bc90e3174425d30e6825d5e3be2bcfddd86f0489042b0b0",
+      "raw": {
+        "errors": 0,
+        "warnings": 2,
+        "infos": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 0,
+        "infos": 0,
+        "codes": []
+      }
+    }
+  ]
+}

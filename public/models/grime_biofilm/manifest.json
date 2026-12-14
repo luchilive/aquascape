@@ -1,0 +1,41 @@
+{
+  "id": "grime_biofilm",
+  "category": "texture_overlay",
+  "name": "Texture évolutive — grime_biofilm",
+  "taxon": "—",
+  "pack": "C",
+  "base": "e2ca863",
+  "status": "à valider en jeu",
+  "sizeCm": 0,
+  "units": "cm",
+  "license": "Original AquaScape, aucune ressource externe intégrée",
+  "provenance": [
+    {
+      "title": "Плесень в аквариуме, причины появления на корягах",
+      "url": "https://www.aqvium.ru/plesen-na-koryagah-v-akvariume",
+      "author": "non vérifié",
+      "license": "non vérifiée, référence documentaire uniquement"
+    }
+  ],
+  "notes": "Paramètres de conception. Valeurs nominales au repos.",
+  "source": "tools/models/serie29/",
+  "chrome": [
+    {
+      "id": "grime_biofilm",
+      "textures": 2
+    }
+  ],
+  "texture": {
+    "file": "grime_biofilm_baseColor.ktx2",
+    "bytes": 57076,
+    "sha256": "0ff74aa038ed06b627727cdb857ac8086ade4b7d6f43be4927e334e096c761ff"
+  },
+  "normalOptional": {
+    "file": "grime_biofilm_normal.ktx2",
+    "bytes": 141912,
+    "sha256": "ea7c6e65d0d32a19cd444f775e4a8fbcd78ab48d8e5b900deb9f64bbe78e7fd0"
+  },
+  "lods": [],
+  "sizePx": 1024,
+  "maskDetailPx": 512
+}

@@ -1,0 +1,41 @@
+{
+  "id": "grime_diatom_brown",
+  "category": "texture_overlay",
+  "name": "Texture évolutive — grime_diatom_brown",
+  "taxon": "—",
+  "pack": "C",
+  "base": "e2ca863",
+  "status": "à valider en jeu",
+  "sizeCm": 0,
+  "units": "cm",
+  "license": "Original AquaScape, aucune ressource externe intégrée",
+  "provenance": [
+    {
+      "title": "Algae Guide | Reef2Reef",
+      "url": "https://www.reef2reef.com/threads/algae-guide.89027",
+      "author": "non vérifié",
+      "license": "non vérifiée, référence documentaire uniquement"
+    }
+  ],
+  "notes": "Paramètres de conception. Valeurs nominales au repos.",
+  "source": "tools/models/serie29/",
+  "chrome": [
+    {
+      "id": "grime_diatom_brown",
+      "textures": 2
+    }
+  ],
+  "texture": {
+    "file": "grime_diatom_brown_baseColor.ktx2",
+    "bytes": 53959,
+    "sha256": "00af937eb025904dfc868cc69788f8144e91dc4e34b8c1c4d203207300cb29f6"
+  },
+  "normalOptional": {
+    "file": "grime_diatom_brown_normal.ktx2",
+    "bytes": 746056,
+    "sha256": "553762bcc13c13d49040a3b9a2a5a9c9811d06b2c03fab68a2386c36336f38f6"
+  },
+  "lods": [],
+  "sizePx": 1024,
+  "maskDetailPx": 256
+}

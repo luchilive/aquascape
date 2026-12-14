@@ -1,0 +1,41 @@
+{
+  "id": "grime_cyano_sheet",
+  "category": "texture_overlay",
+  "name": "Texture évolutive — grime_cyano_sheet",
+  "taxon": "—",
+  "pack": "C",
+  "base": "e2ca863",
+  "status": "à valider en jeu",
+  "sizeCm": 0,
+  "units": "cm",
+  "license": "Original AquaScape, aucune ressource externe intégrée",
+  "provenance": [
+    {
+      "title": "低予算でGo Go! 初心者アクアリウム　Σ（￣□￣；） 藍藻",
+      "url": "https://deadjunwalkin.blog.fc2.com/blog-entry-159.html",
+      "author": "non vérifié",
+      "license": "non vérifiée, référence documentaire uniquement"
+    }
+  ],
+  "notes": "Paramètres de conception. Valeurs nominales au repos.",
+  "source": "tools/models/serie29/",
+  "chrome": [
+    {
+      "id": "grime_cyano_sheet",
+      "textures": 2
+    }
+  ],
+  "texture": {
+    "file": "grime_cyano_sheet_baseColor.ktx2",
+    "bytes": 50016,
+    "sha256": "5937fd415225a0a9bdcc5f849a50e6d5474d33bc1f873149131a2388c854e54d"
+  },
+  "normalOptional": {
+    "file": "grime_cyano_sheet_normal.ktx2",
+    "bytes": 311832,
+    "sha256": "981b39a98e397d16230cd9570ec157327256376016768740eddc443847d4eed9"
+  },
+  "lods": [],
+  "sizePx": 1024,
+  "maskDetailPx": 512
+}

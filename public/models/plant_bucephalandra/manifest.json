@@ -1,0 +1,498 @@
+{
+  "id": "plant_bucephalandra",
+  "category": "plant",
+  "name": "Bucephalandra spp.",
+  "taxon": "Bucephalandra spp.",
+  "pack": "B",
+  "base": "e2ca863",
+  "status": "à valider en jeu",
+  "sizeCm": 12,
+  "units": "cm",
+  "license": "Original AquaScape, aucune ressource externe intégrée",
+  "provenance": [
+    {
+      "title": "Bucephalandra hnedá - Bucephalandra špec. Serimbu Brown' IV - HORNBACH",
+      "url": "https://www.hornbach.sk/p/bucephalandra-hneda-bucephalandra-spec-serimbu-brown-iv/10067450/",
+      "author": "non vérifié",
+      "license": "non vérifiée, référence documentaire uniquement"
+    }
+  ],
+  "notes": "Paramètres de conception. Valeurs nominales au repos.",
+  "source": "tools/models/serie29/",
+  "chrome": [
+    {
+      "file": "plant_bucephalandra_dense_lod0.glb",
+      "draw": 1,
+      "tris": 1130,
+      "clips": 1
+    },
+    {
+      "file": "plant_bucephalandra_mature_lod0.glb",
+      "draw": 1,
+      "tris": 786,
+      "clips": 1
+    },
+    {
+      "file": "plant_bucephalandra_young_lod0.glb",
+      "draw": 1,
+      "tris": 442,
+      "clips": 1
+    },
+    {
+      "file": "plant_bucephalandra_dense_lod1.glb",
+      "draw": 1,
+      "tris": 402,
+      "clips": 1
+    },
+    {
+      "file": "plant_bucephalandra_mature_lod1.glb",
+      "draw": 1,
+      "tris": 282,
+      "clips": 1
+    },
+    {
+      "file": "plant_bucephalandra_young_lod1.glb",
+      "draw": 1,
+      "tris": 162,
+      "clips": 1
+    },
+    {
+      "file": "plant_bucephalandra_dense_lod2.glb",
+      "draw": 1,
+      "tris": 246,
+      "clips": 1
+    },
+    {
+      "file": "plant_bucephalandra_mature_lod2.glb",
+      "draw": 1,
+      "tris": 174,
+      "clips": 1
+    },
+    {
+      "file": "plant_bucephalandra_young_lod2.glb",
+      "draw": 1,
+      "tris": 102,
+      "clips": 1
+    }
+  ],
+  "axes": "+Y haut, +Z avant",
+  "origin": "base",
+  "texture": {
+    "file": "plant_bucephalandra.ktx2",
+    "bytes": 104788,
+    "sha256": "d6f9b723404a5151060e6a79fa9b9755c9b766bb001122daa552b2d236d09440",
+    "embedded": true
+  },
+  "lods": [
+    {
+      "i": 13,
+      "id": "plant_bucephalandra",
+      "name": "plant_bucephalandra_dense_lod0",
+      "file": "plant_bucephalandra_dense_lod0.glb",
+      "stage": "dense",
+      "lod": 0,
+      "tex": "plant_bucephalandra",
+      "tris": 1130,
+      "bytes": 136160,
+      "sha256": "0ea8ddf4bacb667f9483cda0a9b1265a9d2cc3d3df89fc8826b361d26da12ad4",
+      "xyzCm": [
+        26.313842159012445,
+        12,
+        25.7900574277857
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 13,
+      "id": "plant_bucephalandra",
+      "name": "plant_bucephalandra_dense_lod1",
+      "file": "plant_bucephalandra_dense_lod1.glb",
+      "stage": "dense",
+      "lod": 1,
+      "tex": "plant_bucephalandra",
+      "tris": 402,
+      "bytes": 122460,
+      "sha256": "5eed16da88ac09e142ed73fe9a7f509e4a3a24c20ae45f9af22694ad041553c4",
+      "xyzCm": [
+        26.313842159012445,
+        12,
+        25.7900574277857
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 13,
+      "id": "plant_bucephalandra",
+      "name": "plant_bucephalandra_dense_lod2",
+      "file": "plant_bucephalandra_dense_lod2.glb",
+      "stage": "dense",
+      "lod": 2,
+      "tex": "plant_bucephalandra",
+      "tris": 246,
+      "bytes": 118852,
+      "sha256": "7e40fa64c5b67aac63869d0ba71f06507920121287fb73eac392fd9f39fb0011",
+      "xyzCm": [
+        26.313842159012445,
+        12,
+        25.7900574277857
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 13,
+      "id": "plant_bucephalandra",
+      "name": "plant_bucephalandra_mature_lod0",
+      "file": "plant_bucephalandra_mature_lod0.glb",
+      "stage": "mature",
+      "lod": 0,
+      "tex": "plant_bucephalandra",
+      "tris": 786,
+      "bytes": 128484,
+      "sha256": "d795ba254cfc009376c2d07fb6fa99444d2fb5b9862dd5d5a651ab1ff34e0582",
+      "xyzCm": [
+        22.20803408384083,
+        10.44,
+        21.73261443659877
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 13,
+      "id": "plant_bucephalandra",
+      "name": "plant_bucephalandra_mature_lod1",
+      "file": "plant_bucephalandra_mature_lod1.glb",
+      "stage": "mature",
+      "lod": 1,
+      "tex": "plant_bucephalandra",
+      "tris": 282,
+      "bytes": 118956,
+      "sha256": "8bbba859f70fc0efdce158ff697941905faec867317ca878e2af1b5c8019fb85",
+      "xyzCm": [
+        22.20803408384083,
+        10.44,
+        21.73261443659877
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 13,
+      "id": "plant_bucephalandra",
+      "name": "plant_bucephalandra_mature_lod2",
+      "file": "plant_bucephalandra_mature_lod2.glb",
+      "stage": "mature",
+      "lod": 2,
+      "tex": "plant_bucephalandra",
+      "tris": 174,
+      "bytes": 116460,
+      "sha256": "7ef1f68ed9544f994f07aecae6e864076d64ea573ff5215bd0f1a4c11e53b6c5",
+      "xyzCm": [
+        22.20803408384083,
+        10.44,
+        21.73261443659877
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 13,
+      "id": "plant_bucephalandra",
+      "name": "plant_bucephalandra_young_lod0",
+      "file": "plant_bucephalandra_young_lod0.glb",
+      "stage": "young",
+      "lod": 0,
+      "tex": "plant_bucephalandra",
+      "tris": 442,
+      "bytes": 120636,
+      "sha256": "a106a6e5c156d2805be79303a339254d353065e0eeacf1cea27abe7af59dcdf6",
+      "xyzCm": [
+        15.463522531127815,
+        6.4799999999999995,
+        15.132486366507656
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 13,
+      "id": "plant_bucephalandra",
+      "name": "plant_bucephalandra_young_lod1",
+      "file": "plant_bucephalandra_young_lod1.glb",
+      "stage": "young",
+      "lod": 1,
+      "tex": "plant_bucephalandra",
+      "tris": 162,
+      "bytes": 115572,
+      "sha256": "cc398d9b525355becf2745ec7f95430222462c50d7c4021a63585a5c30d81f58",
+      "xyzCm": [
+        15.463522531127815,
+        6.4799999999999995,
+        15.132486366507656
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 13,
+      "id": "plant_bucephalandra",
+      "name": "plant_bucephalandra_young_lod2",
+      "file": "plant_bucephalandra_young_lod2.glb",
+      "stage": "young",
+      "lod": 2,
+      "tex": "plant_bucephalandra",
+      "tris": 102,
+      "bytes": 114220,
+      "sha256": "f1b7e65ea56f9bb7469444c7c3190f03397602e4695a0d28f2eb923eeba22f63",
+      "xyzCm": [
+        15.463522531127815,
+        6.4799999999999995,
+        15.132486366507656
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    }
+  ],
+  "blender": [
+    "plant_bucephalandra_dense.blend",
+    "plant_bucephalandra_mature.blend",
+    "plant_bucephalandra_young.blend"
+  ]
+}

@@ -1,0 +1,498 @@
+{
+  "id": "plant_staurogyne_repens",
+  "category": "plant",
+  "name": "Staurogyne repens",
+  "taxon": "Staurogyne repens",
+  "pack": "B",
+  "base": "e2ca863",
+  "status": "à valider en jeu",
+  "sizeCm": 4,
+  "units": "cm",
+  "license": "Original AquaScape, aucune ressource externe intégrée",
+  "provenance": [
+    {
+      "title": "Staurogyne repens – foreground plant | Discus Store",
+      "url": "https://discus-store.com/en/en-staurogyne-repens.html",
+      "author": "non vérifié",
+      "license": "non vérifiée, référence documentaire uniquement"
+    }
+  ],
+  "notes": "Paramètres de conception. Valeurs nominales au repos.",
+  "source": "tools/models/serie29/",
+  "chrome": [
+    {
+      "file": "plant_staurogyne_repens_dense_lod0.glb",
+      "draw": 1,
+      "tris": 1056,
+      "clips": 1
+    },
+    {
+      "file": "plant_staurogyne_repens_mature_lod0.glb",
+      "draw": 1,
+      "tris": 878,
+      "clips": 1
+    },
+    {
+      "file": "plant_staurogyne_repens_young_lod0.glb",
+      "draw": 1,
+      "tris": 522,
+      "clips": 1
+    },
+    {
+      "file": "plant_staurogyne_repens_dense_lod1.glb",
+      "draw": 1,
+      "tris": 384,
+      "clips": 1
+    },
+    {
+      "file": "plant_staurogyne_repens_mature_lod1.glb",
+      "draw": 1,
+      "tris": 318,
+      "clips": 1
+    },
+    {
+      "file": "plant_staurogyne_repens_young_lod1.glb",
+      "draw": 1,
+      "tris": 186,
+      "clips": 1
+    },
+    {
+      "file": "plant_staurogyne_repens_dense_lod2.glb",
+      "draw": 1,
+      "tris": 240,
+      "clips": 1
+    },
+    {
+      "file": "plant_staurogyne_repens_mature_lod2.glb",
+      "draw": 1,
+      "tris": 198,
+      "clips": 1
+    },
+    {
+      "file": "plant_staurogyne_repens_young_lod2.glb",
+      "draw": 1,
+      "tris": 114,
+      "clips": 1
+    }
+  ],
+  "axes": "+Y haut, +Z avant",
+  "origin": "base",
+  "texture": {
+    "file": "plant_staurogyne_repens.ktx2",
+    "bytes": 107005,
+    "sha256": "c0764babbc19c13ce59bcccd72d0f90639e0f2fe2cbfbd075e09c5d2bf7d49ff",
+    "embedded": true
+  },
+  "lods": [
+    {
+      "i": 19,
+      "id": "plant_staurogyne_repens",
+      "name": "plant_staurogyne_repens_dense_lod0",
+      "file": "plant_staurogyne_repens_dense_lod0.glb",
+      "stage": "dense",
+      "lod": 0,
+      "tex": "plant_staurogyne_repens",
+      "tris": 1056,
+      "bytes": 136328,
+      "sha256": "fefe2fc61970f078e035ae573735fc916213d42be0bfd0ca1f9de185d895b750",
+      "xyzCm": [
+        4,
+        1.8687462198393596,
+        3.3372518067490735
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 19,
+      "id": "plant_staurogyne_repens",
+      "name": "plant_staurogyne_repens_dense_lod1",
+      "file": "plant_staurogyne_repens_dense_lod1.glb",
+      "stage": "dense",
+      "lod": 1,
+      "tex": "plant_staurogyne_repens",
+      "tris": 384,
+      "bytes": 124164,
+      "sha256": "9f52d4c02b8aeeff33bb7e746e2628d82a3d423114ce83f3fa153fb266bd45db",
+      "xyzCm": [
+        4,
+        1.8687462198393596,
+        3.3372518067490735
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 19,
+      "id": "plant_staurogyne_repens",
+      "name": "plant_staurogyne_repens_dense_lod2",
+      "file": "plant_staurogyne_repens_dense_lod2.glb",
+      "stage": "dense",
+      "lod": 2,
+      "tex": "plant_staurogyne_repens",
+      "tris": 240,
+      "bytes": 120780,
+      "sha256": "3eed6f4d9947cf0737e4d7dc2a80027e1b646600e839b0c0ff68856d1a3058da",
+      "xyzCm": [
+        4,
+        1.8687462198393596,
+        3.3372518067490735
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 19,
+      "id": "plant_staurogyne_repens",
+      "name": "plant_staurogyne_repens_mature_lod0",
+      "file": "plant_staurogyne_repens_mature_lod0.glb",
+      "stage": "mature",
+      "lod": 0,
+      "tex": "plant_staurogyne_repens",
+      "tris": 878,
+      "bytes": 132300,
+      "sha256": "b098ac501a347d75c118845c8078da04d6ebeab2e12cf4078f80c790a1ed0e93",
+      "xyzCm": [
+        3.203604338643668,
+        1.9483992690760021,
+        3.48
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 19,
+      "id": "plant_staurogyne_repens",
+      "name": "plant_staurogyne_repens_mature_lod1",
+      "file": "plant_staurogyne_repens_mature_lod1.glb",
+      "stage": "mature",
+      "lod": 1,
+      "tex": "plant_staurogyne_repens",
+      "tris": 318,
+      "bytes": 122160,
+      "sha256": "d3f95e33f144536f8090718a5f4e8d943a3c4053010a4034c09ac9fc90733e4a",
+      "xyzCm": [
+        3.203604338643668,
+        1.9483992690760021,
+        3.48
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 19,
+      "id": "plant_staurogyne_repens",
+      "name": "plant_staurogyne_repens_mature_lod2",
+      "file": "plant_staurogyne_repens_mature_lod2.glb",
+      "stage": "mature",
+      "lod": 2,
+      "tex": "plant_staurogyne_repens",
+      "tris": 198,
+      "bytes": 119556,
+      "sha256": "bb9712d3ef06db4de2f1b086534c8779a679c2d0cc308154d4a65fe1980b1f16",
+      "xyzCm": [
+        3.203604338643668,
+        1.9483992690760021,
+        3.48
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 19,
+      "id": "plant_staurogyne_repens",
+      "name": "plant_staurogyne_repens_young_lod0",
+      "file": "plant_staurogyne_repens_young_lod0.glb",
+      "stage": "young",
+      "lod": 0,
+      "tex": "plant_staurogyne_repens",
+      "tris": 522,
+      "bytes": 124364,
+      "sha256": "da09a828c4dfbbf6c8967c8e66cd51ee15a690d579791cefa47727f49018af96",
+      "xyzCm": [
+        1.7504263753564864,
+        1.2058699930948462,
+        2.16
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 19,
+      "id": "plant_staurogyne_repens",
+      "name": "plant_staurogyne_repens_young_lod1",
+      "file": "plant_staurogyne_repens_young_lod1.glb",
+      "stage": "young",
+      "lod": 1,
+      "tex": "plant_staurogyne_repens",
+      "tris": 186,
+      "bytes": 118408,
+      "sha256": "e7520b96712b3f1c29caa260f7acb77b1bed753afdc0c1b90ba9df12f801fc80",
+      "xyzCm": [
+        1.7504263753564864,
+        1.2058699930948462,
+        2.16
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 19,
+      "id": "plant_staurogyne_repens",
+      "name": "plant_staurogyne_repens_young_lod2",
+      "file": "plant_staurogyne_repens_young_lod2.glb",
+      "stage": "young",
+      "lod": 2,
+      "tex": "plant_staurogyne_repens",
+      "tris": 114,
+      "bytes": 116768,
+      "sha256": "5352c0a66caa0f931cff663e46e68b37b85f8675e19ae46dda95739bb4852f1f",
+      "xyzCm": [
+        1.7504263753564864,
+        1.2058699930948462,
+        2.16
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    }
+  ],
+  "blender": [
+    "plant_staurogyne_repens_dense.blend",
+    "plant_staurogyne_repens_mature.blend",
+    "plant_staurogyne_repens_young.blend"
+  ]
+}

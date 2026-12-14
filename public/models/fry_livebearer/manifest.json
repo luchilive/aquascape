@@ -1,0 +1,253 @@
+{
+  "id": "fry_livebearer",
+  "category": "fish_juvenile",
+  "name": "Juvénile — famille livebearer (Guppy, molly, platy, xipho)",
+  "taxon": "—",
+  "pack": "A1",
+  "base": "e2ca863",
+  "status": "à valider en jeu",
+  "sizeCm": 1.5,
+  "units": "cm",
+  "license": "Original AquaScape, aucune ressource externe intégrée",
+  "provenance": [
+    {
+      "title": "غوبي فراي (22 صورة): ما مدى سرعة نموها؟ الاعتناء بهم لشهور. هل يمكن زرع اليرقات في حوض مائي مشترك؟ متى يتم الزرع؟ كيفية تحديد الجنس؟",
+      "url": "https://fashionhub-ar.decorexpro.com/akvariumnye-rybki/vidy/malki-guppi/",
+      "author": "non vérifié",
+      "license": "non vérifiée, référence documentaire uniquement"
+    }
+  ],
+  "notes": "Paramètres de conception. Valeurs nominales au repos.",
+  "source": "tools/models/serie29/",
+  "chrome": [
+    {
+      "file": "fish_juv_livebearer_lod0.glb",
+      "draw": 8,
+      "tris": 1178,
+      "clips": 8
+    },
+    {
+      "file": "fish_juv_livebearer_lod1.glb",
+      "draw": 8,
+      "tris": 512,
+      "clips": 8
+    },
+    {
+      "file": "fish_juv_livebearer_lod2.glb",
+      "draw": 8,
+      "tris": 214,
+      "clips": 8
+    }
+  ],
+  "axes": "+Y haut, +Z avant",
+  "origin": "mi-corps",
+  "texture": {
+    "file": "fry.ktx2",
+    "bytes": 24986,
+    "sha256": "fb555a75014fe0db4da6d2df7bd4a17fa399a004182cdcbf9888a3f7987c63df",
+    "embedded": true
+  },
+  "lods": [
+    {
+      "i": 6,
+      "id": "fry_livebearer",
+      "name": "fish_juv_livebearer_lod0",
+      "file": "fish_juv_livebearer_lod0.glb",
+      "stage": "",
+      "lod": 0,
+      "tex": "fry",
+      "tris": 1010,
+      "bytes": 77760,
+      "sha256": "c246696d0955b9dbb62700235197a1952090153c48d258a884d1327e0d4f03e1",
+      "xyzCm": [
+        0.4515790950023902,
+        0.5462089059943366,
+        1.5
+      ],
+      "bones": [
+        "root",
+        "head",
+        "spine_01",
+        "spine_02",
+        "spine_03",
+        "spine_04",
+        "spine_05",
+        "spine_06",
+        "spine_07",
+        "spine_08",
+        "joint_fin_caudal",
+        "joint_fin_dorsal",
+        "joint_fin_anal",
+        "joint_fin_adipose",
+        "joint_fin_pectoral_l",
+        "joint_fin_pectoral_r",
+        "joint_fin_pelvic_l",
+        "joint_fin_pelvic_r",
+        "joint_mouth"
+      ],
+      "clips": [
+        "swim_slow",
+        "swim_fast",
+        "idle_hover",
+        "turn_left",
+        "turn_right",
+        "eat",
+        "sick",
+        "dead"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 9,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 7,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 6,
+      "id": "fry_livebearer",
+      "name": "fish_juv_livebearer_lod1",
+      "file": "fish_juv_livebearer_lod1.glb",
+      "stage": "",
+      "lod": 1,
+      "tex": "fry",
+      "tris": 428,
+      "bytes": 68852,
+      "sha256": "9bcf31286cf4cd1be03589324cda11f6a73f0f4ed0449c659ac9468a1b91f0d1",
+      "xyzCm": [
+        0.4515790950023902,
+        0.5462089059943366,
+        1.5
+      ],
+      "bones": [
+        "root",
+        "head",
+        "spine_01",
+        "spine_02",
+        "spine_03",
+        "spine_04",
+        "spine_05",
+        "spine_06",
+        "spine_07",
+        "spine_08",
+        "joint_fin_caudal",
+        "joint_fin_dorsal",
+        "joint_fin_anal",
+        "joint_fin_adipose",
+        "joint_fin_pectoral_l",
+        "joint_fin_pectoral_r",
+        "joint_fin_pelvic_l",
+        "joint_fin_pelvic_r",
+        "joint_mouth"
+      ],
+      "clips": [
+        "swim_slow",
+        "swim_fast",
+        "idle_hover",
+        "turn_left",
+        "turn_right",
+        "eat",
+        "sick",
+        "dead"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 9,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 7,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 6,
+      "id": "fry_livebearer",
+      "name": "fish_juv_livebearer_lod2",
+      "file": "fish_juv_livebearer_lod2.glb",
+      "stage": "",
+      "lod": 2,
+      "tex": "fry",
+      "tris": 172,
+      "bytes": 65536,
+      "sha256": "3fa82e9edbcea7829658b567f28886dfb44f8dac9949de8f38a0dc260efafbd4",
+      "xyzCm": [
+        0.4515790950023902,
+        0.5462089059943366,
+        1.5
+      ],
+      "bones": [
+        "root",
+        "head",
+        "spine_01",
+        "spine_02",
+        "spine_03",
+        "spine_04",
+        "spine_05",
+        "spine_06",
+        "spine_07",
+        "spine_08",
+        "joint_fin_caudal",
+        "joint_fin_dorsal",
+        "joint_fin_anal",
+        "joint_fin_adipose",
+        "joint_fin_pectoral_l",
+        "joint_fin_pectoral_r",
+        "joint_fin_pelvic_l",
+        "joint_fin_pelvic_r",
+        "joint_mouth"
+      ],
+      "clips": [
+        "swim_slow",
+        "swim_fast",
+        "idle_hover",
+        "turn_left",
+        "turn_right",
+        "eat",
+        "sick",
+        "dead"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 9,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 7,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    }
+  ],
+  "blender": [
+    "fish_juv_livebearer.blend"
+  ]
+}

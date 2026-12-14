@@ -1,0 +1,143 @@
+{
+  "id": "algae_hair_tuft",
+  "category": "algae",
+  "latin": null,
+  "base": "e2ca863",
+  "pack": "C",
+  "status": "à valider",
+  "units": "cm",
+  "sizeCm": 4,
+  "origin": "pied",
+  "axes": "+Y haut, +Z avant",
+  "notes": "Paramètres de conception pour les dimensions, couleurs, matériaux et effectifs.",
+  "animations": [],
+  "source": "tools/models/suite3/algae_hair_tuft.blend",
+  "license": "Original AquaScape, aucune ressource externe intégrée",
+  "provenance": [
+    {
+      "title": "Green Hair Algae: 3 Quick Fixes & Get Rid of Them Easily",
+      "url": "https://theaquariumguide.com/articles/hair-algae-causes-and-how-to-get-rid-of-them",
+      "author": "non vérifié",
+      "license": "non vérifiée, consultation documentaire uniquement"
+    }
+  ],
+  "texture": {
+    "name": "algae_hair_tuft",
+    "format": "KTX2 ETC1S sRGB",
+    "width": 512,
+    "height": 512,
+    "bytes": 28333,
+    "sha256": "043e38839e82ef2327161ddcff85c1cf938c42598cf2f068c84942edf1df0d6a",
+    "embedded": true
+  },
+  "lods": [
+    {
+      "file": "algae_hair_tuft_lod0.glb",
+      "root": "algae_hair_tuft_lod0",
+      "triangles": 48,
+      "bounds": {
+        "min": [
+          -2.2298059463500977,
+          0,
+          -3.2094240188598633
+        ],
+        "max": [
+          4.97688102722168,
+          4,
+          3.174982786178589
+        ]
+      },
+      "bytes": 32392,
+      "sha256": "2188c1a1bf189d65bfab145920d7b964b7c476c37544323ffe1892479a3708c8",
+      "raw": {
+        "errors": 0,
+        "warnings": 2,
+        "infos": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 0,
+        "infos": 0,
+        "codes": []
+      }
+    },
+    {
+      "file": "algae_hair_tuft_lod1.glb",
+      "root": "algae_hair_tuft_lod1",
+      "triangles": 20,
+      "bounds": {
+        "min": [
+          -2.2298059463500977,
+          0,
+          -3.2094240188598633
+        ],
+        "max": [
+          4.97688102722168,
+          4,
+          3.174982786178589
+        ]
+      },
+      "bytes": 31624,
+      "sha256": "28719b042de3d14696b8b5d83de8df45355102dceb4eecd06068f927cc25fd9f",
+      "raw": {
+        "errors": 0,
+        "warnings": 2,
+        "infos": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 0,
+        "infos": 0,
+        "codes": []
+      }
+    },
+    {
+      "file": "algae_hair_tuft_lod2.glb",
+      "root": "algae_hair_tuft_lod2",
+      "triangles": 6,
+      "bounds": {
+        "min": [
+          -2.2298059463500977,
+          0,
+          -3.637787342071533
+        ],
+        "max": [
+          4.97688102722168,
+          4,
+          2.746619462966919
+        ]
+      },
+      "bytes": 31144,
+      "sha256": "d08cb31f3b5bbcb6c19b702a06a675c6632bc72a74642a8e82b5e92e7a91f9a1",
+      "raw": {
+        "errors": 0,
+        "warnings": 2,
+        "infos": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 0,
+        "infos": 0,
+        "codes": []
+      }
+    }
+  ]
+}

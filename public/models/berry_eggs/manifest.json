@@ -1,0 +1,172 @@
+{
+  "id": "berry_eggs",
+  "category": "egg",
+  "name": "Œufs de crevette sous l’abdomen (3 stades)",
+  "taxon": "—",
+  "pack": "A1",
+  "base": "e2ca863",
+  "status": "à valider en jeu",
+  "sizeCm": 0.4,
+  "units": "cm",
+  "license": "Original AquaScape, aucune ressource externe intégrée",
+  "provenance": [
+    {
+      "title": "Neocaridina Shrimp Care & Breeding Guide | Windy City Aquariums",
+      "url": "https://www.windycityaquariums.com/blogs/blog/neocaridina-shrimp-care-and-breeding-guide",
+      "author": "non vérifié",
+      "license": "non vérifiée, référence documentaire uniquement"
+    }
+  ],
+  "notes": "Paramètres de conception. Valeurs nominales au repos.",
+  "source": "tools/models/serie29/",
+  "chrome": [
+    {
+      "file": "berry_eggs_lod0.glb",
+      "draw": 1,
+      "tris": 448,
+      "clips": 0
+    },
+    {
+      "file": "berry_eggs_lod1.glb",
+      "draw": 1,
+      "tris": 168,
+      "clips": 0
+    },
+    {
+      "file": "berry_eggs_lod2.glb",
+      "draw": 1,
+      "tris": 56,
+      "clips": 0
+    }
+  ],
+  "axes": "+Y haut, +Z avant",
+  "origin": "centre au point d’attache",
+  "texture": {
+    "file": "berry.ktx2",
+    "bytes": 8909,
+    "sha256": "a1dcd92ae037c7ab2a4ce1a493e0209dbcb4162f848ccd07c02a7d56eb740c3c",
+    "embedded": true
+  },
+  "lods": [
+    {
+      "i": 0,
+      "id": "berry_eggs",
+      "name": "berry_eggs_lod0",
+      "file": "berry_eggs_lod0.glb",
+      "stage": "",
+      "lod": 0,
+      "tex": "berry",
+      "tris": 448,
+      "bytes": 17732,
+      "sha256": "a282c32304cb0a33f4bffddf9123a3f42550b5c2cc80c220834a930e8f7bb7cc",
+      "xyzCm": [
+        0.3761627348659933,
+        0.2495843497830671,
+        0.4
+      ],
+      "bones": [],
+      "clips": [],
+      "raw": {
+        "errors": 0,
+        "warnings": 2,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 0,
+        "codes": []
+      }
+    },
+    {
+      "i": 0,
+      "id": "berry_eggs",
+      "name": "berry_eggs_lod1",
+      "file": "berry_eggs_lod1.glb",
+      "stage": "",
+      "lod": 1,
+      "tex": "berry",
+      "tris": 168,
+      "bytes": 14124,
+      "sha256": "2353dd15eeaadafc83f50c848ae0d6d27981b5480c032357a7bbaddeb94faf48",
+      "xyzCm": [
+        0.3761627348659933,
+        0.2495843497830671,
+        0.4
+      ],
+      "bones": [],
+      "clips": [],
+      "raw": {
+        "errors": 0,
+        "warnings": 2,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 0,
+        "codes": []
+      }
+    },
+    {
+      "i": 0,
+      "id": "berry_eggs",
+      "name": "berry_eggs_lod2",
+      "file": "berry_eggs_lod2.glb",
+      "stage": "",
+      "lod": 2,
+      "tex": "berry",
+      "tris": 56,
+      "bytes": 12580,
+      "sha256": "55fd13a9c15654d5eacff4da5291709924ee13fbf3a6812a7ca39254ae2164cc",
+      "xyzCm": [
+        0.3761627348659933,
+        0.2495843497830671,
+        0.4
+      ],
+      "bones": [],
+      "clips": [],
+      "raw": {
+        "errors": 0,
+        "warnings": 2,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 0,
+        "codes": []
+      }
+    }
+  ],
+  "blender": [
+    "berry_eggs.blend"
+  ],
+  "offsets": [
+    [
+      0,
+      0
+    ],
+    [
+      0.5,
+      0
+    ],
+    [
+      0,
+      0.5
+    ]
+  ],
+  "anchor": "pleopod_anchor"
+}

@@ -1,0 +1,498 @@
+{
+  "id": "plant_hemianthus_callitrichoides",
+  "category": "plant",
+  "name": "Hemianthus callitrichoides",
+  "taxon": "Hemianthus callitrichoides",
+  "pack": "B",
+  "base": "e2ca863",
+  "status": "à valider en jeu",
+  "sizeCm": 4,
+  "units": "cm",
+  "license": "Original AquaScape, aucune ressource externe intégrée",
+  "provenance": [
+    {
+      "title": "Planta naturala de acvariu, Tropica, Micranthemum callitrichoides Cuba\n – endler",
+      "url": "https://endler.ro/products/hemianthus-callitrichoides-cuba",
+      "author": "non vérifié",
+      "license": "non vérifiée, référence documentaire uniquement"
+    }
+  ],
+  "notes": "Paramètres de conception. Valeurs nominales au repos.",
+  "source": "tools/models/serie29/",
+  "chrome": [
+    {
+      "file": "plant_hemianthus_callitrichoides_dense_lod0.glb",
+      "draw": 1,
+      "tris": 1056,
+      "clips": 1
+    },
+    {
+      "file": "plant_hemianthus_callitrichoides_mature_lod0.glb",
+      "draw": 1,
+      "tris": 878,
+      "clips": 1
+    },
+    {
+      "file": "plant_hemianthus_callitrichoides_young_lod0.glb",
+      "draw": 1,
+      "tris": 522,
+      "clips": 1
+    },
+    {
+      "file": "plant_hemianthus_callitrichoides_dense_lod1.glb",
+      "draw": 1,
+      "tris": 384,
+      "clips": 1
+    },
+    {
+      "file": "plant_hemianthus_callitrichoides_mature_lod1.glb",
+      "draw": 1,
+      "tris": 318,
+      "clips": 1
+    },
+    {
+      "file": "plant_hemianthus_callitrichoides_young_lod1.glb",
+      "draw": 1,
+      "tris": 186,
+      "clips": 1
+    },
+    {
+      "file": "plant_hemianthus_callitrichoides_dense_lod2.glb",
+      "draw": 1,
+      "tris": 240,
+      "clips": 1
+    },
+    {
+      "file": "plant_hemianthus_callitrichoides_mature_lod2.glb",
+      "draw": 1,
+      "tris": 198,
+      "clips": 1
+    },
+    {
+      "file": "plant_hemianthus_callitrichoides_young_lod2.glb",
+      "draw": 1,
+      "tris": 114,
+      "clips": 1
+    }
+  ],
+  "axes": "+Y haut, +Z avant",
+  "origin": "base",
+  "texture": {
+    "file": "plant_hemianthus_callitrichoides.ktx2",
+    "bytes": 111983,
+    "sha256": "fc9570c63dbfedd13c581a51488e010851e095db0607c9b9914370ada06fbfdc",
+    "embedded": true
+  },
+  "lods": [
+    {
+      "i": 17,
+      "id": "plant_hemianthus_callitrichoides",
+      "name": "plant_hemianthus_callitrichoides_dense_lod0",
+      "file": "plant_hemianthus_callitrichoides_dense_lod0.glb",
+      "stage": "dense",
+      "lod": 0,
+      "tex": "plant_hemianthus_callitrichoides",
+      "tris": 1056,
+      "bytes": 142152,
+      "sha256": "ab85cf96cfca7a0b68235635b2e3edbe1e209a8fc6aae18b997dba3219ec9914",
+      "xyzCm": [
+        4,
+        0.8256615291246785,
+        3.5141395139649925
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 17,
+      "id": "plant_hemianthus_callitrichoides",
+      "name": "plant_hemianthus_callitrichoides_dense_lod1",
+      "file": "plant_hemianthus_callitrichoides_dense_lod1.glb",
+      "stage": "dense",
+      "lod": 1,
+      "tex": "plant_hemianthus_callitrichoides",
+      "tris": 384,
+      "bytes": 129324,
+      "sha256": "f2a85288d3ed951069e6807431a0272154b652499565068867999cf1697fc0cd",
+      "xyzCm": [
+        4,
+        0.8256615291246785,
+        3.5141395139649925
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 17,
+      "id": "plant_hemianthus_callitrichoides",
+      "name": "plant_hemianthus_callitrichoides_dense_lod2",
+      "file": "plant_hemianthus_callitrichoides_dense_lod2.glb",
+      "stage": "dense",
+      "lod": 2,
+      "tex": "plant_hemianthus_callitrichoides",
+      "tris": 240,
+      "bytes": 125884,
+      "sha256": "7846a9852416f162804aab4471fc6f4c5ff716d03a887b1340d4a42884d8d328",
+      "xyzCm": [
+        4,
+        0.8256615291246785,
+        3.5141395139649925
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 17,
+      "id": "plant_hemianthus_callitrichoides",
+      "name": "plant_hemianthus_callitrichoides_mature_lod0",
+      "file": "plant_hemianthus_callitrichoides_mature_lod0.glb",
+      "stage": "mature",
+      "lod": 0,
+      "tex": "plant_hemianthus_callitrichoides",
+      "tris": 878,
+      "bytes": 138040,
+      "sha256": "43ae509b2fc4d253203df081c5c1f79de5e8f6b6abb23f31e1d1119d431072ca",
+      "xyzCm": [
+        3.122864447725236,
+        0.8135503133443164,
+        3.48
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 17,
+      "id": "plant_hemianthus_callitrichoides",
+      "name": "plant_hemianthus_callitrichoides_mature_lod1",
+      "file": "plant_hemianthus_callitrichoides_mature_lod1.glb",
+      "stage": "mature",
+      "lod": 1,
+      "tex": "plant_hemianthus_callitrichoides",
+      "tris": 318,
+      "bytes": 127300,
+      "sha256": "db5f1089eff95cf21695ad39735b6451b52d283ce6f87f2755b07564ffe00c62",
+      "xyzCm": [
+        3.122864447725236,
+        0.8135503133443164,
+        3.48
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 17,
+      "id": "plant_hemianthus_callitrichoides",
+      "name": "plant_hemianthus_callitrichoides_mature_lod2",
+      "file": "plant_hemianthus_callitrichoides_mature_lod2.glb",
+      "stage": "mature",
+      "lod": 2,
+      "tex": "plant_hemianthus_callitrichoides",
+      "tris": 198,
+      "bytes": 124644,
+      "sha256": "8a8c8df398426440f6a5d8e7eb9aebbbecd1331e199195074f4e57f0fc4943c8",
+      "xyzCm": [
+        3.122864447725236,
+        0.8135503133443164,
+        3.48
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 17,
+      "id": "plant_hemianthus_callitrichoides",
+      "name": "plant_hemianthus_callitrichoides_young_lod0",
+      "file": "plant_hemianthus_callitrichoides_young_lod0.glb",
+      "stage": "young",
+      "lod": 0,
+      "tex": "plant_hemianthus_callitrichoides",
+      "tris": 522,
+      "bytes": 129796,
+      "sha256": "b6b34d7dc459f7fa4683470b4db15f464416474deee301d3bc1a983fa5f706af",
+      "xyzCm": [
+        1.422433928034774,
+        0.5758651602778602,
+        2.16
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 17,
+      "id": "plant_hemianthus_callitrichoides",
+      "name": "plant_hemianthus_callitrichoides_young_lod1",
+      "file": "plant_hemianthus_callitrichoides_young_lod1.glb",
+      "stage": "young",
+      "lod": 1,
+      "tex": "plant_hemianthus_callitrichoides",
+      "tris": 186,
+      "bytes": 123496,
+      "sha256": "8688ad1393dac984b2bec63c5403e8f4932e79ec19cb6c8764bd79aa63cb00f1",
+      "xyzCm": [
+        1.422433928034774,
+        0.5758651602778602,
+        2.16
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 17,
+      "id": "plant_hemianthus_callitrichoides",
+      "name": "plant_hemianthus_callitrichoides_young_lod2",
+      "file": "plant_hemianthus_callitrichoides_young_lod2.glb",
+      "stage": "young",
+      "lod": 2,
+      "tex": "plant_hemianthus_callitrichoides",
+      "tris": 114,
+      "bytes": 121816,
+      "sha256": "dcec5f0ddfe9b999630c798ccc74f25b62885f8f238515f5d15614ed8d7c0d80",
+      "xyzCm": [
+        1.422433928034774,
+        0.5758651602778602,
+        2.16
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    }
+  ],
+  "blender": [
+    "plant_hemianthus_callitrichoides_dense.blend",
+    "plant_hemianthus_callitrichoides_mature.blend",
+    "plant_hemianthus_callitrichoides_young.blend"
+  ]
+}

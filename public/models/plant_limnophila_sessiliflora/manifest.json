@@ -1,0 +1,652 @@
+{
+  "id": "plant_limnophila_sessiliflora",
+  "category": "plant",
+  "name": "Limnophila sessiliflora",
+  "taxon": "Limnophila sessiliflora",
+  "pack": "B",
+  "base": "e2ca863",
+  "status": "à valider en jeu",
+  "sizeCm": 35,
+  "units": "cm",
+  "license": "Original AquaScape, aucune ressource externe intégrée",
+  "provenance": [
+    {
+      "title": "Limnophila Sessiliflora - submerged - Aquarium Strands – Lincspplants",
+      "url": "https://www.lincsplants.com/products/limnophila-sessiliflora-submerged-aquarium-strands",
+      "author": "non vérifié",
+      "license": "non vérifiée, référence documentaire uniquement"
+    }
+  ],
+  "notes": "Paramètres de conception. Valeurs nominales au repos.",
+  "source": "tools/models/serie29/",
+  "chrome": [
+    {
+      "file": "plant_limnophila_sessiliflora_dense_lod0.glb",
+      "draw": 1,
+      "tris": 2640,
+      "clips": 1
+    },
+    {
+      "file": "plant_limnophila_sessiliflora_emersed_lod0.glb",
+      "draw": 1,
+      "tris": 352,
+      "clips": 1
+    },
+    {
+      "file": "plant_limnophila_sessiliflora_mature_lod0.glb",
+      "draw": 1,
+      "tris": 1760,
+      "clips": 1
+    },
+    {
+      "file": "plant_limnophila_sessiliflora_young_lod0.glb",
+      "draw": 1,
+      "tris": 880,
+      "clips": 1
+    },
+    {
+      "file": "plant_limnophila_sessiliflora_dense_lod1.glb",
+      "draw": 1,
+      "tris": 864,
+      "clips": 1
+    },
+    {
+      "file": "plant_limnophila_sessiliflora_emersed_lod1.glb",
+      "draw": 1,
+      "tris": 208,
+      "clips": 1
+    },
+    {
+      "file": "plant_limnophila_sessiliflora_mature_lod1.glb",
+      "draw": 1,
+      "tris": 576,
+      "clips": 1
+    },
+    {
+      "file": "plant_limnophila_sessiliflora_young_lod1.glb",
+      "draw": 1,
+      "tris": 288,
+      "clips": 1
+    },
+    {
+      "file": "plant_limnophila_sessiliflora_dense_lod2.glb",
+      "draw": 1,
+      "tris": 252,
+      "clips": 1
+    },
+    {
+      "file": "plant_limnophila_sessiliflora_emersed_lod2.glb",
+      "draw": 1,
+      "tris": 84,
+      "clips": 1
+    },
+    {
+      "file": "plant_limnophila_sessiliflora_mature_lod2.glb",
+      "draw": 1,
+      "tris": 168,
+      "clips": 1
+    },
+    {
+      "file": "plant_limnophila_sessiliflora_young_lod2.glb",
+      "draw": 1,
+      "tris": 84,
+      "clips": 1
+    }
+  ],
+  "axes": "+Y haut, +Z avant",
+  "origin": "base",
+  "texture": {
+    "file": "plant_limnophila_sessiliflora.ktx2",
+    "bytes": 112411,
+    "sha256": "b7512521f9571125dc8df49f6fd82716f1a0782f6b3bbd371aef03cbb2509f94",
+    "embedded": true
+  },
+  "lods": [
+    {
+      "i": 21,
+      "id": "plant_limnophila_sessiliflora",
+      "name": "plant_limnophila_sessiliflora_dense_lod0",
+      "file": "plant_limnophila_sessiliflora_dense_lod0.glb",
+      "stage": "dense",
+      "lod": 0,
+      "tex": "plant_limnophila_sessiliflora",
+      "tris": 2640,
+      "bytes": 284884,
+      "sha256": "706ae7d427ef65aabbb0f5fd3f7115e00c9dbad822ef7a921ca33e559aafb6bc",
+      "xyzCm": [
+        21.183647764391647,
+        35,
+        21.974280133375046
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 21,
+      "id": "plant_limnophila_sessiliflora",
+      "name": "plant_limnophila_sessiliflora_dense_lod1",
+      "file": "plant_limnophila_sessiliflora_dense_lod1.glb",
+      "stage": "dense",
+      "lod": 1,
+      "tex": "plant_limnophila_sessiliflora",
+      "tris": 864,
+      "bytes": 165180,
+      "sha256": "85a910a12b6bde0e2f4844114083c2a82008fba2aa64fa6ddc240742fe98f535",
+      "xyzCm": [
+        21.183647764391647,
+        35,
+        21.974280133375046
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 21,
+      "id": "plant_limnophila_sessiliflora",
+      "name": "plant_limnophila_sessiliflora_dense_lod2",
+      "file": "plant_limnophila_sessiliflora_dense_lod2.glb",
+      "stage": "dense",
+      "lod": 2,
+      "tex": "plant_limnophila_sessiliflora",
+      "tris": 252,
+      "bytes": 129884,
+      "sha256": "fd386d80ae62069e3b54b5686bc7f66985a0527bceb33f0bf109fe72109a3139",
+      "xyzCm": [
+        21.183647764391647,
+        35,
+        21.974280133375046
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 21,
+      "id": "plant_limnophila_sessiliflora",
+      "name": "plant_limnophila_sessiliflora_emersed_lod0",
+      "file": "plant_limnophila_sessiliflora_emersed_lod0.glb",
+      "stage": "emersed",
+      "lod": 0,
+      "tex": "plant_limnophila_sessiliflora",
+      "tris": 352,
+      "bytes": 132456,
+      "sha256": "3dc719e6c232e7413c86340f56b197b2e691be0875822bd6a2ede86b3dc04cdb",
+      "xyzCm": [
+        12.76369318377602,
+        35,
+        9.099187908494738
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 21,
+      "id": "plant_limnophila_sessiliflora",
+      "name": "plant_limnophila_sessiliflora_emersed_lod1",
+      "file": "plant_limnophila_sessiliflora_emersed_lod1.glb",
+      "stage": "emersed",
+      "lod": 1,
+      "tex": "plant_limnophila_sessiliflora",
+      "tris": 208,
+      "bytes": 126980,
+      "sha256": "08a57aa7fcc369b410d2eee2528bcbd1f797064772304c06c37f6d8f2067ea27",
+      "xyzCm": [
+        12.76369318377602,
+        35,
+        9.099187908494738
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 21,
+      "id": "plant_limnophila_sessiliflora",
+      "name": "plant_limnophila_sessiliflora_emersed_lod2",
+      "file": "plant_limnophila_sessiliflora_emersed_lod2.glb",
+      "stage": "emersed",
+      "lod": 2,
+      "tex": "plant_limnophila_sessiliflora",
+      "tris": 84,
+      "bytes": 122272,
+      "sha256": "1d653718ce329f7be273ca638bad3a45f089932af5dd847343d7518313778123",
+      "xyzCm": [
+        12.76369318377602,
+        35,
+        9.099187908494738
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 21,
+      "id": "plant_limnophila_sessiliflora",
+      "name": "plant_limnophila_sessiliflora_mature_lod0",
+      "file": "plant_limnophila_sessiliflora_mature_lod0.glb",
+      "stage": "mature",
+      "lod": 0,
+      "tex": "plant_limnophila_sessiliflora",
+      "tris": 1760,
+      "bytes": 229388,
+      "sha256": "baf976242b8f56011fe1ba1e5df493e4676e5048dd78fbbd22218f3cb2aef042",
+      "xyzCm": [
+        18.429773555020734,
+        30.45,
+        14.006285277704087
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 21,
+      "id": "plant_limnophila_sessiliflora",
+      "name": "plant_limnophila_sessiliflora_mature_lod1",
+      "file": "plant_limnophila_sessiliflora_mature_lod1.glb",
+      "stage": "mature",
+      "lod": 1,
+      "tex": "plant_limnophila_sessiliflora",
+      "tris": 576,
+      "bytes": 149620,
+      "sha256": "f4d8f98ee5094d72cc163fb98a0d96fe8b7c61c7ec7f681b61fda55c1d602571",
+      "xyzCm": [
+        18.429773555020734,
+        30.45,
+        14.006285277704087
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 21,
+      "id": "plant_limnophila_sessiliflora",
+      "name": "plant_limnophila_sessiliflora_mature_lod2",
+      "file": "plant_limnophila_sessiliflora_mature_lod2.glb",
+      "stage": "mature",
+      "lod": 2,
+      "tex": "plant_limnophila_sessiliflora",
+      "tris": 168,
+      "bytes": 126140,
+      "sha256": "6441bfc694d9ae2db85580b470921a28c299398250f22a3a5488f9e99fa55af6",
+      "xyzCm": [
+        18.429773555020734,
+        30.45,
+        14.006285277704087
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 21,
+      "id": "plant_limnophila_sessiliflora",
+      "name": "plant_limnophila_sessiliflora_young_lod0",
+      "file": "plant_limnophila_sessiliflora_young_lod0.glb",
+      "stage": "young",
+      "lod": 0,
+      "tex": "plant_limnophila_sessiliflora",
+      "tris": 880,
+      "bytes": 174012,
+      "sha256": "63a270af4e70e6b6045523cbce732842cbbc8710ac2cb658e550e19c608628a4",
+      "xyzCm": [
+        9.110691017638432,
+        18.900000000000002,
+        7.749091203909808
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 21,
+      "id": "plant_limnophila_sessiliflora",
+      "name": "plant_limnophila_sessiliflora_young_lod1",
+      "file": "plant_limnophila_sessiliflora_young_lod1.glb",
+      "stage": "young",
+      "lod": 1,
+      "tex": "plant_limnophila_sessiliflora",
+      "tris": 288,
+      "bytes": 134008,
+      "sha256": "e8bccf487bba97ac78bd45ac7ebf0f48f3bd25f8fda2cbabf9d564a9504becef",
+      "xyzCm": [
+        9.110691017638432,
+        18.900000000000002,
+        7.749091203909808
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 21,
+      "id": "plant_limnophila_sessiliflora",
+      "name": "plant_limnophila_sessiliflora_young_lod2",
+      "file": "plant_limnophila_sessiliflora_young_lod2.glb",
+      "stage": "young",
+      "lod": 2,
+      "tex": "plant_limnophila_sessiliflora",
+      "tris": 84,
+      "bytes": 122344,
+      "sha256": "41f3c8814064562bb79f840e5681d22a03a6be579d2e453d1650616a783430c7",
+      "xyzCm": [
+        9.110691017638432,
+        18.900000000000002,
+        7.749091203909808
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    }
+  ],
+  "blender": [
+    "plant_limnophila_sessiliflora_dense.blend",
+    "plant_limnophila_sessiliflora_emersed.blend",
+    "plant_limnophila_sessiliflora_mature.blend",
+    "plant_limnophila_sessiliflora_young.blend"
+  ]
+}

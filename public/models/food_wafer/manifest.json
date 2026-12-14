@@ -1,0 +1,143 @@
+{
+  "id": "food_wafer",
+  "category": "food",
+  "latin": null,
+  "base": "e2ca863",
+  "pack": "C",
+  "status": "pilote à valider",
+  "units": "cm",
+  "sizeCm": 1,
+  "origin": "centre de la boîte au contact",
+  "axes": "+Y haut, +Z avant",
+  "notes": "Paramètre de conception pour les dimensions, couleurs, effectifs et stades. Sur feuille, 0,2 cm par œuf nominal.",
+  "animations": [],
+  "source": "tools/models/pilotes3/food_wafer.blend",
+  "license": "Original AquaScape, aucune ressource externe intégrée",
+  "provenance": [
+    {
+      "title": "Hikari Algae Wafers 82g",
+      "url": "https://aquaview.ie/en/fish-food-hikari/3283-hikari-algae-wafers-82g-pleco.html",
+      "author": "non vérifié",
+      "license": "non vérifiée, consultation documentaire uniquement"
+    }
+  ],
+  "texture": {
+    "name": "wafer",
+    "format": "KTX2 ETC1S sRGB",
+    "width": 256,
+    "height": 256,
+    "bytes": 10286,
+    "sha256": "94888a552b75b63cb79d9af17ac082a69128b96d8ca7ed201c6a35a7f8a53f72",
+    "embedded": true
+  },
+  "lods": [
+    {
+      "file": "food_wafer_lod0.glb",
+      "root": "food_wafer_lod0",
+      "triangles": 288,
+      "bounds": {
+        "min": [
+          -0.5,
+          0,
+          -0.48135706782341003
+        ],
+        "max": [
+          0.5,
+          0.20997019112110138,
+          0.48135706782341003
+        ]
+      },
+      "bytes": 18852,
+      "sha256": "faca96d4506b65528410ea168b361eb7607b616bca9797cd1e3cf9a493c8afa6",
+      "raw": {
+        "errors": 0,
+        "warnings": 2,
+        "infos": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 0,
+        "infos": 0,
+        "codes": []
+      }
+    },
+    {
+      "file": "food_wafer_lod1.glb",
+      "root": "food_wafer_lod1",
+      "triangles": 120,
+      "bounds": {
+        "min": [
+          -0.5,
+          0,
+          -0.48135706782341003
+        ],
+        "max": [
+          0.5,
+          0.20997019112110138,
+          0.48135706782341003
+        ]
+      },
+      "bytes": 15480,
+      "sha256": "c80814f0c5fbc806bc6ae1f9d20659e428581354dda9d11737978f694a7a56fd",
+      "raw": {
+        "errors": 0,
+        "warnings": 2,
+        "infos": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 0,
+        "infos": 0,
+        "codes": []
+      }
+    },
+    {
+      "file": "food_wafer_lod2.glb",
+      "root": "food_wafer_lod2",
+      "triangles": 40,
+      "bounds": {
+        "min": [
+          -0.5,
+          0,
+          -0.48135706782341003
+        ],
+        "max": [
+          0.5,
+          0.20997019112110138,
+          0.48135706782341003
+        ]
+      },
+      "bytes": 13948,
+      "sha256": "e6cd3bf751c30814777e3a0793b3343e3cd7272abf63c07caf2b9b0c7c3a1c6e",
+      "raw": {
+        "errors": 0,
+        "warnings": 2,
+        "infos": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 0,
+        "infos": 0,
+        "codes": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,498 @@
+{
+  "id": "plant_monte_carlo",
+  "category": "plant",
+  "name": "Micranthemum tweediei ‘Monte Carlo’",
+  "taxon": "Micranthemum tweediei ‘Monte Carlo’",
+  "pack": "B",
+  "base": "e2ca863",
+  "status": "à valider en jeu",
+  "sizeCm": 4,
+  "units": "cm",
+  "license": "Original AquaScape, aucune ressource externe intégrée",
+  "provenance": [
+    {
+      "title": "Micranthemum tweediei 'Monte Carlo' - Tropica Topf | Bodendecker | Wasserpflanzen | Aquascape",
+      "url": "https://www.aquascape.de/micranthemum-tweediei-monte-carlo-tropica-topf",
+      "author": "non vérifié",
+      "license": "non vérifiée, référence documentaire uniquement"
+    }
+  ],
+  "notes": "Paramètres de conception. Valeurs nominales au repos.",
+  "source": "tools/models/serie29/",
+  "chrome": [
+    {
+      "file": "plant_monte_carlo_dense_lod0.glb",
+      "draw": 1,
+      "tris": 1056,
+      "clips": 1
+    },
+    {
+      "file": "plant_monte_carlo_mature_lod0.glb",
+      "draw": 1,
+      "tris": 878,
+      "clips": 1
+    },
+    {
+      "file": "plant_monte_carlo_young_lod0.glb",
+      "draw": 1,
+      "tris": 522,
+      "clips": 1
+    },
+    {
+      "file": "plant_monte_carlo_dense_lod1.glb",
+      "draw": 1,
+      "tris": 384,
+      "clips": 1
+    },
+    {
+      "file": "plant_monte_carlo_mature_lod1.glb",
+      "draw": 1,
+      "tris": 318,
+      "clips": 1
+    },
+    {
+      "file": "plant_monte_carlo_young_lod1.glb",
+      "draw": 1,
+      "tris": 186,
+      "clips": 1
+    },
+    {
+      "file": "plant_monte_carlo_dense_lod2.glb",
+      "draw": 1,
+      "tris": 240,
+      "clips": 1
+    },
+    {
+      "file": "plant_monte_carlo_mature_lod2.glb",
+      "draw": 1,
+      "tris": 198,
+      "clips": 1
+    },
+    {
+      "file": "plant_monte_carlo_young_lod2.glb",
+      "draw": 1,
+      "tris": 114,
+      "clips": 1
+    }
+  ],
+  "axes": "+Y haut, +Z avant",
+  "origin": "base",
+  "texture": {
+    "file": "plant_monte_carlo.ktx2",
+    "bytes": 113380,
+    "sha256": "01eed9276088cb3381fddcfaf14f68218e507208612562822daa17cd0ec020ce",
+    "embedded": true
+  },
+  "lods": [
+    {
+      "i": 16,
+      "id": "plant_monte_carlo",
+      "name": "plant_monte_carlo_dense_lod0",
+      "file": "plant_monte_carlo_dense_lod0.glb",
+      "stage": "dense",
+      "lod": 0,
+      "tex": "plant_monte_carlo",
+      "tris": 1056,
+      "bytes": 143640,
+      "sha256": "a52e2e16776c802af660910e22b303f45bfba3f7c68137666763a8b8f0bbe924",
+      "xyzCm": [
+        4,
+        1.061125338908184,
+        3.4980304432510194
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 16,
+      "id": "plant_monte_carlo",
+      "name": "plant_monte_carlo_dense_lod1",
+      "file": "plant_monte_carlo_dense_lod1.glb",
+      "stage": "dense",
+      "lod": 1,
+      "tex": "plant_monte_carlo",
+      "tris": 384,
+      "bytes": 130760,
+      "sha256": "6023931cc287c8df50a05ea1cab8ef0a277b3fb49d84ef908d55972c96e9df85",
+      "xyzCm": [
+        4,
+        1.061125338908184,
+        3.4980304432510194
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 16,
+      "id": "plant_monte_carlo",
+      "name": "plant_monte_carlo_dense_lod2",
+      "file": "plant_monte_carlo_dense_lod2.glb",
+      "stage": "dense",
+      "lod": 2,
+      "tex": "plant_monte_carlo",
+      "tris": 240,
+      "bytes": 127292,
+      "sha256": "acb695b97cff397fde5a32858200fa9ba12d7beee4e0a60c42ef60cedc8f1092",
+      "xyzCm": [
+        4,
+        1.061125338908184,
+        3.4980304432510194
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 16,
+      "id": "plant_monte_carlo",
+      "name": "plant_monte_carlo_mature_lod0",
+      "file": "plant_monte_carlo_mature_lod0.glb",
+      "stage": "mature",
+      "lod": 0,
+      "tex": "plant_monte_carlo",
+      "tris": 878,
+      "bytes": 139528,
+      "sha256": "b7fc88dae2d33e6e4e569c46908e796ff8587e30ccbe960ff1323ea7941f5957",
+      "xyzCm": [
+        3.48,
+        0.9752734512760388,
+        3.0736888425392817
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 16,
+      "id": "plant_monte_carlo",
+      "name": "plant_monte_carlo_mature_lod1",
+      "file": "plant_monte_carlo_mature_lod1.glb",
+      "stage": "mature",
+      "lod": 1,
+      "tex": "plant_monte_carlo",
+      "tris": 318,
+      "bytes": 128724,
+      "sha256": "b5a03abcde4a50c4316a965d65f0dfcfdfdc82aaa6cd63b07d96a76da27e451d",
+      "xyzCm": [
+        3.48,
+        0.9752734512760388,
+        3.0736888425392817
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 16,
+      "id": "plant_monte_carlo",
+      "name": "plant_monte_carlo_mature_lod2",
+      "file": "plant_monte_carlo_mature_lod2.glb",
+      "stage": "mature",
+      "lod": 2,
+      "tex": "plant_monte_carlo",
+      "tris": 198,
+      "bytes": 126040,
+      "sha256": "fe57989ab9d7f64f16cd24f49051ebc6e2342793c8dbed532150219a930542bf",
+      "xyzCm": [
+        3.48,
+        0.9752734512760388,
+        3.0736888425392817
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 16,
+      "id": "plant_monte_carlo",
+      "name": "plant_monte_carlo_young_lod0",
+      "file": "plant_monte_carlo_young_lod0.glb",
+      "stage": "young",
+      "lod": 0,
+      "tex": "plant_monte_carlo",
+      "tris": 522,
+      "bytes": 131364,
+      "sha256": "0f9ce5d5d7985d631ee2611b1a83e9713da3cefc3dabe77de4e723e5bedd952e",
+      "xyzCm": [
+        1.7137379034161622,
+        0.7189601530210993,
+        2.16
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 16,
+      "id": "plant_monte_carlo",
+      "name": "plant_monte_carlo_young_lod1",
+      "file": "plant_monte_carlo_young_lod1.glb",
+      "stage": "young",
+      "lod": 1,
+      "tex": "plant_monte_carlo",
+      "tris": 186,
+      "bytes": 124956,
+      "sha256": "8cd22fdc9eda441725950527348fbc1fc990bb0f47d025bff4cdd9485eae1d89",
+      "xyzCm": [
+        1.7137379034161622,
+        0.7189601530210993,
+        2.16
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 16,
+      "id": "plant_monte_carlo",
+      "name": "plant_monte_carlo_young_lod2",
+      "file": "plant_monte_carlo_young_lod2.glb",
+      "stage": "young",
+      "lod": 2,
+      "tex": "plant_monte_carlo",
+      "tris": 114,
+      "bytes": 123232,
+      "sha256": "26fe452a149d7cb723b5c98dd1619ed0b5c22c836bf734c2d1207efeb71f09bc",
+      "xyzCm": [
+        1.7137379034161622,
+        0.7189601530210993,
+        2.16
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    }
+  ],
+  "blender": [
+    "plant_monte_carlo_dense.blend",
+    "plant_monte_carlo_mature.blend",
+    "plant_monte_carlo_young.blend"
+  ]
+}

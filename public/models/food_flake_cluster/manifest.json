@@ -1,0 +1,143 @@
+{
+  "id": "food_flake_cluster",
+  "category": "food",
+  "latin": null,
+  "base": "e2ca863",
+  "pack": "C",
+  "status": "pilote à valider",
+  "units": "cm",
+  "sizeCm": 1,
+  "origin": "centre de la boîte au contact",
+  "axes": "+Y haut, +Z avant",
+  "notes": "Paramètre de conception pour les dimensions, couleurs, effectifs et stades. Sur feuille, 0,2 cm par œuf nominal.",
+  "animations": [],
+  "source": "tools/models/pilotes3/food_flake_cluster.blend",
+  "license": "Original AquaScape, aucune ressource externe intégrée",
+  "provenance": [
+    {
+      "title": "Ocean Nutrition Formula One Flakes",
+      "url": "https://aquacave.com/ocean-nutrition-formula-one-flakes-5-5-oz.html",
+      "author": "non vérifié",
+      "license": "non vérifiée, consultation documentaire uniquement"
+    }
+  ],
+  "texture": {
+    "name": "flake_cluster",
+    "format": "KTX2 ETC1S sRGB",
+    "width": 256,
+    "height": 256,
+    "bytes": 10509,
+    "sha256": "45ee0599aabe3c150d8246d385c954699e58950a57f0676e3ecf7177c1fe2789",
+    "embedded": true
+  },
+  "lods": [
+    {
+      "file": "food_flake_cluster_lod0.glb",
+      "root": "food_flake_cluster_lod0",
+      "triangles": 294,
+      "bounds": {
+        "min": [
+          -0.5,
+          0,
+          -0.4657866656780243
+        ],
+        "max": [
+          0.5,
+          0.34611326456069946,
+          0.4657866656780243
+        ]
+      },
+      "bytes": 19096,
+      "sha256": "a47573d218a28588ac6d992d13fdac6a4ebe9d701402cd91d0d347ea5b46276d",
+      "raw": {
+        "errors": 0,
+        "warnings": 2,
+        "infos": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 0,
+        "infos": 0,
+        "codes": []
+      }
+    },
+    {
+      "file": "food_flake_cluster_lod1.glb",
+      "root": "food_flake_cluster_lod1",
+      "triangles": 98,
+      "bounds": {
+        "min": [
+          -0.5,
+          0,
+          -0.4657866656780243
+        ],
+        "max": [
+          0.5,
+          0.34611326456069946,
+          0.4657866656780243
+        ]
+      },
+      "bytes": 16152,
+      "sha256": "3077a3711fdb9fa89adcc15c3af6f3023027277cb930a02df2176a4e2505665b",
+      "raw": {
+        "errors": 0,
+        "warnings": 2,
+        "infos": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 0,
+        "infos": 0,
+        "codes": []
+      }
+    },
+    {
+      "file": "food_flake_cluster_lod2.glb",
+      "root": "food_flake_cluster_lod2",
+      "triangles": 35,
+      "bounds": {
+        "min": [
+          -0.5,
+          0,
+          -0.4657866656780243
+        ],
+        "max": [
+          0.5,
+          0.34611326456069946,
+          0.4657866656780243
+        ]
+      },
+      "bytes": 14600,
+      "sha256": "a106680f168743944447f8a72e9f7e645b70056d421930d728b52d7dd3e24338",
+      "raw": {
+        "errors": 0,
+        "warnings": 2,
+        "infos": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 0,
+        "infos": 0,
+        "codes": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,498 @@
+{
+  "id": "plant_taxiphyllum_barbieri",
+  "category": "plant",
+  "name": "Taxiphyllum barbieri",
+  "taxon": "Taxiphyllum barbieri",
+  "pack": "B",
+  "base": "e2ca863",
+  "status": "à valider en jeu",
+  "sizeCm": 6,
+  "units": "cm",
+  "license": "Original AquaScape, aucune ressource externe intégrée",
+  "provenance": [
+    {
+      "title": "Taxiphyllum barbieri es un musgo de crecimeinto lento para acuarios",
+      "url": "https://aquasistema.com/taxiphyllum-barbieri.html",
+      "author": "non vérifié",
+      "license": "non vérifiée, référence documentaire uniquement"
+    }
+  ],
+  "notes": "Paramètres de conception. Valeurs nominales au repos.",
+  "source": "tools/models/serie29/",
+  "chrome": [
+    {
+      "file": "plant_taxiphyllum_barbieri_dense_lod0.glb",
+      "draw": 1,
+      "tris": 2432,
+      "clips": 1
+    },
+    {
+      "file": "plant_taxiphyllum_barbieri_mature_lod0.glb",
+      "draw": 1,
+      "tris": 1824,
+      "clips": 1
+    },
+    {
+      "file": "plant_taxiphyllum_barbieri_young_lod0.glb",
+      "draw": 1,
+      "tris": 1216,
+      "clips": 1
+    },
+    {
+      "file": "plant_taxiphyllum_barbieri_dense_lod1.glb",
+      "draw": 1,
+      "tris": 560,
+      "clips": 1
+    },
+    {
+      "file": "plant_taxiphyllum_barbieri_mature_lod1.glb",
+      "draw": 1,
+      "tris": 420,
+      "clips": 1
+    },
+    {
+      "file": "plant_taxiphyllum_barbieri_young_lod1.glb",
+      "draw": 1,
+      "tris": 280,
+      "clips": 1
+    },
+    {
+      "file": "plant_taxiphyllum_barbieri_dense_lod2.glb",
+      "draw": 1,
+      "tris": 192,
+      "clips": 1
+    },
+    {
+      "file": "plant_taxiphyllum_barbieri_mature_lod2.glb",
+      "draw": 1,
+      "tris": 144,
+      "clips": 1
+    },
+    {
+      "file": "plant_taxiphyllum_barbieri_young_lod2.glb",
+      "draw": 1,
+      "tris": 96,
+      "clips": 1
+    }
+  ],
+  "axes": "+Y haut, +Z avant",
+  "origin": "base",
+  "texture": {
+    "file": "plant_taxiphyllum_barbieri.ktx2",
+    "bytes": 105427,
+    "sha256": "eb0a4445919dba3bf81972b65c321f3cf7db0372fa53e074595348d2950be2ce",
+    "embedded": true
+  },
+  "lods": [
+    {
+      "i": 14,
+      "id": "plant_taxiphyllum_barbieri",
+      "name": "plant_taxiphyllum_barbieri_dense_lod0",
+      "file": "plant_taxiphyllum_barbieri_dense_lod0.glb",
+      "stage": "dense",
+      "lod": 0,
+      "tex": "plant_taxiphyllum_barbieri",
+      "tris": 2432,
+      "bytes": 211856,
+      "sha256": "567dd6e50fe308bce8132e6a1f864b6a87f73cf5ee82ab9d581944708a155245",
+      "xyzCm": [
+        10.439074512815939,
+        6,
+        10.45501638184284
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 14,
+      "id": "plant_taxiphyllum_barbieri",
+      "name": "plant_taxiphyllum_barbieri_dense_lod1",
+      "file": "plant_taxiphyllum_barbieri_dense_lod1.glb",
+      "stage": "dense",
+      "lod": 1,
+      "tex": "plant_taxiphyllum_barbieri",
+      "tris": 560,
+      "bytes": 134252,
+      "sha256": "70cdde54dbbebf0b3c923d90ee1a284e91607d824dc3a2696020085fb597181d",
+      "xyzCm": [
+        10.439074512815939,
+        6,
+        10.45501638184284
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 14,
+      "id": "plant_taxiphyllum_barbieri",
+      "name": "plant_taxiphyllum_barbieri_dense_lod2",
+      "file": "plant_taxiphyllum_barbieri_dense_lod2.glb",
+      "stage": "dense",
+      "lod": 2,
+      "tex": "plant_taxiphyllum_barbieri",
+      "tris": 192,
+      "bytes": 119280,
+      "sha256": "89a1a52cbe59dcc26d7a8fc4e22d2140c877ff7cad9b4408238a2d3631508527",
+      "xyzCm": [
+        10.439074512815939,
+        6,
+        10.45501638184284
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 14,
+      "id": "plant_taxiphyllum_barbieri",
+      "name": "plant_taxiphyllum_barbieri_mature_lod0",
+      "file": "plant_taxiphyllum_barbieri_mature_lod0.glb",
+      "stage": "mature",
+      "lod": 0,
+      "tex": "plant_taxiphyllum_barbieri",
+      "tris": 1824,
+      "bytes": 186756,
+      "sha256": "56058df489a42cb6b557d76e2b2c03aed20520c0e61c4c6e271cd1873dbc0bd4",
+      "xyzCm": [
+        9.081994826149865,
+        5.22,
+        9.09586425220327
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 14,
+      "id": "plant_taxiphyllum_barbieri",
+      "name": "plant_taxiphyllum_barbieri_mature_lod1",
+      "file": "plant_taxiphyllum_barbieri_mature_lod1.glb",
+      "stage": "mature",
+      "lod": 1,
+      "tex": "plant_taxiphyllum_barbieri",
+      "tris": 420,
+      "bytes": 128592,
+      "sha256": "6d3f012f0b6a01af2dc99088b2df0ed5d77103401f4c84f7bccc72ef33c8a0ad",
+      "xyzCm": [
+        9.081994826149865,
+        5.22,
+        9.09586425220327
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 14,
+      "id": "plant_taxiphyllum_barbieri",
+      "name": "plant_taxiphyllum_barbieri_mature_lod2",
+      "file": "plant_taxiphyllum_barbieri_mature_lod2.glb",
+      "stage": "mature",
+      "lod": 2,
+      "tex": "plant_taxiphyllum_barbieri",
+      "tris": 144,
+      "bytes": 117452,
+      "sha256": "0dd2878e29f0a68aedaf774fd1eae234be77f5a37babbf3208807d10535270db",
+      "xyzCm": [
+        9.081994826149865,
+        5.22,
+        9.09586425220327
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 14,
+      "id": "plant_taxiphyllum_barbieri",
+      "name": "plant_taxiphyllum_barbieri_young_lod0",
+      "file": "plant_taxiphyllum_barbieri_young_lod0.glb",
+      "stage": "young",
+      "lod": 0,
+      "tex": "plant_taxiphyllum_barbieri",
+      "tris": 1216,
+      "bytes": 161560,
+      "sha256": "c8b4d4822678bdaff8470bffee5f9ceb92e44a8bd4cb8940bf3d5653224b7ae3",
+      "xyzCm": [
+        4.611529349406813,
+        3.24,
+        5.645708846195134
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 14,
+      "id": "plant_taxiphyllum_barbieri",
+      "name": "plant_taxiphyllum_barbieri_young_lod1",
+      "file": "plant_taxiphyllum_barbieri_young_lod1.glb",
+      "stage": "young",
+      "lod": 1,
+      "tex": "plant_taxiphyllum_barbieri",
+      "tris": 280,
+      "bytes": 122912,
+      "sha256": "357c9544fdc7abd28cc8735ef2b4f3ce903a722164d058437f23a4371abf4962",
+      "xyzCm": [
+        4.611529349406813,
+        3.24,
+        5.645708846195134
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 14,
+      "id": "plant_taxiphyllum_barbieri",
+      "name": "plant_taxiphyllum_barbieri_young_lod2",
+      "file": "plant_taxiphyllum_barbieri_young_lod2.glb",
+      "stage": "young",
+      "lod": 2,
+      "tex": "plant_taxiphyllum_barbieri",
+      "tris": 96,
+      "bytes": 115444,
+      "sha256": "c05e9eabcf47346a0c740b0f8f6217eb57f5d7f0c4e4714cd775247fa4dd67a9",
+      "xyzCm": [
+        4.611529349406813,
+        3.24,
+        5.645708846195134
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    }
+  ],
+  "blender": [
+    "plant_taxiphyllum_barbieri_dense.blend",
+    "plant_taxiphyllum_barbieri_mature.blend",
+    "plant_taxiphyllum_barbieri_young.blend"
+  ]
+}

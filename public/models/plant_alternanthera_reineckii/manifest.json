@@ -1,0 +1,652 @@
+{
+  "id": "plant_alternanthera_reineckii",
+  "category": "plant",
+  "name": "Alternanthera reineckii",
+  "taxon": "Alternanthera reineckii",
+  "pack": "B",
+  "base": "e2ca863",
+  "status": "à valider en jeu",
+  "sizeCm": 35,
+  "units": "cm",
+  "license": "Original AquaScape, aucune ressource externe intégrée",
+  "provenance": [
+    {
+      "title": "Midground Plants - Liverpool Creek Aquariums",
+      "url": "https://www.liverpoolcreekaquariums.com.au/collections/midground-plants",
+      "author": "non vérifié",
+      "license": "non vérifiée, référence documentaire uniquement"
+    }
+  ],
+  "notes": "Paramètres de conception. Valeurs nominales au repos.",
+  "source": "tools/models/serie29/",
+  "chrome": [
+    {
+      "file": "plant_alternanthera_reineckii_dense_lod0.glb",
+      "draw": 1,
+      "tris": 1512,
+      "clips": 1
+    },
+    {
+      "file": "plant_alternanthera_reineckii_emersed_lod0.glb",
+      "draw": 1,
+      "tris": 504,
+      "clips": 1
+    },
+    {
+      "file": "plant_alternanthera_reineckii_mature_lod0.glb",
+      "draw": 1,
+      "tris": 1008,
+      "clips": 1
+    },
+    {
+      "file": "plant_alternanthera_reineckii_young_lod0.glb",
+      "draw": 1,
+      "tris": 504,
+      "clips": 1
+    },
+    {
+      "file": "plant_alternanthera_reineckii_dense_lod1.glb",
+      "draw": 1,
+      "tris": 912,
+      "clips": 1
+    },
+    {
+      "file": "plant_alternanthera_reineckii_emersed_lod1.glb",
+      "draw": 1,
+      "tris": 304,
+      "clips": 1
+    },
+    {
+      "file": "plant_alternanthera_reineckii_mature_lod1.glb",
+      "draw": 1,
+      "tris": 608,
+      "clips": 1
+    },
+    {
+      "file": "plant_alternanthera_reineckii_young_lod1.glb",
+      "draw": 1,
+      "tris": 304,
+      "clips": 1
+    },
+    {
+      "file": "plant_alternanthera_reineckii_dense_lod2.glb",
+      "draw": 1,
+      "tris": 294,
+      "clips": 1
+    },
+    {
+      "file": "plant_alternanthera_reineckii_emersed_lod2.glb",
+      "draw": 1,
+      "tris": 98,
+      "clips": 1
+    },
+    {
+      "file": "plant_alternanthera_reineckii_mature_lod2.glb",
+      "draw": 1,
+      "tris": 196,
+      "clips": 1
+    },
+    {
+      "file": "plant_alternanthera_reineckii_young_lod2.glb",
+      "draw": 1,
+      "tris": 98,
+      "clips": 1
+    }
+  ],
+  "axes": "+Y haut, +Z avant",
+  "origin": "base",
+  "texture": {
+    "file": "plant_alternanthera_reineckii.ktx2",
+    "bytes": 89041,
+    "sha256": "3ce6ddbbcc9dc8887bac3bc938f9d237bd73e577dc0e84dc0e7c818af7405410",
+    "embedded": true
+  },
+  "lods": [
+    {
+      "i": 20,
+      "id": "plant_alternanthera_reineckii",
+      "name": "plant_alternanthera_reineckii_dense_lod0",
+      "file": "plant_alternanthera_reineckii_dense_lod0.glb",
+      "stage": "dense",
+      "lod": 0,
+      "tex": "plant_alternanthera_reineckii",
+      "tris": 1512,
+      "bytes": 134596,
+      "sha256": "5196689dac9903110fb924af28ff2ee24c35766133be2851ee7db15534318ec1",
+      "xyzCm": [
+        17.987487276193498,
+        35,
+        19.247482313842667
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 20,
+      "id": "plant_alternanthera_reineckii",
+      "name": "plant_alternanthera_reineckii_dense_lod1",
+      "file": "plant_alternanthera_reineckii_dense_lod1.glb",
+      "stage": "dense",
+      "lod": 1,
+      "tex": "plant_alternanthera_reineckii",
+      "tris": 912,
+      "bytes": 120836,
+      "sha256": "0fd912681326a83ff03f4f898524cda86d0d027e61f9c956a94bdb794e1a2bda",
+      "xyzCm": [
+        17.987487276193498,
+        35,
+        19.247482313842667
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 20,
+      "id": "plant_alternanthera_reineckii",
+      "name": "plant_alternanthera_reineckii_dense_lod2",
+      "file": "plant_alternanthera_reineckii_dense_lod2.glb",
+      "stage": "dense",
+      "lod": 2,
+      "tex": "plant_alternanthera_reineckii",
+      "tris": 294,
+      "bytes": 106792,
+      "sha256": "200c33d0aaad78825811349b408b210ebae7140aa4b46b5784b4b58d981de8dc",
+      "xyzCm": [
+        17.987487276193498,
+        35,
+        19.247482313842667
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 20,
+      "id": "plant_alternanthera_reineckii",
+      "name": "plant_alternanthera_reineckii_emersed_lod0",
+      "file": "plant_alternanthera_reineckii_emersed_lod0.glb",
+      "stage": "emersed",
+      "lod": 0,
+      "tex": "plant_alternanthera_reineckii",
+      "tris": 504,
+      "bytes": 108452,
+      "sha256": "0b9a0b7309134303b49671d90e8ee1bb619e4dba92a0f79ffc614fe81431f9a8",
+      "xyzCm": [
+        15.291476578530721,
+        35,
+        12.308292891277958
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 20,
+      "id": "plant_alternanthera_reineckii",
+      "name": "plant_alternanthera_reineckii_emersed_lod1",
+      "file": "plant_alternanthera_reineckii_emersed_lod1.glb",
+      "stage": "emersed",
+      "lod": 1,
+      "tex": "plant_alternanthera_reineckii",
+      "tris": 304,
+      "bytes": 103724,
+      "sha256": "635bb3120a50d3eaadb7adeb9fca0fdfd2453102d6a2e770fd3d3cc66d4c5ee8",
+      "xyzCm": [
+        15.291476578530721,
+        35,
+        12.308292891277958
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 20,
+      "id": "plant_alternanthera_reineckii",
+      "name": "plant_alternanthera_reineckii_emersed_lod2",
+      "file": "plant_alternanthera_reineckii_emersed_lod2.glb",
+      "stage": "emersed",
+      "lod": 2,
+      "tex": "plant_alternanthera_reineckii",
+      "tris": 98,
+      "bytes": 98928,
+      "sha256": "b169e585aba71653ca333996b18af35ab956e2a777f5a3294263e20ce2a4eed6",
+      "xyzCm": [
+        15.291476578530721,
+        35,
+        12.308292891277958
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 20,
+      "id": "plant_alternanthera_reineckii",
+      "name": "plant_alternanthera_reineckii_mature_lod0",
+      "file": "plant_alternanthera_reineckii_mature_lod0.glb",
+      "stage": "mature",
+      "lod": 0,
+      "tex": "plant_alternanthera_reineckii",
+      "tris": 1008,
+      "bytes": 121436,
+      "sha256": "0c3a5864c0a000e3ea87d9069c5c3fb0748c06f1556b80a96e24738a53f636df",
+      "xyzCm": [
+        15.649113930288342,
+        30.45,
+        11.584839281661187
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 20,
+      "id": "plant_alternanthera_reineckii",
+      "name": "plant_alternanthera_reineckii_mature_lod1",
+      "file": "plant_alternanthera_reineckii_mature_lod1.glb",
+      "stage": "mature",
+      "lod": 1,
+      "tex": "plant_alternanthera_reineckii",
+      "tris": 608,
+      "bytes": 112268,
+      "sha256": "3454c39a63aecf09e35956c333e3c0b8c463f1103801ca55d3c79809c4626fa1",
+      "xyzCm": [
+        15.649113930288342,
+        30.45,
+        11.584839281661187
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 20,
+      "id": "plant_alternanthera_reineckii",
+      "name": "plant_alternanthera_reineckii_mature_lod2",
+      "file": "plant_alternanthera_reineckii_mature_lod2.glb",
+      "stage": "mature",
+      "lod": 2,
+      "tex": "plant_alternanthera_reineckii",
+      "tris": 196,
+      "bytes": 102956,
+      "sha256": "cfe342b341628b84630132e5d8702bea2b10b510247a72c3ed7d3c94cfa73dca",
+      "xyzCm": [
+        15.649113930288342,
+        30.45,
+        11.584839281661187
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 20,
+      "id": "plant_alternanthera_reineckii",
+      "name": "plant_alternanthera_reineckii_young_lod0",
+      "file": "plant_alternanthera_reineckii_young_lod0.glb",
+      "stage": "young",
+      "lod": 0,
+      "tex": "plant_alternanthera_reineckii",
+      "tris": 504,
+      "bytes": 108400,
+      "sha256": "10f918069a72af2e0a1a8f6b6d4270a6d49211804de2a0e260c53ff5bb79701d",
+      "xyzCm": [
+        8.262080464965772,
+        18.900000000000002,
+        6.650458818103543
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 20,
+      "id": "plant_alternanthera_reineckii",
+      "name": "plant_alternanthera_reineckii_young_lod1",
+      "file": "plant_alternanthera_reineckii_young_lod1.glb",
+      "stage": "young",
+      "lod": 1,
+      "tex": "plant_alternanthera_reineckii",
+      "tris": 304,
+      "bytes": 103764,
+      "sha256": "ca10791ade3aee240eb2c97804b7b781f3b711639398f7052aeabf1011d99d2e",
+      "xyzCm": [
+        8.262080464965772,
+        18.900000000000002,
+        6.650458818103543
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 20,
+      "id": "plant_alternanthera_reineckii",
+      "name": "plant_alternanthera_reineckii_young_lod2",
+      "file": "plant_alternanthera_reineckii_young_lod2.glb",
+      "stage": "young",
+      "lod": 2,
+      "tex": "plant_alternanthera_reineckii",
+      "tris": 98,
+      "bytes": 98980,
+      "sha256": "692b590ffc89e568e1e7f42d55df1f637ca97e4764519eccf8261ad6bee8d797",
+      "xyzCm": [
+        8.262080464965772,
+        18.900000000000002,
+        6.650458818103543
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    }
+  ],
+  "blender": [
+    "plant_alternanthera_reineckii_dense.blend",
+    "plant_alternanthera_reineckii_emersed.blend",
+    "plant_alternanthera_reineckii_mature.blend",
+    "plant_alternanthera_reineckii_young.blend"
+  ]
+}

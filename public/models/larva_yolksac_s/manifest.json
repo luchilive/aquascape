@@ -1,0 +1,157 @@
+{
+  "id": "larva_yolksac_s",
+  "category": "larva",
+  "name": "Larve à sac vitellin (1 mm)",
+  "taxon": "—",
+  "pack": "A1",
+  "base": "e2ca863",
+  "status": "à valider en jeu",
+  "sizeCm": 0.1,
+  "units": "cm",
+  "license": "Original AquaScape, aucune ressource externe intégrée",
+  "provenance": [
+    {
+      "title": "Derfor gyter noen laks flere ganger",
+      "url": "https://www.forskning.no/biologi-fisk-laks/derfor-gyter-noen-laks-flere-ganger/2164100",
+      "author": "non vérifié",
+      "license": "non vérifiée, référence documentaire uniquement"
+    }
+  ],
+  "notes": "Paramètres de conception. Valeurs nominales au repos.",
+  "source": "tools/models/serie29/",
+  "chrome": [
+    {
+      "file": "larva_yolksac_s_lod0.glb",
+      "draw": 6,
+      "tris": 488,
+      "clips": 0
+    },
+    {
+      "file": "larva_yolksac_s_lod1.glb",
+      "draw": 6,
+      "tris": 216,
+      "clips": 0
+    },
+    {
+      "file": "larva_yolksac_s_lod2.glb",
+      "draw": 6,
+      "tris": 72,
+      "clips": 0
+    }
+  ],
+  "axes": "+Y haut, +Z avant",
+  "origin": "centre de boîte, approximation du centre de masse",
+  "texture": {
+    "file": "larval.ktx2",
+    "bytes": 4807,
+    "sha256": "8ff0e62f168b7b9824e5ab0e78ced2171ca21b0e3163cab85716a24cfc90f46f",
+    "embedded": true
+  },
+  "lods": [
+    {
+      "i": 1,
+      "id": "larva_yolksac_s",
+      "name": "larva_yolksac_s_lod0",
+      "file": "larva_yolksac_s_lod0.glb",
+      "stage": "",
+      "lod": 0,
+      "tex": "larval",
+      "tris": 244,
+      "bytes": 14620,
+      "sha256": "bfd7ba37b7b8f1b4b7e7af40fff90f6a801cac7c1e892751a9e157218546eb33",
+      "xyzCm": [
+        0.01437172228112004,
+        0.024558955364180346,
+        0.1
+      ],
+      "bones": [],
+      "clips": [],
+      "raw": {
+        "errors": 0,
+        "warnings": 2,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 0,
+        "codes": []
+      }
+    },
+    {
+      "i": 1,
+      "id": "larva_yolksac_s",
+      "name": "larva_yolksac_s_lod1",
+      "file": "larva_yolksac_s_lod1.glb",
+      "stage": "",
+      "lod": 1,
+      "tex": "larval",
+      "tris": 108,
+      "bytes": 12724,
+      "sha256": "f29efda7585883067f70a47d61766402e0505ff2a7fd2184a1949011bd46e7a7",
+      "xyzCm": [
+        0.01437172228112004,
+        0.024558955364180346,
+        0.1
+      ],
+      "bones": [],
+      "clips": [],
+      "raw": {
+        "errors": 0,
+        "warnings": 2,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 0,
+        "codes": []
+      }
+    },
+    {
+      "i": 1,
+      "id": "larva_yolksac_s",
+      "name": "larva_yolksac_s_lod2",
+      "file": "larva_yolksac_s_lod2.glb",
+      "stage": "",
+      "lod": 2,
+      "tex": "larval",
+      "tris": 36,
+      "bytes": 11748,
+      "sha256": "4186e44b951a189639ace8e829f30c5f55050b16b88332b21fca00a292f430e6",
+      "xyzCm": [
+        0.01437172228112004,
+        0.024558955364180346,
+        0.1
+      ],
+      "bones": [],
+      "clips": [],
+      "raw": {
+        "errors": 0,
+        "warnings": 2,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 0,
+        "codes": []
+      }
+    }
+  ],
+  "blender": [
+    "larva_yolksac_s.blend"
+  ]
+}

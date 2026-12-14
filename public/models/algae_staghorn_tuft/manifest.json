@@ -1,0 +1,143 @@
+{
+  "id": "algae_staghorn_tuft",
+  "category": "algae",
+  "latin": null,
+  "base": "e2ca863",
+  "pack": "C",
+  "status": "à valider",
+  "units": "cm",
+  "sizeCm": 4,
+  "origin": "pied",
+  "axes": "+Y haut, +Z avant",
+  "notes": "Paramètres de conception pour les dimensions, couleurs, matériaux et effectifs.",
+  "animations": [],
+  "source": "tools/models/suite3/algae_staghorn_tuft.blend",
+  "license": "Original AquaScape, aucune ressource externe intégrée",
+  "provenance": [
+    {
+      "title": "How to get rid of staghorn algae - The 2Hr Aquarist",
+      "url": "https://www.2hraquarist.com/blogs/algae-control/how-to-get-rid-of-staghorn-algae",
+      "author": "non vérifié",
+      "license": "non vérifiée, consultation documentaire uniquement"
+    }
+  ],
+  "texture": {
+    "name": "algae_staghorn_tuft",
+    "format": "KTX2 ETC1S sRGB",
+    "width": 512,
+    "height": 512,
+    "bytes": 22832,
+    "sha256": "e526e37dd06d367b9df871f248f2c7424904a31337784d0046524cb2e78d0910",
+    "embedded": true
+  },
+  "lods": [
+    {
+      "file": "algae_staghorn_tuft_lod0.glb",
+      "root": "algae_staghorn_tuft_lod0",
+      "triangles": 48,
+      "bounds": {
+        "min": [
+          -3.1211838722229004,
+          0,
+          -3.2094240188598633
+        ],
+        "max": [
+          3.2044713497161865,
+          4,
+          3.174982786178589
+        ]
+      },
+      "bytes": 26756,
+      "sha256": "ee53f95190e0bad3d5b0f6f36653458bcf283d5d0c7bc41aecf161e80ca049da",
+      "raw": {
+        "errors": 0,
+        "warnings": 2,
+        "infos": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 0,
+        "infos": 0,
+        "codes": []
+      }
+    },
+    {
+      "file": "algae_staghorn_tuft_lod1.glb",
+      "root": "algae_staghorn_tuft_lod1",
+      "triangles": 20,
+      "bounds": {
+        "min": [
+          -2.832268476486206,
+          0,
+          -3.2094240188598633
+        ],
+        "max": [
+          3.49338698387146,
+          4,
+          3.174982786178589
+        ]
+      },
+      "bytes": 26100,
+      "sha256": "7c0976cc7caa47accbb7fb7f7e11764cd6ed4afa11c39a30cd0e332e2bd238d2",
+      "raw": {
+        "errors": 0,
+        "warnings": 2,
+        "infos": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 0,
+        "infos": 0,
+        "codes": []
+      }
+    },
+    {
+      "file": "algae_staghorn_tuft_lod2.glb",
+      "root": "algae_staghorn_tuft_lod2",
+      "triangles": 6,
+      "bounds": {
+        "min": [
+          -2.7697017192840576,
+          0,
+          -3.637787342071533
+        ],
+        "max": [
+          3.5559537410736084,
+          4,
+          2.746619462966919
+        ]
+      },
+      "bytes": 25644,
+      "sha256": "7030675cd3a17939240edb449a303e62d1a0096bdf553b561148c88aeaca9869",
+      "raw": {
+        "errors": 0,
+        "warnings": 2,
+        "infos": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 0,
+        "infos": 0,
+        "codes": []
+      }
+    }
+  ]
+}

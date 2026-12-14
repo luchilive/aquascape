@@ -1,0 +1,158 @@
+{
+  "id": "egg_clear",
+  "category": "egg",
+  "latin": null,
+  "base": "e2ca863",
+  "pack": "A1",
+  "status": "pilote à valider",
+  "units": "cm",
+  "sizeCm": 0.15,
+  "origin": "centre de la boîte au contact",
+  "axes": "+Z normale au support, +Y haut",
+  "notes": "Paramètre de conception pour les dimensions, couleurs, effectifs et stades. Sur feuille, 0,2 cm par œuf nominal.",
+  "animations": [],
+  "source": "tools/models/pilotes3/egg_clear.blend",
+  "license": "Original AquaScape, aucune ressource externe intégrée",
+  "provenance": [
+    {
+      "title": "Développement embryonnaire du poisson-zèbre, série de référence",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5750713/",
+      "author": "non vérifié",
+      "license": "non vérifiée, consultation documentaire uniquement"
+    }
+  ],
+  "texture": {
+    "name": "roe",
+    "format": "KTX2 ETC1S sRGB",
+    "width": 256,
+    "height": 256,
+    "bytes": 15468,
+    "sha256": "edb40b4f65202b7bdeb5aa5cae7f7a80386f8fbf1ed855443a20893c4d0aaa62",
+    "embedded": true
+  },
+  "uStage": [
+    [
+      0,
+      0
+    ],
+    [
+      0.5,
+      0
+    ],
+    [
+      0,
+      0.5
+    ]
+  ],
+  "count": 1,
+  "lods": [
+    {
+      "file": "egg_clear_lod0.glb",
+      "root": "egg_clear_lod0",
+      "triangles": 80,
+      "bounds": {
+        "min": [
+          -0.07500000298023224,
+          -0.07500000298023224,
+          0
+        ],
+        "max": [
+          0.07500000298023224,
+          0.07500000298023224,
+          0.15000000596046448
+        ]
+      },
+      "bytes": 19588,
+      "sha256": "db291e250c051c78db083483979caa31604ac8ed3c6fb5524c923ad7992db28f",
+      "raw": {
+        "errors": 0,
+        "warnings": 2,
+        "infos": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 0,
+        "infos": 0,
+        "codes": []
+      }
+    },
+    {
+      "file": "egg_clear_lod1.glb",
+      "root": "egg_clear_lod1",
+      "triangles": 32,
+      "bounds": {
+        "min": [
+          -0.07500000298023224,
+          -0.07500000298023224,
+          0
+        ],
+        "max": [
+          0.07500000298023224,
+          0.07500000298023224,
+          0.15000000596046448
+        ]
+      },
+      "bytes": 18768,
+      "sha256": "91523af2747ecd8d892bedeee31c903d9e5745b1f6534464833467edd6a08518",
+      "raw": {
+        "errors": 0,
+        "warnings": 2,
+        "infos": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 0,
+        "infos": 0,
+        "codes": []
+      }
+    },
+    {
+      "file": "egg_clear_lod2.glb",
+      "root": "egg_clear_lod2",
+      "triangles": 12,
+      "bounds": {
+        "min": [
+          -0.07500000298023224,
+          -0.07500000298023224,
+          0
+        ],
+        "max": [
+          0.07500000298023224,
+          0.07500000298023224,
+          0.15000000596046448
+        ]
+      },
+      "bytes": 18324,
+      "sha256": "5684337dbfd6713932d854d6b7e2ac392ca405cf93a670560f49df67c0c2a1cf",
+      "raw": {
+        "errors": 0,
+        "warnings": 2,
+        "infos": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 0,
+        "infos": 0,
+        "codes": []
+      }
+    }
+  ]
+}

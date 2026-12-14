@@ -1,0 +1,130 @@
+{
+  "id": "bubble_nest_m",
+  "category": "nest",
+  "latin": null,
+  "base": "e2ca863",
+  "pack": "A1",
+  "status": "à valider",
+  "units": "cm",
+  "sizeCm": 6,
+  "origin": "centre à la surface",
+  "axes": "+Y haut, +Z avant",
+  "notes": "Paramètres de conception pour les dimensions, couleurs, matériaux et effectifs.",
+  "animations": [],
+  "source": "tools/models/suite3/bubble_nest_m.blend",
+  "license": "Original AquaScape, aucune ressource externe intégrée",
+  "provenance": [
+    {
+      "title": "File:Betta fry in bubble nest.jpg - Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File%3ABetta_fry_in_bubble_nest.jpg",
+      "author": "non vérifié",
+      "license": "non vérifiée, consultation documentaire uniquement"
+    }
+  ],
+  "texture": null,
+  "count": 27,
+  "lods": [
+    {
+      "file": "bubble_nest_m_lod0.glb",
+      "root": "bubble_nest_m_lod0",
+      "triangles": 1485,
+      "bounds": {
+        "min": [
+          -3,
+          0,
+          -2.544356107711792
+        ],
+        "max": [
+          3,
+          0.5468341112136841,
+          2.544356107711792
+        ]
+      },
+      "bytes": 24224,
+      "sha256": "564467a01560184498177b57a11fe2eeb78a37e1d8e4f916a659fb609e23e990",
+      "raw": {
+        "errors": 0,
+        "warnings": 0,
+        "infos": 2,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "UNUSED_OBJECT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 0,
+        "infos": 0,
+        "codes": []
+      }
+    },
+    {
+      "file": "bubble_nest_m_lod1.glb",
+      "root": "bubble_nest_m_lod1",
+      "triangles": 567,
+      "bounds": {
+        "min": [
+          -3,
+          0,
+          -2.544356107711792
+        ],
+        "max": [
+          3,
+          0.5468341112136841,
+          2.544356107711792
+        ]
+      },
+      "bytes": 11868,
+      "sha256": "0eacf0fad31415a8cd1628c5748b96d73b99d543a258e9d21c3aba9483f7b91f",
+      "raw": {
+        "errors": 0,
+        "warnings": 0,
+        "infos": 2,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "UNUSED_OBJECT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 0,
+        "infos": 0,
+        "codes": []
+      }
+    },
+    {
+      "file": "bubble_nest_m_lod2.glb",
+      "root": "bubble_nest_m_lod2",
+      "triangles": 189,
+      "bounds": {
+        "min": [
+          -3,
+          0,
+          -2.544356107711792
+        ],
+        "max": [
+          3,
+          0.5468341112136841,
+          2.544356107711792
+        ]
+      },
+      "bytes": 6496,
+      "sha256": "05ee79e87d16c3cf551901992b16765647a328715c12f5cf0e5137586f299c83",
+      "raw": {
+        "errors": 0,
+        "warnings": 0,
+        "infos": 2,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "UNUSED_OBJECT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 0,
+        "infos": 0,
+        "codes": []
+      }
+    }
+  ]
+}
