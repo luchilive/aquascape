@@ -80,3 +80,13 @@ export function construireCarte(t: Tank, mode: CarteMode, hour = 13): Carte {
   return { mode, w, h, score, titre, bandes, note, resume };
 }
 export const FLOW_GRID = [FX, FY] as const;
+
+/** Part du volume d'eau (coupe de face) par catégorie de brassage, pour suivre le réglage en direct : vert = score ≥ 0,5 (≥ 4 cm/s et pas trop fort), calme = < 2 cm/s, fort = > 25 cm/s. */
+export function couvertureBrassage(t: Tank, D = derive(t)): { vert: number; calme: number; fort: number; score: number } {
+  const wh = !t.filled || t.water.L < 5 ? D.innerH : waterHeight(t); let n = 0, vert = 0, calme = 0, fort = 0, tot = 0;
+  for (let j = 0; j < FY; j++) for (let i = 0; i < FX; i++) {
+    if ((j + 0.5) / FY * D.innerH > wh) continue;
+    const v = D.flow.sp[j * FX + i], s = scoreBrassage(v); n++; tot += s; if (s >= 0.5) vert++; if (v < 2) calme++; if (v > 25) fort++;
+  }
+  const k = Math.max(1, n); return { vert: vert / k, calme: calme / k, fort: fort / k, score: tot / k };
+}

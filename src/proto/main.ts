@@ -10,7 +10,7 @@ import { CORAL_FLAGS } from '../data/corals';
 import { TOP, preloadEquip, makeEquip, baseOffset, SHOWN } from './equip3d';
 import { lampColor } from '../sim/lamp';
 import { eqById } from '../data/equipment';
-import { moveItem, activeTank, simulate, buyFish, save, exportFile, importFile, currentSaveKey, eraseSave } from '../sim/game';
+import { moveItem, rotateItem, activeTank, simulate, buyFish, save, exportFile, importFile, currentSaveKey, eraseSave } from '../sim/game';
 import { writeSave, snapshotBeforeImport, backups, readBackup } from '../core/store';
 import { envAt } from '../sim/game';
 import { stepMovement } from '../sim/behave';
@@ -257,7 +257,18 @@ function applyProfile(id: string) {
   renderer.shadowMap.enabled = prof.shadows; renderer.shadowMap.needsUpdate = true; scene.traverse((o) => { const m = (o as THREE.Mesh).material; if (m) for (const mm of Array.isArray(m) ? m : [m]) mm.needsUpdate = true; });
   resize(); btnState(); persist();
 }
-function resize() { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); post.resize(w, h); }
+// Quand le panneau Matériel est ouvert, le bac est recadré dans la partie libre de l'écran (décalé et réduit) pour qu'on le voie en réglant.
+const inset = { r: 0, b: 0 };
+function applyInset() {
+  const w = innerWidth, h = innerHeight;
+  if (!inset.r && !inset.b) { camera.zoom = 1; camera.clearViewOffset(); return; }
+  const dk = document.getElementById('dock'); const l = inset.r && dk ? Math.max(0, dk.getBoundingClientRect().right) : 0;
+  const fw = Math.max(200, w - l - inset.r), fh = Math.max(160, h - inset.b);
+  camera.zoom = Math.min(1, fw / w, fh / h) * 0.97;
+  camera.setViewOffset(w, h, w / 2 - (l + fw / 2), h / 2 - fh / 2, w, h);
+}
+function resize() { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h; applyInset(); camera.updateProjectionMatrix(); post.resize(w, h); }
+const setInset = (r: number, b: number) => { if (Math.abs(inset.r - r) < 1 && Math.abs(inset.b - b) < 1) return; inset.r = r; inset.b = b; resize(); };
 addEventListener('resize', resize);
 renderer.setPixelRatio(Math.min(devicePixelRatio, prof.pr)); post.scale = prof.scale; renderer.shadowMap.enabled = prof.shadows;
 let modeIdx = Math.max(0, MODES.findIndex((m) => m.id === (qp.get('mode') ?? S0.mode))); post.mode = MODES[modeIdx]; resize();
@@ -280,8 +291,9 @@ const air3d = makeAir3D(world.root, L, Dp, () => tank);
 const vie3d = makeVie3D(world.root, L, Dp, () => tank, () => fishMap);
 const salissures = makeSalissures3D(world.root, L, Dp, H, () => tank);
 const carte = makeCarte3D(world.root, L, () => tank);
-const materiel = makeMateriel(() => g, () => tank, document.getElementById('ui') as HTMLElement, () => { dash.toggle(false); screens?.closeSettings(); panels.closeAll(); net.close(); atelier.close(); journal.close(); vacances.close(); entretien.close(); }, () => { persistGame(); carte.refresh(); }, carte);
+const materiel = makeMateriel(() => g, () => tank, document.getElementById('ui') as HTMLElement, () => { dash.toggle(false); screens?.closeSettings(); panels.closeAll(); net.close(); atelier.close(); journal.close(); vacances.close(); entretien.close(); }, () => { syncItems(); syncEquip(); syncCorals(); carte.refresh(); persistSoon(); }, carte, setInset, (uid) => showSel(uid));
 let replacing = false;   // import en cours : plus aucune sauvegarde automatique ne doit réécrire l'ancienne partie
+let persistT = 0; const persistSoon = () => { clearTimeout(persistT); persistT = window.setTimeout(() => persistGame(), 500); };
 const persistGame = () => { if (session.mode === 'partie' && !viewer && !replacing) save(g); };
 const effets = makeEffets(world.root, () => (tank.filled ? waterHeight(tank) : 0));
 const nourrir = makeNourrir(() => g, () => tank, world.root, L, Dp, persistGame);
@@ -401,7 +413,7 @@ canvas.addEventListener('click', (ev) => {
 });
 // Glisser-déposer du décor : Maj + glisser sur une roche, une racine, une plante ou un appareil le déplace sur le plan du sol (le moteur le recale sur le fond,
 // et les coraux d'une roche déplacée la suivent). Sans Maj, la souris continue d'orbiter ou de cliquer les poissons.
-let drag: { uid: string; plane: THREE.Plane; dx: number; dz: number; moved: boolean } | null = null;
+let drag: { uid: string; plane: THREE.Plane; dx: number; dz: number; dy: number; wall: boolean; moved: boolean } | null = null;
 const dragHit = new THREE.Vector3();
 function itemUidAt(ev: PointerEvent): { uid: string; point: THREE.Vector3 } | null {
   ptr.set(ev.clientX / innerWidth * 2 - 1, -(ev.clientY / innerHeight) * 2 + 1); ray.setFromCamera(ptr, camera); ray.far = 1000;
@@ -415,19 +427,23 @@ function startDrag(ev: PointerEvent): boolean {
   const h = itemUidAt(ev); if (!h) return false;
   const it = tank.items.find((i) => i.uid === h.uid); if (!it) return false;
   const wx = it.x - L / 2, wz = -Dp / 2 + it.z * Dp;
-  drag = { uid: h.uid, plane: new THREE.Plane(new THREE.Vector3(0, 1, 0), -h.point.y), dx: wx - h.point.x, dz: wz - h.point.z, moved: false };
+  // un appareil posé sur la vitre se déplace dans le plan de face (gauche-droite ET haut-bas) ; le reste glisse sur le sol
+  const onGlass = it.kind === 'equip' && eqById(it.def).place === 'wall';
+  drag = { uid: h.uid, plane: onGlass ? new THREE.Plane(new THREE.Vector3(0, 0, 1), -h.point.z) : new THREE.Plane(new THREE.Vector3(0, 1, 0), -h.point.y), dx: wx - h.point.x, dz: wz - h.point.z, dy: it.y - h.point.y, wall: onGlass, moved: false };
+  showSel(h.uid); if (materiel.open) materiel.select(h.uid);
   controls.enabled = false; try { canvas.setPointerCapture(ev.pointerId); } catch { /* appui long : le doigt a pu se lever entre-temps */ } return true;
 }
 // Souris : Maj + glisser. Tactile : appui long (0,45 s) sur le décor sans bouger, puis glisser ; un geste qui bouge avant reste une rotation de la caméra.
 let press: { id: number; x: number; y: number; timer: number } | null = null;
 const cancelPress = () => { if (press) { clearTimeout(press.timer); press = null; } };
 canvas.addEventListener('pointerdown', (ev) => {
+  if (ev.pointerType === 'touch' && materiel.open) { if (startDrag(ev)) { ev.preventDefault(); ev.stopPropagation(); } return; }   // panneau Matériel ouvert : le doigt saisit tout de suite l'appareil ou le décor touché
   if (ev.pointerType === 'touch') {
     cancelPress(); const e0 = { id: ev.pointerId, x: ev.clientX, y: ev.clientY };
     press = { ...e0, timer: window.setTimeout(() => { press = null; if (startDrag(new PointerEvent('pointerdown', { pointerId: e0.id, clientX: e0.x, clientY: e0.y }))) navigator.vibrate?.(15); }, 450) };
     return;
   }
-  if (!ev.shiftKey) return;
+  if (!ev.shiftKey && !materiel.open) return;   // souris : glisser direct quand le panneau Matériel est ouvert, sinon Maj + glisser
   if (startDrag(ev)) { ev.preventDefault(); ev.stopPropagation(); }
 }, true);
 canvas.addEventListener('pointermove', (ev) => { if (press && Math.hypot(ev.clientX - press.x, ev.clientY - press.y) > 8) cancelPress(); });
@@ -436,8 +452,26 @@ canvas.addEventListener('pointermove', (ev) => {
   if (!drag) return;
   ptr.set(ev.clientX / innerWidth * 2 - 1, -(ev.clientY / innerHeight) * 2 + 1); ray.setFromCamera(ptr, camera);
   if (!ray.ray.intersectPlane(drag.plane, dragHit)) return;
-  moveItem(tank, drag.uid, dragHit.x + drag.dx + L / 2, 0, (dragHit.z + drag.dz + Dp / 2) / Dp); drag.moved = true; syncItems(); syncEquip(); syncCorals();
+  if (drag.wall) { const it = tank.items.find((i) => i.uid === drag!.uid); if (!it) return; moveItem(tank, drag.uid, dragHit.x + drag.dx + L / 2, dragHit.y + drag.dy, it.z); }
+  else moveItem(tank, drag.uid, dragHit.x + drag.dx + L / 2, 0, (dragHit.z + drag.dz + Dp / 2) / Dp);
+  drag.moved = true; syncItems(); syncEquip(); syncCorals(); carte.refresh(); liveRefresh();
 });
+// molette pendant le glissé : tourne l'appareil par pas de 15° ; flèches : déplacement fin de l'élément sélectionné (Maj = 5 cm)
+const liveRefresh = (() => { let t = 0; return () => { if (t) return; t = window.setTimeout(() => { t = 0; materiel.refresh(); }, 120); }; })();
+canvas.addEventListener('wheel', (ev) => { if (!drag) return; const it = tank.items.find((i) => i.uid === drag!.uid); if (!it || it.kind !== 'equip') return; ev.preventDefault(); rotateItem(tank, it.uid, ev.deltaY > 0 ? 15 : -15); drag.moved = true; syncEquip(); carte.refresh(); liveRefresh(); }, { passive: false });
+addEventListener('keydown', (e) => {
+  if (!selUid || !materiel.open || (e.target as HTMLElement).tagName === 'INPUT' || !e.key.startsWith('Arrow')) return;
+  const it = tank.items.find((i) => i.uid === selUid); if (!it) return; e.preventDefault(); const st = e.shiftKey ? 5 : 1; const wall = it.kind === 'equip' && eqById(it.def).place === 'wall';
+  const dx = e.key === 'ArrowRight' ? st : e.key === 'ArrowLeft' ? -st : 0, dv = e.key === 'ArrowUp' ? st : e.key === 'ArrowDown' ? -st : 0;
+  moveItem(tank, it.uid, it.x + dx, it.y + (wall ? dv : 0), it.z + (wall ? 0 : -dv / Dp)); syncItems(); syncEquip(); syncCorals(); carte.refresh(); persistSoon(); liveRefresh();
+});
+// contour de l'élément sélectionné (appareil ou décor), tant que le panneau Matériel est ouvert
+let selUid: string | null = null; let selBox: THREE.BoxHelper | null = null;
+function showSel(uid: string | null) {
+  if (selBox) { world.root.remove(selBox); selBox.geometry.dispose(); selBox = null; } selUid = uid; if (!uid) return;
+  const obj = equipMap.get(uid)?.obj ?? itemMap.get(uid); if (!obj) { selUid = null; return; }
+  selBox = new THREE.BoxHelper(obj, 0x7fe0d0); const m = selBox.material as THREE.LineBasicMaterial; m.depthTest = false; m.transparent = true; selBox.renderOrder = 40; world.root.add(selBox);
+}
 const endDrag = (ev: PointerEvent) => { if (!drag) return; const moved = drag.moved; drag = null; controls.enabled = camMode === 'libre'; try { canvas.releasePointerCapture(ev.pointerId); } catch { /* déjà relâché */ } if (moved) { persistGame(); suppressClick = true; setTimeout(() => { suppressClick = false; }, 0); } };
 let suppressClick = false;
 canvas.addEventListener('pointerup', endDrag); canvas.addEventListener('pointercancel', endDrag);
@@ -476,7 +510,7 @@ function loop(now: number) {
   if (clockDay) { const d0 = new Date(); const hr = d0.getHours() + d0.getMinutes() / 60; const sm = (a: number, b: number, x: number) => clamp((x - a) / (b - a), 0, 1); dayTarget = sm(6, 8.5, hr) * (1 - sm(19, 21.5, hr)); }
   else if (autoDay) { const h = (T / 60) % 1; dayTarget = clamp(0.5 + 0.9 * Math.sin(h * Math.PI * 2 - Math.PI / 2) * -1, 0, 1) ; }
   day = lerp(day, dayTarget, 1 - Math.exp(-dt * 0.9)); world.setDay(day); { const sm = lampTint(tank); world.setTint(sm, day); } post.day = day; post.exposure = 0.95 + 0.25 * (1 - day) * 0 + 0.1 * day;
-  world.setWet(tank.filled); world.setWaterY(tank.filled ? waterHeight(tank) : 0); world.update(T, dt); updateFish(dt, T); nourrir.update(); drainEvents(); effets.update(dt); updateDecor(dt); vie3d.update(dt); salissures.update(dt); air3d.update(T); for (const e of coralMap.values()) e.v.update(e.co, T, camera.position.distanceTo(e.v.group.position), 0.3); { const gs = studio as GlbFish | null; if (gs && gs.tick) gs.tick(dt, { state: qp.get('state') ?? 'cruise', spd: +(qp.get('spd') ?? 0.35), dist: 60, sick: 0, shell: (window as unknown as { __shell?: string }).__shell, swaps: (window as unknown as { __swaps?: number }).__swaps }); /* ?state=flee|forage|dead & ?spd=0 : voir chaque animation en studio */ } updateCamera(dt, T);
+  world.setWet(tank.filled); world.setWaterY(tank.filled ? waterHeight(tank) : 0); world.update(T, dt); updateFish(dt, T); nourrir.update(); drainEvents(); effets.update(dt); updateDecor(dt); vie3d.update(dt); salissures.update(dt); if (selBox) { if (!materiel.open) showSel(null); else selBox.update(); } air3d.update(T); for (const e of coralMap.values()) e.v.update(e.co, T, camera.position.distanceTo(e.v.group.position), 0.3); { const gs = studio as GlbFish | null; if (gs && gs.tick) gs.tick(dt, { state: qp.get('state') ?? 'cruise', spd: +(qp.get('spd') ?? 0.35), dist: 60, sick: 0, shell: (window as unknown as { __shell?: string }).__shell, swaps: (window as unknown as { __swaps?: number }).__swaps }); /* ?state=flee|forage|dead & ?spd=0 : voir chaque animation en studio */ } updateCamera(dt, T);
   const mp = world.motes.material as THREE.ShaderMaterial; const px = renderer.domElement.height / 1080; (mp.uniforms.uPx as { value: number }).value = px * (post.mode.px === 1 ? 1 : 1 / Math.max(1, post.mode.px * 0.9) * 1.6);
   (world.bubbles.material as THREE.ShaderMaterial).uniforms.uPx.value = (mp.uniforms.uPx as { value: number }).value;
   post.render(scene, camera, T);
