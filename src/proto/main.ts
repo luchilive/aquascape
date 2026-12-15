@@ -417,7 +417,16 @@ canvas.addEventListener('click', (ev) => {
 });
 // Glisser-déposer du décor : Maj + glisser sur une roche, une racine, une plante ou un appareil le déplace sur le plan du sol (le moteur le recale sur le fond,
 // et les coraux d'une roche déplacée la suivent). Sans Maj, la souris continue d'orbiter ou de cliquer les poissons.
-let drag: { uid: string; plane: THREE.Plane; dx: number; dz: number; dy: number; wall: boolean; moved: boolean } | null = null;
+// Mode déplacement (bouton « Déplacer » en haut, touche G) : glisser direct sur n'importe quelle pierre, racine, plante ou appareil, sans Maj ni appui long.
+let moveMode = false; const editing = () => moveMode || materiel.open;
+const movebtn = document.createElement('button'); movebtn.id = 'movebtn'; movebtn.textContent = 'Déplacer'; movebtn.title = 'Déplacer pierres, plantes et appareils à la main (G)';
+const movehint = document.createElement('div'); movehint.style.cssText = 'position:fixed;left:50%;bottom:44px;transform:translateX(-50%);padding:6px 14px;background:rgba(18,32,38,.92);border:1px solid #7fe0d0;color:#d6e4e6;font:12px ui-monospace,Menlo,monospace;z-index:6;display:none;pointer-events:none;text-align:center';
+movehint.textContent = 'Mode déplacement : faites glisser une pierre, une plante ou un appareil · molette = tourner · flèches = ajuster · G pour quitter';
+document.body.append(movehint); document.getElementById('top')?.append(movebtn);
+function setMoveMode(on: boolean) { moveMode = on; movebtn.classList.toggle('on', on); movehint.style.display = on ? 'block' : 'none'; if (!on && !materiel.open) showSel(null); }
+movebtn.onclick = () => setMoveMode(!moveMode);
+addEventListener('keydown', (e) => { if ((e.target as HTMLElement).tagName === 'INPUT' || e.ctrlKey || e.metaKey) return; if (e.key.toLowerCase() === 'g') setMoveMode(!moveMode); else if (e.key === 'Escape' && moveMode) setMoveMode(false); });
+let drag: { uid: string; plane: THREE.Plane; dx: number; dz: number; dy: number; z0: number; wall: boolean; moved: boolean } | null = null;
 const dragHit = new THREE.Vector3();
 function itemUidAt(ev: PointerEvent): { uid: string; point: THREE.Vector3 } | null {
   ptr.set(ev.clientX / innerWidth * 2 - 1, -(ev.clientY / innerHeight) * 2 + 1); ray.setFromCamera(ptr, camera); ray.far = 1000;
@@ -433,7 +442,7 @@ function startDrag(ev: PointerEvent): boolean {
   const wx = it.x - L / 2, wz = -Dp / 2 + it.z * Dp;
   // un appareil posé sur la vitre se déplace dans le plan de face (gauche-droite ET haut-bas) ; le reste glisse sur le sol
   const onGlass = it.kind === 'equip' && eqById(it.def).place === 'wall';
-  drag = { uid: h.uid, plane: onGlass ? new THREE.Plane(new THREE.Vector3(0, 0, 1), -h.point.z) : new THREE.Plane(new THREE.Vector3(0, 1, 0), -h.point.y), dx: wx - h.point.x, dz: wz - h.point.z, dy: it.y - h.point.y, wall: onGlass, moved: false };
+  drag = { uid: h.uid, plane: onGlass ? new THREE.Plane(new THREE.Vector3(0, 0, 1), -h.point.z) : new THREE.Plane(new THREE.Vector3(0, 1, 0), -h.point.y), dx: wx - h.point.x, dz: wz - h.point.z, dy: it.y - h.point.y, z0: it.z, wall: onGlass, moved: false };
   showSel(h.uid); if (materiel.open) materiel.select(h.uid);
   controls.enabled = false; try { canvas.setPointerCapture(ev.pointerId); } catch { /* appui long : le doigt a pu se lever entre-temps */ } return true;
 }
@@ -441,13 +450,13 @@ function startDrag(ev: PointerEvent): boolean {
 let press: { id: number; x: number; y: number; timer: number } | null = null;
 const cancelPress = () => { if (press) { clearTimeout(press.timer); press = null; } };
 canvas.addEventListener('pointerdown', (ev) => {
-  if (ev.pointerType === 'touch' && materiel.open) { if (startDrag(ev)) { ev.preventDefault(); ev.stopPropagation(); } return; }   // panneau Matériel ouvert : le doigt saisit tout de suite l'appareil ou le décor touché
+  if (ev.pointerType === 'touch' && editing()) { if (startDrag(ev)) { ev.preventDefault(); ev.stopPropagation(); } return; }   // panneau Matériel ouvert : le doigt saisit tout de suite l'appareil ou le décor touché
   if (ev.pointerType === 'touch') {
     cancelPress(); const e0 = { id: ev.pointerId, x: ev.clientX, y: ev.clientY };
     press = { ...e0, timer: window.setTimeout(() => { press = null; if (startDrag(new PointerEvent('pointerdown', { pointerId: e0.id, clientX: e0.x, clientY: e0.y }))) navigator.vibrate?.(15); }, 450) };
     return;
   }
-  if (!ev.shiftKey && !materiel.open) return;   // souris : glisser direct quand le panneau Matériel est ouvert, sinon Maj + glisser
+  if (!ev.shiftKey && !editing()) return;   // souris : glisser direct quand le panneau Matériel est ouvert, sinon Maj + glisser
   if (startDrag(ev)) { ev.preventDefault(); ev.stopPropagation(); }
 }, true);
 canvas.addEventListener('pointermove', (ev) => { if (press && Math.hypot(ev.clientX - press.x, ev.clientY - press.y) > 8) cancelPress(); });
@@ -457,14 +466,14 @@ canvas.addEventListener('pointermove', (ev) => {
   ptr.set(ev.clientX / innerWidth * 2 - 1, -(ev.clientY / innerHeight) * 2 + 1); ray.setFromCamera(ptr, camera);
   if (!ray.ray.intersectPlane(drag.plane, dragHit)) return;
   if (drag.wall) { const it = tank.items.find((i) => i.uid === drag!.uid); if (!it) return; moveItem(tank, drag.uid, dragHit.x + drag.dx + L / 2, dragHit.y + drag.dy, it.z); }
-  else moveItem(tank, drag.uid, dragHit.x + drag.dx + L / 2, 0, (dragHit.z + drag.dz + Dp / 2) / Dp);
+  else { const nz = (dragHit.z + drag.dz + Dp / 2) / Dp; moveItem(tank, drag.uid, dragHit.x + drag.dx + L / 2, 0, drag.z0 + (nz - drag.z0) * 0.6); }   // profondeur amortie : vue de face, un léger écart vertical de la souris ferait sauter l'élément du fond à la vitre
   drag.moved = true; syncItems(); syncEquip(); syncCorals(); carte.refresh(); liveRefresh();
 });
 // molette pendant le glissé : tourne l'appareil par pas de 15° ; flèches : déplacement fin de l'élément sélectionné (Maj = 5 cm)
 const liveRefresh = (() => { let t = 0; return () => { if (t) return; t = window.setTimeout(() => { t = 0; materiel.refresh(); }, 120); }; })();
 canvas.addEventListener('wheel', (ev) => { if (!drag) return; const it = tank.items.find((i) => i.uid === drag!.uid); if (!it || it.kind !== 'equip') return; ev.preventDefault(); rotateItem(tank, it.uid, ev.deltaY > 0 ? 15 : -15); drag.moved = true; syncEquip(); carte.refresh(); liveRefresh(); }, { passive: false });
 addEventListener('keydown', (e) => {
-  if (!selUid || !materiel.open || (e.target as HTMLElement).tagName === 'INPUT' || !e.key.startsWith('Arrow')) return;
+  if (!selUid || !editing() || (e.target as HTMLElement).tagName === 'INPUT' || !e.key.startsWith('Arrow')) return;
   const it = tank.items.find((i) => i.uid === selUid); if (!it) return; e.preventDefault(); const st = e.shiftKey ? 5 : 1; const wall = it.kind === 'equip' && eqById(it.def).place === 'wall';
   const dx = e.key === 'ArrowRight' ? st : e.key === 'ArrowLeft' ? -st : 0, dv = e.key === 'ArrowUp' ? st : e.key === 'ArrowDown' ? -st : 0;
   moveItem(tank, it.uid, it.x + dx, it.y + (wall ? dv : 0), it.z + (wall ? 0 : -dv / Dp)); syncItems(); syncEquip(); syncCorals(); carte.refresh(); persistSoon(); liveRefresh();
@@ -514,7 +523,7 @@ function loop(now: number) {
   if (clockDay) { const d0 = new Date(); const hr = d0.getHours() + d0.getMinutes() / 60; const sm = (a: number, b: number, x: number) => clamp((x - a) / (b - a), 0, 1); dayTarget = sm(6, 8.5, hr) * (1 - sm(19, 21.5, hr)); }
   else if (autoDay) { const h = (T / 60) % 1; dayTarget = clamp(0.5 + 0.9 * Math.sin(h * Math.PI * 2 - Math.PI / 2) * -1, 0, 1) ; }
   day = lerp(day, dayTarget, 1 - Math.exp(-dt * 0.9)); world.setDay(day); { const sm = lampTint(tank); world.setTint(sm, day); } post.day = day; post.exposure = 0.95 + 0.25 * (1 - day) * 0 + 0.1 * day;
-  world.setWet(tank.filled); world.setWaterY(tank.filled ? waterHeight(tank) : 0); world.update(T, dt); updateFish(dt, T); nourrir.update(); drainEvents(); effets.update(dt); updateDecor(dt); vie3d.update(dt); salissures.update(dt); if (selBox) { if (!materiel.open) showSel(null); else selBox.update(); } air3d.update(T); for (const e of coralMap.values()) e.v.update(e.co, T, camera.position.distanceTo(e.v.group.position), 0.3); { const gs = studio as GlbFish | null; if (gs && gs.tick) gs.tick(dt, { state: qp.get('state') ?? 'cruise', spd: +(qp.get('spd') ?? 0.35), dist: 60, sick: 0, shell: (window as unknown as { __shell?: string }).__shell, swaps: (window as unknown as { __swaps?: number }).__swaps }); /* ?state=flee|forage|dead & ?spd=0 : voir chaque animation en studio */ } updateCamera(dt, T);
+  world.setWet(tank.filled); world.setWaterY(tank.filled ? waterHeight(tank) : 0); world.update(T, dt); updateFish(dt, T); nourrir.update(); drainEvents(); effets.update(dt); updateDecor(dt); vie3d.update(dt); salissures.update(dt); if (selBox) { if (!editing()) showSel(null); else selBox.update(); } air3d.update(T); for (const e of coralMap.values()) e.v.update(e.co, T, camera.position.distanceTo(e.v.group.position), 0.3); { const gs = studio as GlbFish | null; if (gs && gs.tick) gs.tick(dt, { state: qp.get('state') ?? 'cruise', spd: +(qp.get('spd') ?? 0.35), dist: 60, sick: 0, shell: (window as unknown as { __shell?: string }).__shell, swaps: (window as unknown as { __swaps?: number }).__swaps }); /* ?state=flee|forage|dead & ?spd=0 : voir chaque animation en studio */ } updateCamera(dt, T);
   const mp = world.motes.material as THREE.ShaderMaterial; const px = renderer.domElement.height / 1080; (mp.uniforms.uPx as { value: number }).value = px * (post.mode.px === 1 ? 1 : 1 / Math.max(1, post.mode.px * 0.9) * 1.6);
   (world.bubbles.material as THREE.ShaderMaterial).uniforms.uPx.value = (mp.uniforms.uPx as { value: number }).value;
   post.render(scene, camera, T);
