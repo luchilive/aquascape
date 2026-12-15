@@ -295,7 +295,7 @@ function addHardscape0(g: Game, t: Tank, defId: string, size: number, prepaid = 
 function addPlant0(g: Game, t: Tank, defId: string, prepaid = false): Res {
   const p = plantById(defId); if (!hasUnlocked(g, p.lvl)) return no(`Débloquée au niveau ${p.lvl}.`);
   if (p.water !== t.waterType) return no(`Cette plante vit en eau ${p.water === 'salt' ? 'de mer' : 'douce'}.`);
-  if (!t.substrate && p.type !== 'epiphyte' && p.type !== 'alga-ball') return no('Il faut d’abord installer un substrat pour y planter.');
+  if (!t.substrate && p.type !== 'epiphyte' && p.type !== 'alga-ball' && p.type !== 'floating') return no('Il faut d’abord installer un substrat pour y planter.');
   if (!prepaid && !canAfford(g, p.price)) return no(`Il manque ${eur(p.price - g.money)}.`);
   const D = derive(t);
   const z = rr(0.1, 0.9);

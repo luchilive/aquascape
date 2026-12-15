@@ -1,0 +1,633 @@
+{
+  "id": "plant_nymphaea_lotus",
+  "name": "Nymphaea lotus",
+  "category": "plant",
+  "pack": "B",
+  "base": "e2ca863",
+  "taxon": "Nymphaea lotus",
+  "status": "à valider en jeu",
+  "sizeCm": 30,
+  "units": "cm",
+  "license": "Original AquaScape, aucune ressource externe intégrée",
+  "provenance": [
+    {
+      "title": "Нимфея в аквариуме: посадка и уход",
+      "url": "https://aquariumguide.ru/freshwater-aquarium/aquatic-plants/nimfeya-v-akvariume-posadka-i-uxod.html",
+      "author": "non vérifié",
+      "license": "non vérifiée, consultation documentaire uniquement"
+    }
+  ],
+  "notes": "Paramètres de conception. Dimensions nominales au repos.",
+  "source": "tools/models/serie43/",
+  "chrome": [
+    {
+      "file": "plant_nymphaea_lotus_dense_lod0.glb",
+      "draw": 1,
+      "tris": 3408
+    },
+    {
+      "file": "plant_nymphaea_lotus_dense_lod1.glb",
+      "draw": 1,
+      "tris": 1416
+    },
+    {
+      "file": "plant_nymphaea_lotus_dense_lod2.glb",
+      "draw": 1,
+      "tris": 528
+    },
+    {
+      "file": "plant_nymphaea_lotus_emersed_lod0.glb",
+      "draw": 1,
+      "tris": 2272
+    },
+    {
+      "file": "plant_nymphaea_lotus_emersed_lod1.glb",
+      "draw": 1,
+      "tris": 944
+    },
+    {
+      "file": "plant_nymphaea_lotus_emersed_lod2.glb",
+      "draw": 1,
+      "tris": 352
+    },
+    {
+      "file": "plant_nymphaea_lotus_mature_lod0.glb",
+      "draw": 1,
+      "tris": 2556
+    },
+    {
+      "file": "plant_nymphaea_lotus_mature_lod1.glb",
+      "draw": 1,
+      "tris": 1062
+    },
+    {
+      "file": "plant_nymphaea_lotus_mature_lod2.glb",
+      "draw": 1,
+      "tris": 396
+    },
+    {
+      "file": "plant_nymphaea_lotus_young_lod0.glb",
+      "draw": 1,
+      "tris": 1704
+    },
+    {
+      "file": "plant_nymphaea_lotus_young_lod1.glb",
+      "draw": 1,
+      "tris": 708
+    },
+    {
+      "file": "plant_nymphaea_lotus_young_lod2.glb",
+      "draw": 1,
+      "tris": 264
+    }
+  ],
+  "lods": [
+    {
+      "i": 1,
+      "id": "plant_nymphaea_lotus",
+      "name": "plant_nymphaea_lotus_dense_lod0",
+      "file": "plant_nymphaea_lotus_dense_lod0.glb",
+      "stage": "dense",
+      "lod": 0,
+      "tex": "textures/plant_nymphaea_lotus",
+      "tris": 3408,
+      "bytes": 180956,
+      "sha256": "a62dc6d05e4064233c461001365f788368c77bbd16d0280ce8efbe13515bd474",
+      "xyzCm": [
+        49.87116034566481,
+        30,
+        45.12647977459274
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 1,
+      "id": "plant_nymphaea_lotus",
+      "name": "plant_nymphaea_lotus_dense_lod1",
+      "file": "plant_nymphaea_lotus_dense_lod1.glb",
+      "stage": "dense",
+      "lod": 1,
+      "tex": "textures/plant_nymphaea_lotus",
+      "tris": 1416,
+      "bytes": 149444,
+      "sha256": "9d146f4a0759a374559ad37e52e60ffed386e25c93aeca2537021b23aa845c5d",
+      "xyzCm": [
+        49.87116034566481,
+        30,
+        45.12647977459274
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 1,
+      "id": "plant_nymphaea_lotus",
+      "name": "plant_nymphaea_lotus_dense_lod2",
+      "file": "plant_nymphaea_lotus_dense_lod2.glb",
+      "stage": "dense",
+      "lod": 2,
+      "tex": "textures/plant_nymphaea_lotus",
+      "tris": 528,
+      "bytes": 134364,
+      "sha256": "996b83c7c357e318db5f1db69a6f7dbc16f98e9a4dd61b356ff56497cf15dfff",
+      "xyzCm": [
+        49.87116034566481,
+        30,
+        45.12647977459274
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 1,
+      "id": "plant_nymphaea_lotus",
+      "name": "plant_nymphaea_lotus_emersed_lod0",
+      "file": "plant_nymphaea_lotus_emersed_lod0.glb",
+      "stage": "emersed",
+      "lod": 0,
+      "tex": "textures/plant_nymphaea_lotus",
+      "tris": 2272,
+      "bytes": 160964,
+      "sha256": "48adc3157f6d7bb4f31746534e9f8d0c29790eb053a8ef81e1bd756205a36032",
+      "xyzCm": [
+        56.27691474980228,
+        30,
+        43.82117351420911
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 1,
+      "id": "plant_nymphaea_lotus",
+      "name": "plant_nymphaea_lotus_emersed_lod1",
+      "file": "plant_nymphaea_lotus_emersed_lod1.glb",
+      "stage": "emersed",
+      "lod": 1,
+      "tex": "textures/plant_nymphaea_lotus",
+      "tris": 944,
+      "bytes": 139972,
+      "sha256": "f23e5da240f1ca9a9b477412f769db10eb6abd2d2446c1c3a8a918c664e70dc3",
+      "xyzCm": [
+        56.27691474980228,
+        30,
+        43.82117351420911
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 1,
+      "id": "plant_nymphaea_lotus",
+      "name": "plant_nymphaea_lotus_emersed_lod2",
+      "file": "plant_nymphaea_lotus_emersed_lod2.glb",
+      "stage": "emersed",
+      "lod": 2,
+      "tex": "textures/plant_nymphaea_lotus",
+      "tris": 352,
+      "bytes": 129792,
+      "sha256": "1436ee82f091b65c89a3c1cd3308ffb868045858bf416263f34e700d5bd491ac",
+      "xyzCm": [
+        56.27691474980228,
+        30,
+        43.82117351420911
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 1,
+      "id": "plant_nymphaea_lotus",
+      "name": "plant_nymphaea_lotus_mature_lod0",
+      "file": "plant_nymphaea_lotus_mature_lod0.glb",
+      "stage": "mature",
+      "lod": 0,
+      "tex": "textures/plant_nymphaea_lotus",
+      "tris": 2556,
+      "bytes": 166272,
+      "sha256": "0e82a21909aa049a6b56343b881c00a1231c643d1a310547b3a258ee0554377c",
+      "xyzCm": [
+        37.098338163610606,
+        25.5,
+        36.21555387539334
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 1,
+      "id": "plant_nymphaea_lotus",
+      "name": "plant_nymphaea_lotus_mature_lod1",
+      "file": "plant_nymphaea_lotus_mature_lod1.glb",
+      "stage": "mature",
+      "lod": 1,
+      "tex": "textures/plant_nymphaea_lotus",
+      "tris": 1062,
+      "bytes": 142668,
+      "sha256": "95b6c8ab5e37fa1186fa4894c0a322d51414f8620f128eb405f0acc2a56905f8",
+      "xyzCm": [
+        37.098338163610606,
+        25.5,
+        36.21555387539334
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 1,
+      "id": "plant_nymphaea_lotus",
+      "name": "plant_nymphaea_lotus_mature_lod2",
+      "file": "plant_nymphaea_lotus_mature_lod2.glb",
+      "stage": "mature",
+      "lod": 2,
+      "tex": "textures/plant_nymphaea_lotus",
+      "tris": 396,
+      "bytes": 131280,
+      "sha256": "fab30b0125bbe0d555439b7a4301c732cc4a0779880e7b321fe00eef3b175d25",
+      "xyzCm": [
+        37.098338163610606,
+        25.5,
+        36.21555387539334
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 1,
+      "id": "plant_nymphaea_lotus",
+      "name": "plant_nymphaea_lotus_young_lod0",
+      "file": "plant_nymphaea_lotus_young_lod0.glb",
+      "stage": "young",
+      "lod": 0,
+      "tex": "textures/plant_nymphaea_lotus",
+      "tris": 1704,
+      "bytes": 151628,
+      "sha256": "6ceebeb9aa7b67857a6f67deb87078e5bf346e76722f2641cf3eec17b9de2235",
+      "xyzCm": [
+        28.937357523680312,
+        17.4,
+        28.248770222228412
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 1,
+      "id": "plant_nymphaea_lotus",
+      "name": "plant_nymphaea_lotus_young_lod1",
+      "file": "plant_nymphaea_lotus_young_lod1.glb",
+      "stage": "young",
+      "lod": 1,
+      "tex": "textures/plant_nymphaea_lotus",
+      "tris": 708,
+      "bytes": 135904,
+      "sha256": "82cc112f3933c6f845f43673d8a6fdb607b68f350582c09a06ed6b437e8f4c8d",
+      "xyzCm": [
+        28.937357523680312,
+        17.4,
+        28.248770222228412
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 1,
+      "id": "plant_nymphaea_lotus",
+      "name": "plant_nymphaea_lotus_young_lod2",
+      "file": "plant_nymphaea_lotus_young_lod2.glb",
+      "stage": "young",
+      "lod": 2,
+      "tex": "textures/plant_nymphaea_lotus",
+      "tris": 264,
+      "bytes": 128256,
+      "sha256": "c1c8a562eb6a176a7f7c7b56d5174d21965a09f9a1506000e4960fbfe261b664",
+      "xyzCm": [
+        28.937357523680312,
+        17.4,
+        28.248770222228412
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    }
+  ],
+  "axes": "+Y haut, +Z avant",
+  "origin": "centre de contact",
+  "texture": {
+    "file": "plant_nymphaea_lotus.ktx2",
+    "bytes": 115425,
+    "sha256": "c91f200ba8524eb842fce96aefaa5fcf55d31daa2112e2cf4f89ee64902e3085"
+  }
+}

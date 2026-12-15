@@ -1,0 +1,140 @@
+{
+  "id": "feces_strand",
+  "name": "Déjection (2 variantes)",
+  "category": "organic",
+  "pack": "C2",
+  "base": "e2ca863",
+  "taxon": "—",
+  "status": "à valider en jeu",
+  "sizeCm": 0.5,
+  "units": "cm",
+  "license": "Original AquaScape, aucune ressource externe intégrée",
+  "provenance": [
+    {
+      "title": "Нитевидные испражнения у рыбок | АквариумОК",
+      "url": "https://aquariumok.ru/forum/2259",
+      "author": "non vérifié",
+      "license": "non vérifiée, consultation documentaire uniquement"
+    }
+  ],
+  "notes": "Paramètres de conception. Dimensions nominales au repos.",
+  "source": "tools/models/serie43/",
+  "chrome": [
+    {
+      "file": "organic_feces_strand_lod0.glb",
+      "draw": 1,
+      "tris": 112
+    },
+    {
+      "file": "organic_feces_strand_lod1.glb",
+      "draw": 1,
+      "tris": 48
+    },
+    {
+      "file": "organic_feces_strand_lod2.glb",
+      "draw": 1,
+      "tris": 18
+    }
+  ],
+  "lods": [
+    {
+      "i": 15,
+      "id": "feces_strand",
+      "name": "organic_feces_strand_lod0",
+      "file": "organic_feces_strand_lod0.glb",
+      "stage": "",
+      "lod": 0,
+      "tex": "textures/feces_strand",
+      "tris": 112,
+      "bytes": 3452,
+      "sha256": "65e8e4bbb103495306416e83f91e6c3ea7e091df8a5de1dc07ba0944b7cab015",
+      "xyzCm": [
+        0.14064316028421703,
+        0.5,
+        0.04820588255555467
+      ],
+      "bones": [],
+      "clips": [],
+      "raw": {
+        "errors": 0,
+        "warnings": 0,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "UNUSED_OBJECT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 0,
+        "codes": []
+      }
+    },
+    {
+      "i": 15,
+      "id": "feces_strand",
+      "name": "organic_feces_strand_lod1",
+      "file": "organic_feces_strand_lod1.glb",
+      "stage": "",
+      "lod": 1,
+      "tex": "textures/feces_strand",
+      "tris": 48,
+      "bytes": 2636,
+      "sha256": "8d9ccd2fa04e820cc206235a50d3b61397b557922059672fd747a0574e4e7203",
+      "xyzCm": [
+        0.14064316028421703,
+        0.5,
+        0.04820588255555467
+      ],
+      "bones": [],
+      "clips": [],
+      "raw": {
+        "errors": 0,
+        "warnings": 0,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "UNUSED_OBJECT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 0,
+        "codes": []
+      }
+    },
+    {
+      "i": 15,
+      "id": "feces_strand",
+      "name": "organic_feces_strand_lod2",
+      "file": "organic_feces_strand_lod2.glb",
+      "stage": "",
+      "lod": 2,
+      "tex": "textures/feces_strand",
+      "tris": 18,
+      "bytes": 2196,
+      "sha256": "dec22116569026f23c93262b4d533788fc5141b6892077c02752bad181f3cb9e",
+      "xyzCm": [
+        0.14064316028421703,
+        0.5,
+        0.04820588255555467
+      ],
+      "bones": [],
+      "clips": [],
+      "raw": {
+        "errors": 0,
+        "warnings": 0,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "UNUSED_OBJECT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 0,
+        "codes": []
+      }
+    }
+  ],
+  "axes": "+Z haut",
+  "origin": "centre de contact",
+  "texture": null
+}

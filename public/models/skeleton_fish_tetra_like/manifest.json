@@ -1,0 +1,150 @@
+{
+  "id": "skeleton_fish_tetra_like",
+  "name": "Squelette de poisson (tetra_like)",
+  "category": "organic",
+  "pack": "C2",
+  "base": "e2ca863",
+  "taxon": "—",
+  "status": "optionnel, désactivé",
+  "sizeCm": 8,
+  "units": "cm",
+  "license": "Original AquaScape, aucune ressource externe intégrée",
+  "provenance": [
+    {
+      "title": "Digimorph - Characidium sp. (tetra)",
+      "url": "https://www.digimorph.org/specimens/Characidium_sp/",
+      "author": "non vérifié",
+      "license": "non vérifiée, consultation documentaire uniquement"
+    }
+  ],
+  "notes": "Paramètres de conception. Dimensions nominales au repos.",
+  "source": "tools/models/serie43/",
+  "chrome": [
+    {
+      "file": "organic_skeleton_fish_tetra_like_lod0.glb",
+      "draw": 1,
+      "tris": 1178
+    },
+    {
+      "file": "organic_skeleton_fish_tetra_like_lod1.glb",
+      "draw": 1,
+      "tris": 588
+    },
+    {
+      "file": "organic_skeleton_fish_tetra_like_lod2.glb",
+      "draw": 1,
+      "tris": 188
+    }
+  ],
+  "lods": [
+    {
+      "i": 23,
+      "id": "skeleton_fish_tetra_like",
+      "name": "organic_skeleton_fish_tetra_like_lod0",
+      "file": "organic_skeleton_fish_tetra_like_lod0.glb",
+      "stage": "",
+      "lod": 0,
+      "tex": "textures/skeleton_fish_tetra_like",
+      "tris": 1178,
+      "bytes": 48984,
+      "sha256": "c87b957a24d6ce79de7f3390640fcdb72bee6879d08add311cdeba0b6657b8c9",
+      "xyzCm": [
+        1.2697761890685444,
+        8,
+        1.487668009111467
+      ],
+      "bones": [],
+      "clips": [],
+      "raw": {
+        "errors": 0,
+        "warnings": 2,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 0,
+        "codes": []
+      }
+    },
+    {
+      "i": 23,
+      "id": "skeleton_fish_tetra_like",
+      "name": "organic_skeleton_fish_tetra_like_lod1",
+      "file": "organic_skeleton_fish_tetra_like_lod1.glb",
+      "stage": "",
+      "lod": 1,
+      "tex": "textures/skeleton_fish_tetra_like",
+      "tris": 588,
+      "bytes": 38592,
+      "sha256": "1c22afa94d165c83f78fa43fbe4a88af86be7fbc93f6edcb1f2347a8300a4d34",
+      "xyzCm": [
+        1.2697761890685444,
+        8,
+        1.487668009111467
+      ],
+      "bones": [],
+      "clips": [],
+      "raw": {
+        "errors": 0,
+        "warnings": 2,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 0,
+        "codes": []
+      }
+    },
+    {
+      "i": 23,
+      "id": "skeleton_fish_tetra_like",
+      "name": "organic_skeleton_fish_tetra_like_lod2",
+      "file": "organic_skeleton_fish_tetra_like_lod2.glb",
+      "stage": "",
+      "lod": 2,
+      "tex": "textures/skeleton_fish_tetra_like",
+      "tris": 188,
+      "bytes": 30736,
+      "sha256": "7ff05028d5cd26db39cbc955c3db8cf85c6d95d5aa9207b136b10d534991da25",
+      "xyzCm": [
+        1.2697761890685444,
+        8,
+        1.487668009111467
+      ],
+      "bones": [],
+      "clips": [],
+      "raw": {
+        "errors": 0,
+        "warnings": 2,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 0,
+        "codes": []
+      }
+    }
+  ],
+  "axes": "+Z haut",
+  "origin": "centre de contact",
+  "texture": {
+    "file": "skeleton_fish_tetra_like.ktx2",
+    "bytes": 23889,
+    "sha256": "c90c2deeb98454c74bbfdd20a64cbc11243caa29e393c2b5f17fc2f36765fe49"
+  }
+}

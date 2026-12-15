@@ -1,0 +1,483 @@
+{
+  "id": "variant_javafern_trident",
+  "name": "Microsorum pteropus ‘Trident’ (cultivar de la fougère de Java)",
+  "category": "plant_variant",
+  "pack": "B",
+  "base": "e2ca863",
+  "taxon": "Microsorum pteropus",
+  "status": "à valider en jeu",
+  "sizeCm": 25,
+  "units": "cm",
+  "license": "Original AquaScape, aucune ressource externe intégrée",
+  "provenance": [
+    {
+      "title": "Microsorum Pteropus 'Trident' | R&G Aqua",
+      "url": "https://www.fishes.ae/product-page/microsorum-pteropus-trident",
+      "author": "non vérifié",
+      "license": "non vérifiée, consultation documentaire uniquement"
+    }
+  ],
+  "notes": "Paramètres de conception. Dimensions nominales au repos.",
+  "source": "tools/models/serie43/",
+  "chrome": [
+    {
+      "file": "variant_javafern_trident_dense_lod0.glb",
+      "draw": 1,
+      "tris": 1536
+    },
+    {
+      "file": "variant_javafern_trident_dense_lod1.glb",
+      "draw": 1,
+      "tris": 960
+    },
+    {
+      "file": "variant_javafern_trident_dense_lod2.glb",
+      "draw": 1,
+      "tris": 528
+    },
+    {
+      "file": "variant_javafern_trident_mature_lod0.glb",
+      "draw": 1,
+      "tris": 1152
+    },
+    {
+      "file": "variant_javafern_trident_mature_lod1.glb",
+      "draw": 1,
+      "tris": 720
+    },
+    {
+      "file": "variant_javafern_trident_mature_lod2.glb",
+      "draw": 1,
+      "tris": 396
+    },
+    {
+      "file": "variant_javafern_trident_young_lod0.glb",
+      "draw": 1,
+      "tris": 768
+    },
+    {
+      "file": "variant_javafern_trident_young_lod1.glb",
+      "draw": 1,
+      "tris": 480
+    },
+    {
+      "file": "variant_javafern_trident_young_lod2.glb",
+      "draw": 1,
+      "tris": 264
+    }
+  ],
+  "lods": [
+    {
+      "i": 4,
+      "id": "variant_javafern_trident",
+      "name": "variant_javafern_trident_dense_lod0",
+      "file": "variant_javafern_trident_dense_lod0.glb",
+      "stage": "dense",
+      "lod": 0,
+      "tex": "originals/javafern/baseColor",
+      "tris": 1536,
+      "bytes": 92308,
+      "sha256": "7824dca3d2d33f1549a25ab1342f267c22311f0cd1cc820c99b3b3119e0c0ddf",
+      "xyzCm": [
+        47.55633386095067,
+        25,
+        47.9144953139778
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 4,
+      "id": "variant_javafern_trident",
+      "name": "variant_javafern_trident_dense_lod1",
+      "file": "variant_javafern_trident_dense_lod1.glb",
+      "stage": "dense",
+      "lod": 1,
+      "tex": "originals/javafern/baseColor",
+      "tris": 960,
+      "bytes": 81888,
+      "sha256": "7b02ae22012c1122fe829e7d67e612df821a0362e73f0c3b7fcd3b8f5475a0d0",
+      "xyzCm": [
+        47.55633386095067,
+        25,
+        47.9144953139778
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 4,
+      "id": "variant_javafern_trident",
+      "name": "variant_javafern_trident_dense_lod2",
+      "file": "variant_javafern_trident_dense_lod2.glb",
+      "stage": "dense",
+      "lod": 2,
+      "tex": "originals/javafern/baseColor",
+      "tris": 528,
+      "bytes": 73736,
+      "sha256": "986ee898b445aafc1e935063eb0cb7320b230d74601cbedfcc3df6788fa0a44b",
+      "xyzCm": [
+        47.55633386095067,
+        25,
+        47.9144953139778
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 4,
+      "id": "variant_javafern_trident",
+      "name": "variant_javafern_trident_mature_lod0",
+      "file": "variant_javafern_trident_mature_lod0.glb",
+      "stage": "mature",
+      "lod": 0,
+      "tex": "originals/javafern/baseColor",
+      "tris": 1152,
+      "bytes": 84300,
+      "sha256": "678ba058159c23f25ac7c0973e7fdb8cc016a5affcc77243fa44a5cedb75c422",
+      "xyzCm": [
+        40.42288378180807,
+        21.25,
+        39.21178581999642
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 4,
+      "id": "variant_javafern_trident",
+      "name": "variant_javafern_trident_mature_lod1",
+      "file": "variant_javafern_trident_mature_lod1.glb",
+      "stage": "mature",
+      "lod": 1,
+      "tex": "originals/javafern/baseColor",
+      "tris": 720,
+      "bytes": 76328,
+      "sha256": "9449ed1f62fee8d16804dae98b7438bb735978d18cf9226cf1345933674495f6",
+      "xyzCm": [
+        40.42288378180807,
+        21.25,
+        39.21178581999642
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 4,
+      "id": "variant_javafern_trident",
+      "name": "variant_javafern_trident_mature_lod2",
+      "file": "variant_javafern_trident_mature_lod2.glb",
+      "stage": "mature",
+      "lod": 2,
+      "tex": "originals/javafern/baseColor",
+      "tris": 396,
+      "bytes": 70344,
+      "sha256": "17cface188ac2bdeb24cfcbff1fed3a305e665d6f4b577dca3fb1955519d20e6",
+      "xyzCm": [
+        40.42288378180807,
+        21.25,
+        39.21178581999642
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 4,
+      "id": "variant_javafern_trident",
+      "name": "variant_javafern_trident_young_lod0",
+      "file": "variant_javafern_trident_young_lod0.glb",
+      "stage": "young",
+      "lod": 0,
+      "tex": "originals/javafern/baseColor",
+      "tris": 768,
+      "bytes": 75984,
+      "sha256": "ea420f7a32ad7a74a440a5e23d0f79acee716420e1d2a3a978d3eb435464750a",
+      "xyzCm": [
+        27.582673639351388,
+        14.499999999999998,
+        26.756277383056382
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 4,
+      "id": "variant_javafern_trident",
+      "name": "variant_javafern_trident_young_lod1",
+      "file": "variant_javafern_trident_young_lod1.glb",
+      "stage": "young",
+      "lod": 1,
+      "tex": "originals/javafern/baseColor",
+      "tris": 480,
+      "bytes": 70812,
+      "sha256": "5ef29489fb153c260c03c24833be6123001a505fb9d12d7b0809bd6282e6ae7a",
+      "xyzCm": [
+        27.582673639351388,
+        14.499999999999998,
+        26.756277383056382
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 4,
+      "id": "variant_javafern_trident",
+      "name": "variant_javafern_trident_young_lod2",
+      "file": "variant_javafern_trident_young_lod2.glb",
+      "stage": "young",
+      "lod": 2,
+      "tex": "originals/javafern/baseColor",
+      "tris": 264,
+      "bytes": 66864,
+      "sha256": "acbe54e465bffbd5f2de585a489200dce1c0b5f9387bca819c48e770657760f8",
+      "xyzCm": [
+        27.582673639351388,
+        14.499999999999998,
+        26.756277383056382
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    }
+  ],
+  "axes": "+Y haut, +Z avant",
+  "origin": "centre de contact",
+  "texture": {
+    "file": "baseColor.ktx2",
+    "bytes": 53316,
+    "sha256": "ff91fbbadcb855a702cc8202dead9e847817dbf8288b24a814d6f207f5ba9ba3"
+  }
+}

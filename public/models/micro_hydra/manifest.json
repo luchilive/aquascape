@@ -1,0 +1,72 @@
+{
+  "id": "micro_hydra",
+  "name": "Hydre",
+  "category": "microfauna",
+  "pack": "C1",
+  "base": "e2ca863",
+  "taxon": "Hydra viridissima / vulgaris",
+  "status": "à valider en jeu",
+  "sizeCm": 1.0,
+  "units": "cm",
+  "license": "Original AquaScape, aucune ressource externe intégrée",
+  "provenance": [
+    {
+      "title": "Freshwater Microscopic Creatures - Microworlds Photography",
+      "url": "https://www.microworldsphotography.com/Galleries/Microscopic-Creatures/i-5c6G4KH",
+      "author": "non vérifié",
+      "license": "non vérifiée, consultation documentaire uniquement"
+    }
+  ],
+  "notes": "Paramètres de conception. Dimensions nominales au repos.",
+  "source": "tools/models/serie43/",
+  "chrome": [
+    {
+      "file": "micro_hydra_lod0.glb",
+      "draw": 1,
+      "tris": 1266
+    }
+  ],
+  "lods": [
+    {
+      "i": 10,
+      "id": "micro_hydra",
+      "name": "micro_hydra_lod0",
+      "file": "micro_hydra_lod0.glb",
+      "stage": "",
+      "lod": 0,
+      "tex": "textures/micro_hydra",
+      "tris": 1266,
+      "bytes": 54776,
+      "sha256": "d76d72732217e22fcfccb8cfcce21a691fdcfd7431de64015bbfb3d0ad176cef",
+      "xyzCm": [
+        0.6239561331821153,
+        1,
+        0.508877037183735
+      ],
+      "bones": [],
+      "clips": [],
+      "raw": {
+        "errors": 0,
+        "warnings": 2,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 0,
+        "codes": []
+      }
+    }
+  ],
+  "axes": "+Y haut, +Z avant",
+  "origin": "centre de contact",
+  "texture": {
+    "file": "micro_hydra.ktx2",
+    "bytes": 32192,
+    "sha256": "c557ae65c1008e92341f4ce54b998b3dcbe6f34ef1d843254bdc1d2d0591023d"
+  }
+}

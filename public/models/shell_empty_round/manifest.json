@@ -1,0 +1,150 @@
+{
+  "id": "shell_empty_round",
+  "name": "Coquille vide ronde",
+  "category": "organic",
+  "pack": "C2",
+  "base": "e2ca863",
+  "taxon": "—",
+  "status": "à valider en jeu",
+  "sizeCm": 2,
+  "units": "cm",
+  "license": "Original AquaScape, aucune ressource externe intégrée",
+  "provenance": [
+    {
+      "title": "How to Identify Seminole Ramshorn | Animal Start",
+      "url": "https://animalstart.com/article/how-to-identify-seminole-ramshorn/",
+      "author": "non vérifié",
+      "license": "non vérifiée, consultation documentaire uniquement"
+    }
+  ],
+  "notes": "Paramètres de conception. Dimensions nominales au repos.",
+  "source": "tools/models/serie43/",
+  "chrome": [
+    {
+      "file": "organic_shell_empty_round_lod0.glb",
+      "draw": 1,
+      "tris": 544
+    },
+    {
+      "file": "organic_shell_empty_round_lod1.glb",
+      "draw": 1,
+      "tris": 240
+    },
+    {
+      "file": "organic_shell_empty_round_lod2.glb",
+      "draw": 1,
+      "tris": 80
+    }
+  ],
+  "lods": [
+    {
+      "i": 22,
+      "id": "shell_empty_round",
+      "name": "organic_shell_empty_round_lod0",
+      "file": "organic_shell_empty_round_lod0.glb",
+      "stage": "",
+      "lod": 0,
+      "tex": "textures/shell_empty_round",
+      "tris": 544,
+      "bytes": 28140,
+      "sha256": "b4c11c048ddaed80882e579d2ddadbfa4c749e358ebb95aec3b2dd80c3923f28",
+      "xyzCm": [
+        1.1322958809015913,
+        1.8423428039724403,
+        2
+      ],
+      "bones": [],
+      "clips": [],
+      "raw": {
+        "errors": 0,
+        "warnings": 2,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 0,
+        "codes": []
+      }
+    },
+    {
+      "i": 22,
+      "id": "shell_empty_round",
+      "name": "organic_shell_empty_round_lod1",
+      "file": "organic_shell_empty_round_lod1.glb",
+      "stage": "",
+      "lod": 1,
+      "tex": "textures/shell_empty_round",
+      "tris": 240,
+      "bytes": 24016,
+      "sha256": "1cd12aed3e7624071932bec5be14d5abd05d84d9824444eadb4d3ddd48e4acf7",
+      "xyzCm": [
+        1.1322958809015913,
+        1.8423428039724403,
+        2
+      ],
+      "bones": [],
+      "clips": [],
+      "raw": {
+        "errors": 0,
+        "warnings": 2,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 0,
+        "codes": []
+      }
+    },
+    {
+      "i": 22,
+      "id": "shell_empty_round",
+      "name": "organic_shell_empty_round_lod2",
+      "file": "organic_shell_empty_round_lod2.glb",
+      "stage": "",
+      "lod": 2,
+      "tex": "textures/shell_empty_round",
+      "tris": 80,
+      "bytes": 21444,
+      "sha256": "0c14a417f713b9ef0c4dca007714443ea3a048b65a3629157fb5a3d5ef60d9ba",
+      "xyzCm": [
+        1.1322958809015913,
+        1.8423428039724403,
+        2
+      ],
+      "bones": [],
+      "clips": [],
+      "raw": {
+        "errors": 0,
+        "warnings": 2,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 0,
+        "codes": []
+      }
+    }
+  ],
+  "axes": "+Z haut",
+  "origin": "centre de contact",
+  "texture": {
+    "file": "shell_empty_round.ktx2",
+    "bytes": 17577,
+    "sha256": "d867ebd97c8e34f9be84a79fa17fd5bf9e0b97d0b508889832d850938c281795"
+  }
+}

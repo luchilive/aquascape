@@ -1,0 +1,150 @@
+{
+  "id": "plant_debris_cards",
+  "name": "Débris végétaux (cartes de feuilles en décomposition)",
+  "category": "organic",
+  "pack": "C2",
+  "base": "e2ca863",
+  "taxon": "—",
+  "status": "à valider en jeu",
+  "sizeCm": 3,
+  "units": "cm",
+  "license": "Original AquaScape, aucune ressource externe intégrée",
+  "provenance": [
+    {
+      "title": "D39 | Page 2 | Apistogramma.com",
+      "url": "https://www.apistogramma.com/forum/threads/d39.29756/page-2",
+      "author": "non vérifié",
+      "license": "non vérifiée, consultation documentaire uniquement"
+    }
+  ],
+  "notes": "Paramètres de conception. Dimensions nominales au repos.",
+  "source": "tools/models/serie43/",
+  "chrome": [
+    {
+      "file": "organic_plant_debris_cards_lod0.glb",
+      "draw": 1,
+      "tris": 72
+    },
+    {
+      "file": "organic_plant_debris_cards_lod1.glb",
+      "draw": 1,
+      "tris": 36
+    },
+    {
+      "file": "organic_plant_debris_cards_lod2.glb",
+      "draw": 1,
+      "tris": 15
+    }
+  ],
+  "lods": [
+    {
+      "i": 19,
+      "id": "plant_debris_cards",
+      "name": "organic_plant_debris_cards_lod0",
+      "file": "organic_plant_debris_cards_lod0.glb",
+      "stage": "",
+      "lod": 0,
+      "tex": "textures/plant_debris_cards",
+      "tris": 72,
+      "bytes": 23964,
+      "sha256": "4d2f46c3271f970ea0599854a997b5fb14a35449f31795dcc9a17203c5c65513",
+      "xyzCm": [
+        3,
+        2.6653532746964537,
+        0.4705037518822681
+      ],
+      "bones": [],
+      "clips": [],
+      "raw": {
+        "errors": 0,
+        "warnings": 2,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 0,
+        "codes": []
+      }
+    },
+    {
+      "i": 19,
+      "id": "plant_debris_cards",
+      "name": "organic_plant_debris_cards_lod1",
+      "file": "organic_plant_debris_cards_lod1.glb",
+      "stage": "",
+      "lod": 1,
+      "tex": "textures/plant_debris_cards",
+      "tris": 36,
+      "bytes": 22888,
+      "sha256": "9ccdfb633f2cdaefe7cc13df816bd84469bc83c1c793b64a829a37edb912f838",
+      "xyzCm": [
+        3,
+        2.6653532746964537,
+        0.4705037518822681
+      ],
+      "bones": [],
+      "clips": [],
+      "raw": {
+        "errors": 0,
+        "warnings": 2,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 0,
+        "codes": []
+      }
+    },
+    {
+      "i": 19,
+      "id": "plant_debris_cards",
+      "name": "organic_plant_debris_cards_lod2",
+      "file": "organic_plant_debris_cards_lod2.glb",
+      "stage": "",
+      "lod": 2,
+      "tex": "textures/plant_debris_cards",
+      "tris": 15,
+      "bytes": 22196,
+      "sha256": "c009ca2095b536757de0000621f7ff7fa26f357307630c68b392547e146d079f",
+      "xyzCm": [
+        3,
+        2.6653532746964537,
+        0.4705037518822681
+      ],
+      "bones": [],
+      "clips": [],
+      "raw": {
+        "errors": 0,
+        "warnings": 2,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 0,
+        "codes": []
+      }
+    }
+  ],
+  "axes": "+Z haut",
+  "origin": "centre de contact",
+  "texture": {
+    "file": "plant_debris_cards.ktx2",
+    "bytes": 18730,
+    "sha256": "7f2e9bbc1494a7a89f48f23ec3f6976c60959290504ab2f5354a6015aca77414"
+  }
+}

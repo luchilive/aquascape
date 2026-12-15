@@ -1,0 +1,164 @@
+{
+  "id": "leaf_alder_cone",
+  "name": "Feuille / cône morts — alder_cone",
+  "category": "organic",
+  "pack": "C2",
+  "base": "e2ca863",
+  "taxon": "—",
+  "status": "à valider en jeu",
+  "sizeCm": 8,
+  "units": "cm",
+  "license": "Original AquaScape, aucune ressource externe intégrée",
+  "provenance": [
+    {
+      "title": "Alder Cones for Aquarium - Aquatic Arts",
+      "url": "https://aquaticarts.com/collections/supplies/products/alder-cones",
+      "author": "non vérifié",
+      "license": "non vérifiée, consultation documentaire uniquement"
+    }
+  ],
+  "notes": "Paramètres de conception. Dimensions nominales au repos.",
+  "source": "tools/models/serie43/",
+  "chrome": [
+    {
+      "file": "organic_leaf_alder_cone_lod0.glb",
+      "draw": 1,
+      "tris": 296
+    },
+    {
+      "file": "organic_leaf_alder_cone_lod1.glb",
+      "draw": 1,
+      "tris": 100
+    },
+    {
+      "file": "organic_leaf_alder_cone_lod2.glb",
+      "draw": 1,
+      "tris": 56
+    }
+  ],
+  "lods": [
+    {
+      "i": 18,
+      "id": "leaf_alder_cone",
+      "name": "organic_leaf_alder_cone_lod0",
+      "file": "organic_leaf_alder_cone_lod0.glb",
+      "stage": "",
+      "lod": 0,
+      "tex": "textures/leaf_alder_cone",
+      "tris": 296,
+      "bytes": 36020,
+      "sha256": "ba3d90efb98d6f4a6d92315204b0c4f4650afddbe5d2fceb9310f597344c5c20",
+      "xyzCm": [
+        4.711727190436705,
+        8,
+        4.732469487824621
+      ],
+      "bones": [],
+      "clips": [],
+      "raw": {
+        "errors": 0,
+        "warnings": 2,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 0,
+        "codes": []
+      }
+    },
+    {
+      "i": 18,
+      "id": "leaf_alder_cone",
+      "name": "organic_leaf_alder_cone_lod1",
+      "file": "organic_leaf_alder_cone_lod1.glb",
+      "stage": "",
+      "lod": 1,
+      "tex": "textures/leaf_alder_cone",
+      "tris": 100,
+      "bytes": 32400,
+      "sha256": "a35d4c37ea8a5798dbf0bed31385e286ffd319e6a03755455ecbf409b99a3756",
+      "xyzCm": [
+        4.711727190436705,
+        8,
+        4.732469487824621
+      ],
+      "bones": [],
+      "clips": [],
+      "raw": {
+        "errors": 0,
+        "warnings": 2,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 0,
+        "codes": []
+      }
+    },
+    {
+      "i": 18,
+      "id": "leaf_alder_cone",
+      "name": "organic_leaf_alder_cone_lod2",
+      "file": "organic_leaf_alder_cone_lod2.glb",
+      "stage": "",
+      "lod": 2,
+      "tex": "textures/leaf_alder_cone",
+      "tris": 56,
+      "bytes": 30884,
+      "sha256": "7c37e27f27a286ac824627e3258947ac9d69001a488305b47838e9432da5be6b",
+      "xyzCm": [
+        4.711727190436705,
+        8,
+        4.732469487824621
+      ],
+      "bones": [],
+      "clips": [],
+      "raw": {
+        "errors": 0,
+        "warnings": 2,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 0,
+        "codes": []
+      }
+    }
+  ],
+  "axes": "+Z haut",
+  "origin": "centre de contact",
+  "texture": {
+    "file": "leaf_alder_cone.ktx2",
+    "bytes": 26684,
+    "sha256": "ed961738dc74a489b9535e65c081250dba8507e73bb25e5bc79cbe4c815f050c"
+  },
+  "offsets": [
+    [
+      0,
+      0
+    ],
+    [
+      0.5,
+      0
+    ],
+    [
+      0,
+      0.5
+    ]
+  ]
+}

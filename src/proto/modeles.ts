@@ -8,7 +8,9 @@ const base = import.meta.env.BASE_URL || '/';
 const tpl = new Map<string, THREE.Object3D>(); const pending = new Set<string>();
 
 /** Chemin d'un modèle de la campagne 3 : `models/<id>/<id>_lod<N>.glb` (sauf les juvéniles). */
-export const modelPath = (id: string, lod = 0) => `models/${id}/${id}_lod${lod}.glb`;
+/** Les objets « organiques » de la série 43 (déchets, feuilles, mues, coquilles, squelettes) ont un préfixe de fichier `organic_`. */
+const ORGANIC = /^(feces_|leaf_|exuvia_|shell_empty_|skeleton_|plant_debris)/;
+export const modelPath = (id: string, lod = 0) => `models/${id}/${ORGANIC.test(id) ? 'organic_' : ''}${id}_lod${lod}.glb`;
 
 export function loadModel(id: string, lod = 0): void {
   const k = id + ':' + lod; const l = glbLoader(); if (!l || tpl.has(k) || pending.has(k)) return; pending.add(k);

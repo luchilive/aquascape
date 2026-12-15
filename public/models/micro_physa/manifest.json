@@ -1,0 +1,72 @@
+{
+  "id": "micro_physa",
+  "name": "Physe",
+  "category": "microfauna",
+  "pack": "C1",
+  "base": "e2ca863",
+  "taxon": "Physella acuta",
+  "status": "à valider en jeu",
+  "sizeCm": 1.0,
+  "units": "cm",
+  "license": "Original AquaScape, aucune ressource externe intégrée",
+  "provenance": [
+    {
+      "title": "Physa fontinalis | DORIS",
+      "url": "https://doris.ffessm.fr/Especes/Physa-fontinalis-Physe-3020",
+      "author": "non vérifié",
+      "license": "non vérifiée, consultation documentaire uniquement"
+    }
+  ],
+  "notes": "Paramètres de conception. Dimensions nominales au repos.",
+  "source": "tools/models/serie43/",
+  "chrome": [
+    {
+      "file": "micro_physa_lod0.glb",
+      "draw": 1,
+      "tris": 1021
+    }
+  ],
+  "lods": [
+    {
+      "i": 12,
+      "id": "micro_physa",
+      "name": "micro_physa_lod0",
+      "file": "micro_physa_lod0.glb",
+      "stage": "",
+      "lod": 0,
+      "tex": "textures/micro_physa",
+      "tris": 1021,
+      "bytes": 49148,
+      "sha256": "74e005bdb42dc6d4c8bdb239459999b664723ee1bdf08750d15ba9b8e738c24e",
+      "xyzCm": [
+        0.4398675922816182,
+        0.7422941293456847,
+        1
+      ],
+      "bones": [],
+      "clips": [],
+      "raw": {
+        "errors": 0,
+        "warnings": 2,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 0,
+        "codes": []
+      }
+    }
+  ],
+  "axes": "+Y haut, +Z avant",
+  "origin": "centre",
+  "texture": {
+    "file": "micro_physa.ktx2",
+    "bytes": 32174,
+    "sha256": "d92e7f0e7ea7c5bcbe7697e8957390022f533a8f4d8566a6b016e9d8557a841e"
+  }
+}

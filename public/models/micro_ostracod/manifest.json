@@ -1,0 +1,72 @@
+{
+  "id": "micro_ostracod",
+  "name": "Ostracode",
+  "category": "microfauna",
+  "pack": "C1",
+  "base": "e2ca863",
+  "taxon": "Cypris / Heterocypris",
+  "status": "à valider en jeu",
+  "sizeCm": 0.1,
+  "units": "cm",
+  "license": "Original AquaScape, aucune ressource externe intégrée",
+  "provenance": [
+    {
+      "title": "Остракоды в аквариуме — Aquashrimps.ru",
+      "url": "https://aquashrimps.ru/biblioteka/useful/ostrakody-chto-za-zver-i-s-chem-edjat-i-edjat-li-vobsche.html",
+      "author": "non vérifié",
+      "license": "non vérifiée, consultation documentaire uniquement"
+    }
+  ],
+  "notes": "Paramètres de conception. Dimensions nominales au repos.",
+  "source": "tools/models/serie43/",
+  "chrome": [
+    {
+      "file": "micro_ostracod_lod0.glb",
+      "draw": 1,
+      "tris": 828
+    }
+  ],
+  "lods": [
+    {
+      "i": 8,
+      "id": "micro_ostracod",
+      "name": "micro_ostracod_lod0",
+      "file": "micro_ostracod_lod0.glb",
+      "stage": "",
+      "lod": 0,
+      "tex": "textures/micro_ostracod",
+      "tris": 828,
+      "bytes": 47160,
+      "sha256": "d8597a7e923ef8a3618acf5fed0ea47e0105b0da62e658fe14b5a8100a4b983f",
+      "xyzCm": [
+        0.06648875814368638,
+        0.061359132361526875,
+        0.10000000000000002
+      ],
+      "bones": [],
+      "clips": [],
+      "raw": {
+        "errors": 0,
+        "warnings": 2,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 0,
+        "codes": []
+      }
+    }
+  ],
+  "axes": "+Y haut, +Z avant",
+  "origin": "centre",
+  "texture": {
+    "file": "micro_ostracod.ktx2",
+    "bytes": 32087,
+    "sha256": "e4fc45e3201bdaaadd8e53758cdf860f0744b576afc29db1b58cc96cc8977ba4"
+  }
+}

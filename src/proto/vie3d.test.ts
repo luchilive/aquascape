@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { clutchLook } from './vie3d';
-import { eggStage, STAGE_UV } from './modeles';
+import { eggStage, STAGE_UV, modelPath } from './modeles';
 import { grimeLevels } from './salissures3d';
 import { SPECIES } from '../data/species';
 import type { Tank } from '../core/types';
@@ -41,5 +41,14 @@ describe('salissures', () => {
     expect(grimeLevels(tank({}, 420, 24 * 90, 0), 60, 30).limescale).toBe(1);
     expect(grimeLevels(tank({}, 420, 24 * 2, 24 * 2), 60, 30).limescale).toBe(0);
     expect(grimeLevels(tank({}, 30, 24 * 90, 0), 60, 30).limescale).toBe(0);
+  });
+});
+
+describe('chemins des modèles de la série 43', () => {
+  it('les objets organiques ont le préfixe organic_, les autres non', () => {
+    expect(modelPath('feces_strand')).toBe('models/feces_strand/organic_feces_strand_lod0.glb');
+    expect(modelPath('plant_debris_cards', 1)).toBe('models/plant_debris_cards/organic_plant_debris_cards_lod1.glb');
+    expect(modelPath('skeleton_fish_elongate')).toBe('models/skeleton_fish_elongate/organic_skeleton_fish_elongate_lod0.glb');
+    expect(modelPath('algae_valonia')).toBe('models/algae_valonia/algae_valonia_lod0.glb');
   });
 });

@@ -1,0 +1,72 @@
+{
+  "id": "micro_artemia",
+  "name": "Artémia adulte",
+  "category": "microfauna",
+  "pack": "C1",
+  "base": "e2ca863",
+  "taxon": "Artemia franciscana",
+  "status": "à valider en jeu",
+  "sizeCm": 1.0,
+  "units": "cm",
+  "license": "Original AquaScape, aucune ressource externe intégrée",
+  "provenance": [
+    {
+      "title": "Артемия: 3 способа разведения, как кормить, содержание и уход",
+      "url": "https://aquafish.su/item/artemiya",
+      "author": "non vérifié",
+      "license": "non vérifiée, consultation documentaire uniquement"
+    }
+  ],
+  "notes": "Paramètres de conception. Dimensions nominales au repos.",
+  "source": "tools/models/serie43/",
+  "chrome": [
+    {
+      "file": "micro_artemia_lod0.glb",
+      "draw": 1,
+      "tris": 1324
+    }
+  ],
+  "lods": [
+    {
+      "i": 6,
+      "id": "micro_artemia",
+      "name": "micro_artemia_lod0",
+      "file": "micro_artemia_lod0.glb",
+      "stage": "",
+      "lod": 0,
+      "tex": "textures/micro_artemia",
+      "tris": 1324,
+      "bytes": 61944,
+      "sha256": "b7969cf88a92cafdc189e629cff46dfd47bc54eaba46bd7e2d73a2473502cc7f",
+      "xyzCm": [
+        0.389476585293023,
+        0.24880983197378345,
+        1
+      ],
+      "bones": [],
+      "clips": [],
+      "raw": {
+        "errors": 0,
+        "warnings": 2,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 0,
+        "codes": []
+      }
+    }
+  ],
+  "axes": "+Y haut, +Z avant",
+  "origin": "centre",
+  "texture": {
+    "file": "micro_artemia.ktx2",
+    "bytes": 32620,
+    "sha256": "161285826bdd18998491904322c1c445cb08326d057218affd5881dd03380c05"
+  }
+}

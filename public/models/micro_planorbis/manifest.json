@@ -1,0 +1,72 @@
+{
+  "id": "micro_planorbis",
+  "name": "Planorbe",
+  "category": "microfauna",
+  "pack": "C1",
+  "base": "e2ca863",
+  "taxon": "Planorbella / Gyraulus",
+  "status": "à valider en jeu",
+  "sizeCm": 0.8,
+  "units": "cm",
+  "license": "Original AquaScape, aucune ressource externe intégrée",
+  "provenance": [
+    {
+      "title": "Planorbis planorbis",
+      "url": "https://mollusca.sav.sk/malacology/img/planorbis-planorbis/",
+      "author": "non vérifié",
+      "license": "non vérifiée, consultation documentaire uniquement"
+    }
+  ],
+  "notes": "Paramètres de conception. Dimensions nominales au repos.",
+  "source": "tools/models/serie43/",
+  "chrome": [
+    {
+      "file": "micro_planorbis_lod0.glb",
+      "draw": 1,
+      "tris": 956
+    }
+  ],
+  "lods": [
+    {
+      "i": 13,
+      "id": "micro_planorbis",
+      "name": "micro_planorbis_lod0",
+      "file": "micro_planorbis_lod0.glb",
+      "stage": "",
+      "lod": 0,
+      "tex": "textures/micro_planorbis",
+      "tris": 956,
+      "bytes": 49240,
+      "sha256": "7f66be1e8856700d52f3d7017e3343e12e2be694e0e78a65f35984f417fb17a8",
+      "xyzCm": [
+        0.3129469613617447,
+        0.4658086994007353,
+        0.8
+      ],
+      "bones": [],
+      "clips": [],
+      "raw": {
+        "errors": 0,
+        "warnings": 2,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 0,
+        "codes": []
+      }
+    }
+  ],
+  "axes": "+Y haut, +Z avant",
+  "origin": "centre",
+  "texture": {
+    "file": "micro_planorbis.ktx2",
+    "bytes": 32123,
+    "sha256": "cd783181cc45bfd3479cfa46da2a118adc79301e8351182094917aae88fe24ce"
+  }
+}

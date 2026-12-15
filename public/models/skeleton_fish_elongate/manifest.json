@@ -1,0 +1,150 @@
+{
+  "id": "skeleton_fish_elongate",
+  "name": "Squelette de poisson (elongate)",
+  "category": "organic",
+  "pack": "C2",
+  "base": "e2ca863",
+  "taxon": "—",
+  "status": "optionnel, désactivé",
+  "sizeCm": 8,
+  "units": "cm",
+  "license": "Original AquaScape, aucune ressource externe intégrée",
+  "provenance": [
+    {
+      "title": "Palaeontologia Electronica",
+      "url": "https://epe.bac-lac.gc.ca/100/201/300/palaeontologia/2015/v18n02/palaeo-electronica.org/content/pdfs/461.pdf?nodisclaimer=1#page=14",
+      "author": "non vérifié",
+      "license": "non vérifiée, consultation documentaire uniquement"
+    }
+  ],
+  "notes": "Paramètres de conception. Dimensions nominales au repos.",
+  "source": "tools/models/serie43/",
+  "chrome": [
+    {
+      "file": "organic_skeleton_fish_elongate_lod0.glb",
+      "draw": 1,
+      "tris": 1178
+    },
+    {
+      "file": "organic_skeleton_fish_elongate_lod1.glb",
+      "draw": 1,
+      "tris": 588
+    },
+    {
+      "file": "organic_skeleton_fish_elongate_lod2.glb",
+      "draw": 1,
+      "tris": 188
+    }
+  ],
+  "lods": [
+    {
+      "i": 25,
+      "id": "skeleton_fish_elongate",
+      "name": "organic_skeleton_fish_elongate_lod0",
+      "file": "organic_skeleton_fish_elongate_lod0.glb",
+      "stage": "",
+      "lod": 0,
+      "tex": "textures/skeleton_fish_elongate",
+      "tris": 1178,
+      "bytes": 48888,
+      "sha256": "c0d738f550377c56cb592e6a6896c8e6082a2b8aebd1bd3decb42cc74a38ea68",
+      "xyzCm": [
+        0.8454491581908016,
+        8,
+        0.8363176239901922
+      ],
+      "bones": [],
+      "clips": [],
+      "raw": {
+        "errors": 0,
+        "warnings": 2,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 0,
+        "codes": []
+      }
+    },
+    {
+      "i": 25,
+      "id": "skeleton_fish_elongate",
+      "name": "organic_skeleton_fish_elongate_lod1",
+      "file": "organic_skeleton_fish_elongate_lod1.glb",
+      "stage": "",
+      "lod": 1,
+      "tex": "textures/skeleton_fish_elongate",
+      "tris": 588,
+      "bytes": 38520,
+      "sha256": "cb30fd25597907bd67931f77668c48ea41c0c394c7f979e7a1233bcf6b8e575f",
+      "xyzCm": [
+        0.8454491581908016,
+        8,
+        0.8363176239901922
+      ],
+      "bones": [],
+      "clips": [],
+      "raw": {
+        "errors": 0,
+        "warnings": 2,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 0,
+        "codes": []
+      }
+    },
+    {
+      "i": 25,
+      "id": "skeleton_fish_elongate",
+      "name": "organic_skeleton_fish_elongate_lod2",
+      "file": "organic_skeleton_fish_elongate_lod2.glb",
+      "stage": "",
+      "lod": 2,
+      "tex": "textures/skeleton_fish_elongate",
+      "tris": 188,
+      "bytes": 30672,
+      "sha256": "e6aa02bf47ba3362829d02624f4c2d4cd624198a237bea42b343322bc15a7e0d",
+      "xyzCm": [
+        0.8454491581908016,
+        8,
+        0.8363176239901922
+      ],
+      "bones": [],
+      "clips": [],
+      "raw": {
+        "errors": 0,
+        "warnings": 2,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 0,
+        "codes": []
+      }
+    }
+  ],
+  "axes": "+Z haut",
+  "origin": "centre de contact",
+  "texture": {
+    "file": "skeleton_fish_elongate.ktx2",
+    "bytes": 23834,
+    "sha256": "64e4a24f3e88397f230d309d2dd3d73073122c47589b907a353318b61de69118"
+  }
+}

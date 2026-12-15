@@ -1,0 +1,72 @@
+{
+  "id": "micro_gammarus",
+  "name": "Gammare / amphipode",
+  "category": "microfauna",
+  "pack": "C1",
+  "base": "e2ca863",
+  "taxon": "Gammarus / Hyalella (+ variante marine)",
+  "status": "à valider en jeu",
+  "sizeCm": 1.2,
+  "units": "cm",
+  "license": "Original AquaScape, aucune ressource externe intégrée",
+  "provenance": [
+    {
+      "title": "Vízi „szörnyek” a kerti tóban – kik élnek a víz alatt?",
+      "url": "https://koi-kert.hu/Blog/Viziszornyek_a_kerti_toban",
+      "author": "non vérifié",
+      "license": "non vérifiée, consultation documentaire uniquement"
+    }
+  ],
+  "notes": "Paramètres de conception. Dimensions nominales au repos.",
+  "source": "tools/models/serie43/",
+  "chrome": [
+    {
+      "file": "micro_gammarus_lod0.glb",
+      "draw": 1,
+      "tris": 844
+    }
+  ],
+  "lods": [
+    {
+      "i": 11,
+      "id": "micro_gammarus",
+      "name": "micro_gammarus_lod0",
+      "file": "micro_gammarus_lod0.glb",
+      "stage": "",
+      "lod": 0,
+      "tex": "textures/micro_gammarus",
+      "tris": 844,
+      "bytes": 50168,
+      "sha256": "3e05825c936ae118bfba2fdc15e04aaf191303fc90fc94a696241e2d9f00769f",
+      "xyzCm": [
+        0.4482933599023482,
+        0.4439691022047275,
+        1.2
+      ],
+      "bones": [],
+      "clips": [],
+      "raw": {
+        "errors": 0,
+        "warnings": 2,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 0,
+        "codes": []
+      }
+    }
+  ],
+  "axes": "+Y haut, +Z avant",
+  "origin": "centre",
+  "texture": {
+    "file": "micro_gammarus.ktx2",
+    "bytes": 32445,
+    "sha256": "347fe08f4249b960a95669fe7e6c0851b4dd9a2c7679b019fb6626ea83db27f3"
+  }
+}

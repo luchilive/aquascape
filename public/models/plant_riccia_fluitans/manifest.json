@@ -1,0 +1,483 @@
+{
+  "id": "plant_riccia_fluitans",
+  "name": "Riccia fluitans",
+  "category": "plant",
+  "pack": "B",
+  "base": "e2ca863",
+  "taxon": "Riccia fluitans",
+  "status": "à valider en jeu",
+  "sizeCm": 3,
+  "units": "cm",
+  "license": "Original AquaScape, aucune ressource externe intégrée",
+  "provenance": [
+    {
+      "title": "Riccia Fluitans in Vitro",
+      "url": "https://www.aquariumline.com/it/piante-vive/24104-riccia-fluitans-in-vitro.html",
+      "author": "non vérifié",
+      "license": "non vérifiée, consultation documentaire uniquement"
+    }
+  ],
+  "notes": "Paramètres de conception. Dimensions nominales au repos.",
+  "source": "tools/models/serie43/",
+  "chrome": [
+    {
+      "file": "plant_riccia_fluitans_dense_lod0.glb",
+      "draw": 1,
+      "tris": 360
+    },
+    {
+      "file": "plant_riccia_fluitans_dense_lod1.glb",
+      "draw": 1,
+      "tris": 168
+    },
+    {
+      "file": "plant_riccia_fluitans_dense_lod2.glb",
+      "draw": 1,
+      "tris": 72
+    },
+    {
+      "file": "plant_riccia_fluitans_mature_lod0.glb",
+      "draw": 1,
+      "tris": 270
+    },
+    {
+      "file": "plant_riccia_fluitans_mature_lod1.glb",
+      "draw": 1,
+      "tris": 126
+    },
+    {
+      "file": "plant_riccia_fluitans_mature_lod2.glb",
+      "draw": 1,
+      "tris": 54
+    },
+    {
+      "file": "plant_riccia_fluitans_young_lod0.glb",
+      "draw": 1,
+      "tris": 180
+    },
+    {
+      "file": "plant_riccia_fluitans_young_lod1.glb",
+      "draw": 1,
+      "tris": 84
+    },
+    {
+      "file": "plant_riccia_fluitans_young_lod2.glb",
+      "draw": 1,
+      "tris": 36
+    }
+  ],
+  "lods": [
+    {
+      "i": 0,
+      "id": "plant_riccia_fluitans",
+      "name": "plant_riccia_fluitans_dense_lod0",
+      "file": "plant_riccia_fluitans_dense_lod0.glb",
+      "stage": "dense",
+      "lod": 0,
+      "tex": "textures/plant_riccia_fluitans",
+      "tris": 360,
+      "bytes": 135820,
+      "sha256": "534f8cbb436841af20652f8270cbbad53bd1b417298f03268b12ab408c14992b",
+      "xyzCm": [
+        3,
+        0.8250793452433712,
+        2.8719267801510675
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 0,
+      "id": "plant_riccia_fluitans",
+      "name": "plant_riccia_fluitans_dense_lod1",
+      "file": "plant_riccia_fluitans_dense_lod1.glb",
+      "stage": "dense",
+      "lod": 1,
+      "tex": "textures/plant_riccia_fluitans",
+      "tris": 168,
+      "bytes": 126936,
+      "sha256": "1dc3052e57f33bb83608142d80139074a1a1182a11f5904212f8e4b0ba6f8164",
+      "xyzCm": [
+        3,
+        0.8250793452433712,
+        2.8719267801510675
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 0,
+      "id": "plant_riccia_fluitans",
+      "name": "plant_riccia_fluitans_dense_lod2",
+      "file": "plant_riccia_fluitans_dense_lod2.glb",
+      "stage": "dense",
+      "lod": 2,
+      "tex": "textures/plant_riccia_fluitans",
+      "tris": 72,
+      "bytes": 122492,
+      "sha256": "32c76fbe165de0cf28a58a3b61e678d69d588de042aac65fe9c218a099d4d60b",
+      "xyzCm": [
+        3,
+        0.8250793452433712,
+        2.8719267801510675
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 0,
+      "id": "plant_riccia_fluitans",
+      "name": "plant_riccia_fluitans_mature_lod0",
+      "file": "plant_riccia_fluitans_mature_lod0.glb",
+      "stage": "mature",
+      "lod": 0,
+      "tex": "textures/plant_riccia_fluitans",
+      "tris": 270,
+      "bytes": 131736,
+      "sha256": "085a6a220652b5d931aef28feccfda792aa8c0197f6b9e68480f661b97657466",
+      "xyzCm": [
+        2.55,
+        0.6970854819590937,
+        2.2646995005348582
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 0,
+      "id": "plant_riccia_fluitans",
+      "name": "plant_riccia_fluitans_mature_lod1",
+      "file": "plant_riccia_fluitans_mature_lod1.glb",
+      "stage": "mature",
+      "lod": 1,
+      "tex": "textures/plant_riccia_fluitans",
+      "tris": 126,
+      "bytes": 125032,
+      "sha256": "94fddfcbc6b0e42995b21e5a852229407035890fffcbe31f4bd916ec1027bcb0",
+      "xyzCm": [
+        2.55,
+        0.6970854819590937,
+        2.2646995005348582
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 0,
+      "id": "plant_riccia_fluitans",
+      "name": "plant_riccia_fluitans_mature_lod2",
+      "file": "plant_riccia_fluitans_mature_lod2.glb",
+      "stage": "mature",
+      "lod": 2,
+      "tex": "textures/plant_riccia_fluitans",
+      "tris": 54,
+      "bytes": 121740,
+      "sha256": "82440ff2e67aa82e5da1708b74c5f0da3d455ea7f6811572c091fb1004f6e5f7",
+      "xyzCm": [
+        2.55,
+        0.6970854819590937,
+        2.2646995005348582
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 0,
+      "id": "plant_riccia_fluitans",
+      "name": "plant_riccia_fluitans_young_lod0",
+      "file": "plant_riccia_fluitans_young_lod0.glb",
+      "stage": "young",
+      "lod": 0,
+      "tex": "textures/plant_riccia_fluitans",
+      "tris": 180,
+      "bytes": 127588,
+      "sha256": "657a80b4ab944d861061e8d1ac8f0ee8cca12713e48dbe73fe4675f0c5bde88f",
+      "xyzCm": [
+        1.7399999999999998,
+        0.5564696554491843,
+        1.5810160152409356
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 0,
+      "id": "plant_riccia_fluitans",
+      "name": "plant_riccia_fluitans_young_lod1",
+      "file": "plant_riccia_fluitans_young_lod1.glb",
+      "stage": "young",
+      "lod": 1,
+      "tex": "textures/plant_riccia_fluitans",
+      "tris": 84,
+      "bytes": 123112,
+      "sha256": "3e65e62add92f2dd2fcf072bcd22501b7bcc8819728f9744bad03d6d18dda5fe",
+      "xyzCm": [
+        1.7399999999999998,
+        0.5564696554491843,
+        1.5810160152409356
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 0,
+      "id": "plant_riccia_fluitans",
+      "name": "plant_riccia_fluitans_young_lod2",
+      "file": "plant_riccia_fluitans_young_lod2.glb",
+      "stage": "young",
+      "lod": 2,
+      "tex": "textures/plant_riccia_fluitans",
+      "tris": 36,
+      "bytes": 120892,
+      "sha256": "ff8ce24b53cd1acffd69e82dabcf8706009a86d03cbc7cd5f5d1949f7d9a1fa6",
+      "xyzCm": [
+        1.7399999999999998,
+        0.5564696554491843,
+        1.5810160152409356
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    }
+  ],
+  "axes": "+Y haut, +Z avant",
+  "origin": "surface",
+  "texture": {
+    "file": "plant_riccia_fluitans.ktx2",
+    "bytes": 112483,
+    "sha256": "fcf84c0cf636918d10ceeac57630a8a8a2f648160455b1f83664664174a86db3"
+  }
+}

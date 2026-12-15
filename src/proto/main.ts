@@ -81,24 +81,28 @@ const itemMap = new Map<string, THREE.Object3D>();
 // Objets du bac → décor 3D. Rappelé chaque seconde : un achat (plante, roche, bois) apparaît en direct.
 const posSig = new Map<string, string>();   // dernière position posée par élément (détecte un déplacement)
 const glbDecor = new Map<string, THREE.Object3D>();   // uid → version GLB déjà posée (le procédural est remplacé quand elle arrive)
+// plantes flottantes (Salvinia, Lemna) : posées à la surface de l'eau, qui suit le niveau du bac
+const isFloat = (it: { kind: string; def: string }) => it.kind === 'plant' && PLANTS.find((p) => p.id === it.def)?.type === 'floating';
+const surfY = () => (tank.filled ? waterHeight(tank) : H * 0.9) - 0.3;
 function syncItems() {
   if (useGLB) preloadDecor(tank.items.filter((i) => i.kind === 'plant').map((i) => i.def), tank.items.filter((i) => i.kind === 'rock' || i.kind === 'wood').map((i) => ({ def: i.def, size: i.size, seed: i.seed })));
   for (const [uid, o] of [...itemMap, ...glbDecor]) if (!tank.items.some((i) => i.uid === uid)) { world.root.remove(o); const k = scapeObjs.indexOf(o); if (k >= 0) scapeObjs.splice(k, 1); itemMap.delete(uid); glbDecor.delete(uid); posSig.delete(uid); }   // élément retiré du bac
   for (const it of tank.items) {
     // élément déplacé ou retourné (panneau Décor) : on repose le modèle déjà affiché
     const cur = glbDecor.get(it.uid) ?? itemMap.get(it.uid);
+    if (cur && isFloat(it)) cur.position.y = surfY();
     if (cur) {
       const sig = `${it.x}|${it.y}|${it.z}|${it.rot}|${it.flip}`; const prev = posSig.get(it.uid); posSig.set(it.uid, sig);
       if (prev !== undefined && prev !== sig) {
         const wx = it.x - L / 2, wz = -Dp / 2 + it.z * Dp, glb = glbDecor.has(it.uid);
-        const yb = it.kind === 'plant' ? floorY(wx, wz) - 0.3 : it.kind === 'rock' ? floorY(wx, wz) + (glb ? -0.8 : -1.2) : floorY(wx, wz) + (glb ? 0.2 : 0.5);
+        const yb = it.kind === 'plant' ? (isFloat(it) ? surfY() : floorY(wx, wz) - 0.3) : it.kind === 'rock' ? floorY(wx, wz) + (glb ? -0.8 : -1.2) : floorY(wx, wz) + (glb ? 0.2 : 0.5);
         cur.position.set(wx, yb, wz); cur.rotation.y = it.rot; cur.scale.x = Math.abs(cur.scale.x) * (it.flip ? -1 : 1);
       }
     }
     if (glbDecor.has(it.uid)) continue;
     if (useGLB && (it.kind === 'plant' || it.kind === 'rock' || it.kind === 'wood')) {
       let g3: THREE.Object3D | null = null; let yb = 0; const wx = it.x - L / 2, wz = -Dp / 2 + it.z * Dp;
-      if (it.kind === 'plant') { const d = PLANTS.find((p) => p.id === it.def); if (d) { g3 = makeGLBPlant(d.id, d.startH, d.maxH, Math.max(d.startH, d.maxH * (it.bio ?? 0.7) * 0.9), it.seed); yb = floorY(wx, wz) - 0.3; } }
+      if (it.kind === 'plant') { const d = PLANTS.find((p) => p.id === it.def); if (d) { g3 = makeGLBPlant(d.id, d.startH, d.maxH, Math.max(d.startH, d.maxH * (it.bio ?? 0.7) * 0.9), it.seed); yb = isFloat(it) ? surfY() : floorY(wx, wz) - 0.3; } }
       else { g3 = makeGLBProp(it.def, it.size, it.seed); yb = floorY(wx, wz) + (it.kind === 'rock' ? -0.8 : 0.2); }
       if (g3) { const old = itemMap.get(it.uid); if (old) { world.root.remove(old); scapeObjs.splice(scapeObjs.indexOf(old), 1); itemMap.delete(it.uid); } place(g3, it, yb); itemMap.set(it.uid, g3); glbDecor.set(it.uid, g3); continue; }
     }
@@ -106,7 +110,7 @@ function syncItems() {
     const wx = it.x - L / 2, wz = -Dp / 2 + it.z * Dp; let m: THREE.Object3D | null = null; let yb = 0;
     if (it.kind === 'rock') { m = buildRock(it); yb = floorY(wx, wz) - 1.2; }
     else if (it.kind === 'wood') { m = buildWood(it); yb = floorY(wx, wz) + 0.5; }
-    else if (it.kind === 'plant') { const d = PLANTS.find((p) => p.id === it.def); if (d) { m = buildPlant(it, d); yb = floorY(wx, wz) - 0.3; } }
+    else if (it.kind === 'plant') { const d = PLANTS.find((p) => p.id === it.def); if (d) { m = buildPlant(it, d); yb = isFloat(it) ? surfY() : floorY(wx, wz) - 0.3; } }
     if (m) { place(m, it, yb); itemMap.set(it.uid, m); }
   }
 }
@@ -523,7 +527,7 @@ const memLog: { t: number; geo: number; tex: number; heap: number; calls: number
 function memSample() { const m = renderer.info.memory; const pm = (performance as unknown as { memory?: { usedJSHeapSize: number } }).memory; memLog.push({ t: Date.now(), geo: m.geometries, tex: m.textures, heap: pm ? pm.usedJSHeapSize / 1048576 : 0, calls: renderer.info.render.calls }); if (memLog.length > 1500) memLog.shift(); }
 setInterval(memSample, 60000); setTimeout(memSample, 3000);
 (window as unknown as { __proto: unknown }).__proto = { showFish, memLog, toggleWall, applyProfile, setMode, setCam, scene, camera, renderer, post, world, tank, g, dash, panels, setDay: (k: number) => { dayTarget = k; day = k; autoDay = false; } };
-Object.assign((window as unknown as { __proto: object }).__proto, { effets, fishMap, dockGo, controls });
+Object.assign((window as unknown as { __proto: object }).__proto, { effets, fishMap, dockGo, controls, itemMap });
 (window as unknown as { __snap: (n: string) => Promise<string> }).__snap = (n: string) => new Promise((res) => requestAnimationFrame(() => { post.render(scene, camera, T); const url = canvas.toDataURL('image/png'); fetch('/__snap?name=' + n, { method: 'POST', body: url }).then(() => res('ok')); }));
 requestAnimationFrame((t) => { last = t; loop(t); });
 setTimeout(() => (window as unknown as { hideLoad?: () => void }).hideLoad?.(), 600);

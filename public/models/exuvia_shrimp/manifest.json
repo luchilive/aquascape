@@ -1,0 +1,150 @@
+{
+  "id": "exuvia_shrimp",
+  "name": "Mue de crevette",
+  "category": "organic",
+  "pack": "C2",
+  "base": "e2ca863",
+  "taxon": "—",
+  "status": "à valider en jeu",
+  "sizeCm": 3,
+  "units": "cm",
+  "license": "Original AquaScape, aucune ressource externe intégrée",
+  "provenance": [
+    {
+      "title": "Is Your Shrimp About To Molt? Here’s How To Tell! | Patreon",
+      "url": "https://www.patreon.com/posts/is-your-shrimp-125217806",
+      "author": "non vérifié",
+      "license": "non vérifiée, consultation documentaire uniquement"
+    }
+  ],
+  "notes": "Paramètres de conception. Dimensions nominales au repos.",
+  "source": "tools/models/serie43/",
+  "chrome": [
+    {
+      "file": "organic_exuvia_shrimp_lod0.glb",
+      "draw": 2,
+      "tris": 1204
+    },
+    {
+      "file": "organic_exuvia_shrimp_lod1.glb",
+      "draw": 2,
+      "tris": 604
+    },
+    {
+      "file": "organic_exuvia_shrimp_lod2.glb",
+      "draw": 2,
+      "tris": 188
+    }
+  ],
+  "lods": [
+    {
+      "i": 20,
+      "id": "exuvia_shrimp",
+      "name": "organic_exuvia_shrimp_lod0",
+      "file": "organic_exuvia_shrimp_lod0.glb",
+      "stage": "",
+      "lod": 0,
+      "tex": "textures/exuvia_shrimp",
+      "tris": 602,
+      "bytes": 21828,
+      "sha256": "6fa79cd9e4a20c22462e924707656bd095034e29f126762854f156ef01cd57ec",
+      "xyzCm": [
+        1.1483909097499188,
+        3,
+        0.7560726966777797
+      ],
+      "bones": [],
+      "clips": [],
+      "raw": {
+        "errors": 0,
+        "warnings": 2,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 0,
+        "codes": []
+      }
+    },
+    {
+      "i": 20,
+      "id": "exuvia_shrimp",
+      "name": "organic_exuvia_shrimp_lod1",
+      "file": "organic_exuvia_shrimp_lod1.glb",
+      "stage": "",
+      "lod": 1,
+      "tex": "textures/exuvia_shrimp",
+      "tris": 302,
+      "bytes": 17228,
+      "sha256": "1e0e32cde19221eaba3f2f5ebc0a9d0432d3df5514ec02c763ab9269ecd94df6",
+      "xyzCm": [
+        1.1483909097499188,
+        3,
+        0.7560726966777797
+      ],
+      "bones": [],
+      "clips": [],
+      "raw": {
+        "errors": 0,
+        "warnings": 2,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 0,
+        "codes": []
+      }
+    },
+    {
+      "i": 20,
+      "id": "exuvia_shrimp",
+      "name": "organic_exuvia_shrimp_lod2",
+      "file": "organic_exuvia_shrimp_lod2.glb",
+      "stage": "",
+      "lod": 2,
+      "tex": "textures/exuvia_shrimp",
+      "tris": 94,
+      "bytes": 14076,
+      "sha256": "b926492395fece1f497e2370593b47d9506b9894744ac665f9fbf3b5fa08c82d",
+      "xyzCm": [
+        1.1483909097499188,
+        3,
+        0.7560726966777797
+      ],
+      "bones": [],
+      "clips": [],
+      "raw": {
+        "errors": 0,
+        "warnings": 2,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 0,
+        "codes": []
+      }
+    }
+  ],
+  "axes": "+Z haut",
+  "origin": "centre de contact",
+  "texture": {
+    "file": "exuvia_shrimp.ktx2",
+    "bytes": 8749,
+    "sha256": "e48e7c6b65bcf29f2cf36be8bdfcfe4abab511840312ba249fd774cd7a437b84"
+  }
+}

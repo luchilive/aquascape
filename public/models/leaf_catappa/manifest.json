@@ -1,0 +1,164 @@
+{
+  "id": "leaf_catappa",
+  "name": "Feuille / cône morts — catappa",
+  "category": "organic",
+  "pack": "C2",
+  "base": "e2ca863",
+  "taxon": "—",
+  "status": "à valider en jeu",
+  "sizeCm": 8,
+  "units": "cm",
+  "license": "Original AquaScape, aucune ressource externe intégrée",
+  "provenance": [
+    {
+      "title": "Catappa Leaves (Small) - Premium Grade A – Nature Aquascapes",
+      "url": "https://natureaquascapes.com/products/catappa-leaves-small-premium-grade-a",
+      "author": "non vérifié",
+      "license": "non vérifiée, consultation documentaire uniquement"
+    }
+  ],
+  "notes": "Paramètres de conception. Dimensions nominales au repos.",
+  "source": "tools/models/serie43/",
+  "chrome": [
+    {
+      "file": "organic_leaf_catappa_lod0.glb",
+      "draw": 1,
+      "tris": 384
+    },
+    {
+      "file": "organic_leaf_catappa_lod1.glb",
+      "draw": 1,
+      "tris": 156
+    },
+    {
+      "file": "organic_leaf_catappa_lod2.glb",
+      "draw": 1,
+      "tris": 52
+    }
+  ],
+  "lods": [
+    {
+      "i": 16,
+      "id": "leaf_catappa",
+      "name": "organic_leaf_catappa_lod0",
+      "file": "organic_leaf_catappa_lod0.glb",
+      "stage": "",
+      "lod": 0,
+      "tex": "textures/leaf_catappa",
+      "tris": 384,
+      "bytes": 38556,
+      "sha256": "63bd35cc769c7ab92d14cbc4c7e6ffb263db608560dee7067b8d003d4a5300e5",
+      "xyzCm": [
+        3.394277898749419,
+        8,
+        1.0225751060105999
+      ],
+      "bones": [],
+      "clips": [],
+      "raw": {
+        "errors": 0,
+        "warnings": 2,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 0,
+        "codes": []
+      }
+    },
+    {
+      "i": 16,
+      "id": "leaf_catappa",
+      "name": "organic_leaf_catappa_lod1",
+      "file": "organic_leaf_catappa_lod1.glb",
+      "stage": "",
+      "lod": 1,
+      "tex": "textures/leaf_catappa",
+      "tris": 156,
+      "bytes": 35628,
+      "sha256": "3bbd46ebbed638009af691bf5148aed75a434b59c2776b3680a345ea459889f8",
+      "xyzCm": [
+        3.394277898749419,
+        8,
+        1.0225751060105999
+      ],
+      "bones": [],
+      "clips": [],
+      "raw": {
+        "errors": 0,
+        "warnings": 2,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 0,
+        "codes": []
+      }
+    },
+    {
+      "i": 16,
+      "id": "leaf_catappa",
+      "name": "organic_leaf_catappa_lod2",
+      "file": "organic_leaf_catappa_lod2.glb",
+      "stage": "",
+      "lod": 2,
+      "tex": "textures/leaf_catappa",
+      "tris": 52,
+      "bytes": 34164,
+      "sha256": "23e2b688519ea66a126b44787233945038cad3ee95d9ba7260bf47b510a2b75a",
+      "xyzCm": [
+        3.394277898749419,
+        8,
+        1.0225751060105999
+      ],
+      "bones": [],
+      "clips": [],
+      "raw": {
+        "errors": 0,
+        "warnings": 2,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 0,
+        "codes": []
+      }
+    }
+  ],
+  "axes": "+Z haut",
+  "origin": "centre de contact",
+  "texture": {
+    "file": "leaf_catappa.ktx2",
+    "bytes": 30479,
+    "sha256": "ae8f99e637354941ee8260f899bec8b7afe9ce82910bb7ee36e00eb5a3ff116a"
+  },
+  "offsets": [
+    [
+      0,
+      0
+    ],
+    [
+      0.5,
+      0
+    ],
+    [
+      0,
+      0.5
+    ]
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "id": "micro_daphnia",
+  "name": "Daphnie",
+  "category": "microfauna",
+  "pack": "C1",
+  "base": "e2ca863",
+  "taxon": "Daphnia magna / pulex",
+  "status": "à valider en jeu",
+  "sizeCm": 0.3,
+  "units": "cm",
+  "license": "Original AquaScape, aucune ressource externe intégrée",
+  "provenance": [
+    {
+      "title": "Photomicrography can also be an art！顯微鏡攝影: Daphnia 水蚤",
+      "url": "https://microscopeespa.blogspot.com/2011/11/daphnia_24.html",
+      "author": "non vérifié",
+      "license": "non vérifiée, consultation documentaire uniquement"
+    }
+  ],
+  "notes": "Paramètres de conception. Dimensions nominales au repos.",
+  "source": "tools/models/serie43/",
+  "chrome": [
+    {
+      "file": "micro_daphnia_lod0.glb",
+      "draw": 3,
+      "tris": 984
+    }
+  ],
+  "lods": [
+    {
+      "i": 5,
+      "id": "micro_daphnia",
+      "name": "micro_daphnia_lod0",
+      "file": "micro_daphnia_lod0.glb",
+      "stage": "",
+      "lod": 0,
+      "tex": "textures/micro_daphnia",
+      "tris": 732,
+      "bytes": 48784,
+      "sha256": "85ec144fb586d574f46a3cd1e513701ff52e136a21981c23984dfd3b06ec7288",
+      "xyzCm": [
+        0.27380739213299093,
+        0.2766740593743416,
+        0.3
+      ],
+      "bones": [],
+      "clips": [],
+      "raw": {
+        "errors": 0,
+        "warnings": 2,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 0,
+        "codes": []
+      }
+    }
+  ],
+  "axes": "+Y haut, +Z avant",
+  "origin": "centre",
+  "texture": {
+    "file": "micro_daphnia.ktx2",
+    "bytes": 32170,
+    "sha256": "05db21b548bb15d879d7ec9cc1f568c2948bbeeaeb3451fb98ec3e5e8125cd44"
+  }
+}

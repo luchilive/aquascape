@@ -1,0 +1,150 @@
+{
+  "id": "algae_valonia",
+  "name": "Algue bulle (Valonia) — marin",
+  "category": "algae",
+  "pack": "C2",
+  "base": "e2ca863",
+  "taxon": "Valonia ventricosa",
+  "status": "à valider en jeu",
+  "sizeCm": 3,
+  "units": "cm",
+  "license": "Original AquaScape, aucune ressource externe intégrée",
+  "provenance": [
+    {
+      "title": "Valonia macrophysa (Label) | CoralNet",
+      "url": "https://coralnet.ucsd.edu/label/3674/",
+      "author": "non vérifié",
+      "license": "non vérifiée, consultation documentaire uniquement"
+    }
+  ],
+  "notes": "Paramètres de conception. Dimensions nominales au repos.",
+  "source": "tools/models/serie43/",
+  "chrome": [
+    {
+      "file": "algae_valonia_lod0.glb",
+      "draw": 1,
+      "tris": 480
+    },
+    {
+      "file": "algae_valonia_lod1.glb",
+      "draw": 1,
+      "tris": 144
+    },
+    {
+      "file": "algae_valonia_lod2.glb",
+      "draw": 1,
+      "tris": 48
+    }
+  ],
+  "lods": [
+    {
+      "i": 26,
+      "id": "algae_valonia",
+      "name": "algae_valonia_lod0",
+      "file": "algae_valonia_lod0.glb",
+      "stage": "",
+      "lod": 0,
+      "tex": "textures/algae_valonia",
+      "tris": 480,
+      "bytes": 21628,
+      "sha256": "af7123c03009132a602ed52ed9de0c59531440ba65c1995bfa91adbaf569584b",
+      "xyzCm": [
+        5.06804080621978,
+        3,
+        4.955161027702276
+      ],
+      "bones": [],
+      "clips": [],
+      "raw": {
+        "errors": 0,
+        "warnings": 2,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 0,
+        "codes": []
+      }
+    },
+    {
+      "i": 26,
+      "id": "algae_valonia",
+      "name": "algae_valonia_lod1",
+      "file": "algae_valonia_lod1.glb",
+      "stage": "",
+      "lod": 1,
+      "tex": "textures/algae_valonia",
+      "tris": 144,
+      "bytes": 17524,
+      "sha256": "6df0db1246b4f6322f29c3d984d519d82dc9af07375d96dbf7f61213a40e39c6",
+      "xyzCm": [
+        5.06804080621978,
+        3,
+        4.955161027702276
+      ],
+      "bones": [],
+      "clips": [],
+      "raw": {
+        "errors": 0,
+        "warnings": 2,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 0,
+        "codes": []
+      }
+    },
+    {
+      "i": 26,
+      "id": "algae_valonia",
+      "name": "algae_valonia_lod2",
+      "file": "algae_valonia_lod2.glb",
+      "stage": "",
+      "lod": 2,
+      "tex": "textures/algae_valonia",
+      "tris": 48,
+      "bytes": 16344,
+      "sha256": "c297a55f1f568b15fc2ecdf4a85899f17f92ea07d618bded34f3fc7b2d6e3ce9",
+      "xyzCm": [
+        5.06804080621978,
+        3,
+        4.955161027702276
+      ],
+      "bones": [],
+      "clips": [],
+      "raw": {
+        "errors": 0,
+        "warnings": 2,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 0,
+        "codes": []
+      }
+    }
+  ],
+  "axes": "+Y haut, +Z avant",
+  "origin": "centre de contact",
+  "texture": {
+    "file": "algae_valonia.ktx2",
+    "bytes": 12489,
+    "sha256": "306367c282d45c6dd9a98d89823799e740c8d5934c0e72f9b4e94da226b3d72f"
+  }
+}

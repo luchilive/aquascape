@@ -1,0 +1,483 @@
+{
+  "id": "plant_salvinia_natans",
+  "name": "Salvinia natans",
+  "category": "plant",
+  "pack": "B",
+  "base": "e2ca863",
+  "taxon": "Salvinia natans",
+  "status": "à valider en jeu",
+  "sizeCm": 3,
+  "units": "cm",
+  "license": "Original AquaScape, aucune ressource externe intégrée",
+  "provenance": [
+    {
+      "title": "Сальвиния плавающая натанс (Salvinia natans) купить в Челябинске",
+      "url": "https://www.akvabluz.ru/catalog/goods/salviniya-plavayushaya-salvinia-natans/",
+      "author": "non vérifié",
+      "license": "non vérifiée, consultation documentaire uniquement"
+    }
+  ],
+  "notes": "Paramètres de conception. Dimensions nominales au repos.",
+  "source": "tools/models/serie43/",
+  "chrome": [
+    {
+      "file": "plant_salvinia_natans_dense_lod0.glb",
+      "draw": 1,
+      "tris": 1680
+    },
+    {
+      "file": "plant_salvinia_natans_dense_lod1.glb",
+      "draw": 1,
+      "tris": 984
+    },
+    {
+      "file": "plant_salvinia_natans_dense_lod2.glb",
+      "draw": 1,
+      "tris": 288
+    },
+    {
+      "file": "plant_salvinia_natans_mature_lod0.glb",
+      "draw": 1,
+      "tris": 1260
+    },
+    {
+      "file": "plant_salvinia_natans_mature_lod1.glb",
+      "draw": 1,
+      "tris": 738
+    },
+    {
+      "file": "plant_salvinia_natans_mature_lod2.glb",
+      "draw": 1,
+      "tris": 216
+    },
+    {
+      "file": "plant_salvinia_natans_young_lod0.glb",
+      "draw": 1,
+      "tris": 840
+    },
+    {
+      "file": "plant_salvinia_natans_young_lod1.glb",
+      "draw": 1,
+      "tris": 492
+    },
+    {
+      "file": "plant_salvinia_natans_young_lod2.glb",
+      "draw": 1,
+      "tris": 144
+    }
+  ],
+  "lods": [
+    {
+      "i": 2,
+      "id": "plant_salvinia_natans",
+      "name": "plant_salvinia_natans_dense_lod0",
+      "file": "plant_salvinia_natans_dense_lod0.glb",
+      "stage": "dense",
+      "lod": 0,
+      "tex": "textures/plant_salvinia_natans",
+      "tris": 1680,
+      "bytes": 155656,
+      "sha256": "94ef59f8fbf3fcfeeec3e202dd3953a5564a50c0a0aa6ba1b2657be0675558c8",
+      "xyzCm": [
+        2.8364837601054584,
+        1.5168476215493965,
+        3
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 2,
+      "id": "plant_salvinia_natans",
+      "name": "plant_salvinia_natans_dense_lod1",
+      "file": "plant_salvinia_natans_dense_lod1.glb",
+      "stage": "dense",
+      "lod": 1,
+      "tex": "textures/plant_salvinia_natans",
+      "tris": 984,
+      "bytes": 143384,
+      "sha256": "3340214d7cc07c8f14653bdb24bed548d59687ff04d01aa5136d2369fe70a710",
+      "xyzCm": [
+        2.8364837601054584,
+        1.5168476215493965,
+        3
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 2,
+      "id": "plant_salvinia_natans",
+      "name": "plant_salvinia_natans_dense_lod2",
+      "file": "plant_salvinia_natans_dense_lod2.glb",
+      "stage": "dense",
+      "lod": 2,
+      "tex": "textures/plant_salvinia_natans",
+      "tris": 288,
+      "bytes": 126688,
+      "sha256": "42f030cb299a92b9353afc78f76d24510ba96ab4194fefba20b2265faca8cac1",
+      "xyzCm": [
+        2.8364837601054584,
+        1.5168476215493965,
+        3
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 2,
+      "id": "plant_salvinia_natans",
+      "name": "plant_salvinia_natans_mature_lod0",
+      "file": "plant_salvinia_natans_mature_lod0.glb",
+      "stage": "mature",
+      "lod": 0,
+      "tex": "textures/plant_salvinia_natans",
+      "tris": 1260,
+      "bytes": 146848,
+      "sha256": "b89bc13e4761ae784c2158e7fae223bba377402ec9f00647f758fcb9c362f44c",
+      "xyzCm": [
+        2.5404285373476854,
+        1.508378365219609,
+        2.55
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 2,
+      "id": "plant_salvinia_natans",
+      "name": "plant_salvinia_natans_mature_lod1",
+      "file": "plant_salvinia_natans_mature_lod1.glb",
+      "stage": "mature",
+      "lod": 1,
+      "tex": "textures/plant_salvinia_natans",
+      "tris": 738,
+      "bytes": 137572,
+      "sha256": "486795968cfe58c8bbb570200e7cf9dff11d7a6715f4b2a148568f0a35a26f3e",
+      "xyzCm": [
+        2.5404285373476854,
+        1.508378365219609,
+        2.55
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 2,
+      "id": "plant_salvinia_natans",
+      "name": "plant_salvinia_natans_mature_lod2",
+      "file": "plant_salvinia_natans_mature_lod2.glb",
+      "stage": "mature",
+      "lod": 2,
+      "tex": "textures/plant_salvinia_natans",
+      "tris": 216,
+      "bytes": 125016,
+      "sha256": "ce11e937bd6b1f9fbbfbb2f0c1be112dca8a8bbaba03d080afa51b168330ad4a",
+      "xyzCm": [
+        2.5404285373476854,
+        1.508378365219609,
+        2.55
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 2,
+      "id": "plant_salvinia_natans",
+      "name": "plant_salvinia_natans_young_lod0",
+      "file": "plant_salvinia_natans_young_lod0.glb",
+      "stage": "young",
+      "lod": 0,
+      "tex": "textures/plant_salvinia_natans",
+      "tris": 840,
+      "bytes": 137876,
+      "sha256": "833b1c5a54b040e39deb570667787663be6662e492b7af6f779e03bbf584ff11",
+      "xyzCm": [
+        1.7399999999999995,
+        1.1365890822064195,
+        1.4927750052092168
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 2,
+      "id": "plant_salvinia_natans",
+      "name": "plant_salvinia_natans_young_lod1",
+      "file": "plant_salvinia_natans_young_lod1.glb",
+      "stage": "young",
+      "lod": 1,
+      "tex": "textures/plant_salvinia_natans",
+      "tris": 492,
+      "bytes": 131644,
+      "sha256": "0ea65cb909170de5d0fb770be5d57fb53b31f1c5f7fa7099354da763898aa884",
+      "xyzCm": [
+        1.7399999999999995,
+        1.1365890822064195,
+        1.4927750052092168
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 2,
+      "id": "plant_salvinia_natans",
+      "name": "plant_salvinia_natans_young_lod2",
+      "file": "plant_salvinia_natans_young_lod2.glb",
+      "stage": "young",
+      "lod": 2,
+      "tex": "textures/plant_salvinia_natans",
+      "tris": 144,
+      "bytes": 123252,
+      "sha256": "c343fc80a99e95dfedefdf37d82dfbd0537c46d747ab7358f84288f9fa97a5a1",
+      "xyzCm": [
+        1.7399999999999995,
+        1.1365890822064195,
+        1.4927750052092168
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    }
+  ],
+  "axes": "+Y haut, +Z avant",
+  "origin": "surface",
+  "texture": {
+    "file": "plant_salvinia_natans.ktx2",
+    "bytes": 113035,
+    "sha256": "ccb2858a7e06275619a0780b3e3de01227bbd32e435a18ebe4fbf02adef906fd"
+  }
+}

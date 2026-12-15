@@ -13,11 +13,12 @@ const PLANT_FILE: Record<string, string> = {
   eleocharis: 'plant_eleocharis-parvula', chaeto: 'plant_chaetomorpha-linum', caulerpa: 'plant_caulerpa-prolifera',
 };
 // Campagne 3 (pack B) : dossier = plant_<id> ; l'attribut COLOR_0 y est aussi un masque d'animation, pas une couleur.
-const NEW_PLANTS = ['bucephalandra', 'taxiphyllum_barbieri', 'vesicularia_montagnei', 'monte_carlo', 'hemianthus_callitrichoides', 'glossostigma', 'staurogyne_repens', 'alternanthera_reineckii', 'limnophila_sessiliflora', 'ceratophyllum_demersum'];
+const NEW_PLANTS = ['bucephalandra', 'taxiphyllum_barbieri', 'vesicularia_montagnei', 'monte_carlo', 'hemianthus_callitrichoides', 'glossostigma', 'staurogyne_repens', 'alternanthera_reineckii', 'limnophila_sessiliflora', 'ceratophyllum_demersum', 'riccia_fluitans', 'nymphaea_lotus', 'salvinia_natans', 'lemna_minor'];
 const PLANT_DIR: Record<string, string> = {};
 for (const id of NEW_PLANTS) { PLANT_FILE[id] = `plant_${id}`; PLANT_DIR[id] = `plant_${id}`; }
+PLANT_FILE.javafern_trident = 'variant_javafern_trident'; PLANT_DIR.javafern_trident = 'variant_javafern_trident';
 const plantDir = (id: string) => PLANT_DIR[id] ?? id;
-const MASK_COLOR0 = new Set(['ludwigia', 'cabomba', 'rotala', 'eleocharis', 'chaeto', 'caulerpa', ...NEW_PLANTS]);
+const MASK_COLOR0 = new Set(['ludwigia', 'cabomba', 'rotala', 'eleocharis', 'chaeto', 'caulerpa', ...NEW_PLANTS, 'javafern_trident']);
 const STAGES = ['young', 'mature', 'dense'] as const;
 /** Roches et bois GLB de Codex (lot décors-sols) : préfixe de fichier et nombre de tailles livrées ; la taille demandée est ramenée à la plus grande disponible. */
 const PROP_FILE: Record<string, string> = {

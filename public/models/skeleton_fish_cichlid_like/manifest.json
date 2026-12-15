@@ -1,0 +1,150 @@
+{
+  "id": "skeleton_fish_cichlid_like",
+  "name": "Squelette de poisson (cichlid_like)",
+  "category": "organic",
+  "pack": "C2",
+  "base": "e2ca863",
+  "taxon": "—",
+  "status": "optionnel, désactivé",
+  "sizeCm": 8,
+  "units": "cm",
+  "license": "Original AquaScape, aucune ressource externe intégrée",
+  "provenance": [
+    {
+      "title": "African cichlid fishes: morphological data and taxonomic insights from a genus-level survey of supraneurals, pterygiophores, and vertebral counts (Ovalentaria, Blenniiformes, Cichlidae, Pseudocrenilabrinae).",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39464263/",
+      "author": "non vérifié",
+      "license": "non vérifiée, consultation documentaire uniquement"
+    }
+  ],
+  "notes": "Paramètres de conception. Dimensions nominales au repos.",
+  "source": "tools/models/serie43/",
+  "chrome": [
+    {
+      "file": "organic_skeleton_fish_cichlid_like_lod0.glb",
+      "draw": 1,
+      "tris": 1178
+    },
+    {
+      "file": "organic_skeleton_fish_cichlid_like_lod1.glb",
+      "draw": 1,
+      "tris": 588
+    },
+    {
+      "file": "organic_skeleton_fish_cichlid_like_lod2.glb",
+      "draw": 1,
+      "tris": 188
+    }
+  ],
+  "lods": [
+    {
+      "i": 24,
+      "id": "skeleton_fish_cichlid_like",
+      "name": "organic_skeleton_fish_cichlid_like_lod0",
+      "file": "organic_skeleton_fish_cichlid_like_lod0.glb",
+      "stage": "",
+      "lod": 0,
+      "tex": "textures/skeleton_fish_cichlid_like",
+      "tris": 1178,
+      "bytes": 48756,
+      "sha256": "eed45e70976f8458996770e79b266ff68b38d96c794b182e967d244fc0bb8cdb",
+      "xyzCm": [
+        1.8116815143846496,
+        8,
+        2.4240856360066227
+      ],
+      "bones": [],
+      "clips": [],
+      "raw": {
+        "errors": 0,
+        "warnings": 2,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 0,
+        "codes": []
+      }
+    },
+    {
+      "i": 24,
+      "id": "skeleton_fish_cichlid_like",
+      "name": "organic_skeleton_fish_cichlid_like_lod1",
+      "file": "organic_skeleton_fish_cichlid_like_lod1.glb",
+      "stage": "",
+      "lod": 1,
+      "tex": "textures/skeleton_fish_cichlid_like",
+      "tris": 588,
+      "bytes": 38372,
+      "sha256": "7b74243d7d8851b31ccb805672f13e32caaf8e6d27360db0c2b5d1740710bb88",
+      "xyzCm": [
+        1.8116815143846496,
+        8,
+        2.4240856360066227
+      ],
+      "bones": [],
+      "clips": [],
+      "raw": {
+        "errors": 0,
+        "warnings": 2,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 0,
+        "codes": []
+      }
+    },
+    {
+      "i": 24,
+      "id": "skeleton_fish_cichlid_like",
+      "name": "organic_skeleton_fish_cichlid_like_lod2",
+      "file": "organic_skeleton_fish_cichlid_like_lod2.glb",
+      "stage": "",
+      "lod": 2,
+      "tex": "textures/skeleton_fish_cichlid_like",
+      "tris": 188,
+      "bytes": 30512,
+      "sha256": "906420cd8779d14d98820014d777e55ffc231256bd36d551c729ee6578352924",
+      "xyzCm": [
+        1.8116815143846496,
+        8,
+        2.4240856360066227
+      ],
+      "bones": [],
+      "clips": [],
+      "raw": {
+        "errors": 0,
+        "warnings": 2,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 0,
+        "codes": []
+      }
+    }
+  ],
+  "axes": "+Z haut",
+  "origin": "centre de contact",
+  "texture": {
+    "file": "skeleton_fish_cichlid_like.ktx2",
+    "bytes": 23690,
+    "sha256": "3fceb8f5210f7048b8a1bb576f9430b126f6e7473d3ff5cf50285845d5901873"
+  }
+}

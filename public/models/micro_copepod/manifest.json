@@ -1,0 +1,72 @@
+{
+  "id": "micro_copepod",
+  "name": "Copépode et cyclope",
+  "category": "microfauna",
+  "pack": "C1",
+  "base": "e2ca863",
+  "taxon": "Tigriopus / Cyclops (variante)",
+  "status": "à valider en jeu",
+  "sizeCm": 0.15,
+  "units": "cm",
+  "license": "Original AquaScape, aucune ressource externe intégrée",
+  "provenance": [
+    {
+      "title": "buchanky",
+      "url": "https://www.cojeco.cz/buchanky",
+      "author": "non vérifié",
+      "license": "non vérifiée, consultation documentaire uniquement"
+    }
+  ],
+  "notes": "Paramètres de conception. Dimensions nominales au repos.",
+  "source": "tools/models/serie43/",
+  "chrome": [
+    {
+      "file": "micro_copepod_lod0.glb",
+      "draw": 1,
+      "tris": 674
+    }
+  ],
+  "lods": [
+    {
+      "i": 7,
+      "id": "micro_copepod",
+      "name": "micro_copepod_lod0",
+      "file": "micro_copepod_lod0.glb",
+      "stage": "",
+      "lod": 0,
+      "tex": "textures/micro_copepod",
+      "tris": 674,
+      "bytes": 46900,
+      "sha256": "a0ee9505f1465f5043f448e98ca871571aa66f2a4cf8bff9e4dec9d1280036ad",
+      "xyzCm": [
+        0.13617451476791428,
+        0.04705175807115257,
+        0.15
+      ],
+      "bones": [],
+      "clips": [],
+      "raw": {
+        "errors": 0,
+        "warnings": 2,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 0,
+        "codes": []
+      }
+    }
+  ],
+  "axes": "+Y haut, +Z avant",
+  "origin": "centre",
+  "texture": {
+    "file": "micro_copepod.ktx2",
+    "bytes": 32567,
+    "sha256": "37242da22fdf42a4d1e1f10136e253e6e425d4b1824ebf6ac7e6d7681c01c61a"
+  }
+}

@@ -1,0 +1,483 @@
+{
+  "id": "plant_lemna_minor",
+  "name": "Lemna minor",
+  "category": "plant",
+  "pack": "B",
+  "base": "e2ca863",
+  "taxon": "Lemna minor",
+  "status": "à valider en jeu",
+  "sizeCm": 3,
+  "units": "cm",
+  "license": "Original AquaScape, aucune ressource externe intégrée",
+  "provenance": [
+    {
+      "title": "File:Lemna minor sl5.jpg - Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File%3ALemna_minor_sl5.jpg",
+      "author": "non vérifié",
+      "license": "non vérifiée, consultation documentaire uniquement"
+    }
+  ],
+  "notes": "Paramètres de conception. Dimensions nominales au repos.",
+  "source": "tools/models/serie43/",
+  "chrome": [
+    {
+      "file": "plant_lemna_minor_dense_lod0.glb",
+      "draw": 1,
+      "tris": 1320
+    },
+    {
+      "file": "plant_lemna_minor_dense_lod1.glb",
+      "draw": 1,
+      "tris": 624
+    },
+    {
+      "file": "plant_lemna_minor_dense_lod2.glb",
+      "draw": 1,
+      "tris": 288
+    },
+    {
+      "file": "plant_lemna_minor_mature_lod0.glb",
+      "draw": 1,
+      "tris": 990
+    },
+    {
+      "file": "plant_lemna_minor_mature_lod1.glb",
+      "draw": 1,
+      "tris": 468
+    },
+    {
+      "file": "plant_lemna_minor_mature_lod2.glb",
+      "draw": 1,
+      "tris": 216
+    },
+    {
+      "file": "plant_lemna_minor_young_lod0.glb",
+      "draw": 1,
+      "tris": 660
+    },
+    {
+      "file": "plant_lemna_minor_young_lod1.glb",
+      "draw": 1,
+      "tris": 312
+    },
+    {
+      "file": "plant_lemna_minor_young_lod2.glb",
+      "draw": 1,
+      "tris": 144
+    }
+  ],
+  "lods": [
+    {
+      "i": 3,
+      "id": "plant_lemna_minor",
+      "name": "plant_lemna_minor_dense_lod0",
+      "file": "plant_lemna_minor_dense_lod0.glb",
+      "stage": "dense",
+      "lod": 0,
+      "tex": "textures/plant_lemna_minor",
+      "tris": 1320,
+      "bytes": 145052,
+      "sha256": "109b0f11181c72de61a271eeef5ea3f0c09dafcbaa98b24d2fc5af51009f415d",
+      "xyzCm": [
+        2.6669706400208346,
+        2.0119857710843316,
+        2.9999999999999996
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 3,
+      "id": "plant_lemna_minor",
+      "name": "plant_lemna_minor_dense_lod1",
+      "file": "plant_lemna_minor_dense_lod1.glb",
+      "stage": "dense",
+      "lod": 1,
+      "tex": "textures/plant_lemna_minor",
+      "tris": 624,
+      "bytes": 133852,
+      "sha256": "1a0aa58fec52a02aaec288eec1f81c4ac8c2b9370f65f9eacb56e6fe6ae4eb60",
+      "xyzCm": [
+        2.6669706400208346,
+        2.0119857710843316,
+        2.9999999999999996
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 3,
+      "id": "plant_lemna_minor",
+      "name": "plant_lemna_minor_dense_lod2",
+      "file": "plant_lemna_minor_dense_lod2.glb",
+      "stage": "dense",
+      "lod": 2,
+      "tex": "textures/plant_lemna_minor",
+      "tris": 288,
+      "bytes": 128164,
+      "sha256": "d85e1f9111315ad23da5007f7bbbc0f2dc4b28ef7aedc6e85c37a6d35e6de675",
+      "xyzCm": [
+        2.6669706400208346,
+        2.0119857710843316,
+        2.9999999999999996
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 3,
+      "id": "plant_lemna_minor",
+      "name": "plant_lemna_minor_mature_lod0",
+      "file": "plant_lemna_minor_mature_lod0.glb",
+      "stage": "mature",
+      "lod": 0,
+      "tex": "textures/plant_lemna_minor",
+      "tris": 990,
+      "bytes": 139284,
+      "sha256": "742a5550317689b331834984142277c933e7d6c6af5e5f726322c40ea8cebfd0",
+      "xyzCm": [
+        2.516052417518843,
+        2.041039283846247,
+        2.55
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 3,
+      "id": "plant_lemna_minor",
+      "name": "plant_lemna_minor_mature_lod1",
+      "file": "plant_lemna_minor_mature_lod1.glb",
+      "stage": "mature",
+      "lod": 1,
+      "tex": "textures/plant_lemna_minor",
+      "tris": 468,
+      "bytes": 130804,
+      "sha256": "604152459dd4ab13bc6787f10568e5fc446219bfbe9673616bb65a3d56af0162",
+      "xyzCm": [
+        2.516052417518843,
+        2.041039283846247,
+        2.55
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 3,
+      "id": "plant_lemna_minor",
+      "name": "plant_lemna_minor_mature_lod2",
+      "file": "plant_lemna_minor_mature_lod2.glb",
+      "stage": "mature",
+      "lod": 2,
+      "tex": "textures/plant_lemna_minor",
+      "tris": 216,
+      "bytes": 126588,
+      "sha256": "66041e254b21a4c3b8d1ee9f26a3491eee560fccbde243cfa1b3e925b43e0c7d",
+      "xyzCm": [
+        2.516052417518843,
+        2.041039283846247,
+        2.55
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 3,
+      "id": "plant_lemna_minor",
+      "name": "plant_lemna_minor_young_lod0",
+      "file": "plant_lemna_minor_young_lod0.glb",
+      "stage": "young",
+      "lod": 0,
+      "tex": "textures/plant_lemna_minor",
+      "tris": 660,
+      "bytes": 133416,
+      "sha256": "a8e88dbcfeedb2b40f378e2d107cf65f66288d594cce8e744a1c4842c69a95dc",
+      "xyzCm": [
+        1.7399999999999998,
+        1.5212021186578701,
+        1.4121623922798803
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 3,
+      "id": "plant_lemna_minor",
+      "name": "plant_lemna_minor_young_lod1",
+      "file": "plant_lemna_minor_young_lod1.glb",
+      "stage": "young",
+      "lod": 1,
+      "tex": "textures/plant_lemna_minor",
+      "tris": 312,
+      "bytes": 127764,
+      "sha256": "92584bd96f0a5d9b0a1cd5847f7966d311432866d5353d8cd491f295a417b5ec",
+      "xyzCm": [
+        1.7399999999999998,
+        1.5212021186578701,
+        1.4121623922798803
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    },
+    {
+      "i": 3,
+      "id": "plant_lemna_minor",
+      "name": "plant_lemna_minor_young_lod2",
+      "file": "plant_lemna_minor_young_lod2.glb",
+      "stage": "young",
+      "lod": 2,
+      "tex": "textures/plant_lemna_minor",
+      "tris": 144,
+      "bytes": 124876,
+      "sha256": "02db1ceecedb3024884a864da51308d5a7c48c2350f012f208cfe112a1533c66",
+      "xyzCm": [
+        1.7399999999999998,
+        1.5212021186578701,
+        1.4121623922798803
+      ],
+      "bones": [
+        "root",
+        "stem_01",
+        "stem_02",
+        "stem_03",
+        "stem_04"
+      ],
+      "clips": [
+        "sway_gentle"
+      ],
+      "raw": {
+        "errors": 0,
+        "warnings": 3,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 1,
+        "codes": [
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      }
+    }
+  ],
+  "axes": "+Y haut, +Z avant",
+  "origin": "surface",
+  "texture": {
+    "file": "plant_lemna_minor.ktx2",
+    "bytes": 114819,
+    "sha256": "6af1a50c1b76de1d2ed3f8357fdb67f82172edbc69f22a07eef8a1c17d1a125b"
+  }
+}

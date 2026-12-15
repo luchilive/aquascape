@@ -1,0 +1,164 @@
+{
+  "id": "leaf_oak",
+  "name": "Feuille / cône morts — oak",
+  "category": "organic",
+  "pack": "C2",
+  "base": "e2ca863",
+  "taxon": "—",
+  "status": "à valider en jeu",
+  "sizeCm": 8,
+  "units": "cm",
+  "license": "Original AquaScape, aucune ressource externe intégrée",
+  "provenance": [
+    {
+      "title": "Bäume im Westerwald",
+      "url": "https://argewe.lima-city.de/FloraFaunaWW/Flora/BaeumeStraeucher/Buchen/Buchen.html",
+      "author": "non vérifié",
+      "license": "non vérifiée, consultation documentaire uniquement"
+    }
+  ],
+  "notes": "Paramètres de conception. Dimensions nominales au repos.",
+  "source": "tools/models/serie43/",
+  "chrome": [
+    {
+      "file": "organic_leaf_oak_lod0.glb",
+      "draw": 1,
+      "tris": 384
+    },
+    {
+      "file": "organic_leaf_oak_lod1.glb",
+      "draw": 1,
+      "tris": 156
+    },
+    {
+      "file": "organic_leaf_oak_lod2.glb",
+      "draw": 1,
+      "tris": 52
+    }
+  ],
+  "lods": [
+    {
+      "i": 17,
+      "id": "leaf_oak",
+      "name": "organic_leaf_oak_lod0",
+      "file": "organic_leaf_oak_lod0.glb",
+      "stage": "",
+      "lod": 0,
+      "tex": "textures/leaf_oak",
+      "tris": 384,
+      "bytes": 38044,
+      "sha256": "47e128ca12bac69f2aac97d7fbb16088f8ba94bbc37750543c9d37e1abce6dfe",
+      "xyzCm": [
+        3.038217213209913,
+        8,
+        1.0225751060105999
+      ],
+      "bones": [],
+      "clips": [],
+      "raw": {
+        "errors": 0,
+        "warnings": 2,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 0,
+        "codes": []
+      }
+    },
+    {
+      "i": 17,
+      "id": "leaf_oak",
+      "name": "organic_leaf_oak_lod1",
+      "file": "organic_leaf_oak_lod1.glb",
+      "stage": "",
+      "lod": 1,
+      "tex": "textures/leaf_oak",
+      "tris": 156,
+      "bytes": 35104,
+      "sha256": "a5430df5b0444c2b7b75bcdaf4b8278e0c7dcc7ae34b62e976c59491d77e45ed",
+      "xyzCm": [
+        3.038217213209913,
+        8,
+        1.0225751060105999
+      ],
+      "bones": [],
+      "clips": [],
+      "raw": {
+        "errors": 0,
+        "warnings": 2,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 0,
+        "codes": []
+      }
+    },
+    {
+      "i": 17,
+      "id": "leaf_oak",
+      "name": "organic_leaf_oak_lod2",
+      "file": "organic_leaf_oak_lod2.glb",
+      "stage": "",
+      "lod": 2,
+      "tex": "textures/leaf_oak",
+      "tris": 52,
+      "bytes": 33632,
+      "sha256": "27739e3659fcc60b45a7bd811efdafe1f87e5a09f3eed4ae0b583f1d9c2111a8",
+      "xyzCm": [
+        3.038217213209913,
+        8,
+        1.0225751060105999
+      ],
+      "bones": [],
+      "clips": [],
+      "raw": {
+        "errors": 0,
+        "warnings": 2,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 0,
+        "codes": []
+      }
+    }
+  ],
+  "axes": "+Z haut",
+  "origin": "centre de contact",
+  "texture": {
+    "file": "leaf_oak.ktx2",
+    "bytes": 29951,
+    "sha256": "4d273e80d760ead3c514cef26b5c6a6e58b5204e6b72e55b16c86fdf372851aa"
+  },
+  "offsets": [
+    [
+      0,
+      0
+    ],
+    [
+      0.5,
+      0
+    ],
+    [
+      0,
+      0.5
+    ]
+  ]
+}

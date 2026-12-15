@@ -1,0 +1,213 @@
+{
+  "alpha": "premultiplied",
+  "cellPx": 64,
+  "sprites": {
+    "micro_daphnia": [
+      {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64,
+        "file": "micro_sprites_atlas.png"
+      },
+      {
+        "x": 64,
+        "y": 0,
+        "w": 64,
+        "h": 64,
+        "file": "micro_sprites_atlas.png"
+      },
+      {
+        "x": 128,
+        "y": 0,
+        "w": 64,
+        "h": 64,
+        "file": "micro_sprites_atlas.png"
+      }
+    ],
+    "micro_artemia": [
+      {
+        "x": 0,
+        "y": 64,
+        "w": 64,
+        "h": 64,
+        "file": "micro_sprites_atlas.png"
+      },
+      {
+        "x": 64,
+        "y": 64,
+        "w": 64,
+        "h": 64,
+        "file": "micro_sprites_atlas.png"
+      },
+      {
+        "x": 128,
+        "y": 64,
+        "w": 64,
+        "h": 64,
+        "file": "micro_sprites_atlas.png"
+      }
+    ],
+    "micro_copepod": [
+      {
+        "x": 0,
+        "y": 128,
+        "w": 64,
+        "h": 64,
+        "file": "micro_sprites_atlas.png"
+      },
+      {
+        "x": 64,
+        "y": 128,
+        "w": 64,
+        "h": 64,
+        "file": "micro_sprites_atlas.png"
+      },
+      {
+        "x": 128,
+        "y": 128,
+        "w": 64,
+        "h": 64,
+        "file": "micro_sprites_atlas.png"
+      }
+    ],
+    "micro_ostracod": [
+      {
+        "x": 0,
+        "y": 192,
+        "w": 64,
+        "h": 64,
+        "file": "micro_sprites_atlas.png"
+      },
+      {
+        "x": 64,
+        "y": 192,
+        "w": 64,
+        "h": 64,
+        "file": "micro_sprites_atlas.png"
+      },
+      {
+        "x": 128,
+        "y": 192,
+        "w": 64,
+        "h": 64,
+        "file": "micro_sprites_atlas.png"
+      }
+    ],
+    "micro_planaria": [
+      {
+        "x": 0,
+        "y": 256,
+        "w": 64,
+        "h": 64,
+        "file": "micro_sprites_atlas.png"
+      },
+      {
+        "x": 64,
+        "y": 256,
+        "w": 64,
+        "h": 64,
+        "file": "micro_sprites_atlas.png"
+      },
+      {
+        "x": 128,
+        "y": 256,
+        "w": 64,
+        "h": 64,
+        "file": "micro_sprites_atlas.png"
+      }
+    ],
+    "micro_hydra": [
+      {
+        "x": 0,
+        "y": 320,
+        "w": 64,
+        "h": 64,
+        "file": "micro_sprites_atlas.png"
+      },
+      {
+        "x": 64,
+        "y": 320,
+        "w": 64,
+        "h": 64,
+        "file": "micro_sprites_atlas.png"
+      },
+      {
+        "x": 128,
+        "y": 320,
+        "w": 64,
+        "h": 64,
+        "file": "micro_sprites_atlas.png"
+      }
+    ],
+    "micro_gammarus": [
+      {
+        "x": 0,
+        "y": 384,
+        "w": 64,
+        "h": 64,
+        "file": "micro_sprites_atlas.png"
+      },
+      {
+        "x": 64,
+        "y": 384,
+        "w": 64,
+        "h": 64,
+        "file": "micro_sprites_atlas.png"
+      },
+      {
+        "x": 128,
+        "y": 384,
+        "w": 64,
+        "h": 64,
+        "file": "micro_sprites_atlas.png"
+      }
+    ],
+    "micro_physa": [
+      {
+        "x": 0,
+        "y": 448,
+        "w": 64,
+        "h": 64,
+        "file": "micro_sprites_atlas.png"
+      },
+      {
+        "x": 64,
+        "y": 448,
+        "w": 64,
+        "h": 64,
+        "file": "micro_sprites_atlas.png"
+      },
+      {
+        "x": 128,
+        "y": 448,
+        "w": 64,
+        "h": 64,
+        "file": "micro_sprites_atlas.png"
+      }
+    ],
+    "micro_planorbis": [
+      {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64,
+        "file": "micro_planorbis_extra.png"
+      },
+      {
+        "x": 64,
+        "y": 0,
+        "w": 64,
+        "h": 64,
+        "file": "micro_planorbis_extra.png"
+      },
+      {
+        "x": 128,
+        "y": 0,
+        "w": 64,
+        "h": 64,
+        "file": "micro_planorbis_extra.png"
+      }
+    ]
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "id": "shell_empty_conical",
+  "name": "Coquille vide conique",
+  "category": "organic",
+  "pack": "C2",
+  "base": "e2ca863",
+  "taxon": "—",
+  "status": "à valider en jeu",
+  "sizeCm": 3,
+  "units": "cm",
+  "license": "Original AquaScape, aucune ressource externe intégrée",
+  "provenance": [
+    {
+      "title": "Found a massive empty Malaysian Trumpet Snail shell after only seeing tiny ones",
+      "url": "https://www.reddit.com/r/Aquariums/comments/1xnpz5z/found_a_massive_empty_malaysian_trumpet_snail/",
+      "author": "non vérifié",
+      "license": "non vérifiée, consultation documentaire uniquement"
+    }
+  ],
+  "notes": "Paramètres de conception. Dimensions nominales au repos.",
+  "source": "tools/models/serie43/",
+  "chrome": [
+    {
+      "file": "organic_shell_empty_conical_lod0.glb",
+      "draw": 1,
+      "tris": 568
+    },
+    {
+      "file": "organic_shell_empty_conical_lod1.glb",
+      "draw": 1,
+      "tris": 236
+    },
+    {
+      "file": "organic_shell_empty_conical_lod2.glb",
+      "draw": 1,
+      "tris": 76
+    }
+  ],
+  "lods": [
+    {
+      "i": 21,
+      "id": "shell_empty_conical",
+      "name": "organic_shell_empty_conical_lod0",
+      "file": "organic_shell_empty_conical_lod0.glb",
+      "stage": "",
+      "lod": 0,
+      "tex": "textures/shell_empty_conical",
+      "tris": 568,
+      "bytes": 29080,
+      "sha256": "67a6900bb79f2c2159a9424a604d372bd7a9263aa1bc9ae42feb5adea7a5c553",
+      "xyzCm": [
+        1.564335652627517,
+        1.6874882493823877,
+        3
+      ],
+      "bones": [],
+      "clips": [],
+      "raw": {
+        "errors": 0,
+        "warnings": 2,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 0,
+        "codes": []
+      }
+    },
+    {
+      "i": 21,
+      "id": "shell_empty_conical",
+      "name": "organic_shell_empty_conical_lod1",
+      "file": "organic_shell_empty_conical_lod1.glb",
+      "stage": "",
+      "lod": 1,
+      "tex": "textures/shell_empty_conical",
+      "tris": 236,
+      "bytes": 24616,
+      "sha256": "81ae85737facc738e3cdee2182afad1f928d5b6d28f043cb4f15ff7cdc91f55e",
+      "xyzCm": [
+        1.564335652627517,
+        1.6874882493823877,
+        3
+      ],
+      "bones": [],
+      "clips": [],
+      "raw": {
+        "errors": 0,
+        "warnings": 2,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 0,
+        "codes": []
+      }
+    },
+    {
+      "i": 21,
+      "id": "shell_empty_conical",
+      "name": "organic_shell_empty_conical_lod2",
+      "file": "organic_shell_empty_conical_lod2.glb",
+      "stage": "",
+      "lod": 2,
+      "tex": "textures/shell_empty_conical",
+      "tris": 76,
+      "bytes": 22612,
+      "sha256": "a3665f014cac26b20b8e4ebddd43e8c546ac14c0f1be1f44d4f83e507cd6fda6",
+      "xyzCm": [
+        1.564335652627517,
+        1.6874882493823877,
+        3
+      ],
+      "bones": [],
+      "clips": [],
+      "raw": {
+        "errors": 0,
+        "warnings": 2,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 0,
+        "codes": []
+      }
+    }
+  ],
+  "axes": "+Z haut",
+  "origin": "centre de contact",
+  "texture": {
+    "file": "shell_empty_conical.ktx2",
+    "bytes": 18651,
+    "sha256": "8abd5ebf45344e83a4cbe16f323946722ab308e381d68f4dc2af98d48d4098b0"
+  }
+}

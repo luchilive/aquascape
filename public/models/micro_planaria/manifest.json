@@ -1,0 +1,72 @@
+{
+  "id": "micro_planaria",
+  "name": "Planaire",
+  "category": "microfauna",
+  "pack": "C1",
+  "base": "e2ca863",
+  "taxon": "Dugesia spp.",
+  "status": "à valider en jeu",
+  "sizeCm": 0.8,
+  "units": "cm",
+  "license": "Original AquaScape, aucune ressource externe intégrée",
+  "provenance": [
+    {
+      "title": "Cara Perkembangbiakan Planaria - UtakAtikOtak.com",
+      "url": "https://www.utakatikotak.com/Cara-Perkembangbiakan-Planaria/kongkow/detail/24421",
+      "author": "non vérifié",
+      "license": "non vérifiée, consultation documentaire uniquement"
+    }
+  ],
+  "notes": "Paramètres de conception. Dimensions nominales au repos.",
+  "source": "tools/models/serie43/",
+  "chrome": [
+    {
+      "file": "micro_planaria_lod0.glb",
+      "draw": 1,
+      "tris": 786
+    }
+  ],
+  "lods": [
+    {
+      "i": 9,
+      "id": "micro_planaria",
+      "name": "micro_planaria_lod0",
+      "file": "micro_planaria_lod0.glb",
+      "stage": "",
+      "lod": 0,
+      "tex": "textures/micro_planaria",
+      "tris": 786,
+      "bytes": 47084,
+      "sha256": "d8d89c18f38b18bcf65f0e290b66ca4e2279c09413a82a12c46f52acdc8fb22b",
+      "xyzCm": [
+        0.23417997460923567,
+        0.05268499062283656,
+        0.8
+      ],
+      "bones": [],
+      "clips": [],
+      "raw": {
+        "errors": 0,
+        "warnings": 2,
+        "codes": [
+          "UNSUPPORTED_EXTENSION",
+          "VALUE_NOT_IN_LIST",
+          "UNUSED_OBJECT",
+          "IMAGE_UNRECOGNIZED_FORMAT"
+        ]
+      },
+      "decoded": {
+        "errors": 0,
+        "warnings": 0,
+        "codes": []
+      }
+    }
+  ],
+  "axes": "+Y haut, +Z avant",
+  "origin": "centre",
+  "texture": {
+    "file": "micro_planaria.ktx2",
+    "bytes": 32106,
+    "sha256": "09f22f23d53aa667b0497581045ff8e1cd270dadb84962e6241b0091f4386c3d"
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "id": "micro_sprites_atlas",
+  "name": "Atlas de sprites pour les particules de plancton",
+  "category": "microfauna_sprites",
+  "pack": "C1",
+  "base": "e2ca863",
+  "taxon": "—",
+  "status": "à valider en jeu",
+  "sizeCm": 0,
+  "units": "cm",
+  "license": "Original AquaScape, aucune ressource externe intégrée",
+  "provenance": [
+    {
+      "title": "Photomicrography can also be an art！顯微鏡攝影: Daphnia 水蚤",
+      "url": "https://microscopeespa.blogspot.com/2011/11/daphnia_24.html",
+      "author": "non vérifié",
+      "license": "non vérifiée, consultation documentaire uniquement"
+    },
+    {
+      "title": "Артемия: 3 способа разведения, как кормить, содержание и уход",
+      "url": "https://aquafish.su/item/artemiya",
+      "author": "non vérifié",
+      "license": "non vérifiée, consultation documentaire uniquement"
+    },
+    {
+      "title": "buchanky",
+      "url": "https://www.cojeco.cz/buchanky",
+      "author": "non vérifié",
+      "license": "non vérifiée, consultation documentaire uniquement"
+    },
+    {
+      "title": "Остракоды в аквариуме — Aquashrimps.ru",
+      "url": "https://aquashrimps.ru/biblioteka/useful/ostrakody-chto-za-zver-i-s-chem-edjat-i-edjat-li-vobsche.html",
+      "author": "non vérifié",
+      "license": "non vérifiée, consultation documentaire uniquement"
+    },
+    {
+      "title": "Cara Perkembangbiakan Planaria - UtakAtikOtak.com",
+      "url": "https://www.utakatikotak.com/Cara-Perkembangbiakan-Planaria/kongkow/detail/24421",
+      "author": "non vérifié",
+      "license": "non vérifiée, consultation documentaire uniquement"
+    },
+    {
+      "title": "Freshwater Microscopic Creatures - Microworlds Photography",
+      "url": "https://www.microworldsphotography.com/Galleries/Microscopic-Creatures/i-5c6G4KH",
+      "author": "non vérifié",
+      "license": "non vérifiée, consultation documentaire uniquement"
+    },
+    {
+      "title": "Vízi „szörnyek” a kerti tóban – kik élnek a víz alatt?",
+      "url": "https://koi-kert.hu/Blog/Viziszornyek_a_kerti_toban",
+      "author": "non vérifié",
+      "license": "non vérifiée, consultation documentaire uniquement"
+    },
+    {
+      "title": "Physa fontinalis | DORIS",
+      "url": "https://doris.ffessm.fr/Especes/Physa-fontinalis-Physe-3020",
+      "author": "non vérifié",
+      "license": "non vérifiée, consultation documentaire uniquement"
+    },
+    {
+      "title": "Planorbis planorbis",
+      "url": "https://mollusca.sav.sk/malacology/img/planorbis-planorbis/",
+      "author": "non vérifié",
+      "license": "non vérifiée, consultation documentaire uniquement"
+    }
+  ],
+  "notes": "Paramètres de conception. Dimensions nominales au repos.",
+  "source": "tools/models/serie43/",
+  "chrome": [],
+  "files": [
+    {
+      "file": "micro_sprites_atlas.png",
+      "bytes": 14498,
+      "sha256": "d32e459852f68753f566e519efa80a2f8c982798ac82724040a0904e61e8ffdb"
+    },
+    {
+      "file": "micro_planorbis_extra.png",
+      "bytes": 2732,
+      "sha256": "55860e9d689aaab82ad9947c2018d364e4e3fba88624cd7f7abe881a988db68d"
+    },
+    {
+      "file": "frames.json",
+      "bytes": 3774,
+      "sha256": "63eca67e854722194ac717519a4c3b9a72c55fc9afe9d027ef54ce3b016a7b39"
+    }
+  ],
+  "cellPx": 64,
+  "premultiplied": true
+}
