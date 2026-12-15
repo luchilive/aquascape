@@ -22,7 +22,7 @@ export function clutchLook(c: Pick<Clutch, 'sp' | 'n' | 'site' | 'carried'>): Cl
 }
 
 export function makeVie3D(root: THREE.Object3D, L: number, Dp: number, getTank: () => Tank, getFish: () => Map<number, { inst: { group: THREE.Group }; f: Fish }>) {
-  for (const id of ['egg_clear', 'egg_adhesive_leaf', 'egg_clutch_cave_s', 'egg_clutch_cave_m', 'egg_clutch_cave_l', 'bubble_nest_s', 'bubble_nest_m', 'bubble_nest_l', 'berry_eggs', 'algae_hair_tuft', 'algae_bba_tuft', 'algae_staghorn_tuft', 'algae_valonia', 'feces_strand', 'plant_debris_cards', 'shell_empty_round', 'shell_empty_conical', 'skeleton_fish_tetra_like', 'skeleton_fish_cichlid_like', 'skeleton_fish_elongate']) loadModel(id);
+  for (const id of ['egg_clear', 'egg_adhesive_leaf', 'egg_clutch_cave_s', 'egg_clutch_cave_m', 'egg_clutch_cave_l', 'bubble_nest_s', 'bubble_nest_m', 'bubble_nest_l', 'egg_capsules_nerite', 'berry_eggs', 'algae_hair_tuft', 'algae_bba_tuft', 'algae_staghorn_tuft', 'algae_valonia', 'feces_strand', 'plant_debris_cards', 'shell_empty_round', 'shell_empty_conical', 'skeleton_fish_tetra_like', 'skeleton_fish_cichlid_like', 'skeleton_fish_elongate']) loadModel(id);
   const grp = new THREE.Group(); grp.name = 'vie3d'; root.add(grp);
   const sets = new Map<number, { g: THREE.Group; stage: number; look: string }>();
 
@@ -109,6 +109,18 @@ export function makeVie3D(root: THREE.Object3D, L: number, Dp: number, getTank: 
         M.compose(P.set((r(4) - 0.5) * L * 0.96, floorAt(t, z) + 0.5, -Dp / 2 + z * Dp), Q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), yaw).multiply(UP), S.set(sc, sc, sc)); im.setMatrixAt(i, M); }
       im.instanceMatrix.needsUpdate = true; });
   }
+  // — capsules d'œufs de néritine : les néritines adultes pondent sur le décor, mais leurs œufs n’éclosent pas en eau douce (ponte non simulée : décor seulement ; 4 capsules par adulte, plafond 30 = PARAMÈTRE DE CONCEPTION)
+  let capI: THREE.InstancedMesh | null = null; let capSig = '';
+  function syncCapsules(t: Tank) {
+    const nAd = t.fish.filter((f) => f.sp === 'neritina' && f.state !== 'dead' && f.len >= f.lenMax * 0.8).length;
+    const hard = t.items.filter((it) => it.kind === 'rock' || it.kind === 'wood');
+    const n = t.filled && hard.length ? Math.min(30, nAd * 4) : 0;
+    if (!capI) { const m = firstMesh('egg_capsules_nerite'); if (!m) return; capI = new THREE.InstancedMesh(m.geometry, m.material, 30); capI.count = 0; capI.frustumCulled = false; grp.add(capI); }
+    const sig = `${n}|${hard.map((h) => h.uid).join(',')}`; if (sig === capSig) return; capSig = sig; capI.count = n;
+    for (let i = 0; i < n; i++) { const r = (q: number) => rnd(i * 53 + q + 700); const it = hard[Math.floor(r(1) * hard.length) % hard.length]; const z = THREE.MathUtils.clamp(it.z + (r(2) - 0.5) * 0.14, 0, 1); const sc = 2.2 * (0.8 + r(3) * 0.5);
+      M.compose(P.set(it.x - L / 2 + (r(4) - 0.5) * 12, floorAt(t, z) + 0.2, -Dp / 2 + z * Dp), Q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), r(5) * 6.28).multiply(UP), S.set(sc, sc, sc)); capI.setMatrixAt(i, M); }
+    capI.instanceMatrix.needsUpdate = true;
+  }
   // — restes : un poisson mort depuis REMAINS_H heures de jeu montre son squelette, un gastéropode sa coquille vide (REMAINS_H = PARAMÈTRE DE CONCEPTION, le moteur retire le corps vers 40 h).
   const REMAINS_H = 24; const SHELL: Record<string, string> = { neritina: 'shell_empty_round', trochus: 'shell_empty_conical', melanoides: 'shell_empty_conical', nassarius: 'shell_empty_conical' };
   const SIZE: Record<string, number> = { skeleton_fish_tetra_like: 8, skeleton_fish_cichlid_like: 8, skeleton_fish_elongate: 8, shell_empty_round: 2, shell_empty_conical: 3 };
@@ -133,7 +145,7 @@ export function makeVie3D(root: THREE.Object3D, L: number, Dp: number, getTank: 
   let acc = 0;
   return { update(dt: number) {
     acc += dt; if (acc < 0.5) return; acc = 0; const t = getTank();
-    if (!t.filled) { for (const e of sets.values()) grp.remove(e.g); sets.clear(); syncAlgae(t); syncDetritus(t); return; }
-    syncClutches(t); syncBerries(t); syncAlgae(t); syncDetritus(t); syncRemains(t);
+    if (!t.filled) { for (const e of sets.values()) grp.remove(e.g); sets.clear(); syncAlgae(t); syncDetritus(t); syncCapsules(t); return; }
+    syncClutches(t); syncBerries(t); syncAlgae(t); syncDetritus(t); syncCapsules(t); syncRemains(t);
   } };
 }

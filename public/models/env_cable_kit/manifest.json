@@ -1,0 +1,183 @@
+{
+  "id": "env_cable_kit",
+  "latin": null,
+  "version": 1,
+  "category": "environment",
+  "units": "cm",
+  "axes": {
+    "up": "+Y",
+    "forward": "+Z"
+  },
+  "origin": "rear left floor",
+  "provenance": {
+    "title": "Aquariums cable-clips Ferplast | Ferplast Official",
+    "url": "https://www.ferplast.com/products/kit-cable-clips-aquarium",
+    "author": "non vérifié",
+    "license": "non vérifiée, aucun pixel réutilisé",
+    "source": "tools/models/cadre",
+    "design": "Dimensions et matières = paramètres de conception"
+  },
+  "lods": [
+    {
+      "file": "env_cable_kit_lod0.glb",
+      "lod": 0,
+      "bytes": 66528,
+      "triangles": 2136,
+      "budget": 3000,
+      "bones": 0,
+      "materials": 15,
+      "meshes": [
+        "strip",
+        "plug",
+        "socket",
+        "clip"
+      ],
+      "animations": [],
+      "textures": [
+        {
+          "name": "alloy",
+          "bytes": 5066,
+          "sha256": "f6e3cf97b590f353b2fec44943389f5a4520919d2af3cab4fc8413239faba95c",
+          "size": 512
+        }
+      ],
+      "validation": {
+        "raw": {
+          "errors": 0,
+          "warnings": [
+            "VALUE_NOT_IN_LIST",
+            "IMAGE_UNRECOGNIZED_FORMAT"
+          ]
+        },
+        "decoded": {
+          "errors": 0,
+          "warnings": []
+        }
+      },
+      "sha256": "ba45ed38baf1cabcef406eb7b4f8c26bd2bf183259c19d7ea9dcd31926995320"
+    },
+    {
+      "file": "env_cable_kit_lod1.glb",
+      "lod": 1,
+      "bytes": 45356,
+      "triangles": 960,
+      "budget": 1200,
+      "bones": 0,
+      "materials": 14,
+      "meshes": [
+        "strip",
+        "plug",
+        "socket",
+        "clip"
+      ],
+      "animations": [],
+      "textures": [
+        {
+          "name": "alloy",
+          "bytes": 5066,
+          "sha256": "f6e3cf97b590f353b2fec44943389f5a4520919d2af3cab4fc8413239faba95c",
+          "size": 512
+        }
+      ],
+      "validation": {
+        "raw": {
+          "errors": 0,
+          "warnings": [
+            "VALUE_NOT_IN_LIST",
+            "IMAGE_UNRECOGNIZED_FORMAT"
+          ]
+        },
+        "decoded": {
+          "errors": 0,
+          "warnings": []
+        }
+      },
+      "sha256": "f0419bdb227814af74bca8f30ba2c8ca3ba0af70bf98bcb8758c8fec32d9eea5"
+    },
+    {
+      "file": "env_cable_kit_lod2.glb",
+      "lod": 2,
+      "bytes": 32536,
+      "triangles": 396,
+      "budget": 400,
+      "bones": 0,
+      "materials": 12,
+      "meshes": [
+        "strip",
+        "plug",
+        "socket",
+        "clip"
+      ],
+      "animations": [],
+      "textures": [
+        {
+          "name": "alloy",
+          "bytes": 5066,
+          "sha256": "f6e3cf97b590f353b2fec44943389f5a4520919d2af3cab4fc8413239faba95c",
+          "size": 512
+        }
+      ],
+      "validation": {
+        "raw": {
+          "errors": 0,
+          "warnings": [
+            "VALUE_NOT_IN_LIST",
+            "IMAGE_UNRECOGNIZED_FORMAT"
+          ]
+        },
+        "decoded": {
+          "errors": 0,
+          "warnings": []
+        }
+      },
+      "sha256": "bc853288c90aaa834586c6c10eba7d0b802664685eba5dd7a258a67b35e9b180"
+    }
+  ],
+  "totalBytes": 144420,
+  "textureUsage": [
+    {
+      "name": "alloy",
+      "bytes": 5066,
+      "sha256": "f6e3cf97b590f353b2fec44943389f5a4520919d2af3cab4fc8413239faba95c",
+      "size": 512
+    }
+  ],
+  "layout": {
+    "strip": {
+      "p": [
+        0,
+        0,
+        0
+      ],
+      "rule": "fixed",
+      "parent": null
+    },
+    "plug": {
+      "p": [
+        4,
+        3,
+        12
+      ],
+      "rule": "fixed",
+      "parent": null
+    },
+    "socket": {
+      "p": [
+        13,
+        3,
+        12
+      ],
+      "rule": "fixed",
+      "parent": null
+    },
+    "clip": {
+      "p": [
+        21,
+        0,
+        14
+      ],
+      "rule": "fixed",
+      "parent": null
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "id": "tool_hose",
+  "version": 1,
+  "category": "tool",
+  "units": "cm",
+  "axes": {
+    "up": "+Y",
+    "forward": "+Z"
+  },
+  "origin": "grip",
+  "bounds": [
+    [
+      -0.8740153908729553,
+      -0.875740110874176,
+      -8.816570281982422
+    ],
+    [
+      19.31023406982422,
+      6.928431510925293,
+      8.826932907104492
+    ]
+  ],
+  "dimensions": [
+    20.184,
+    7.804,
+    17.644
+  ],
+  "provenance": {
+    "title": "Aquarium filter accessories",
+    "url": "https://www.azaqua.nl/en/accessories",
+    "author": "non vérifié",
+    "license": "non vérifiée, aucun emprunt de pixels",
+    "source": "tools/models/serie14/geometry.mjs",
+    "design": "Dimensions et matières = paramètres de conception"
+  },
+  "variants": [],
+  "totalBytes": 38908,
+  "lods": [
+    {
+      "file": "tool_hose_lod0.glb",
+      "lod": 0,
+      "triangles": 2308,
+      "materials": 3,
+      "sha256": "72782fcdb53dcff93e65a3cbd79c370d593f5c9d1104e4963d5e537f2d6c72a4",
+      "bytes": 38908,
+      "validation": {
+        "raw": {
+          "errors": 0,
+          "warnings": [
+            "VALUE_NOT_IN_LIST",
+            "IMAGE_UNRECOGNIZED_FORMAT"
+          ]
+        },
+        "decoded": {
+          "errors": 0,
+          "warnings": []
+        }
+      }
+    }
+  ]
+}

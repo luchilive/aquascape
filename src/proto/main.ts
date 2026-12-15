@@ -16,6 +16,9 @@ import { envAt } from '../sim/game';
 import { stepMovement } from '../sim/behave';
 import { waterHeight, derive } from '../sim/tank';
 import { speciesById } from '../data/species';
+import { robeDir } from '../data/robes';
+import { ventre } from './ventre';
+import { makeMeuble } from './meuble';
 import { PLANTS } from '../data/materials';
 import { buildWorld } from './world';
 import { buildSubstrate, buildRock, buildWood, buildPlant } from './scape';
@@ -64,7 +67,7 @@ const nGuppy = Math.min(24, Math.max(0, +(qp.get('guppys') ?? 0) || 0)); if (nGu
 for (const part of (qp.get('fish') ?? '').split(',')) { const [sp, n] = part.split(':'); if (sp && +n > 0) buyFish(g, tank, sp, Math.min(200, +n), true); }
 const L = D0.innerL, Dp = D0.innerD, H = D0.innerH; const waterY = waterHeight(tank);
 const world = buildWorld(renderer, L, H, Dp, waterY);
-initGLB(renderer); renderer.localClippingEnabled = true;
+initGLB(renderer); renderer.localClippingEnabled = true; const meuble = makeMeuble(world.root, world.cab, L, Dp, import.meta.env.BASE_URL || '/'); void meuble.set(S0.meuble);
 for (const id of Object.keys(GLB_FILES)) void loadGLB(id, 0).then(() => { for (const [k, e] of fishMap) if (stadeOf(e.f, glbKey(e.f.sp, e.f.sex)).key === id && !(e.inst as GlbFish).tick) { world.root.remove(e.inst.group); fishMap.delete(k); } });
 const scene = world.scene;
 
@@ -169,13 +172,15 @@ syncCorals(); if (qp.has('coraux')) { const w = window as unknown as { __corals?
 
 // ── Poissons : un individu simulé = un poisson affiché ──
 const fishMap = new Map<number, { inst: FishInstance; f: Fish; q: THREE.Quaternion; sw: number; stage: string }>();
+/** Souche de couleur à afficher : seulement sur le modèle adulte de base (pas sur les juvéniles ni les larves). */
+const robeOf = (f: Fish, key: string) => key === glbKey(f.sp, f.sex) ? robeDir(f.sp, f.robe, f.sex) : undefined;
 function syncFish() {
   const seen = new Set<number>();
   for (const f of tank.fish) {
     seen.add(f.id); let e = fishMap.get(f.id);
     const st = stadeOf(f, glbKey(f.sp, f.sex));   // larve → juvénile de famille → adulte (campagne 3) ; le modèle est changé quand le poisson passe un stade
-    if (e && e.stage !== st.key && useGLB) { const ni = makeGLBFish(st.key, (f.id * 0.37) % 1); if (ni) { const q = e.q; world.root.remove(e.inst.group); ni.group.userData.fid = f.id; ni.body.userData.fid = f.id; world.root.add(ni.group); e = { inst: ni, f, q, sw: e.sw, stage: st.key }; fishMap.set(f.id, e); } }
-    if (!e) { const sp = speciesById(f.sp); const sd = (f.id * 0.37) % 1; const glb = useGLB ? makeGLBFish(st.key, sd) : null; const inst: FishInstance = glb ?? makeFish(sp, sd); inst.group.userData.fid = f.id; inst.body.userData.fid = f.id; world.root.add(inst.group); e = { inst, f, q: new THREE.Quaternion(), sw: 0.5, stage: glb ? st.key : glbKey(f.sp, f.sex) }; fishMap.set(f.id, e); }
+    if (e && e.stage !== st.key && useGLB) { const ni = makeGLBFish(st.key, (f.id * 0.37) % 1, robeOf(f, st.key)); if (ni) { const q = e.q; world.root.remove(e.inst.group); ni.group.userData.fid = f.id; ni.body.userData.fid = f.id; world.root.add(ni.group); e = { inst: ni, f, q, sw: e.sw, stage: st.key }; fishMap.set(f.id, e); } }
+    if (!e) { const sp = speciesById(f.sp); const sd = (f.id * 0.37) % 1; const glb = useGLB ? makeGLBFish(st.key, sd, robeOf(f, st.key)) : null; const inst: FishInstance = glb ?? makeFish(sp, sd); inst.group.userData.fid = f.id; inst.body.userData.fid = f.id; world.root.add(inst.group); e = { inst, f, q: new THREE.Quaternion(), sw: 0.5, stage: glb ? st.key : glbKey(f.sp, f.sex) }; fishMap.set(f.id, e); }
     e.f = f;
   }
   for (const [id, e] of fishMap) if (!seen.has(id)) { world.root.remove(e.inst.group); fishMap.delete(id); }
@@ -211,7 +216,7 @@ function updateFish(dt: number, t: number) {
     e.sw = lerp(e.sw, dead ? 0 : 0.25 + spd * 0.8, 1 - Math.exp(-dt * 3)); const u = e.inst.u; u.uSwim.value = e.sw; u.uOmega.value = (dead ? 0 : 5 + 7 * spd) ; u.uPhase.value += dt * (dead ? 0 : (4 + 9 * spd)) * 0; 
     // Stress / santé → teinte plus terne et nage plus lente
     const sick = clamp(f.stress / 100 + (1 - f.health / 100) * 0.7, 0, 1);
-    const gi = e.inst as GlbFish; if (gi.tick) gi.tick(dt, { state: f.state, spd, dist: camera.position.distanceTo(grp.position), sick, shell: f.shell, swaps: f.shellSwaps }); else (e.inst.mats[0] as THREE.MeshStandardMaterial).color.setScalar(1 - sick * 0.35);
+    const gi = e.inst as GlbFish; if (gi.tick) gi.tick(dt, { state: f.state, spd, dist: camera.position.distanceTo(grp.position), sick, shell: f.shell, swaps: f.shellSwaps, ...ventre(f, tank) }); else (e.inst.mats[0] as THREE.MeshStandardMaterial).color.setScalar(1 - sick * 0.35);
   }
 }
 
@@ -290,7 +295,8 @@ const dash = makeDashboard(() => tank, document.getElementById('ui') as HTMLElem
 let screens: ReturnType<typeof makeScreens>;
 const journal = makeJournal(() => g, () => tank, document.getElementById('ui') as HTMLElement, () => { dash.toggle(false); screens?.closeSettings(); panels.closeAll(); net.close(); atelier.close(); }, () => persistGame());
 const vacances = makeVacances(() => g, () => tank, document.getElementById('ui') as HTMLElement, () => { dash.toggle(false); screens?.closeSettings(); panels.closeAll(); net.close(); atelier.close(); journal.close(); }, () => persistGame());
-const entretien = makeEntretien(() => g, () => tank, document.getElementById('ui') as HTMLElement, () => { dash.toggle(false); screens?.closeSettings(); panels.closeAll(); net.close(); atelier.close(); journal.close(); vacances.close(); }, () => persistGame());
+const thumbs = makeThumbs(renderer);
+const entretien = makeEntretien(() => g, () => tank, document.getElementById('ui') as HTMLElement, () => { dash.toggle(false); screens?.closeSettings(); panels.closeAll(); net.close(); atelier.close(); journal.close(); vacances.close(); }, () => persistGame(), thumbs);
 const air3d = makeAir3D(world.root, L, Dp, () => tank);
 const vie3d = makeVie3D(world.root, L, Dp, () => tank, () => fishMap);
 const salissures = makeSalissures3D(world.root, L, Dp, H, () => tank);
@@ -319,7 +325,7 @@ const saveFiles = session.mode === 'partie' && !viewer ? {
 const panels = makePanels(() => g, () => tank, document.getElementById('ui') as HTMLElement, () => { dash.toggle(false); screens?.closeSettings(); atelier.close(); net.close(); });
 const quetes = session.mode === 'partie' && !viewer ? makeQuetes(() => g, () => tank, document.getElementById('ui') as HTMLElement, (w) => dockGo(w), persistGame) : { open: false, toggle(_s?: boolean) { /* démo et second écran : pas de missions */ }, update() { /* idem */ }, render() { /* idem */ } };
 const atelier = makeAtelier(() => g, () => tank, document.getElementById('ui') as HTMLElement, () => { dash.toggle(false); screens?.closeSettings(); panels.closeAll(); net.close(); }, persistGame, () => { persistGame(); setTimeout(() => location.reload(), 350); });
-const net = makeInternet(() => g, () => tank, document.getElementById('ui') as HTMLElement, () => { dash.toggle(false); screens?.closeSettings(); panels.closeAll(); atelier.close(); }, persistGame, makeThumbs(renderer));
+const net = makeInternet(() => g, () => tank, document.getElementById('ui') as HTMLElement, () => { dash.toggle(false); screens?.closeSettings(); panels.closeAll(); atelier.close(); }, persistGame, thumbs);
 if (session.mode === 'partie') { if (viewer) startViewer(g, tank, (s) => { const n = $('v2'); n.textContent = s === 'ok' ? '' : s === 'attente' ? 'Second écran : en attente de la fenêtre principale…' : 'Second écran : cette partie n’affiche pas le même aquarium. Rechargez cette fenêtre.'; n.style.display = s === 'ok' ? 'none' : 'block'; }); else startPrimary(() => g); }
 // Sauvegarde automatique de la vraie partie : toutes les 20 s, à chaque achat, quand l'onglet se masque et à la fermeture.
 if (session.mode === 'partie') { setInterval(persistGame, 20000); addEventListener('beforeunload', persistGame); document.addEventListener('visibilitychange', () => { if (document.hidden) persistGame(); }); }
@@ -329,7 +335,7 @@ screens = makeScreens({
   host: document.getElementById('ui') as HTMLElement, state: S0,
   onOpen: () => { dash.toggle(false); panels.closeAll(); },
   modes: MODES.map((m) => ({ id: m.id, label: m.label, sub: m.id === 'fine' ? 'recommandé' : undefined })), profiles: PROFILES.map((q) => ({ id: q.id, label: q.label })),
-  apply: (st) => { setMode(MODES.findIndex((m) => m.id === st.mode)); if (st.prof !== prof.id) applyProfile(st.prof); setAmb(st.amb); if (!wall) setCam(st.cam as typeof camMode); idleMs = st.idle * 1000; clockAlways = st.clock; showInfo = st.info; applyVis(); persist(); },
+  apply: (st) => { if (st.meuble !== meuble.current) void meuble.set(st.meuble); setMode(MODES.findIndex((m) => m.id === st.mode)); if (st.prof !== prof.id) applyProfile(st.prof); setAmb(st.amb); if (!wall) setCam(st.cam as typeof camMode); idleMs = st.idle * 1000; clockAlways = st.clock; showInfo = st.info; applyVis(); persist(); },
   summary: () => { const alive = tank.fish.filter((f) => f.state !== 'dead').length; const w = tank.water; const bad = w.no2 > 0.3 || w.tan > 0.3 || w.no3 > 80 || w.o2 < 4.5; const warn = w.no2 > 0.05 || w.tan > 0.05 || w.no3 > 40 || w.o2 < 6; return { name: tank.name, fish: alive, state: bad ? 'critique' : warn ? 'à surveiller' : 'bon' }; },
   go: { enter: () => undefined, wall: () => toggleWall(true), shop: () => panels.shop(true) },
   files: saveFiles,
@@ -384,7 +390,7 @@ function lampTint(t: typeof tank): string | null {
 function btnState() { for (const b of bar.querySelectorAll('button')) { const bb = b as HTMLButtonElement; const g2 = bb.dataset.g, id = bb.dataset.id; bb.classList.toggle('on', (g2 === 'mode' && id === MODES[modeIdx].id) || (g2 === 'qual' && id === prof.id) || (g2 === 'fond' && id === fonds.current) || (g2 === 'cam' && id === camMode) || (g2 === 'amb' && ((id === 'clock' && clockDay) || (id === 'auto' && autoDay) || (!autoDay && !clockDay && ((id === 'day' && dayTarget === 1) || (id === 'night' && dayTarget === 0)))))); } }
 function setAmb(id: Settings['amb']) { autoDay = id === 'auto'; clockDay = id === 'clock'; if (id === 'day') dayTarget = 1; if (id === 'night') dayTarget = 0; btnState(); persist(); }
 let idleMs = S0.idle * 1000; let clockAlways = S0.clock; let showInfo = S0.info;
-function persist() { saveSettings({ mode: MODES[modeIdx].id, prof: prof.id, amb: clockDay ? 'clock' : autoDay ? 'auto' : dayTarget > 0.5 ? 'day' : 'night', cam: camMode === 'libre' || wall ? camMode : camMode, idle: idleMs / 1000, clock: clockAlways, info: showInfo }); }
+function persist() { saveSettings({ mode: MODES[modeIdx].id, prof: prof.id, amb: clockDay ? 'clock' : autoDay ? 'auto' : dayTarget > 0.5 ? 'day' : 'night', cam: camMode === 'libre' || wall ? camMode : camMode, idle: idleMs / 1000, clock: clockAlways, info: showInfo, meuble: meuble.current }); }
 function applyVis() { $('info').style.display = showInfo ? '' : 'none'; $('help').style.display = showInfo ? '' : 'none'; $('clock').style.display = wall || clockAlways ? 'block' : 'none'; }
 function toggleFS() { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen?.(); }
 // Fond d'écran : interface cachée, plein écran, caméra ciné, lumière suivant l'heure réelle, horloge discrète.

@@ -1,0 +1,61 @@
+{
+  "id": "tool_bucket",
+  "version": 1,
+  "category": "tool",
+  "units": "cm",
+  "axes": {
+    "up": "+Y",
+    "forward": "+Z"
+  },
+  "origin": "grip",
+  "bounds": [
+    [
+      -14.569999694824219,
+      -31,
+      -14.529999732971191
+    ],
+    [
+      14.569999694824219,
+      0.7200000286102295,
+      14.529999732971191
+    ]
+  ],
+  "dimensions": [
+    29.14,
+    31.72,
+    29.06
+  ],
+  "provenance": {
+    "title": "SEIMI Equipements Marine - Seau à oeil - 10 Litres",
+    "url": "https://www.seimi-equipements-marine.com/fr/PrintProduitPDF/4719#page=1",
+    "author": "non vérifié",
+    "license": "non vérifiée, aucun emprunt de pixels",
+    "source": "tools/models/serie14/geometry.mjs",
+    "design": "Dimensions et matières = paramètres de conception"
+  },
+  "variants": [],
+  "totalBytes": 31208,
+  "lods": [
+    {
+      "file": "tool_bucket_lod0.glb",
+      "lod": 0,
+      "triangles": 1604,
+      "materials": 4,
+      "sha256": "ce1d7597b00f06e2462ea22c87e7ad7ca3ac36128791ccaa2f2e68654d82a57b",
+      "bytes": 31208,
+      "validation": {
+        "raw": {
+          "errors": 0,
+          "warnings": [
+            "VALUE_NOT_IN_LIST",
+            "IMAGE_UNRECOGNIZED_FORMAT"
+          ]
+        },
+        "decoded": {
+          "errors": 0,
+          "warnings": []
+        }
+      }
+    }
+  ]
+}

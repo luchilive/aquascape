@@ -1,0 +1,63 @@
+{
+  "id": "tool_thermometer",
+  "version": 1,
+  "category": "tool",
+  "units": "cm",
+  "axes": {
+    "up": "+Y",
+    "forward": "+Z"
+  },
+  "origin": "grip",
+  "bounds": [
+    [
+      -1.649999976158142,
+      -1.399999976158142,
+      -1.649999976158142
+    ],
+    [
+      1.649999976158142,
+      0.7599999904632568,
+      15.551612854003906
+    ]
+  ],
+  "dimensions": [
+    3.3,
+    2.16,
+    17.202
+  ],
+  "provenance": {
+    "title": "Floating Glass Thermometer | Aquarium Thermometer for Fish Tanks – Aquarium Co-Op",
+    "url": "https://www.aquariumcoop.com/products/floating-glass-thermometer",
+    "author": "non vérifié",
+    "license": "non vérifiée, aucun emprunt de pixels",
+    "source": "tools/models/serie14/geometry.mjs",
+    "design": "Dimensions et matières = paramètres de conception"
+  },
+  "variants": [],
+  "totalBytes": 32148,
+  "lods": [
+    {
+      "file": "tool_thermometer_lod0.glb",
+      "lod": 0,
+      "triangles": 990,
+      "materials": 5,
+      "sha256": "ba2a2a90685bd22d91b155150ff57e878d6d1b2d9a0600b4a4be3c06a2042d48",
+      "bytes": 32148,
+      "validation": {
+        "raw": {
+          "errors": 0,
+          "warnings": [
+            "VALUE_NOT_IN_LIST",
+            "VALUE_NOT_IN_LIST",
+            "IMAGE_UNRECOGNIZED_FORMAT",
+            "IMAGE_UNRECOGNIZED_FORMAT"
+          ]
+        },
+        "decoded": {
+          "errors": 0,
+          "warnings": []
+        }
+      }
+    }
+  ]
+}

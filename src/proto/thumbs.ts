@@ -2,11 +2,11 @@
 // Un rendu hors écran par article, mis en cache pour la session. Aucun fichier à télécharger en plus de ceux du jeu.
 import * as THREE from 'three';
 import * as SkeletonUtils from 'three/examples/jsm/utils/SkeletonUtils.js';
-import { loadGLB, glbTemplate, GLB_FILES } from './glbfish';
+import { loadGLB, glbTemplate, GLB_FILES, glbLoader } from './glbfish';
 import { decorForThumb } from './glbdecor';
 
 const W = 240, H = 160;
-export interface Thumbs { /** Balise à insérer dans la page ; l'image arrive dès qu'elle est prête (remplace les éléments `data-th`). */ html(kind: 'fish' | 'plant' | 'hard', id: string): string }
+export interface Thumbs { /** Balise à insérer dans la page ; l'image arrive dès qu'elle est prête (remplace les éléments `data-th`). */ html(kind: 'fish' | 'plant' | 'hard' | 'tool', id: string): string }
 
 export function makeThumbs(renderer: THREE.WebGLRenderer): Thumbs {
   const cache = new Map<string, string | null>(); const pending = new Map<string, Promise<void>>();
@@ -33,7 +33,11 @@ export function makeThumbs(renderer: THREE.WebGLRenderer): Thumbs {
   const put = (k: string, url: string | null) => { cache.set(k, url); for (const el of Array.from(document.querySelectorAll<HTMLElement>('[data-th]'))) if (el.dataset.th === k) { if (url) el.outerHTML = tag(url); else el.remove(); } };   // sans modèle 3D : pas de vignette, pas de trou
   const tag = (url: string) => `<img class="th" src="${url}" alt="" width="${W / 2}" height="${H / 2}">`;
 
-  async function build(kind: 'fish' | 'plant' | 'hard', id: string): Promise<string | null> {
+  async function build(kind: 'fish' | 'plant' | 'hard' | 'tool', id: string): Promise<string | null> {
+    if (kind === 'tool') {   // outil (+Z = longueur, +Y = haut) : posé en diagonale pour montrer sa longueur
+      const ld = glbLoader(); if (!ld) return null; const g = await ld.loadAsync(`${import.meta.env.BASE_URL || '/'}models/${id}/${id}_lod0.glb`);
+      const o = g.scene; o.rotation.set(0.25, -0.75, 0); return snap(o, false);
+    }
     if (kind === 'fish') {
       const gid = GLB_FILES[id] ? id : GLB_FILES[id + '-m'] ? id + '-m' : GLB_FILES[id + '-f'] ? id + '-f' : null; if (!gid) return null;
       await loadGLB(gid, 0); const t = glbTemplate(gid); if (!t) return null;

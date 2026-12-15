@@ -1,0 +1,63 @@
+{
+  "id": "tool_net_coarse",
+  "version": 1,
+  "category": "tool",
+  "units": "cm",
+  "axes": {
+    "up": "+Y",
+    "forward": "+Z"
+  },
+  "origin": "grip",
+  "bounds": [
+    [
+      -6.33423376083374,
+      -7,
+      -2.3499999046325684
+    ],
+    [
+      6.33423376083374,
+      0.5699999928474426,
+      18.434234619140625
+    ]
+  ],
+  "dimensions": [
+    12.668,
+    7.57,
+    20.784
+  ],
+  "provenance": {
+    "title": "Seachem Coarse Mesh Fish Net | Fast-Draining Aquarium Net – Aquarium Supply",
+    "url": "https://aquariumsupply.com/products/seachem-fish-net-coarse-mesh",
+    "author": "non vérifié",
+    "license": "non vérifiée, aucun emprunt de pixels",
+    "source": "tools/models/serie14/geometry.mjs",
+    "design": "Dimensions et matières = paramètres de conception"
+  },
+  "variants": [],
+  "totalBytes": 53784,
+  "lods": [
+    {
+      "file": "tool_net_coarse_lod0.glb",
+      "lod": 0,
+      "triangles": 1256,
+      "materials": 5,
+      "sha256": "81d668b774762bd5a059f5f729762e4eec55eb43489b88ff08be2897b28cf524",
+      "bytes": 53784,
+      "validation": {
+        "raw": {
+          "errors": 0,
+          "warnings": [
+            "VALUE_NOT_IN_LIST",
+            "VALUE_NOT_IN_LIST",
+            "IMAGE_UNRECOGNIZED_FORMAT",
+            "IMAGE_UNRECOGNIZED_FORMAT"
+          ]
+        },
+        "decoded": {
+          "errors": 0,
+          "warnings": []
+        }
+      }
+    }
+  ]
+}

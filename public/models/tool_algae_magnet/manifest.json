@@ -1,0 +1,61 @@
+{
+  "id": "tool_algae_magnet",
+  "version": 1,
+  "category": "tool",
+  "units": "cm",
+  "axes": {
+    "up": "+Y",
+    "forward": "+Z"
+  },
+  "origin": "grip",
+  "bounds": [
+    [
+      -4,
+      -2,
+      -1.25
+    ],
+    [
+      4,
+      2,
+      4.849999904632568
+    ]
+  ],
+  "dimensions": [
+    8,
+    4,
+    6.1
+  ],
+  "provenance": {
+    "title": "Magnetic glass cleaner 5 mm | Oase",
+    "url": "https://www.oase.com/en-US/aquarium/magnetic-glass-cleaner-5-mm",
+    "author": "non vérifié",
+    "license": "non vérifiée, aucun emprunt de pixels",
+    "source": "tools/models/serie14/geometry.mjs",
+    "design": "Dimensions et matières = paramètres de conception"
+  },
+  "variants": [],
+  "totalBytes": 32296,
+  "lods": [
+    {
+      "file": "tool_algae_magnet_lod0.glb",
+      "lod": 0,
+      "triangles": 816,
+      "materials": 8,
+      "sha256": "df6a1ace216626cdbc4ab8bb9d5eb0500451aed818265709df3f92de234a2e9a",
+      "bytes": 32296,
+      "validation": {
+        "raw": {
+          "errors": 0,
+          "warnings": [
+            "VALUE_NOT_IN_LIST",
+            "IMAGE_UNRECOGNIZED_FORMAT"
+          ]
+        },
+        "decoded": {
+          "errors": 0,
+          "warnings": []
+        }
+      }
+    }
+  ]
+}

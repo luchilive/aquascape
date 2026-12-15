@@ -1,0 +1,61 @@
+{
+  "id": "tool_pipette",
+  "version": 1,
+  "category": "tool",
+  "units": "cm",
+  "axes": {
+    "up": "+Y",
+    "forward": "+Z"
+  },
+  "origin": "grip",
+  "bounds": [
+    [
+      -1.2999999523162842,
+      -1.2999999523162842,
+      -3.949105978012085
+    ],
+    [
+      1.2999999523162842,
+      1.2999999523162842,
+      16.399999618530273
+    ]
+  ],
+  "dimensions": [
+    2.6,
+    2.6,
+    20.349
+  ],
+  "provenance": {
+    "title": "Grippers, tweezers, pipettes and scissors | CommunityCorals",
+    "url": "https://communitycorals.net/Product-category/seawater-technique/accessories-tools/grippers-tweezers-pipettes-scissors-tongs/",
+    "author": "non vérifié",
+    "license": "non vérifiée, aucun emprunt de pixels",
+    "source": "tools/models/serie14/geometry.mjs",
+    "design": "Dimensions et matières = paramètres de conception"
+  },
+  "variants": [],
+  "totalBytes": 22448,
+  "lods": [
+    {
+      "file": "tool_pipette_lod0.glb",
+      "lod": 0,
+      "triangles": 776,
+      "materials": 4,
+      "sha256": "3da76cc78b0f6d861bfe9e82eed0683e34db9525d58949a41b0d937d1d707a19",
+      "bytes": 22448,
+      "validation": {
+        "raw": {
+          "errors": 0,
+          "warnings": [
+            "VALUE_NOT_IN_LIST",
+            "IMAGE_UNRECOGNIZED_FORMAT"
+          ]
+        },
+        "decoded": {
+          "errors": 0,
+          "warnings": []
+        }
+      }
+    }
+  ]
+}

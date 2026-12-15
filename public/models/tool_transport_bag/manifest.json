@@ -1,0 +1,61 @@
+{
+  "id": "tool_transport_bag",
+  "version": 1,
+  "category": "tool",
+  "units": "cm",
+  "axes": {
+    "up": "+Y",
+    "forward": "+Z"
+  },
+  "origin": "grip",
+  "bounds": [
+    [
+      -7.585526466369629,
+      -22,
+      -5.997080326080322
+    ],
+    [
+      7.997322082519531,
+      3.799999952316284,
+      5.908327579498291
+    ]
+  ],
+  "dimensions": [
+    15.583,
+    25.8,
+    11.905
+  ],
+  "provenance": {
+    "title": "Reducing Ich Infections In Fish Arriving At The Beastiary Pet Shop - Praxis II RFP",
+    "url": "https://assets.zyrosite.com/YZ9xV5zkOPseoxxy/reducing-ich-infections-in-fish-arriving-at-the-beastiary-pet-shop---praxis-ii-rfp-3-AQExK55wxZcQK6e9.pdf#page=20",
+    "author": "non vérifié",
+    "license": "non vérifiée, aucun emprunt de pixels",
+    "source": "tools/models/serie14/geometry.mjs",
+    "design": "Dimensions et matières = paramètres de conception"
+  },
+  "variants": [],
+  "totalBytes": 25468,
+  "lods": [
+    {
+      "file": "tool_transport_bag_lod0.glb",
+      "lod": 0,
+      "triangles": 1344,
+      "materials": 3,
+      "sha256": "6809b0166e34a8585b12774aef90ba435176eac7cb425a891f9c0448693edea3",
+      "bytes": 25468,
+      "validation": {
+        "raw": {
+          "errors": 0,
+          "warnings": [
+            "VALUE_NOT_IN_LIST",
+            "IMAGE_UNRECOGNIZED_FORMAT"
+          ]
+        },
+        "decoded": {
+          "errors": 0,
+          "warnings": []
+        }
+      }
+    }
+  ]
+}

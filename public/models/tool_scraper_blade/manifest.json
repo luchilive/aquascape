@@ -1,0 +1,61 @@
+{
+  "id": "tool_scraper_blade",
+  "version": 1,
+  "category": "tool",
+  "units": "cm",
+  "axes": {
+    "up": "+Y",
+    "forward": "+Z"
+  },
+  "origin": "grip",
+  "bounds": [
+    [
+      -3.4000000953674316,
+      -0.5699999928474426,
+      -2.3499999046325684
+    ],
+    [
+      3.4000000953674316,
+      0.5699999928474426,
+      16.299999237060547
+    ]
+  ],
+  "dimensions": [
+    6.8,
+    1.14,
+    18.65
+  ],
+  "provenance": {
+    "title": "ADA Pro Razor Algae Scraper — Aquatic Supplies Australia",
+    "url": "https://www.aquaticsupplies.com.au/products/ada-pro-razor-algae-scraper",
+    "author": "non vérifié",
+    "license": "non vérifiée, aucun emprunt de pixels",
+    "source": "tools/models/serie14/geometry.mjs",
+    "design": "Dimensions et matières = paramètres de conception"
+  },
+  "variants": [],
+  "totalBytes": 22268,
+  "lods": [
+    {
+      "file": "tool_scraper_blade_lod0.glb",
+      "lod": 0,
+      "triangles": 676,
+      "materials": 4,
+      "sha256": "b4d80c766535a03a3e26196622da026c9382debc94a132b37b557ff0a4d6c10c",
+      "bytes": 22268,
+      "validation": {
+        "raw": {
+          "errors": 0,
+          "warnings": [
+            "VALUE_NOT_IN_LIST",
+            "IMAGE_UNRECOGNIZED_FORMAT"
+          ]
+        },
+        "decoded": {
+          "errors": 0,
+          "warnings": []
+        }
+      }
+    }
+  ]
+}

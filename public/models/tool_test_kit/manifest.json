@@ -1,0 +1,63 @@
+{
+  "id": "tool_test_kit",
+  "version": 1,
+  "category": "tool",
+  "units": "cm",
+  "axes": {
+    "up": "+Y",
+    "forward": "+Z"
+  },
+  "origin": "grip",
+  "bounds": [
+    [
+      -8.5,
+      -2.3499999046325684,
+      -9.5600004196167
+    ],
+    [
+      8.5,
+      9.350000381469727,
+      0.3400000035762787
+    ]
+  ],
+  "dimensions": [
+    17,
+    11.7,
+    9.9
+  ],
+  "provenance": {
+    "title": "# JBL PROAQUATEST – Water Testing Products",
+    "url": "https://aquapremium.com.au/wp-content/uploads/2025/05/PROAQUATEST-V02-EN.pdf#page=7",
+    "author": "non vérifié",
+    "license": "non vérifiée, aucun emprunt de pixels",
+    "source": "tools/models/serie14/geometry.mjs",
+    "design": "Dimensions et matières = paramètres de conception"
+  },
+  "variants": [],
+  "totalBytes": 52036,
+  "lods": [
+    {
+      "file": "tool_test_kit_lod0.glb",
+      "lod": 0,
+      "triangles": 1334,
+      "materials": 9,
+      "sha256": "150c62a8f6c9021ee680ea98537106e4cdba4715a7ea174256302ec3de69032b",
+      "bytes": 52036,
+      "validation": {
+        "raw": {
+          "errors": 0,
+          "warnings": [
+            "VALUE_NOT_IN_LIST",
+            "VALUE_NOT_IN_LIST",
+            "IMAGE_UNRECOGNIZED_FORMAT",
+            "IMAGE_UNRECOGNIZED_FORMAT"
+          ]
+        },
+        "decoded": {
+          "errors": 0,
+          "warnings": []
+        }
+      }
+    }
+  ]
+}

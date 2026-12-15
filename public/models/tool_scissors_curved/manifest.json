@@ -1,0 +1,61 @@
+{
+  "id": "tool_scissors_curved",
+  "version": 1,
+  "category": "tool",
+  "units": "cm",
+  "axes": {
+    "up": "+Y",
+    "forward": "+Z"
+  },
+  "origin": "grip",
+  "bounds": [
+    [
+      -3.2049999237060547,
+      -0.2901109457015991,
+      -2.240499973297119
+    ],
+    [
+      3.2049999237060547,
+      1.7028932571411133,
+      16.000991821289062
+    ]
+  ],
+  "dimensions": [
+    6.41,
+    1.993,
+    18.241
+  ],
+  "provenance": {
+    "title": "ADA - Trimming Scissors - Curve type - Standard | Aquasabi - Aquascaping Shop",
+    "url": "https://www.aquasabi.com/ADA-Trimming-Scissors-Curve-type-Standard",
+    "author": "non vérifié",
+    "license": "non vérifiée, aucun emprunt de pixels",
+    "source": "tools/models/serie14/geometry.mjs",
+    "design": "Dimensions et matières = paramètres de conception"
+  },
+  "variants": [],
+  "totalBytes": 27180,
+  "lods": [
+    {
+      "file": "tool_scissors_curved_lod0.glb",
+      "lod": 0,
+      "triangles": 1500,
+      "materials": 3,
+      "sha256": "6205c36636ba53489c121c5ce92f298bec7f93b9b72a3a3c02b05b4757814ce0",
+      "bytes": 27180,
+      "validation": {
+        "raw": {
+          "errors": 0,
+          "warnings": [
+            "VALUE_NOT_IN_LIST",
+            "IMAGE_UNRECOGNIZED_FORMAT"
+          ]
+        },
+        "decoded": {
+          "errors": 0,
+          "warnings": []
+        }
+      }
+    }
+  ]
+}

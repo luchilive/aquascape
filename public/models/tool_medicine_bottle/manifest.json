@@ -1,0 +1,76 @@
+{
+  "id": "tool_medicine_bottle",
+  "version": 1,
+  "category": "tool",
+  "units": "cm",
+  "axes": {
+    "up": "+Y",
+    "forward": "+Z"
+  },
+  "origin": "grip",
+  "bounds": [
+    [
+      -3.130000114440918,
+      -5,
+      -3.130000114440918
+    ],
+    [
+      3.130000114440918,
+      7,
+      3.130000114440918
+    ]
+  ],
+  "dimensions": [
+    6.26,
+    12,
+    6.26
+  ],
+  "provenance": {
+    "title": "Product",
+    "url": "https://www.wazeersaquariums.co.za/component/eshop/download-pdf?product_id=483#page=1",
+    "author": "non vérifié",
+    "license": "non vérifiée, aucun emprunt de pixels",
+    "source": "tools/models/serie14/geometry.mjs",
+    "design": "Dimensions et matières = paramètres de conception"
+  },
+  "variants": [
+    {
+      "file": "tool_medicine_bottle_02.ktx2",
+      "slot": "label.baseColor",
+      "bytes": 9799,
+      "sha256": "1d30a3b41699ed714c1bbb2462f30dafa83f37c506e169d64b9c76f2a9d40221"
+    },
+    {
+      "file": "tool_medicine_bottle_03.ktx2",
+      "slot": "label.baseColor",
+      "bytes": 9702,
+      "sha256": "08db8505577caee35e747a6102cbb5cb228a45f61cedc0e480d405051cb9219f"
+    }
+  ],
+  "totalBytes": 59933,
+  "lods": [
+    {
+      "file": "tool_medicine_bottle_lod0.glb",
+      "lod": 0,
+      "triangles": 1208,
+      "materials": 4,
+      "sha256": "9fef1953e494dbce867605a66295e5aa5b4614b28c47e3aff3a94b1f1185c1d1",
+      "bytes": 40432,
+      "validation": {
+        "raw": {
+          "errors": 0,
+          "warnings": [
+            "VALUE_NOT_IN_LIST",
+            "VALUE_NOT_IN_LIST",
+            "IMAGE_UNRECOGNIZED_FORMAT",
+            "IMAGE_UNRECOGNIZED_FORMAT"
+          ]
+        },
+        "decoded": {
+          "errors": 0,
+          "warnings": []
+        }
+      }
+    }
+  ]
+}

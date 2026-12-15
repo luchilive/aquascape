@@ -1,0 +1,368 @@
+{
+  "id": "env_cabinet_chene",
+  "latin": null,
+  "version": 1,
+  "category": "environment",
+  "units": "cm",
+  "axes": {
+    "up": "+Y",
+    "forward": "+Z"
+  },
+  "origin": "rear left floor",
+  "provenance": {
+    "title": "AquaOak Brochure, p. 2",
+    "url": "https://s3-eu-west-1.amazonaws.com/fishkeeper-craft/downloads/AquaOak-Brochure.pdf#page=2",
+    "author": "non vérifié",
+    "license": "non vérifiée, aucun pixel réutilisé",
+    "source": "tools/models/cadre",
+    "design": "Dimensions et matières = paramètres de conception"
+  },
+  "lods": [
+    {
+      "file": "env_cabinet_chene_lod0.glb",
+      "lod": 0,
+      "bytes": 213400,
+      "triangles": 3244,
+      "budget": 12000,
+      "bones": 0,
+      "materials": 23,
+      "meshes": [
+        "deck",
+        "base",
+        "back",
+        "side_l",
+        "feet_l",
+        "panel_l",
+        "pull_l",
+        "hinge_l",
+        "side_r",
+        "feet_r",
+        "panel_r",
+        "pull_r",
+        "hinge_r"
+      ],
+      "animations": [],
+      "textures": [
+        {
+          "name": "oak",
+          "bytes": 88776,
+          "sha256": "cc4cb66ce4e4b07f29d8c17b769a2b0a1d995e3bef061000b42d68664f91480a",
+          "size": 1024
+        },
+        {
+          "name": "frame",
+          "bytes": 6015,
+          "sha256": "3cf1fc8131eae82abaff2639b4831e3d80cb3ba09870e4896b9f03235af71fcf",
+          "size": 1024
+        },
+        {
+          "name": "inox",
+          "bytes": 14459,
+          "sha256": "c835733409462aaca322619325b0241bd37361fefa2ae65215c002db8591def6",
+          "size": 1024
+        }
+      ],
+      "validation": {
+        "raw": {
+          "errors": 0,
+          "warnings": [
+            "VALUE_NOT_IN_LIST",
+            "VALUE_NOT_IN_LIST",
+            "VALUE_NOT_IN_LIST",
+            "IMAGE_UNRECOGNIZED_FORMAT",
+            "IMAGE_UNRECOGNIZED_FORMAT",
+            "IMAGE_UNRECOGNIZED_FORMAT"
+          ]
+        },
+        "decoded": {
+          "errors": 0,
+          "warnings": []
+        }
+      },
+      "sha256": "5a6c9f4518b6376b68b02166d3d9368f8cd73e1f5cb492ff5e8ef005c0b18b66"
+    },
+    {
+      "file": "env_cabinet_chene_lod1.glb",
+      "lod": 1,
+      "bytes": 161088,
+      "triangles": 620,
+      "budget": 5000,
+      "bones": 0,
+      "materials": 23,
+      "meshes": [
+        "deck",
+        "base",
+        "back",
+        "side_l",
+        "feet_l",
+        "panel_l",
+        "pull_l",
+        "hinge_l",
+        "side_r",
+        "feet_r",
+        "panel_r",
+        "pull_r",
+        "hinge_r"
+      ],
+      "animations": [],
+      "textures": [
+        {
+          "name": "oak",
+          "bytes": 88776,
+          "sha256": "cc4cb66ce4e4b07f29d8c17b769a2b0a1d995e3bef061000b42d68664f91480a",
+          "size": 1024
+        },
+        {
+          "name": "frame",
+          "bytes": 6015,
+          "sha256": "3cf1fc8131eae82abaff2639b4831e3d80cb3ba09870e4896b9f03235af71fcf",
+          "size": 1024
+        },
+        {
+          "name": "inox",
+          "bytes": 14459,
+          "sha256": "c835733409462aaca322619325b0241bd37361fefa2ae65215c002db8591def6",
+          "size": 1024
+        }
+      ],
+      "validation": {
+        "raw": {
+          "errors": 0,
+          "warnings": [
+            "VALUE_NOT_IN_LIST",
+            "VALUE_NOT_IN_LIST",
+            "VALUE_NOT_IN_LIST",
+            "IMAGE_UNRECOGNIZED_FORMAT",
+            "IMAGE_UNRECOGNIZED_FORMAT",
+            "IMAGE_UNRECOGNIZED_FORMAT"
+          ]
+        },
+        "decoded": {
+          "errors": 0,
+          "warnings": []
+        }
+      },
+      "sha256": "3098e9a11a6e4078756df5addd1bf2e01b0e0e82550c999abbdb061311fde21e"
+    },
+    {
+      "file": "env_cabinet_chene_lod2.glb",
+      "lod": 2,
+      "bytes": 139728,
+      "triangles": 444,
+      "budget": 1500,
+      "bones": 0,
+      "materials": 21,
+      "meshes": [
+        "deck",
+        "base",
+        "back",
+        "side_l",
+        "feet_l",
+        "panel_l",
+        "pull_l",
+        "hinge_l",
+        "side_r",
+        "feet_r",
+        "panel_r",
+        "pull_r",
+        "hinge_r"
+      ],
+      "animations": [],
+      "textures": [
+        {
+          "name": "oak",
+          "bytes": 88776,
+          "sha256": "cc4cb66ce4e4b07f29d8c17b769a2b0a1d995e3bef061000b42d68664f91480a",
+          "size": 1024
+        },
+        {
+          "name": "frame",
+          "bytes": 6015,
+          "sha256": "3cf1fc8131eae82abaff2639b4831e3d80cb3ba09870e4896b9f03235af71fcf",
+          "size": 1024
+        }
+      ],
+      "validation": {
+        "raw": {
+          "errors": 0,
+          "warnings": [
+            "VALUE_NOT_IN_LIST",
+            "VALUE_NOT_IN_LIST",
+            "IMAGE_UNRECOGNIZED_FORMAT",
+            "IMAGE_UNRECOGNIZED_FORMAT"
+          ]
+        },
+        "decoded": {
+          "errors": 0,
+          "warnings": []
+        }
+      },
+      "sha256": "de1c8728d167bd58e672e9d1bc148ce3733c9b0ceac25b6a79929abca88647ed"
+    }
+  ],
+  "totalBytes": 514216,
+  "textureUsage": [
+    {
+      "name": "oak",
+      "bytes": 88776,
+      "sha256": "cc4cb66ce4e4b07f29d8c17b769a2b0a1d995e3bef061000b42d68664f91480a",
+      "size": 1024
+    },
+    {
+      "name": "frame",
+      "bytes": 6015,
+      "sha256": "3cf1fc8131eae82abaff2639b4831e3d80cb3ba09870e4896b9f03235af71fcf",
+      "size": 1024
+    },
+    {
+      "name": "inox",
+      "bytes": 14459,
+      "sha256": "c835733409462aaca322619325b0241bd37361fefa2ae65215c002db8591def6",
+      "size": 1024
+    }
+  ],
+  "layout": {
+    "deck": {
+      "p": [
+        0,
+        0,
+        0
+      ],
+      "rule": "span",
+      "parent": null
+    },
+    "base": {
+      "p": [
+        0,
+        0,
+        0
+      ],
+      "rule": "span",
+      "parent": null
+    },
+    "back": {
+      "p": [
+        0,
+        0,
+        0
+      ],
+      "rule": "span",
+      "parent": null
+    },
+    "side_l": {
+      "p": [
+        0,
+        0,
+        0
+      ],
+      "rule": "fixed",
+      "parent": null
+    },
+    "feet_l": {
+      "p": [
+        0,
+        0,
+        0
+      ],
+      "rule": "fixed",
+      "parent": null
+    },
+    "door_l": {
+      "p": [
+        2.7,
+        8.55,
+        52.35
+      ],
+      "rule": "fixed",
+      "parent": null
+    },
+    "panel_l": {
+      "p": [
+        0,
+        0,
+        0
+      ],
+      "rule": "leaf",
+      "parent": "door_l"
+    },
+    "pull_l": {
+      "p": [
+        47.04,
+        0,
+        0
+      ],
+      "rule": "edge",
+      "parent": "door_l"
+    },
+    "hinge_l": {
+      "p": [
+        0,
+        0,
+        0
+      ],
+      "rule": "fixed",
+      "parent": "door_l"
+    },
+    "side_r": {
+      "p": [
+        100,
+        0,
+        0
+      ],
+      "rule": "right",
+      "parent": null
+    },
+    "feet_r": {
+      "p": [
+        100,
+        0,
+        0
+      ],
+      "rule": "right",
+      "parent": null
+    },
+    "door_r": {
+      "p": [
+        97.3,
+        8.55,
+        52.35
+      ],
+      "rule": "right",
+      "parent": null
+    },
+    "panel_r": {
+      "p": [
+        0,
+        0,
+        0
+      ],
+      "rule": "leaf",
+      "parent": "door_r"
+    },
+    "pull_r": {
+      "p": [
+        -47.04,
+        0,
+        0
+      ],
+      "rule": "edge",
+      "parent": "door_r"
+    },
+    "hinge_r": {
+      "p": [
+        0,
+        0,
+        0
+      ],
+      "rule": "fixed",
+      "parent": "door_r"
+    }
+  },
+  "widths": [
+    60,
+    80,
+    100,
+    120,
+    150
+  ]
+}

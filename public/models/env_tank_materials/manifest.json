@@ -1,0 +1,96 @@
+{
+  "id": "env_tank_materials",
+  "latin": null,
+  "version": 1,
+  "category": "environment",
+  "units": "cm",
+  "axes": {
+    "up": "+Y",
+    "forward": "+Z"
+  },
+  "origin": "rear left floor",
+  "provenance": {
+    "title": "Carolina STEM Solutions 2025–2026, p. 183",
+    "url": "https://www.carolina.com/images/static/catalogrequest/2025/Carolina_STEM_Solutions_2025_2026_LR.pdf#page=183",
+    "author": "non vérifié",
+    "license": "non vérifiée, aucun pixel réutilisé",
+    "source": "tools/models/cadre",
+    "design": "Dimensions et matières = paramètres de conception"
+  },
+  "lods": [],
+  "totalBytes": 27924,
+  "textureUsage": [
+    {
+      "name": "glass",
+      "bytes": 2872,
+      "sha256": "5f77393be72dee77f7cd90f506210b3db9594561434627151db9a086fe59d9fa",
+      "size": 1024,
+      "file": "glass_baseColor.ktx2"
+    },
+    {
+      "name": "seal",
+      "bytes": 4578,
+      "sha256": "17e14843863a05ba7e413070539bc2572eed58b1841298c0995b24f758f8eb61",
+      "size": 1024,
+      "file": "seal_baseColor.ktx2"
+    },
+    {
+      "name": "frame",
+      "bytes": 6015,
+      "sha256": "3cf1fc8131eae82abaff2639b4831e3d80cb3ba09870e4896b9f03235af71fcf",
+      "size": 1024,
+      "file": "frame_baseColor.ktx2"
+    },
+    {
+      "name": "inox",
+      "bytes": 14459,
+      "sha256": "c835733409462aaca322619325b0241bd37361fefa2ae65215c002db8591def6",
+      "size": 1024,
+      "file": "inox_baseColor.ktx2"
+    }
+  ],
+  "presets": {
+    "glass": [
+      "glass",
+      16777215,
+      0.09,
+      0,
+      0.24
+    ],
+    "silicone": [
+      "seal",
+      13421772,
+      0.74,
+      0,
+      1
+    ],
+    "frame_black": [
+      "frame",
+      2173235,
+      0.33,
+      0.32,
+      1
+    ],
+    "frame_white": [
+      "frame",
+      16777215,
+      0.36,
+      0.1,
+      1
+    ],
+    "frame_inox": [
+      "inox",
+      16777215,
+      0.25,
+      0.84,
+      1
+    ],
+    "gasket": [
+      "seal",
+      8750469,
+      0.87,
+      0,
+      1
+    ]
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "id": "tool_net_fine",
+  "version": 1,
+  "category": "tool",
+  "units": "cm",
+  "axes": {
+    "up": "+Y",
+    "forward": "+Z"
+  },
+  "origin": "grip",
+  "bounds": [
+    [
+      -4.83423376083374,
+      -5,
+      -2.3499999046325684
+    ],
+    [
+      4.83423376083374,
+      0.5699999928474426,
+      16.634233474731445
+    ]
+  ],
+  "dimensions": [
+    9.668,
+    5.57,
+    18.984
+  ],
+  "provenance": {
+    "title": "Seachem Fine Mesh Fish Net | Gentle Net for Small Fish & Shrimp – Aquarium Supply",
+    "url": "https://aquariumsupply.com/products/seachem-fish-net-fine-mesh",
+    "author": "non vérifié",
+    "license": "non vérifiée, aucun emprunt de pixels",
+    "source": "tools/models/serie14/geometry.mjs",
+    "design": "Dimensions et matières = paramètres de conception"
+  },
+  "variants": [],
+  "totalBytes": 47172,
+  "lods": [
+    {
+      "file": "tool_net_fine_lod0.glb",
+      "lod": 0,
+      "triangles": 1256,
+      "materials": 5,
+      "sha256": "2439075aecb9c8220a705c23e1af2b841538026485562caedc1b257eec3939c1",
+      "bytes": 47172,
+      "validation": {
+        "raw": {
+          "errors": 0,
+          "warnings": [
+            "VALUE_NOT_IN_LIST",
+            "VALUE_NOT_IN_LIST",
+            "IMAGE_UNRECOGNIZED_FORMAT",
+            "IMAGE_UNRECOGNIZED_FORMAT"
+          ]
+        },
+        "decoded": {
+          "errors": 0,
+          "warnings": []
+        }
+      }
+    }
+  ]
+}

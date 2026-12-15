@@ -5,6 +5,7 @@ import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.j
 import * as SkeletonUtils from 'three/examples/jsm/utils/SkeletonUtils.js';
 import { patch } from './shading';
 import type { FishInstance } from './fish3d';
+import { robeFile } from '../data/robes';
 
 /** Modèles GLB produits par Codex (1 unité = 1 cm, +Y haut, +Z avant), avec repli procédural tant qu'ils ne sont pas chargés. */
 export const GLB_FILES: Record<string, { adultCm: number; maskColor0?: boolean; file: (lod: number) => string; invert?: boolean; kind?: 'shrimp' | 'snail' | 'hermit' | 'urchin' | 'clam' | 'anemone'; shells?: Record<string, (lod: number) => string> }> = {
@@ -152,12 +153,20 @@ export function shareSkeleton(root: THREE.Object3D) {
 export interface GlbFish extends FishInstance {
   /** Invertébré posé sur un support (le jeu ne le tangue ni ne le retourne) : l'affichage décale sa position et ne garde que le cap. */
   invert?: boolean;
-  tick(dt: number, o: { state: string; spd: number; dist: number; sick: number; shell?: string; swaps?: number }): void;
+  tick(dt: number, o: { state: string; spd: number; dist: number; sick: number; shell?: string; swaps?: number; belly?: number; throat?: number }): void;
   /** Position monde d'une ancre anatomique du modèle (os `joint_<nom>` : mouth, fin_dorsal…) ; null si absente. */
   anchor(name: string, out: THREE.Vector3): THREE.Vector3 | null;
 }
 
-export function makeGLBFish(id: string, seed: number): GlbFish | null {
+const robeTex = new Map<string, Promise<THREE.Texture | null>>();
+/** Carte de couleur d'une souche (KTX2 sRGB, UV 0, mêmes réglages que celle du modèle) ; null si elle ne se charge pas : le poisson garde alors sa robe de base. */
+function loadRobe(dir: string): Promise<THREE.Texture | null> {
+  let p = robeTex.get(dir); if (p) return p;
+  p = ktxLoader ? ktxLoader.loadAsync(base + robeFile(dir)).then((t) => { t.colorSpace = THREE.SRGBColorSpace; t.flipY = false; return t as THREE.Texture; }).catch((e) => { console.warn('robe', dir, e); return null; }) : Promise.resolve(null);
+  robeTex.set(dir, p); return p;
+}
+
+export function makeGLBFish(id: string, seed: number, robe?: string): GlbFish | null {
   const def = GLB_FILES[id]; if (!def || !readyLod(id, 0)) return null;
   const group = new THREE.Group();
   const holder = new THREE.Group(); holder.rotation.y = Math.PI / 2; holder.scale.setScalar(1 / def.adultCm); group.add(holder);   // +Z (glTF) → +X (jeu), 1 cm → échelle unitaire
@@ -167,6 +176,10 @@ export function makeGLBFish(id: string, seed: number): GlbFish | null {
   const pick = new THREE.Mesh(inv ? new THREE.BoxGeometry(1, 0.55, 0.5) : new THREE.BoxGeometry(1, 0.3, 0.3), new THREE.MeshBasicMaterial({ visible: false })); if (inv) pick.position.y = 0.2; group.add(pick);
   const cur = { shell: null as THREE.Object3D | null, socket: null as THREE.Object3D | null, lod: -1, mixer: null as THREE.AnimationMixer | null, root: null as THREE.Object3D | null, clip: '', actions: new Map<string, THREE.AnimationAction>() };
   const matCache = new Map<THREE.Material, THREE.MeshStandardMaterial>();
+  // souche de couleur : on ne remplace que la carte de couleur d'une copie du matériau (UV, normales et ORM conservés) ; la Rili demande en plus la transparence « chitin » de son manifeste
+  let robeMap: THREE.Texture | null = null;
+  const applyRobe = () => { if (!robeMap) return; for (const c of mats) { if (!c.map) continue; const o = c.map; if (o === robeMap) continue; robeMap.wrapS = o.wrapS; robeMap.wrapT = o.wrapT; c.map = robeMap; if (robe!.endsWith('_rili') && c.name === 'chitin') { c.transparent = true; c.side = THREE.FrontSide; c.alphaTest = 0.12; } c.needsUpdate = true; } };
+  if (robe) void loadRobe(robe).then((t) => { robeMap = t; applyRobe(); });
   // variation individuelle (masque ORM-alpha du modèle) : amplitude = paramètre de conception, propre à chaque poisson via sa graine
   const vh = (Math.sin(seed * 127.1 + 4.7) * 43758.5453) % 1, vv = (Math.sin(seed * 311.7 + 1.3) * 12543.371) % 1;
   const varU = { hue: { value: VAR_DEBUG ? 2.2 : vh * 0.32 }, val: { value: VAR_DEBUG ? 1.0 : 1 + vv * 0.14 } };
@@ -192,7 +205,8 @@ export function makeGLBFish(id: string, seed: number): GlbFish | null {
       patch(c, inv ? { caustics: true, fogScale: 0.1, sat: def.kind === 'snail' ? 1.15 : 1.6 } : { caustics: true, fogScale: 0.35, variation: true }); matCache.set(src, c); mats.push(c); }
       m.material = c;
     });
-    cur.root = root; cur.lod = lod; if (hermit) attachShell(lod);
+    cur.root = root; cur.lod = lod; if (hermit) attachShell(lod); applyRobe();
+    morphs.length = 0; root.traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh && m.morphTargetDictionary && m.morphTargetInfluences) morphs.push(m); });   // cibles « belly » / « throat » du corps (pack A1)
  cur.mixer = new THREE.AnimationMixer(root); cur.actions.clear();
     for (const [n, a] of t.clips) { const ac = cur.mixer.clipAction(a); ac.enabled = true; if (n === 'flick_escape' || n === 'molt' || n === 'retract' || n === 'shell_swap') { ac.setLoop(THREE.LoopOnce, 1); ac.clampWhenFinished = true; } cur.actions.set(n, ac); }
     cur.clip = ''; if (prev) { play(prev, prevT); }
@@ -204,6 +218,7 @@ export function makeGLBFish(id: string, seed: number): GlbFish | null {
     if (old && old !== next) old.crossFadeTo(next, 0.35, false);
     cur.clip = name;
   };
+  const morphs: THREE.Mesh[] = []; const mv = { belly: 0, throat: 0 };
   const snail = def.kind === 'snail';
   const hermit = def.kind === 'hermit';
   const urchin = def.kind === 'urchin', clam = def.kind === 'clam', anemone = def.kind === 'anemone';
@@ -216,6 +231,7 @@ export function makeGLBFish(id: string, seed: number): GlbFish | null {
     anchor(name, out) { const b = cur.root?.getObjectByName('joint_' + name); if (!b) return null; group.updateWorldMatrix(true, false); return b.getWorldPosition(out); },
     invert: inv, group, body: pick, fins: pick, mats, u: { uL: { value: 1 }, uSwim: { value: 0 }, uPhase: { value: 0 }, uOmega: { value: 0 } },
     tick(dt, o) {
+      if (morphs.length) { const kk = Math.min(1, dt * 0.8); mv.belly += ((o.belly ?? 0) - mv.belly) * kk; mv.throat += ((o.throat ?? 0) - mv.throat) * kk; for (const m of morphs) { const d = m.morphTargetDictionary!; if (d.belly !== undefined) m.morphTargetInfluences![d.belly] = mv.belly; if (d.throat !== undefined) m.morphTargetInfluences![d.throat] = mv.throat; } }   // le ventre se gonfle lentement, sans à-coup
       const k = inv ? 0.5 : 1; const want = o.dist > 170 * k ? 2 : o.dist > 80 * k ? 1 : 0; if (readyLod(id, want)) setLod(want); else if (want) void loadGLB(id, want);
       let clip: string;
       if (hermit) {   // bernard-l'ermite : marche, immobile, rentre dans sa coquille quand il fuit, mange ; change de coquille quand le MOTEUR le décide (compteur f.shellSwaps)

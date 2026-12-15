@@ -1,0 +1,255 @@
+{
+  "id": "env_tank_trim_kit",
+  "latin": null,
+  "version": 1,
+  "category": "environment",
+  "units": "cm",
+  "axes": {
+    "up": "+Y",
+    "forward": "+Z"
+  },
+  "origin": "rear left floor",
+  "provenance": {
+    "title": "# Versa Top Hinged Glass Tops",
+    "url": "https://www.aqueon.com/-/media/project/oneweb/aqueon/files/us/product-catalog/2025-aqueon-catalog.pdf#page=22",
+    "author": "non vérifié",
+    "license": "non vérifiée, aucun pixel réutilisé",
+    "source": "tools/models/cadre",
+    "design": "Dimensions et matières = paramètres de conception"
+  },
+  "lods": [
+    {
+      "file": "env_tank_trim_kit_lod0.glb",
+      "lod": 0,
+      "bytes": 77920,
+      "triangles": 1872,
+      "budget": 8000,
+      "bones": 0,
+      "materials": 9,
+      "meshes": [
+        "lid",
+        "brace",
+        "corner",
+        "hinge",
+        "trim"
+      ],
+      "animations": [],
+      "textures": [
+        {
+          "name": "glass",
+          "bytes": 2872,
+          "sha256": "5f77393be72dee77f7cd90f506210b3db9594561434627151db9a086fe59d9fa",
+          "size": 1024
+        },
+        {
+          "name": "frame",
+          "bytes": 6015,
+          "sha256": "3cf1fc8131eae82abaff2639b4831e3d80cb3ba09870e4896b9f03235af71fcf",
+          "size": 1024
+        },
+        {
+          "name": "inox",
+          "bytes": 14459,
+          "sha256": "c835733409462aaca322619325b0241bd37361fefa2ae65215c002db8591def6",
+          "size": 1024
+        }
+      ],
+      "validation": {
+        "raw": {
+          "errors": 0,
+          "warnings": [
+            "VALUE_NOT_IN_LIST",
+            "VALUE_NOT_IN_LIST",
+            "VALUE_NOT_IN_LIST",
+            "IMAGE_UNRECOGNIZED_FORMAT",
+            "IMAGE_UNRECOGNIZED_FORMAT",
+            "IMAGE_UNRECOGNIZED_FORMAT"
+          ]
+        },
+        "decoded": {
+          "errors": 0,
+          "warnings": []
+        }
+      },
+      "sha256": "4e39f9548674ca1a39a8d8fff638572dfdd341ec5d6e3939953047cdfb8c8214"
+    },
+    {
+      "file": "env_tank_trim_kit_lod1.glb",
+      "lod": 1,
+      "bytes": 45360,
+      "triangles": 304,
+      "budget": 3000,
+      "bones": 0,
+      "materials": 9,
+      "meshes": [
+        "lid",
+        "brace",
+        "corner",
+        "hinge",
+        "trim"
+      ],
+      "animations": [],
+      "textures": [
+        {
+          "name": "glass",
+          "bytes": 2872,
+          "sha256": "5f77393be72dee77f7cd90f506210b3db9594561434627151db9a086fe59d9fa",
+          "size": 1024
+        },
+        {
+          "name": "frame",
+          "bytes": 6015,
+          "sha256": "3cf1fc8131eae82abaff2639b4831e3d80cb3ba09870e4896b9f03235af71fcf",
+          "size": 1024
+        },
+        {
+          "name": "inox",
+          "bytes": 14459,
+          "sha256": "c835733409462aaca322619325b0241bd37361fefa2ae65215c002db8591def6",
+          "size": 1024
+        }
+      ],
+      "validation": {
+        "raw": {
+          "errors": 0,
+          "warnings": [
+            "VALUE_NOT_IN_LIST",
+            "VALUE_NOT_IN_LIST",
+            "VALUE_NOT_IN_LIST",
+            "IMAGE_UNRECOGNIZED_FORMAT",
+            "IMAGE_UNRECOGNIZED_FORMAT",
+            "IMAGE_UNRECOGNIZED_FORMAT"
+          ]
+        },
+        "decoded": {
+          "errors": 0,
+          "warnings": []
+        }
+      },
+      "sha256": "bf7a49046c922011d258ac5aa88643357cb148b5c57a5f5fc6d55bba19383b11"
+    },
+    {
+      "file": "env_tank_trim_kit_lod2.glb",
+      "lod": 2,
+      "bytes": 42392,
+      "triangles": 224,
+      "budget": 1000,
+      "bones": 0,
+      "materials": 8,
+      "meshes": [
+        "lid",
+        "brace",
+        "corner",
+        "hinge",
+        "trim"
+      ],
+      "animations": [],
+      "textures": [
+        {
+          "name": "glass",
+          "bytes": 2872,
+          "sha256": "5f77393be72dee77f7cd90f506210b3db9594561434627151db9a086fe59d9fa",
+          "size": 1024
+        },
+        {
+          "name": "frame",
+          "bytes": 6015,
+          "sha256": "3cf1fc8131eae82abaff2639b4831e3d80cb3ba09870e4896b9f03235af71fcf",
+          "size": 1024
+        },
+        {
+          "name": "inox",
+          "bytes": 14459,
+          "sha256": "c835733409462aaca322619325b0241bd37361fefa2ae65215c002db8591def6",
+          "size": 1024
+        }
+      ],
+      "validation": {
+        "raw": {
+          "errors": 0,
+          "warnings": [
+            "VALUE_NOT_IN_LIST",
+            "VALUE_NOT_IN_LIST",
+            "VALUE_NOT_IN_LIST",
+            "IMAGE_UNRECOGNIZED_FORMAT",
+            "IMAGE_UNRECOGNIZED_FORMAT",
+            "IMAGE_UNRECOGNIZED_FORMAT"
+          ]
+        },
+        "decoded": {
+          "errors": 0,
+          "warnings": []
+        }
+      },
+      "sha256": "c6ef084e6bff97e511ada1ff8209511c766855f19de35ed27bd196bfdb8d2074"
+    }
+  ],
+  "totalBytes": 165672,
+  "textureUsage": [
+    {
+      "name": "glass",
+      "bytes": 2872,
+      "sha256": "5f77393be72dee77f7cd90f506210b3db9594561434627151db9a086fe59d9fa",
+      "size": 1024
+    },
+    {
+      "name": "frame",
+      "bytes": 6015,
+      "sha256": "3cf1fc8131eae82abaff2639b4831e3d80cb3ba09870e4896b9f03235af71fcf",
+      "size": 1024
+    },
+    {
+      "name": "inox",
+      "bytes": 14459,
+      "sha256": "c835733409462aaca322619325b0241bd37361fefa2ae65215c002db8591def6",
+      "size": 1024
+    }
+  ],
+  "layout": {
+    "lid": {
+      "p": [
+        0,
+        1,
+        0
+      ],
+      "rule": "fixed",
+      "parent": null
+    },
+    "brace": {
+      "p": [
+        0,
+        0,
+        34
+      ],
+      "rule": "fixed",
+      "parent": null
+    },
+    "corner": {
+      "p": [
+        58,
+        0,
+        0
+      ],
+      "rule": "fixed",
+      "parent": null
+    },
+    "hinge": {
+      "p": [
+        57,
+        1,
+        18
+      ],
+      "rule": "fixed",
+      "parent": null
+    },
+    "trim": {
+      "p": [
+        0,
+        0,
+        43
+      ],
+      "rule": "fixed",
+      "parent": null
+    }
+  }
+}

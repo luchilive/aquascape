@@ -1,0 +1,207 @@
+{
+  "id": "env_plumbing_kit",
+  "latin": null,
+  "version": 1,
+  "category": "environment",
+  "units": "cm",
+  "axes": {
+    "up": "+Y",
+    "forward": "+Z"
+  },
+  "origin": "rear left floor",
+  "provenance": {
+    "title": "True Union PVC Ball Valve - 1 Inch | Aquarium Plumbing – J&L Aquatics Ltd.",
+    "url": "https://jlaquatics.com/products/true-union-pvc-ball-valve-1-inch",
+    "author": "non vérifié",
+    "license": "non vérifiée, aucun pixel réutilisé",
+    "source": "tools/models/cadre",
+    "design": "Dimensions et matières = paramètres de conception"
+  },
+  "lods": [
+    {
+      "file": "env_plumbing_kit_lod0.glb",
+      "lod": 0,
+      "bytes": 77644,
+      "triangles": 3460,
+      "budget": 6000,
+      "bones": 0,
+      "materials": 11,
+      "meshes": [
+        "valve",
+        "elbow",
+        "tee",
+        "bulkhead",
+        "pipe",
+        "hose"
+      ],
+      "animations": [],
+      "textures": [
+        {
+          "name": "alloy",
+          "bytes": 5066,
+          "sha256": "f6e3cf97b590f353b2fec44943389f5a4520919d2af3cab4fc8413239faba95c",
+          "size": 512
+        }
+      ],
+      "validation": {
+        "raw": {
+          "errors": 0,
+          "warnings": [
+            "VALUE_NOT_IN_LIST",
+            "IMAGE_UNRECOGNIZED_FORMAT"
+          ]
+        },
+        "decoded": {
+          "errors": 0,
+          "warnings": []
+        }
+      },
+      "sha256": "dd07d5ab2fb8954443f708b0c198ad33ac95bf31b1a75bf28745e4140e160d85"
+    },
+    {
+      "file": "env_plumbing_kit_lod1.glb",
+      "lod": 1,
+      "bytes": 54604,
+      "triangles": 1748,
+      "budget": 2500,
+      "bones": 0,
+      "materials": 11,
+      "meshes": [
+        "valve",
+        "elbow",
+        "tee",
+        "bulkhead",
+        "pipe",
+        "hose"
+      ],
+      "animations": [],
+      "textures": [
+        {
+          "name": "alloy",
+          "bytes": 5066,
+          "sha256": "f6e3cf97b590f353b2fec44943389f5a4520919d2af3cab4fc8413239faba95c",
+          "size": 512
+        }
+      ],
+      "validation": {
+        "raw": {
+          "errors": 0,
+          "warnings": [
+            "VALUE_NOT_IN_LIST",
+            "IMAGE_UNRECOGNIZED_FORMAT"
+          ]
+        },
+        "decoded": {
+          "errors": 0,
+          "warnings": []
+        }
+      },
+      "sha256": "1e82d548d24a499f1f7d003fd7a72dbe9a1dc2fb0a1b54a2f0564753d95777b8"
+    },
+    {
+      "file": "env_plumbing_kit_lod2.glb",
+      "lod": 2,
+      "bytes": 32652,
+      "triangles": 542,
+      "budget": 800,
+      "bones": 0,
+      "materials": 10,
+      "meshes": [
+        "valve",
+        "elbow",
+        "tee",
+        "bulkhead",
+        "pipe",
+        "hose"
+      ],
+      "animations": [],
+      "textures": [
+        {
+          "name": "alloy",
+          "bytes": 5066,
+          "sha256": "f6e3cf97b590f353b2fec44943389f5a4520919d2af3cab4fc8413239faba95c",
+          "size": 512
+        }
+      ],
+      "validation": {
+        "raw": {
+          "errors": 0,
+          "warnings": [
+            "VALUE_NOT_IN_LIST",
+            "IMAGE_UNRECOGNIZED_FORMAT"
+          ]
+        },
+        "decoded": {
+          "errors": 0,
+          "warnings": []
+        }
+      },
+      "sha256": "78f6433c265006e6c67f2a849124a5b459ed79c6df873435c838e80ce23f7fd4"
+    }
+  ],
+  "totalBytes": 164900,
+  "textureUsage": [
+    {
+      "name": "alloy",
+      "bytes": 5066,
+      "sha256": "f6e3cf97b590f353b2fec44943389f5a4520919d2af3cab4fc8413239faba95c",
+      "size": 512
+    }
+  ],
+  "layout": {
+    "valve": {
+      "p": [
+        6,
+        5,
+        0
+      ],
+      "rule": "fixed",
+      "parent": null
+    },
+    "elbow": {
+      "p": [
+        17,
+        4,
+        0
+      ],
+      "rule": "fixed",
+      "parent": null
+    },
+    "tee": {
+      "p": [
+        34,
+        4,
+        0
+      ],
+      "rule": "fixed",
+      "parent": null
+    },
+    "bulkhead": {
+      "p": [
+        48,
+        5,
+        0
+      ],
+      "rule": "fixed",
+      "parent": null
+    },
+    "pipe": {
+      "p": [
+        0,
+        3,
+        25
+      ],
+      "rule": "fixed",
+      "parent": null
+    },
+    "hose": {
+      "p": [
+        0,
+        2,
+        33
+      ],
+      "rule": "fixed",
+      "parent": null
+    }
+  }
+}

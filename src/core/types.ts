@@ -107,6 +107,7 @@ export interface Fish {
   pers?: boolean;                    // personnalité déjà étirée (espèces à `persona`) : sert à migrer les anciennes parties une seule fois
   cur?: string;                      // décor récent vers lequel ce poisson s'est déjà dirigé (comportement, non sauvegardé utilement)
   name?: string;
+  robe?: string;                      // souche de couleur (src/data/robes.ts) ; absent = robe de base
   win?: boolean; harass?: number; carrier?: boolean; cd?: number; deadH?: number; mate?: number; lenMax: number; fed?: number; bred?: boolean; dmgBy?: Record<string, number>;
 }
 

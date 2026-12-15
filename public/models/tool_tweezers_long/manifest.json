@@ -1,0 +1,61 @@
+{
+  "id": "tool_tweezers_long",
+  "version": 1,
+  "category": "tool",
+  "units": "cm",
+  "axes": {
+    "up": "+Y",
+    "forward": "+Z"
+  },
+  "origin": "grip",
+  "bounds": [
+    [
+      -0.6391833424568176,
+      -0.4517306685447693,
+      -3.266295909881592
+    ],
+    [
+      0.6391833424568176,
+      1.6061774492263794,
+      16.733278274536133
+    ]
+  ],
+  "dimensions": [
+    1.278,
+    2.058,
+    20
+  ],
+  "provenance": {
+    "title": "Long Aquarium Tweezers Set Straight & Curved Stainless",
+    "url": "https://tweezerworld.com/products/long-aquarium-tweezers",
+    "author": "non vérifié",
+    "license": "non vérifiée, aucun emprunt de pixels",
+    "source": "tools/models/serie14/geometry.mjs",
+    "design": "Dimensions et matières = paramètres de conception"
+  },
+  "variants": [],
+  "totalBytes": 22444,
+  "lods": [
+    {
+      "file": "tool_tweezers_long_lod0.glb",
+      "lod": 0,
+      "triangles": 1108,
+      "materials": 2,
+      "sha256": "d5059e83a43284e2d79c52582b273cd80dd52142eca1b1478421348cdc1c8575",
+      "bytes": 22444,
+      "validation": {
+        "raw": {
+          "errors": 0,
+          "warnings": [
+            "VALUE_NOT_IN_LIST",
+            "IMAGE_UNRECOGNIZED_FORMAT"
+          ]
+        },
+        "decoded": {
+          "errors": 0,
+          "warnings": []
+        }
+      }
+    }
+  ]
+}

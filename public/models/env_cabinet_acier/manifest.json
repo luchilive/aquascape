@@ -1,0 +1,346 @@
+{
+  "id": "env_cabinet_acier",
+  "latin": null,
+  "version": 1,
+  "category": "environment",
+  "units": "cm",
+  "axes": {
+    "up": "+Y",
+    "forward": "+Z"
+  },
+  "origin": "rear left floor",
+  "provenance": {
+    "title": "Forge Metal Stands",
+    "url": "https://www.aqueon.com/-/media/project/oneweb/aqueon/files/us/product-catalog/cgp_2023catalog_aq_digi.pdf#page=20",
+    "author": "non vérifié",
+    "license": "non vérifiée, aucun pixel réutilisé",
+    "source": "tools/models/cadre",
+    "design": "Dimensions et matières = paramètres de conception"
+  },
+  "lods": [
+    {
+      "file": "env_cabinet_acier_lod0.glb",
+      "lod": 0,
+      "bytes": 124188,
+      "triangles": 3052,
+      "budget": 12000,
+      "bones": 0,
+      "materials": 25,
+      "meshes": [
+        "deck",
+        "base",
+        "back",
+        "side_l",
+        "feet_l",
+        "panel_l",
+        "pull_l",
+        "hinge_l",
+        "side_r",
+        "feet_r",
+        "panel_r",
+        "pull_r",
+        "hinge_r"
+      ],
+      "animations": [],
+      "textures": [
+        {
+          "name": "frame",
+          "bytes": 6015,
+          "sha256": "3cf1fc8131eae82abaff2639b4831e3d80cb3ba09870e4896b9f03235af71fcf",
+          "size": 1024
+        },
+        {
+          "name": "inox",
+          "bytes": 14459,
+          "sha256": "c835733409462aaca322619325b0241bd37361fefa2ae65215c002db8591def6",
+          "size": 1024
+        }
+      ],
+      "validation": {
+        "raw": {
+          "errors": 0,
+          "warnings": [
+            "VALUE_NOT_IN_LIST",
+            "VALUE_NOT_IN_LIST",
+            "IMAGE_UNRECOGNIZED_FORMAT",
+            "IMAGE_UNRECOGNIZED_FORMAT"
+          ]
+        },
+        "decoded": {
+          "errors": 0,
+          "warnings": []
+        }
+      },
+      "sha256": "de6e0e149f5bed957ef21bfc00d86b7b117b3c6567443698d8707629eb2b6edd"
+    },
+    {
+      "file": "env_cabinet_acier_lod1.glb",
+      "lod": 1,
+      "bytes": 79228,
+      "triangles": 812,
+      "budget": 5000,
+      "bones": 0,
+      "materials": 25,
+      "meshes": [
+        "deck",
+        "base",
+        "back",
+        "side_l",
+        "feet_l",
+        "panel_l",
+        "pull_l",
+        "hinge_l",
+        "side_r",
+        "feet_r",
+        "panel_r",
+        "pull_r",
+        "hinge_r"
+      ],
+      "animations": [],
+      "textures": [
+        {
+          "name": "frame",
+          "bytes": 6015,
+          "sha256": "3cf1fc8131eae82abaff2639b4831e3d80cb3ba09870e4896b9f03235af71fcf",
+          "size": 1024
+        },
+        {
+          "name": "inox",
+          "bytes": 14459,
+          "sha256": "c835733409462aaca322619325b0241bd37361fefa2ae65215c002db8591def6",
+          "size": 1024
+        }
+      ],
+      "validation": {
+        "raw": {
+          "errors": 0,
+          "warnings": [
+            "VALUE_NOT_IN_LIST",
+            "VALUE_NOT_IN_LIST",
+            "IMAGE_UNRECOGNIZED_FORMAT",
+            "IMAGE_UNRECOGNIZED_FORMAT"
+          ]
+        },
+        "decoded": {
+          "errors": 0,
+          "warnings": []
+        }
+      },
+      "sha256": "e5d9b11673e98cb35c240aaf06a17ac56732d0d373bbaf2932ccd177c9833fb3"
+    },
+    {
+      "file": "env_cabinet_acier_lod2.glb",
+      "lod": 2,
+      "bytes": 70436,
+      "triangles": 540,
+      "budget": 1500,
+      "bones": 0,
+      "materials": 23,
+      "meshes": [
+        "deck",
+        "base",
+        "back",
+        "side_l",
+        "feet_l",
+        "panel_l",
+        "pull_l",
+        "hinge_l",
+        "side_r",
+        "feet_r",
+        "panel_r",
+        "pull_r",
+        "hinge_r"
+      ],
+      "animations": [],
+      "textures": [
+        {
+          "name": "frame",
+          "bytes": 6015,
+          "sha256": "3cf1fc8131eae82abaff2639b4831e3d80cb3ba09870e4896b9f03235af71fcf",
+          "size": 1024
+        },
+        {
+          "name": "inox",
+          "bytes": 14459,
+          "sha256": "c835733409462aaca322619325b0241bd37361fefa2ae65215c002db8591def6",
+          "size": 1024
+        }
+      ],
+      "validation": {
+        "raw": {
+          "errors": 0,
+          "warnings": [
+            "VALUE_NOT_IN_LIST",
+            "VALUE_NOT_IN_LIST",
+            "IMAGE_UNRECOGNIZED_FORMAT",
+            "IMAGE_UNRECOGNIZED_FORMAT"
+          ]
+        },
+        "decoded": {
+          "errors": 0,
+          "warnings": []
+        }
+      },
+      "sha256": "f0c4465be5a85e6efd0ee14646a420c33d555122942d8258adf7372988317728"
+    }
+  ],
+  "totalBytes": 273852,
+  "textureUsage": [
+    {
+      "name": "frame",
+      "bytes": 6015,
+      "sha256": "3cf1fc8131eae82abaff2639b4831e3d80cb3ba09870e4896b9f03235af71fcf",
+      "size": 1024
+    },
+    {
+      "name": "inox",
+      "bytes": 14459,
+      "sha256": "c835733409462aaca322619325b0241bd37361fefa2ae65215c002db8591def6",
+      "size": 1024
+    }
+  ],
+  "layout": {
+    "deck": {
+      "p": [
+        0,
+        0,
+        0
+      ],
+      "rule": "span",
+      "parent": null
+    },
+    "base": {
+      "p": [
+        0,
+        0,
+        0
+      ],
+      "rule": "span",
+      "parent": null
+    },
+    "back": {
+      "p": [
+        0,
+        0,
+        0
+      ],
+      "rule": "span",
+      "parent": null
+    },
+    "side_l": {
+      "p": [
+        0,
+        0,
+        0
+      ],
+      "rule": "fixed",
+      "parent": null
+    },
+    "feet_l": {
+      "p": [
+        0,
+        0,
+        0
+      ],
+      "rule": "fixed",
+      "parent": null
+    },
+    "door_l": {
+      "p": [
+        2.7,
+        8.55,
+        52.35
+      ],
+      "rule": "fixed",
+      "parent": null
+    },
+    "panel_l": {
+      "p": [
+        0,
+        0,
+        0
+      ],
+      "rule": "leaf",
+      "parent": "door_l"
+    },
+    "pull_l": {
+      "p": [
+        47.04,
+        0,
+        0
+      ],
+      "rule": "edge",
+      "parent": "door_l"
+    },
+    "hinge_l": {
+      "p": [
+        0,
+        0,
+        0
+      ],
+      "rule": "fixed",
+      "parent": "door_l"
+    },
+    "side_r": {
+      "p": [
+        100,
+        0,
+        0
+      ],
+      "rule": "right",
+      "parent": null
+    },
+    "feet_r": {
+      "p": [
+        100,
+        0,
+        0
+      ],
+      "rule": "right",
+      "parent": null
+    },
+    "door_r": {
+      "p": [
+        97.3,
+        8.55,
+        52.35
+      ],
+      "rule": "right",
+      "parent": null
+    },
+    "panel_r": {
+      "p": [
+        0,
+        0,
+        0
+      ],
+      "rule": "leaf",
+      "parent": "door_r"
+    },
+    "pull_r": {
+      "p": [
+        -47.04,
+        0,
+        0
+      ],
+      "rule": "edge",
+      "parent": "door_r"
+    },
+    "hinge_r": {
+      "p": [
+        0,
+        0,
+        0
+      ],
+      "rule": "fixed",
+      "parent": "door_r"
+    }
+  },
+  "widths": [
+    60,
+    80,
+    100,
+    120,
+    150
+  ]
+}

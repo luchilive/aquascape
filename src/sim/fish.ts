@@ -25,7 +25,7 @@ export interface ChemSnap {
   dT: number; dpH: number; dSal: number; V: number; loadG: number; med: number; medKind: string; meds: Record<string, number>; cover: number; lit: number; litNoon: number;
 }
 
-export function makeFish(g: Game, t: Tank, spId: string, o: { len?: number; ageH?: number; at?: { x: number; y: number; z: number }; carrier?: boolean } = {}): Fish {
+export function makeFish(g: Game, t: Tank, spId: string, o: { len?: number; ageH?: number; at?: { x: number; y: number; z: number }; carrier?: boolean; robe?: string } = {}): Fish {
   const s = speciesById(spId);
   const D = derive(t);
   const sex: 'm' | 'f' = Math.random() < 0.5 ? 'm' : 'f';
@@ -44,7 +44,7 @@ export function makeFish(g: Game, t: Tank, spId: string, o: { len?: number; ageH
     id: g.nid++, sp: spId, sex, ageH: o.ageH ?? ageFromLen(s, len), len, gut: 0, reserve: 0.75, health: 100, stress: 8,
     disease: null,
     traits: { bold, soc: P ? persoTrait(0.3) : 1 + 0.18 * gauss(), act: 1 + 0.15 * gauss(), app: P ? persoTrait(0.3) : 1 + 0.15 * gauss(), aggr: 1 + 0.2 * gauss() }, pers: P ? true : undefined,
-    hue: Math.random(), x: at.x, y: at.y, z: at.z, vx: rr(-3, 3), vy: 0, vz: rr(-1, 1), state: 'cruise', stateT: rr(1, 5), target: 0,
+    hue: Math.random(), ...(o.robe ? { robe: o.robe } : {}), x: at.x, y: at.y, z: at.z, vx: rr(-3, 3), vy: 0, vz: rr(-1, 1), state: 'cruise', stateT: rr(1, 5), target: 0,
     home: { x: at.x, y: at.y, z: at.z }, lenMax, harass: 0, carrier: !!o.carrier, cd: 0,
   };
   f.gut = gutCap(f, s) * 0.5;
@@ -214,7 +214,7 @@ export function stepFishLife(g: Game, t: Tank, dtReal: number, hm: number, hb: n
             const room = s.invert ? Math.max(0, Math.min(60, Math.round(t.water.L / 12)) - (counts[f.sp] ?? 0)) : Infinity;
             const nBorn = s.invert ? Math.min(room, Math.round(f.preg.n * 0.4)) : f.preg.n;
             for (let i = 0; i < nBorn; i++) {
-              const fry = makeFish(g, t, f.sp, { len: rp.fryLen ?? 0.7, ageH: 0, at: { x: f.x + rr(-3, 3), y: f.y + rr(-2, 2), z: clamp(f.z + rr(-0.1, 0.1), 0, 1) } });
+              const fry = makeFish(g, t, f.sp, { robe: f.robe, len: rp.fryLen ?? 0.7, ageH: 0, at: { x: f.x + rr(-3, 3), y: f.y + rr(-2, 2), z: clamp(f.z + rr(-0.1, 0.1), 0, 1) } });
               fry.reserve = 0.8; fry.gut = gutCap(fry, s) * 0.3; R.births.push(fry);
             }
             f.preg = undefined; f.cd = (rp.cooldownDays ?? 8) * 24 * (s.invert ? rr(0.7, 1.5) : 1);
@@ -283,7 +283,7 @@ export function stepFishLife(g: Game, t: Tank, dtReal: number, hm: number, hb: n
       const room = clamp(1 - (counts[c.sp] ?? 0) / cap, 0, 1);
       const k = Math.min(HATCH_CAP, Math.round(c.n * (c.carried ? 0.4 : c.guard ? 0.15 : 0.04) * room), Math.max(0, cap - (counts[c.sp] ?? 0)), Math.max(0, 400 - nAlive));   // jamais au-delà de la capacité d'accueil
       for (let i = 0; i < k; i++) {
-        const fry = makeFish(g, t, c.sp, { len: rp.fryLen ?? 0.4, ageH: 0, at: { x: c.x + rr(-3, 3), y: c.y + rr(0, 4), z: clamp(c.z + rr(-0.05, 0.05), 0, 1) } });
+        const fry = makeFish(g, t, c.sp, { robe: t.fish.find((x) => x.id === c.by)?.robe, len: rp.fryLen ?? 0.4, ageH: 0, at: { x: c.x + rr(-3, 3), y: c.y + rr(0, 4), z: clamp(c.z + rr(-0.05, 0.05), 0, 1) } });
         fry.reserve = 0.8; fry.gut = gutCap(fry, s) * 0.3; R.births.push(fry);
       }
       R.lost.push({ sp: c.sp, n: c.n - k, why: 'écl' });

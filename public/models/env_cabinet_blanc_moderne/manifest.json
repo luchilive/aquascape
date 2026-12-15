@@ -1,0 +1,314 @@
+{
+  "id": "env_cabinet_blanc_moderne",
+  "latin": null,
+  "version": 1,
+  "category": "environment",
+  "units": "cm",
+  "axes": {
+    "up": "+Y",
+    "forward": "+Z"
+  },
+  "origin": "rear left floor",
+  "provenance": {
+    "title": "# CABINET PREMIUM",
+    "url": "https://www.aquael.com/wp-content/uploads/2024/05/aquael-product-catalogue-2024_670.pdf#page=63",
+    "author": "non vérifié",
+    "license": "non vérifiée, aucun pixel réutilisé",
+    "source": "tools/models/cadre",
+    "design": "Dimensions et matières = paramètres de conception"
+  },
+  "lods": [
+    {
+      "file": "env_cabinet_blanc_moderne_lod0.glb",
+      "lod": 0,
+      "bytes": 94184,
+      "triangles": 1924,
+      "budget": 12000,
+      "bones": 0,
+      "materials": 21,
+      "meshes": [
+        "deck",
+        "base",
+        "back",
+        "side_l",
+        "feet_l",
+        "panel_l",
+        "hinge_l",
+        "side_r",
+        "feet_r",
+        "panel_r",
+        "hinge_r"
+      ],
+      "animations": [],
+      "textures": [
+        {
+          "name": "frame",
+          "bytes": 6015,
+          "sha256": "3cf1fc8131eae82abaff2639b4831e3d80cb3ba09870e4896b9f03235af71fcf",
+          "size": 1024
+        },
+        {
+          "name": "inox",
+          "bytes": 14459,
+          "sha256": "c835733409462aaca322619325b0241bd37361fefa2ae65215c002db8591def6",
+          "size": 1024
+        }
+      ],
+      "validation": {
+        "raw": {
+          "errors": 0,
+          "warnings": [
+            "VALUE_NOT_IN_LIST",
+            "VALUE_NOT_IN_LIST",
+            "IMAGE_UNRECOGNIZED_FORMAT",
+            "IMAGE_UNRECOGNIZED_FORMAT"
+          ]
+        },
+        "decoded": {
+          "errors": 0,
+          "warnings": []
+        }
+      },
+      "sha256": "3deadf816c5742efe929397384e2bba8244e6ad245c3120305bf1322c14d8306"
+    },
+    {
+      "file": "env_cabinet_blanc_moderne_lod1.glb",
+      "lod": 1,
+      "bytes": 64564,
+      "triangles": 452,
+      "budget": 5000,
+      "bones": 0,
+      "materials": 21,
+      "meshes": [
+        "deck",
+        "base",
+        "back",
+        "side_l",
+        "feet_l",
+        "panel_l",
+        "hinge_l",
+        "side_r",
+        "feet_r",
+        "panel_r",
+        "hinge_r"
+      ],
+      "animations": [],
+      "textures": [
+        {
+          "name": "frame",
+          "bytes": 6015,
+          "sha256": "3cf1fc8131eae82abaff2639b4831e3d80cb3ba09870e4896b9f03235af71fcf",
+          "size": 1024
+        },
+        {
+          "name": "inox",
+          "bytes": 14459,
+          "sha256": "c835733409462aaca322619325b0241bd37361fefa2ae65215c002db8591def6",
+          "size": 1024
+        }
+      ],
+      "validation": {
+        "raw": {
+          "errors": 0,
+          "warnings": [
+            "VALUE_NOT_IN_LIST",
+            "VALUE_NOT_IN_LIST",
+            "IMAGE_UNRECOGNIZED_FORMAT",
+            "IMAGE_UNRECOGNIZED_FORMAT"
+          ]
+        },
+        "decoded": {
+          "errors": 0,
+          "warnings": []
+        }
+      },
+      "sha256": "3c6925d32993e921deb04aa4fe4a7e580446ea6670e12cc97b122c43c1d2d6f3"
+    },
+    {
+      "file": "env_cabinet_blanc_moderne_lod2.glb",
+      "lod": 2,
+      "bytes": 44452,
+      "triangles": 324,
+      "budget": 1500,
+      "bones": 0,
+      "materials": 19,
+      "meshes": [
+        "deck",
+        "base",
+        "back",
+        "side_l",
+        "feet_l",
+        "panel_l",
+        "hinge_l",
+        "side_r",
+        "feet_r",
+        "panel_r",
+        "hinge_r"
+      ],
+      "animations": [],
+      "textures": [
+        {
+          "name": "frame",
+          "bytes": 6015,
+          "sha256": "3cf1fc8131eae82abaff2639b4831e3d80cb3ba09870e4896b9f03235af71fcf",
+          "size": 1024
+        }
+      ],
+      "validation": {
+        "raw": {
+          "errors": 0,
+          "warnings": [
+            "VALUE_NOT_IN_LIST",
+            "IMAGE_UNRECOGNIZED_FORMAT"
+          ]
+        },
+        "decoded": {
+          "errors": 0,
+          "warnings": []
+        }
+      },
+      "sha256": "ce181cbd582546e5749423f8a7888dba7e0d012a084c92b7f30d58abbb410441"
+    }
+  ],
+  "totalBytes": 203200,
+  "textureUsage": [
+    {
+      "name": "frame",
+      "bytes": 6015,
+      "sha256": "3cf1fc8131eae82abaff2639b4831e3d80cb3ba09870e4896b9f03235af71fcf",
+      "size": 1024
+    },
+    {
+      "name": "inox",
+      "bytes": 14459,
+      "sha256": "c835733409462aaca322619325b0241bd37361fefa2ae65215c002db8591def6",
+      "size": 1024
+    }
+  ],
+  "layout": {
+    "deck": {
+      "p": [
+        0,
+        0,
+        0
+      ],
+      "rule": "span",
+      "parent": null
+    },
+    "base": {
+      "p": [
+        0,
+        0,
+        0
+      ],
+      "rule": "span",
+      "parent": null
+    },
+    "back": {
+      "p": [
+        0,
+        0,
+        0
+      ],
+      "rule": "span",
+      "parent": null
+    },
+    "side_l": {
+      "p": [
+        0,
+        0,
+        0
+      ],
+      "rule": "fixed",
+      "parent": null
+    },
+    "feet_l": {
+      "p": [
+        0,
+        0,
+        0
+      ],
+      "rule": "fixed",
+      "parent": null
+    },
+    "door_l": {
+      "p": [
+        2.7,
+        8.55,
+        52.35
+      ],
+      "rule": "fixed",
+      "parent": null
+    },
+    "panel_l": {
+      "p": [
+        0,
+        0,
+        0
+      ],
+      "rule": "leaf",
+      "parent": "door_l"
+    },
+    "hinge_l": {
+      "p": [
+        0,
+        0,
+        0
+      ],
+      "rule": "fixed",
+      "parent": "door_l"
+    },
+    "side_r": {
+      "p": [
+        100,
+        0,
+        0
+      ],
+      "rule": "right",
+      "parent": null
+    },
+    "feet_r": {
+      "p": [
+        100,
+        0,
+        0
+      ],
+      "rule": "right",
+      "parent": null
+    },
+    "door_r": {
+      "p": [
+        97.3,
+        8.55,
+        52.35
+      ],
+      "rule": "right",
+      "parent": null
+    },
+    "panel_r": {
+      "p": [
+        0,
+        0,
+        0
+      ],
+      "rule": "leaf",
+      "parent": "door_r"
+    },
+    "hinge_r": {
+      "p": [
+        0,
+        0,
+        0
+      ],
+      "rule": "fixed",
+      "parent": "door_r"
+    }
+  },
+  "widths": [
+    60,
+    80,
+    100,
+    120,
+    150
+  ]
+}

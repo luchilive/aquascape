@@ -1,0 +1,183 @@
+{
+  "id": "env_light_hardware",
+  "latin": null,
+  "version": 1,
+  "category": "environment",
+  "units": "cm",
+  "axes": {
+    "up": "+Y",
+    "forward": "+Z"
+  },
+  "origin": "rear left floor",
+  "provenance": {
+    "title": "Accessories",
+    "url": "https://www.tunze.com/fileadmin/downloads_en/Kessilkatalog_2023_E.pdf#page=9",
+    "author": "non vérifié",
+    "license": "non vérifiée, aucun pixel réutilisé",
+    "source": "tools/models/cadre",
+    "design": "Dimensions et matières = paramètres de conception"
+  },
+  "lods": [
+    {
+      "file": "env_light_hardware_lod0.glb",
+      "lod": 0,
+      "bytes": 47392,
+      "triangles": 1256,
+      "budget": 3000,
+      "bones": 0,
+      "materials": 10,
+      "meshes": [
+        "rail",
+        "arm",
+        "clamp",
+        "suspension"
+      ],
+      "animations": [],
+      "textures": [
+        {
+          "name": "alloy",
+          "bytes": 5066,
+          "sha256": "f6e3cf97b590f353b2fec44943389f5a4520919d2af3cab4fc8413239faba95c",
+          "size": 512
+        }
+      ],
+      "validation": {
+        "raw": {
+          "errors": 0,
+          "warnings": [
+            "VALUE_NOT_IN_LIST",
+            "IMAGE_UNRECOGNIZED_FORMAT"
+          ]
+        },
+        "decoded": {
+          "errors": 0,
+          "warnings": []
+        }
+      },
+      "sha256": "e05d0cf90f4c4f04e8636081d4de4de497ad0eb17004a1e1a88076f752361c8f"
+    },
+    {
+      "file": "env_light_hardware_lod1.glb",
+      "lod": 1,
+      "bytes": 28488,
+      "triangles": 332,
+      "budget": 1200,
+      "bones": 0,
+      "materials": 10,
+      "meshes": [
+        "rail",
+        "arm",
+        "clamp",
+        "suspension"
+      ],
+      "animations": [],
+      "textures": [
+        {
+          "name": "alloy",
+          "bytes": 5066,
+          "sha256": "f6e3cf97b590f353b2fec44943389f5a4520919d2af3cab4fc8413239faba95c",
+          "size": 512
+        }
+      ],
+      "validation": {
+        "raw": {
+          "errors": 0,
+          "warnings": [
+            "VALUE_NOT_IN_LIST",
+            "IMAGE_UNRECOGNIZED_FORMAT"
+          ]
+        },
+        "decoded": {
+          "errors": 0,
+          "warnings": []
+        }
+      },
+      "sha256": "8a3d17a2ca13dcf13c98b678486fafa38fecc03603748695ef0b1c1d56766db9"
+    },
+    {
+      "file": "env_light_hardware_lod2.glb",
+      "lod": 2,
+      "bytes": 27716,
+      "triangles": 284,
+      "budget": 400,
+      "bones": 0,
+      "materials": 10,
+      "meshes": [
+        "rail",
+        "arm",
+        "clamp",
+        "suspension"
+      ],
+      "animations": [],
+      "textures": [
+        {
+          "name": "alloy",
+          "bytes": 5066,
+          "sha256": "f6e3cf97b590f353b2fec44943389f5a4520919d2af3cab4fc8413239faba95c",
+          "size": 512
+        }
+      ],
+      "validation": {
+        "raw": {
+          "errors": 0,
+          "warnings": [
+            "VALUE_NOT_IN_LIST",
+            "IMAGE_UNRECOGNIZED_FORMAT"
+          ]
+        },
+        "decoded": {
+          "errors": 0,
+          "warnings": []
+        }
+      },
+      "sha256": "0c2730cf9ddc86e6b4945d8050d4c532b61189520df2621b9d07300b44c14f6c"
+    }
+  ],
+  "totalBytes": 103596,
+  "textureUsage": [
+    {
+      "name": "alloy",
+      "bytes": 5066,
+      "sha256": "f6e3cf97b590f353b2fec44943389f5a4520919d2af3cab4fc8413239faba95c",
+      "size": 512
+    }
+  ],
+  "layout": {
+    "rail": {
+      "p": [
+        0,
+        0,
+        0
+      ],
+      "rule": "fixed",
+      "parent": null
+    },
+    "arm": {
+      "p": [
+        6,
+        0,
+        11
+      ],
+      "rule": "fixed",
+      "parent": null
+    },
+    "clamp": {
+      "p": [
+        22,
+        0,
+        12
+      ],
+      "rule": "fixed",
+      "parent": null
+    },
+    "suspension": {
+      "p": [
+        39,
+        0,
+        15
+      ],
+      "rule": "fixed",
+      "parent": null
+    }
+  }
+}

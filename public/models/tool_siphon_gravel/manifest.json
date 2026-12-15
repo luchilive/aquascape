@@ -1,0 +1,61 @@
+{
+  "id": "tool_siphon_gravel",
+  "version": 1,
+  "category": "tool",
+  "units": "cm",
+  "axes": {
+    "up": "+Y",
+    "forward": "+Z"
+  },
+  "origin": "grip",
+  "bounds": [
+    [
+      -2.200000047683716,
+      -2.200000047683716,
+      -10.110153198242188
+    ],
+    [
+      9.692060470581055,
+      2.200000047683716,
+      16.390932083129883
+    ]
+  ],
+  "dimensions": [
+    11.892,
+    4.4,
+    26.501
+  ],
+  "provenance": {
+    "title": "Aquarium Siphon Gravel Vacuum Cleaners | Aqueon",
+    "url": "https://www.aqueon.com/products/cleaning-maintenance/siphon-vacuum-gravel-cleaners",
+    "author": "non vérifié",
+    "license": "non vérifiée, aucun emprunt de pixels",
+    "source": "tools/models/serie14/geometry.mjs",
+    "design": "Dimensions et matières = paramètres de conception"
+  },
+  "variants": [],
+  "totalBytes": 34472,
+  "lods": [
+    {
+      "file": "tool_siphon_gravel_lod0.glb",
+      "lod": 0,
+      "triangles": 1536,
+      "materials": 5,
+      "sha256": "847a3da7076e82878f25267b157e6a124b8f680e6e6eb295b8f4e5b0cd5d0162",
+      "bytes": 34472,
+      "validation": {
+        "raw": {
+          "errors": 0,
+          "warnings": [
+            "VALUE_NOT_IN_LIST",
+            "IMAGE_UNRECOGNIZED_FORMAT"
+          ]
+        },
+        "decoded": {
+          "errors": 0,
+          "warnings": []
+        }
+      }
+    }
+  ]
+}

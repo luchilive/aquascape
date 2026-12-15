@@ -4,6 +4,7 @@
 import type { Game, Tank } from '../core/types';
 import { SPECIES, type SpeciesDef } from '../data/species';
 import { HARDSCAPE, PLANTS, SUBSTRATES, kgLabel } from '../data/materials';
+import { ROBES } from '../data/robes';
 import { addHardscape, addPlant, buyFish, hasUnlocked, level, levelOf, LEVELS, toggleEquip, awardXP, earn } from '../sim/game';
 import { CATALOGUE, SPECIES_META } from '../data/knowledge';
 import { CONSUMABLES, FOODS, eqById } from '../data/equipment';
@@ -82,6 +83,7 @@ export function makePanels(getG: () => Game, getTank: () => Tank, host: HTMLElem
   const toast = (m: string, bad = false) => { toastEl.textContent = m; toastEl.className = 'on' + (bad ? ' bad' : ''); clearTimeout(tt); tt = setTimeout(() => { toastEl.className = ''; }, 3200); };
   let tab: 'fish' | 'plant' | 'hard' = 'fish'; let open: 'shop' | 'encyclo' | 'inventory' | null = null;
   const qty = new Map<string, number>();
+  const robeSel = new Map<string, string>();   // souche choisie par espèce (src/data/robes.ts) ; absente = robe de base
 
   const swatch = (cols: string[]) => `<div class="sw" style="background:linear-gradient(135deg,${cols.join(',')})"><i style="top:30%"></i><i style="top:62%"></i></div>`;
 
@@ -94,7 +96,7 @@ export function makePanels(getG: () => Game, getTank: () => Tank, host: HTMLElem
     return `<div class="it${wrong || locked ? ' lock' : ''}">${swatch([c.top, c.mid, c.low])}<div class="nm">${s.fr}</div><div class="lat">${s.latin}</div>
       <div class="tags"><span class="tag">${f1(s.adult)} cm</span><span class="tag">${s.temp[0]}–${s.temp[2]} °C</span>${s.ph ? `<span class="tag">pH ${s.ph[0]}–${s.ph[1]}</span>` : ''}${s.school >= 4 ? `<span class="tag">banc ≥ ${s.school}</span>` : ''}${s.predator ? '<span class="tag bad">prédateur</span>' : ''}${locked ? `<span class="tag warn">niveau ${s.lvl}</span>` : ''}<span class="tag ${compat[0]}">${compat[1]}</span></div>
       <div class="ds">${s.desc}</div>
-      <div class="buy"><span class="pr" data-p="${s.id}">${eur(s.price * n)}</span><button class="st" data-a="m" data-id="${s.id}">−</button><span class="qn">${n}</span><button class="st" data-a="p" data-id="${s.id}">+</button><button class="btn" data-a="fish" data-id="${s.id}" ${locked || wrong ? 'disabled' : ''}>Acheter</button></div></div>`;
+      ${ROBES[s.id] ? `<div class="ds">Souche : <select data-a="robe" data-id="${s.id}"><option value="">Robe de base</option>${ROBES[s.id].map((r) => `<option value="${r.id}"${robeSel.get(s.id) === r.id ? ' selected' : ''}>${r.fr}${r.m && !r.f && !r.any ? ' (mâles)' : r.f && !r.m ? ' (femelles)' : ''}</option>`).join('')}</select></div>` : ''}<div class="buy"><span class="pr" data-p="${s.id}">${eur(s.price * n)}</span><button class="st" data-a="m" data-id="${s.id}">−</button><span class="qn">${n}</span><button class="st" data-a="p" data-id="${s.id}">+</button><button class="btn" data-a="fish" data-id="${s.id}" ${locked || wrong ? 'disabled' : ''}>Acheter</button></div></div>`;
   }
 
   function renderShop() {
@@ -117,15 +119,17 @@ export function makePanels(getG: () => Game, getTank: () => Tank, host: HTMLElem
       <div class="grid">${items}</div><div class="foot">Les achats modifient réellement le bac : un poisson acheté apparaît dans la scène.</div>`;
   }
 
+  shopEl.addEventListener('change', (e) => { const el = e.target as HTMLSelectElement; if (el.dataset?.a === 'robe') robeSel.set(el.dataset.id!, el.value); });
   shopEl.addEventListener('click', (e) => {
     const b = (e.target as HTMLElement).closest('[data-a]') as HTMLElement | null; if (!b) return;
     const a = b.dataset.a, id = b.dataset.id ?? ''; const g = getG(), t = getTank();
     const scroll = shopEl.scrollTop;
+    if (a === 'robe') return;
     if (a === 'close') api.shop(false);
     else if (a === 'tab') { tab = id as typeof tab; renderShop(); shopEl.scrollTop = 0; }
     else if (a === 'm' || a === 'p') { const s = SPECIES.find((x) => x.id === id)!; const n0 = qty.get(id) ?? (s.school >= 6 ? 6 : 1); qty.set(id, Math.max(1, Math.min(30, n0 + (a === 'p' ? 1 : -1)))); renderShop(); shopEl.scrollTop = scroll; }
     else {
-      const r = a === 'fish' ? buyFish(g, t, id, qty.get(id) ?? (SPECIES.find((x) => x.id === id)!.school >= 6 ? 6 : 1), true) : a === 'plant' ? addPlant(g, t, id) : addHardscape(g, t, id, +(b.dataset.i ?? 0));
+      const r = a === 'fish' ? buyFish(g, t, id, qty.get(id) ?? (SPECIES.find((x) => x.id === id)!.school >= 6 ? 6 : 1), true, false, robeSel.get(id) ? { robe: robeSel.get(id) } : undefined) : a === 'plant' ? addPlant(g, t, id) : addHardscape(g, t, id, +(b.dataset.i ?? 0));
       toast(r.msg, !r.ok); renderShop(); shopEl.scrollTop = scroll;
     }
   });
