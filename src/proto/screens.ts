@@ -1,7 +1,7 @@
-import { MEUBLES } from './meuble';
+import { MEUBLES, PIECES } from './meuble';
 // Réglages et écran d'accueil — direction E. Réutilise les styles .pe définis par panels.ts.
-export interface Settings { mode: string; prof: string; amb: 'day' | 'night' | 'auto' | 'clock'; cam: string; idle: number; clock: boolean; info: boolean; meuble: string }
-export const DEFAULTS: Settings = { mode: 'fine', prof: 'std', amb: 'day', cam: 'fixe', idle: 4, clock: false, info: true, meuble: 'defaut' };
+export interface Settings { mode: string; prof: string; amb: 'day' | 'night' | 'auto' | 'clock'; cam: string; idle: number; clock: boolean; info: boolean; meuble: string; piece: string }
+export const DEFAULTS: Settings = { mode: 'fine', prof: 'std', amb: 'day', cam: 'fixe', idle: 4, clock: false, info: true, meuble: 'defaut', piece: 'aucune' };
 const KEY = 'aquascape.proto.settings';
 export function loadSettings(): Settings { try { return { ...DEFAULTS, ...(JSON.parse(localStorage.getItem(KEY) ?? '{}') as Partial<Settings>) }; } catch { return { ...DEFAULTS }; } }
 export function saveSettings(s: Settings) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch { /* stockage indisponible */ } }
@@ -41,6 +41,7 @@ export function makeScreens(o: {
       ${grp('Caméra', 'cam', [{ id: 'fixe', label: 'Classique', sub: 'tout l’aquarium, avec le verre' }, { id: 'plein', label: 'Fond d’écran', sub: 'plein cadre, sans verre' }, { id: 'libre', label: 'Libre', sub: 'orbite à la souris' }])}
       ${grp('Fond d’écran : délai avant de masquer l’interface', 'idle', [{ id: '2', label: '2 s' }, { id: '4', label: '4 s' }, { id: '8', label: '8 s' }, { id: '15', label: '15 s' }])}
       ${grp('Affichage', 'clock', [{ id: 'false', label: 'Horloge au fond d’écran seulement' }, { id: 'true', label: 'Horloge toujours visible' }])}
+      ${grp('Pièce', 'piece', PIECES.map((m) => ({ id: m.id, label: m.label, sub: m.sub })))}
       ${grp('Meuble du bac', 'meuble', MEUBLES.map((m) => ({ id: m.id, label: m.label, sub: m.sub })))}
       ${grp('Panneaux d’information (image/s, mémoire, aide)', 'info', [{ id: 'true', label: 'Afficher' }, { id: 'false', label: 'Masquer' }])}
       ${o.files ? `<div class="sg"><h4>Sauvegarde de la partie</h4><div class="opts"><button class="op" data-a="exp"><b>Exporter</b><small>télécharge un fichier .json</small></button><button class="op" data-a="imp"><b>Importer</b><small>remplace la partie (copie de secours gardée)</small></button>${o.files.backups().map((b) => `<button class="op" data-a="bak" data-v="${b.slot}"><b>${b.label}</b><small>restaurer</small></button>`).join('')}<button class="op" data-a="era"><b>Effacer ma partie</b><small>supprime tout et repart de zéro</small></button></div><div id="savemsg" class="sub" style="margin-top:8px"></div><div class="sub">Le navigateur n’est pas une sauvegarde sûre : exportez de temps en temps.</div></div>` : ''}

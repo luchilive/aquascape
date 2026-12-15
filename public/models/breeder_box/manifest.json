@@ -1,0 +1,171 @@
+{
+  "id": "breeder_box",
+  "latin": null,
+  "version": 1,
+  "category": "equipment",
+  "units": "cm",
+  "axes": {
+    "up": "+Y",
+    "forward": "+Z"
+  },
+  "origin": "base centre",
+  "provenance": {
+    "title": "# ACCESSOIRES / ACCESSORIES",
+    "url": "https://de.zolux.com/uploads/files/Catalogue_Zolux/2026_MAJ/AQUA_export-maj26.pdf#page=142",
+    "author": "non vérifié",
+    "license": "non vérifiée, aucun pixel réutilisé",
+    "source": "tools/models/groupe14",
+    "design": "Dimensions et matières = paramètres de conception"
+  },
+  "lods": [
+    {
+      "file": "breeder_box_lod0.glb",
+      "lod": 0,
+      "bytes": 46212,
+      "triangles": 1456,
+      "budget": 3000,
+      "bones": 0,
+      "materials": 6,
+      "meshes": [
+        "box",
+        "divider",
+        "hooks"
+      ],
+      "animations": [],
+      "textures": [
+        {
+          "name": "frame",
+          "bytes": 6015,
+          "sha256": "3cf1fc8131eae82abaff2639b4831e3d80cb3ba09870e4896b9f03235af71fcf",
+          "size": 1024
+        }
+      ],
+      "validation": {
+        "raw": {
+          "errors": 0,
+          "warnings": [
+            "VALUE_NOT_IN_LIST",
+            "IMAGE_UNRECOGNIZED_FORMAT"
+          ]
+        },
+        "decoded": {
+          "errors": 0,
+          "warnings": []
+        }
+      },
+      "sha256": "773f019c820d2ee02553552b2a06ab6d303a11f7eebf1fe78a24435d7129283f"
+    },
+    {
+      "file": "breeder_box_lod1.glb",
+      "lod": 1,
+      "bytes": 26900,
+      "triangles": 496,
+      "budget": 1200,
+      "bones": 0,
+      "materials": 6,
+      "meshes": [
+        "box",
+        "divider",
+        "hooks"
+      ],
+      "animations": [],
+      "textures": [
+        {
+          "name": "frame",
+          "bytes": 6015,
+          "sha256": "3cf1fc8131eae82abaff2639b4831e3d80cb3ba09870e4896b9f03235af71fcf",
+          "size": 1024
+        }
+      ],
+      "validation": {
+        "raw": {
+          "errors": 0,
+          "warnings": [
+            "VALUE_NOT_IN_LIST",
+            "IMAGE_UNRECOGNIZED_FORMAT"
+          ]
+        },
+        "decoded": {
+          "errors": 0,
+          "warnings": []
+        }
+      },
+      "sha256": "2b194317e1c597266e8897a2e5aca5f578dac0bb9fb09fe2b6216d0c10b76db0"
+    },
+    {
+      "file": "breeder_box_lod2.glb",
+      "lod": 2,
+      "bytes": 21540,
+      "triangles": 312,
+      "budget": 400,
+      "bones": 0,
+      "materials": 5,
+      "meshes": [
+        "box",
+        "divider",
+        "hooks"
+      ],
+      "animations": [],
+      "textures": [
+        {
+          "name": "frame",
+          "bytes": 6015,
+          "sha256": "3cf1fc8131eae82abaff2639b4831e3d80cb3ba09870e4896b9f03235af71fcf",
+          "size": 1024
+        }
+      ],
+      "validation": {
+        "raw": {
+          "errors": 0,
+          "warnings": [
+            "VALUE_NOT_IN_LIST",
+            "IMAGE_UNRECOGNIZED_FORMAT"
+          ]
+        },
+        "decoded": {
+          "errors": 0,
+          "warnings": []
+        }
+      },
+      "sha256": "d690e2b91640f427a759c6802e27e1d221a1154231ac4b6021bf6a45d243a581"
+    }
+  ],
+  "totalBytes": 94652,
+  "textureUsage": [
+    {
+      "name": "frame",
+      "bytes": 6015,
+      "sha256": "3cf1fc8131eae82abaff2639b4831e3d80cb3ba09870e4896b9f03235af71fcf",
+      "size": 1024
+    }
+  ],
+  "layout": {
+    "box": {
+      "p": [
+        0,
+        0,
+        0
+      ],
+      "rule": "fixed",
+      "parent": null
+    },
+    "divider": {
+      "p": [
+        0,
+        0,
+        0
+      ],
+      "rule": "fixed",
+      "parent": null
+    },
+    "hooks": {
+      "p": [
+        0,
+        0,
+        0
+      ],
+      "rule": "fixed",
+      "parent": null
+    }
+  }
+}

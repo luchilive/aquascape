@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import * as fs from 'node:fs';
-import { ROBES, robeDir, robeFile } from '../data/robes';
+import { ROBES, robeDir, robeFile, robeModel } from '../data/robes';
+import { GLB_FILES } from './glbfish';
 import { OUTILS } from '../data/outils';
 import { ventre } from './ventre';
 import { pickWidth, MEUBLES } from './meuble';
@@ -15,6 +16,14 @@ describe('souches de couleur (pack A2)', () => {
     expect(robeDir('guppy', 'cobra', 'm')).toBe('variant_guppy_m_cobra'); expect(robeDir('guppy', 'cobra', 'f')).toBeUndefined();
     expect(robeDir('guppy', 'albinos', 'f')).toBe('variant_guppy_f_albinos'); expect(robeDir('discus', 'turquoise', 'f')).toBe('variant_discus_turquoise');
     expect(robeDir('guppy', undefined, 'm')).toBeUndefined();
+  });
+});
+describe('variantes de forme (groupe 14)', () => {
+  it('chaque modèle de variante est déclaré et présent', () => {
+    for (const [sp, rs] of Object.entries(ROBES)) for (const r of rs) if (r.model) { expect(GLB_FILES[r.model], r.model).toBeDefined(); expect(fs.existsSync(`public/models/${r.model}/${r.model}_lod0.glb`)).toBe(true); expect(robeModel(sp, r.id, r.sex ?? 'm')?.key).toBe(r.model); }
+  });
+  it('la queue de combattant ne concerne que les mâles ; l’Oranda pilote la cible wen', () => {
+    expect(robeModel('betta', 'halfmoon', 'f')).toBeUndefined(); expect(robeModel('poisson_rouge', 'oranda', 'f')).toEqual({ key: 'goldfish_fantail', morph: 'wen' });
   });
 });
 describe('matériel et meubles', () => {

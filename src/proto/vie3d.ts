@@ -22,7 +22,7 @@ export function clutchLook(c: Pick<Clutch, 'sp' | 'n' | 'site' | 'carried'>): Cl
 }
 
 export function makeVie3D(root: THREE.Object3D, L: number, Dp: number, getTank: () => Tank, getFish: () => Map<number, { inst: { group: THREE.Group }; f: Fish }>) {
-  for (const id of ['egg_clear', 'egg_adhesive_leaf', 'egg_clutch_cave_s', 'egg_clutch_cave_m', 'egg_clutch_cave_l', 'bubble_nest_s', 'bubble_nest_m', 'bubble_nest_l', 'egg_capsules_nerite', 'berry_eggs', 'algae_hair_tuft', 'algae_bba_tuft', 'algae_staghorn_tuft', 'algae_valonia', 'feces_strand', 'plant_debris_cards', 'shell_empty_round', 'shell_empty_conical', 'skeleton_fish_tetra_like', 'skeleton_fish_cichlid_like', 'skeleton_fish_elongate']) loadModel(id);
+  for (const id of ['egg_clear', 'egg_adhesive_leaf', 'egg_clutch_cave_s', 'egg_clutch_cave_m', 'egg_clutch_cave_l', 'bubble_nest_s', 'bubble_nest_m', 'bubble_nest_l', 'egg_capsules_nerite', 'quarantine_tank_kit', 'berry_eggs', 'algae_hair_tuft', 'algae_bba_tuft', 'algae_staghorn_tuft', 'algae_valonia', 'feces_strand', 'plant_debris_cards', 'shell_empty_round', 'shell_empty_conical', 'skeleton_fish_tetra_like', 'skeleton_fish_cichlid_like', 'skeleton_fish_elongate']) loadModel(id);
   const grp = new THREE.Group(); grp.name = 'vie3d'; root.add(grp);
   const sets = new Map<number, { g: THREE.Group; stage: number; look: string }>();
 
@@ -121,6 +121,14 @@ export function makeVie3D(root: THREE.Object3D, L: number, Dp: number, getTank: 
       M.compose(P.set(it.x - L / 2 + (r(4) - 0.5) * 12, floorAt(t, z) + 0.2, -Dp / 2 + z * Dp), Q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), r(5) * 6.28).multiply(UP), S.set(sc, sc, sc)); capI.setMatrixAt(i, M); }
     capI.instanceMatrix.needsUpdate = true;
   }
+  // — kit de quarantaine (Codex, groupe 14) : tapis et cache posés au fond d'un bac de quarantaine ; le fond peint et le couvercle du kit ne sont pas affichés (le bac a les siens). Décor seulement.
+  let qk: THREE.Object3D | null = null;
+  function syncQuarantine(t: Tank) {
+    if (!(t.quarantine && t.filled)) { if (qk) { grp.remove(qk); qk = null; } return; }
+    if (qk) return; const m = getModel('quarantine_tank_kit'); if (!m) return;
+    qk = m.clone(true); qk.traverse((o) => { if (o.name.startsWith('backdrop') || o.name.startsWith('cover')) o.visible = false; });
+    qk.position.set(-L / 2 + 1, floorAt(t, 0.1) + 0.05, -Dp / 2 + 1); grp.add(qk);
+  }
   // — restes : un poisson mort depuis REMAINS_H heures de jeu montre son squelette, un gastéropode sa coquille vide (REMAINS_H = PARAMÈTRE DE CONCEPTION, le moteur retire le corps vers 40 h).
   const REMAINS_H = 24; const SHELL: Record<string, string> = { neritina: 'shell_empty_round', trochus: 'shell_empty_conical', melanoides: 'shell_empty_conical', nassarius: 'shell_empty_conical' };
   const SIZE: Record<string, number> = { skeleton_fish_tetra_like: 8, skeleton_fish_cichlid_like: 8, skeleton_fish_elongate: 8, shell_empty_round: 2, shell_empty_conical: 3 };
@@ -145,7 +153,7 @@ export function makeVie3D(root: THREE.Object3D, L: number, Dp: number, getTank: 
   let acc = 0;
   return { update(dt: number) {
     acc += dt; if (acc < 0.5) return; acc = 0; const t = getTank();
-    if (!t.filled) { for (const e of sets.values()) grp.remove(e.g); sets.clear(); syncAlgae(t); syncDetritus(t); syncCapsules(t); return; }
-    syncClutches(t); syncBerries(t); syncAlgae(t); syncDetritus(t); syncCapsules(t); syncRemains(t);
+    if (!t.filled) { for (const e of sets.values()) grp.remove(e.g); sets.clear(); syncAlgae(t); syncDetritus(t); syncCapsules(t); syncQuarantine(t); return; }
+    syncClutches(t); syncBerries(t); syncAlgae(t); syncDetritus(t); syncCapsules(t); syncQuarantine(t); syncRemains(t);
   } };
 }

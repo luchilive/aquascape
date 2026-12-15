@@ -1,0 +1,24 @@
+{
+  "id": "variant_goldfish_telescope",
+  "baseId": "goldfish_fantail",
+  "category": "variant_morph",
+  "target": "eyes_telescope",
+  "range": [
+    0,
+    1
+  ],
+  "welfare": "Formes sélectionnées. Mobilité, vue et fragilité à surveiller. Ne pas exagérer les caractères.",
+  "provenance": {
+    "title": "ปลาทอ",
+    "url": "https://www4.fisheries.go.th/local/file_document/20191224142527_1_file.pdf#page=30",
+    "author": "non vérifié",
+    "license": "non vérifiée, aucun emprunt de pixels",
+    "source": "tools/models/groupe14/fish.mjs",
+    "design": "Volumes et coloration = paramètres de conception"
+  },
+  "baseHashes": [
+    "e1354879e4135151f508200b84b7f5d4037f9ffc05ccb895f7e3b48920dc4c52",
+    "bbd33270ddbf7fb11e283c6f1f5299f1742e869a2a3335c62f5fe9780c0a0abb",
+    "43d4606808a2565c3c026edcac3d272bc353f8d5cb29911b4234907b0e59d085"
+  ]
+}

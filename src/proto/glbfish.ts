@@ -96,6 +96,14 @@ export const GLB_FILES: Record<string, { adultCm: number; maskColor0?: boolean; 
   larva_yolksac_s: { adultCm: 0.1, maskColor0: true, file: (l) => `models/larva_yolksac_s/larva_yolksac_s_lod${l}.glb` },
   larva_yolksac_m: { adultCm: 0.3, maskColor0: true, file: (l) => `models/larva_yolksac_m/larva_yolksac_m_lod${l}.glb` },
   larva_yolksac_l: { adultCm: 0.6, maskColor0: true, file: (l) => `models/larva_yolksac_l/larva_yolksac_l_lod${l}.glb` },
+  // Groupe de 14 de Codex (15 déc. 2026) : queues de combattant mâle et formes de poisson rouge (modèles complets ; la taille de référence est le corps hors nageoires, d'où adultCm = 24 pour garder les proportions relatives du poisson rouge d'origine).
+  variant_betta_tail_halfmoon: { adultCm: 6, file: (l) => `models/variant_betta_tail_halfmoon/variant_betta_tail_halfmoon_lod${l}.glb` },
+  variant_betta_tail_plakat: { adultCm: 6, file: (l) => `models/variant_betta_tail_plakat/variant_betta_tail_plakat_lod${l}.glb` },
+  variant_betta_tail_crowntail: { adultCm: 6, file: (l) => `models/variant_betta_tail_crowntail/variant_betta_tail_crowntail_lod${l}.glb` },
+  variant_betta_dumbo: { adultCm: 6, file: (l) => `models/variant_betta_dumbo/variant_betta_dumbo_lod${l}.glb` },
+  goldfish_comet: { adultCm: 24, file: (l) => `models/goldfish_comet/goldfish_comet_lod${l}.glb` },
+  goldfish_fantail: { adultCm: 24, file: (l) => `models/goldfish_fantail/goldfish_fantail_lod${l}.glb` },
+  goldfish_ranchu: { adultCm: 24, file: (l) => `models/goldfish_ranchu/goldfish_ranchu_lod${l}.glb` },
   bluetang: { adultCm: 30, file: (l) => `models/bluetang/fish_paracanthurus-hepatus_lod${l}.glb` },
 };
 /** Clé de modèle : le guppy a un GLB par sexe. */
@@ -166,7 +174,7 @@ function loadRobe(dir: string): Promise<THREE.Texture | null> {
   robeTex.set(dir, p); return p;
 }
 
-export function makeGLBFish(id: string, seed: number, robe?: string): GlbFish | null {
+export function makeGLBFish(id: string, seed: number, robe?: string, fixedMorph?: string): GlbFish | null {
   const def = GLB_FILES[id]; if (!def || !readyLod(id, 0)) return null;
   const group = new THREE.Group();
   const holder = new THREE.Group(); holder.rotation.y = Math.PI / 2; holder.scale.setScalar(1 / def.adultCm); group.add(holder);   // +Z (glTF) → +X (jeu), 1 cm → échelle unitaire
@@ -231,7 +239,7 @@ export function makeGLBFish(id: string, seed: number, robe?: string): GlbFish | 
     anchor(name, out) { const b = cur.root?.getObjectByName('joint_' + name); if (!b) return null; group.updateWorldMatrix(true, false); return b.getWorldPosition(out); },
     invert: inv, group, body: pick, fins: pick, mats, u: { uL: { value: 1 }, uSwim: { value: 0 }, uPhase: { value: 0 }, uOmega: { value: 0 } },
     tick(dt, o) {
-      if (morphs.length) { const kk = Math.min(1, dt * 0.8); mv.belly += ((o.belly ?? 0) - mv.belly) * kk; mv.throat += ((o.throat ?? 0) - mv.throat) * kk; for (const m of morphs) { const d = m.morphTargetDictionary!; if (d.belly !== undefined) m.morphTargetInfluences![d.belly] = mv.belly; if (d.throat !== undefined) m.morphTargetInfluences![d.throat] = mv.throat; } }   // le ventre se gonfle lentement, sans à-coup
+      if (morphs.length) { const kk = Math.min(1, dt * 0.8); mv.belly += ((o.belly ?? 0) - mv.belly) * kk; mv.throat += ((o.throat ?? 0) - mv.throat) * kk; for (const m of morphs) { const d = m.morphTargetDictionary!; if (d.belly !== undefined) m.morphTargetInfluences![d.belly] = mv.belly; if (d.throat !== undefined) m.morphTargetInfluences![d.throat] = mv.throat; if (fixedMorph && d[fixedMorph] !== undefined) m.morphTargetInfluences![d[fixedMorph]] = 1; } }   // le ventre se gonfle lentement, sans à-coup
       const k = inv ? 0.5 : 1; const want = o.dist > 170 * k ? 2 : o.dist > 80 * k ? 1 : 0; if (readyLod(id, want)) setLod(want); else if (want) void loadGLB(id, want);
       let clip: string;
       if (hermit) {   // bernard-l'ermite : marche, immobile, rentre dans sa coquille quand il fuit, mange ; change de coquille quand le MOTEUR le décide (compteur f.shellSwaps)

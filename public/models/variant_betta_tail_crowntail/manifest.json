@@ -1,0 +1,238 @@
+{
+  "id": "variant_betta_tail_crowntail",
+  "version": 1,
+  "category": "fish",
+  "latin": "Betta splendens",
+  "base": "betta-m",
+  "units": "cm",
+  "axes": {
+    "up": "+Y",
+    "forward": "+Z"
+  },
+  "origin": "mid-body",
+  "bodyLengthCm": 6,
+  "provenance": {
+    "title": "Crowntail Betta Care Sheet",
+    "url": "https://tropicalfishandaquariums.com/assets/pdf/betta--crowntail-betta/crowntail-betta-care-sheet-a4.pdf#page=1",
+    "author": "non vérifié",
+    "license": "non vérifiée, aucun emprunt de pixels",
+    "source": "tools/models/groupe14/fish.mjs",
+    "design": "Volumes et coloration = paramètres de conception"
+  },
+  "lods": [
+    {
+      "file": "variant_betta_tail_crowntail_lod0.glb",
+      "lod": 0,
+      "bytes": 257320,
+      "triangles": 4618,
+      "changedTriangles": 1492,
+      "budget": 1800,
+      "bones": 19,
+      "meshes": [
+        "body",
+        "fin_dorsal",
+        "fin_caudal",
+        "fin_anal",
+        "fin_pelvic_l",
+        "fin_pelvic_r",
+        "fin_pectoral_l",
+        "fin_pectoral_r"
+      ],
+      "materials": 2,
+      "animations": [
+        "dead",
+        "eat",
+        "idle_hover",
+        "sick",
+        "swim_fast",
+        "swim_slow",
+        "turn_left",
+        "turn_right"
+      ],
+      "textures": [
+        {
+          "name": "normal",
+          "sha256": "0ae979aa6552ccdce7563f2c5cf05d872c96b95220114560c45f65437d8658bf",
+          "size": 1024,
+          "bytes": 11476
+        },
+        {
+          "name": "baseColor",
+          "sha256": "f2891346965760666dac1b2d22c7ead4188c57bc3cda2bba8855be493614b374",
+          "size": 1024,
+          "bytes": 58677
+        },
+        {
+          "name": "ORM",
+          "sha256": "89fadea1b4dc825b96ab10886e0fa2c579748ead564f960130f6ee4584e47090",
+          "size": 1024,
+          "bytes": 10412
+        }
+      ],
+      "validation": {
+        "raw": {
+          "errors": 0,
+          "warnings": [
+            "VALUE_NOT_IN_LIST",
+            "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
+            "NODE_SKINNED_MESH_NON_ROOT",
+            "IMAGE_UNRECOGNIZED_FORMAT"
+          ]
+        },
+        "decoded": {
+          "errors": 0,
+          "warnings": [
+            "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
+            "NODE_SKINNED_MESH_NON_ROOT"
+          ]
+        }
+      },
+      "sha256": "f03b728a64218284b3581886b3a9abd7172e6fb5269899f60953dc6fa71c4e70"
+    },
+    {
+      "file": "variant_betta_tail_crowntail_lod1.glb",
+      "lod": 1,
+      "bytes": 183548,
+      "triangles": 1550,
+      "changedTriangles": 268,
+      "budget": 700,
+      "bones": 19,
+      "meshes": [
+        "body",
+        "fin_dorsal",
+        "fin_caudal",
+        "fin_anal",
+        "fin_pelvic_l",
+        "fin_pelvic_r",
+        "fin_pectoral_l",
+        "fin_pectoral_r"
+      ],
+      "materials": 2,
+      "animations": [
+        "dead",
+        "eat",
+        "idle_hover",
+        "sick",
+        "swim_fast",
+        "swim_slow",
+        "turn_left",
+        "turn_right"
+      ],
+      "textures": [
+        {
+          "name": "normal",
+          "sha256": "0ae979aa6552ccdce7563f2c5cf05d872c96b95220114560c45f65437d8658bf",
+          "size": 1024,
+          "bytes": 11476
+        },
+        {
+          "name": "baseColor",
+          "sha256": "f2891346965760666dac1b2d22c7ead4188c57bc3cda2bba8855be493614b374",
+          "size": 1024,
+          "bytes": 58677
+        },
+        {
+          "name": "ORM",
+          "sha256": "89fadea1b4dc825b96ab10886e0fa2c579748ead564f960130f6ee4584e47090",
+          "size": 1024,
+          "bytes": 10412
+        }
+      ],
+      "validation": {
+        "raw": {
+          "errors": 0,
+          "warnings": [
+            "VALUE_NOT_IN_LIST",
+            "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
+            "NODE_SKINNED_MESH_NON_ROOT",
+            "IMAGE_UNRECOGNIZED_FORMAT"
+          ]
+        },
+        "decoded": {
+          "errors": 0,
+          "warnings": [
+            "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
+            "NODE_SKINNED_MESH_NON_ROOT"
+          ]
+        }
+      },
+      "sha256": "1cdb1dd807e5b6c0645f92bf8db0a0dfd71d4626f079a22ea82e92bd0d29701d"
+    },
+    {
+      "file": "variant_betta_tail_crowntail_lod2.glb",
+      "lod": 2,
+      "bytes": 159508,
+      "triangles": 636,
+      "changedTriangles": 100,
+      "budget": 250,
+      "bones": 19,
+      "meshes": [
+        "body",
+        "fin_dorsal",
+        "fin_caudal",
+        "fin_anal",
+        "fin_pelvic_l",
+        "fin_pelvic_r",
+        "fin_pectoral_l",
+        "fin_pectoral_r"
+      ],
+      "materials": 2,
+      "animations": [
+        "dead",
+        "eat",
+        "idle_hover",
+        "sick",
+        "swim_fast",
+        "swim_slow",
+        "turn_left",
+        "turn_right"
+      ],
+      "textures": [
+        {
+          "name": "normal",
+          "sha256": "0ae979aa6552ccdce7563f2c5cf05d872c96b95220114560c45f65437d8658bf",
+          "size": 1024,
+          "bytes": 11476
+        },
+        {
+          "name": "baseColor",
+          "sha256": "f2891346965760666dac1b2d22c7ead4188c57bc3cda2bba8855be493614b374",
+          "size": 1024,
+          "bytes": 58677
+        },
+        {
+          "name": "ORM",
+          "sha256": "89fadea1b4dc825b96ab10886e0fa2c579748ead564f960130f6ee4584e47090",
+          "size": 1024,
+          "bytes": 10412
+        }
+      ],
+      "validation": {
+        "raw": {
+          "errors": 0,
+          "warnings": [
+            "VALUE_NOT_IN_LIST",
+            "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
+            "NODE_SKINNED_MESH_NON_ROOT",
+            "IMAGE_UNRECOGNIZED_FORMAT"
+          ]
+        },
+        "decoded": {
+          "errors": 0,
+          "warnings": [
+            "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
+            "NODE_SKINNED_MESH_NON_ROOT"
+          ]
+        }
+      },
+      "sha256": "767a65be45010a11ba0319b9b6e13c99eb64db7414ce0a1b4122a499a45979ce"
+    }
+  ],
+  "totalBytes": 600376,
+  "welfare": "Les nageoires longues peuvent limiter la mobilité.",
+  "adultLengthCm": 6,
+  "variationMask": {
+    "texture": "ORM",
+    "channel": "alpha"
+  }
+}

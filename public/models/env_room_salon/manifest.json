@@ -1,0 +1,339 @@
+{
+  "id": "env_room_salon",
+  "latin": null,
+  "version": 1,
+  "category": "room",
+  "units": "cm",
+  "axes": {
+    "up": "+Y",
+    "forward": "+Z"
+  },
+  "origin": "rear left floor",
+  "provenance": {
+    "title": "EHEIM Händlerkatalog p. 28",
+    "url": "https://eheim.com/media/63/10/g0/1757671181/EHEIM_Haendlerkatalog_DE.pdf#page=28",
+    "author": "non vérifié",
+    "license": "non vérifiée, aucun pixel réutilisé",
+    "source": "tools/models/groupe14",
+    "design": "Dimensions et matières = paramètres de conception"
+  },
+  "lods": [
+    {
+      "file": "env_room_salon_lod0.glb",
+      "lod": 0,
+      "bytes": 938736,
+      "triangles": 12052,
+      "budget": 120000,
+      "bones": 0,
+      "materials": 23,
+      "meshes": [
+        "ceiling",
+        "shell",
+        "furniture_211"
+      ],
+      "animations": [],
+      "textures": [
+        {
+          "name": "frame",
+          "bytes": 6015,
+          "sha256": "3cf1fc8131eae82abaff2639b4831e3d80cb3ba09870e4896b9f03235af71fcf",
+          "size": 1024
+        },
+        {
+          "name": "plaster",
+          "bytes": 295068,
+          "sha256": "370b82cddbdfe8386723a1c807090fe51b33ba478fa21529acf9a0fa7ace2d1a",
+          "size": 2048
+        },
+        {
+          "name": "oak",
+          "bytes": 88776,
+          "sha256": "cc4cb66ce4e4b07f29d8c17b769a2b0a1d995e3bef061000b42d68664f91480a",
+          "size": 1024
+        },
+        {
+          "name": "textile",
+          "bytes": 263553,
+          "sha256": "b3eef16b26f9d445026becd7ffa88a2c43716e6c339cfe484cc051b6d15eb018",
+          "size": 2048
+        },
+        {
+          "name": "inox",
+          "bytes": 14459,
+          "sha256": "c835733409462aaca322619325b0241bd37361fefa2ae65215c002db8591def6",
+          "size": 1024
+        }
+      ],
+      "validation": {
+        "raw": {
+          "errors": 0,
+          "warnings": [
+            "VALUE_NOT_IN_LIST",
+            "VALUE_NOT_IN_LIST",
+            "VALUE_NOT_IN_LIST",
+            "VALUE_NOT_IN_LIST",
+            "VALUE_NOT_IN_LIST",
+            "IMAGE_UNRECOGNIZED_FORMAT",
+            "IMAGE_UNRECOGNIZED_FORMAT",
+            "IMAGE_UNRECOGNIZED_FORMAT",
+            "IMAGE_UNRECOGNIZED_FORMAT",
+            "IMAGE_UNRECOGNIZED_FORMAT"
+          ]
+        },
+        "decoded": {
+          "errors": 0,
+          "warnings": []
+        }
+      },
+      "sha256": "6df1e3e78f0d1a75b24080dec8042436adff98ea50473a5604f8000c88be222f"
+    },
+    {
+      "file": "env_room_salon_lod1.glb",
+      "lod": 1,
+      "bytes": 840392,
+      "triangles": 6708,
+      "budget": 60000,
+      "bones": 0,
+      "materials": 23,
+      "meshes": [
+        "ceiling",
+        "shell",
+        "furniture_211"
+      ],
+      "animations": [],
+      "textures": [
+        {
+          "name": "frame",
+          "bytes": 6015,
+          "sha256": "3cf1fc8131eae82abaff2639b4831e3d80cb3ba09870e4896b9f03235af71fcf",
+          "size": 1024
+        },
+        {
+          "name": "plaster",
+          "bytes": 295068,
+          "sha256": "370b82cddbdfe8386723a1c807090fe51b33ba478fa21529acf9a0fa7ace2d1a",
+          "size": 2048
+        },
+        {
+          "name": "oak",
+          "bytes": 88776,
+          "sha256": "cc4cb66ce4e4b07f29d8c17b769a2b0a1d995e3bef061000b42d68664f91480a",
+          "size": 1024
+        },
+        {
+          "name": "textile",
+          "bytes": 263553,
+          "sha256": "b3eef16b26f9d445026becd7ffa88a2c43716e6c339cfe484cc051b6d15eb018",
+          "size": 2048
+        },
+        {
+          "name": "inox",
+          "bytes": 14459,
+          "sha256": "c835733409462aaca322619325b0241bd37361fefa2ae65215c002db8591def6",
+          "size": 1024
+        }
+      ],
+      "validation": {
+        "raw": {
+          "errors": 0,
+          "warnings": [
+            "VALUE_NOT_IN_LIST",
+            "VALUE_NOT_IN_LIST",
+            "VALUE_NOT_IN_LIST",
+            "VALUE_NOT_IN_LIST",
+            "VALUE_NOT_IN_LIST",
+            "IMAGE_UNRECOGNIZED_FORMAT",
+            "IMAGE_UNRECOGNIZED_FORMAT",
+            "IMAGE_UNRECOGNIZED_FORMAT",
+            "IMAGE_UNRECOGNIZED_FORMAT",
+            "IMAGE_UNRECOGNIZED_FORMAT"
+          ]
+        },
+        "decoded": {
+          "errors": 0,
+          "warnings": []
+        }
+      },
+      "sha256": "599542016c0585931a6cf9063324b5b23934d627150b51b04fe330c6cdb93899"
+    },
+    {
+      "file": "env_room_salon_lod2.glb",
+      "lod": 2,
+      "bytes": 815172,
+      "triangles": 6212,
+      "budget": 25000,
+      "bones": 0,
+      "materials": 22,
+      "meshes": [
+        "ceiling",
+        "shell",
+        "furniture_211"
+      ],
+      "animations": [],
+      "textures": [
+        {
+          "name": "frame",
+          "bytes": 6015,
+          "sha256": "3cf1fc8131eae82abaff2639b4831e3d80cb3ba09870e4896b9f03235af71fcf",
+          "size": 1024
+        },
+        {
+          "name": "plaster",
+          "bytes": 295068,
+          "sha256": "370b82cddbdfe8386723a1c807090fe51b33ba478fa21529acf9a0fa7ace2d1a",
+          "size": 2048
+        },
+        {
+          "name": "oak",
+          "bytes": 88776,
+          "sha256": "cc4cb66ce4e4b07f29d8c17b769a2b0a1d995e3bef061000b42d68664f91480a",
+          "size": 1024
+        },
+        {
+          "name": "textile",
+          "bytes": 263553,
+          "sha256": "b3eef16b26f9d445026becd7ffa88a2c43716e6c339cfe484cc051b6d15eb018",
+          "size": 2048
+        }
+      ],
+      "validation": {
+        "raw": {
+          "errors": 0,
+          "warnings": [
+            "VALUE_NOT_IN_LIST",
+            "VALUE_NOT_IN_LIST",
+            "VALUE_NOT_IN_LIST",
+            "VALUE_NOT_IN_LIST",
+            "IMAGE_UNRECOGNIZED_FORMAT",
+            "IMAGE_UNRECOGNIZED_FORMAT",
+            "IMAGE_UNRECOGNIZED_FORMAT",
+            "IMAGE_UNRECOGNIZED_FORMAT"
+          ]
+        },
+        "decoded": {
+          "errors": 0,
+          "warnings": []
+        }
+      },
+      "sha256": "0ff270d7b21df25e13d5ae689fc42a1a8fd944258f9b943e2bb00788798b0482"
+    }
+  ],
+  "totalBytes": 2823538,
+  "textureUsage": [
+    {
+      "name": "frame",
+      "bytes": 6015,
+      "sha256": "3cf1fc8131eae82abaff2639b4831e3d80cb3ba09870e4896b9f03235af71fcf",
+      "size": 1024
+    },
+    {
+      "name": "plaster",
+      "bytes": 295068,
+      "sha256": "370b82cddbdfe8386723a1c807090fe51b33ba478fa21529acf9a0fa7ace2d1a",
+      "size": 2048
+    },
+    {
+      "name": "oak",
+      "bytes": 88776,
+      "sha256": "cc4cb66ce4e4b07f29d8c17b769a2b0a1d995e3bef061000b42d68664f91480a",
+      "size": 1024
+    },
+    {
+      "name": "textile",
+      "bytes": 263553,
+      "sha256": "b3eef16b26f9d445026becd7ffa88a2c43716e6c339cfe484cc051b6d15eb018",
+      "size": 2048
+    },
+    {
+      "name": "inox",
+      "bytes": 14459,
+      "sha256": "c835733409462aaca322619325b0241bd37361fefa2ae65215c002db8591def6",
+      "size": 1024
+    }
+  ],
+  "cubemap": [
+    "px.png",
+    "nx.png",
+    "py.png",
+    "ny.png",
+    "pz.png",
+    "nz.png"
+  ],
+  "tankSlots": [
+    [
+      211,
+      82,
+      24,
+      100,
+      54,
+      50
+    ]
+  ],
+  "layout": {
+    "ceiling": {
+      "p": [
+        0,
+        0,
+        0
+      ],
+      "rule": "fixed",
+      "parent": null
+    },
+    "shell": {
+      "p": [
+        0,
+        0,
+        0
+      ],
+      "rule": "fixed",
+      "parent": null
+    },
+    "furniture_211": {
+      "p": [
+        211,
+        2,
+        22
+      ],
+      "rule": "fixed",
+      "parent": null
+    }
+  },
+  "cubeFiles": [
+    {
+      "file": "px.png",
+      "size": 256,
+      "sha256": "edf36e172b9d7c3e15d8619ac3c930856c7adf22fc7a662d3ac2d89c2b4e969f",
+      "bytes": 54980
+    },
+    {
+      "file": "nx.png",
+      "size": 256,
+      "sha256": "91dfcde13371ea172819ed255a86a807e1daaae1d886a67dbfac0549a789661f",
+      "bytes": 45216
+    },
+    {
+      "file": "py.png",
+      "size": 256,
+      "sha256": "63e0afaf41ff9e84698baf07ad945560a175b8a5cf46576cf1cf58274f05ab4c",
+      "bytes": 3479
+    },
+    {
+      "file": "ny.png",
+      "size": 256,
+      "sha256": "6a236092b9c9fd01df05ad368de8fff061e4e3f3b706467f1f1cda9d9f23b10d",
+      "bytes": 65713
+    },
+    {
+      "file": "pz.png",
+      "size": 256,
+      "sha256": "d17596aab0c0058b86b36883993a0d1eb6fd15596d211e83e397c59b3607c11b",
+      "bytes": 14616
+    },
+    {
+      "file": "nz.png",
+      "size": 256,
+      "sha256": "099e7c1e1b44aad044a53e2c25dbe64eeda03e6dae95ecebe7b1632ed99f95ad",
+      "bytes": 45234
+    }
+  ]
+}

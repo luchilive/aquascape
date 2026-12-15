@@ -1,0 +1,147 @@
+{
+  "id": "snail_trap",
+  "latin": null,
+  "version": 1,
+  "category": "equipment",
+  "units": "cm",
+  "axes": {
+    "up": "+Y",
+    "forward": "+Z"
+  },
+  "origin": "base centre",
+  "provenance": {
+    "title": "# SuperFish Aquarium Accessories",
+    "url": "https://device.report/m/690e88e8836b9f28ca41261dc380298bc472e585b5eadb041d48f9e6c045b5b8.pdf#page=38",
+    "author": "non vérifié",
+    "license": "non vérifiée, aucun pixel réutilisé",
+    "source": "tools/models/groupe14",
+    "design": "Dimensions et matières = paramètres de conception"
+  },
+  "lods": [
+    {
+      "file": "snail_trap_lod0.glb",
+      "lod": 0,
+      "bytes": 27828,
+      "triangles": 928,
+      "budget": 1500,
+      "bones": 0,
+      "materials": 5,
+      "meshes": [
+        "trap"
+      ],
+      "animations": [],
+      "textures": [
+        {
+          "name": "alloy",
+          "bytes": 5066,
+          "sha256": "f6e3cf97b590f353b2fec44943389f5a4520919d2af3cab4fc8413239faba95c",
+          "size": 512
+        }
+      ],
+      "validation": {
+        "raw": {
+          "errors": 0,
+          "warnings": [
+            "VALUE_NOT_IN_LIST",
+            "IMAGE_UNRECOGNIZED_FORMAT"
+          ]
+        },
+        "decoded": {
+          "errors": 0,
+          "warnings": []
+        }
+      },
+      "sha256": "df3c1f259f54f256210afa761c5286362c1aea4a2850fa84e22e90d01125fb8f"
+    },
+    {
+      "file": "snail_trap_lod1.glb",
+      "lod": 1,
+      "bytes": 22828,
+      "triangles": 500,
+      "budget": 600,
+      "bones": 0,
+      "materials": 5,
+      "meshes": [
+        "trap"
+      ],
+      "animations": [],
+      "textures": [
+        {
+          "name": "alloy",
+          "bytes": 5066,
+          "sha256": "f6e3cf97b590f353b2fec44943389f5a4520919d2af3cab4fc8413239faba95c",
+          "size": 512
+        }
+      ],
+      "validation": {
+        "raw": {
+          "errors": 0,
+          "warnings": [
+            "VALUE_NOT_IN_LIST",
+            "IMAGE_UNRECOGNIZED_FORMAT"
+          ]
+        },
+        "decoded": {
+          "errors": 0,
+          "warnings": []
+        }
+      },
+      "sha256": "dfb0b464b46d44b6112e74d0c02e76d64eddc71acbf03c3e3df3a3238a0a3e5c"
+    },
+    {
+      "file": "snail_trap_lod2.glb",
+      "lod": 2,
+      "bytes": 13416,
+      "triangles": 148,
+      "budget": 200,
+      "bones": 0,
+      "materials": 3,
+      "meshes": [
+        "trap"
+      ],
+      "animations": [],
+      "textures": [
+        {
+          "name": "alloy",
+          "bytes": 5066,
+          "sha256": "f6e3cf97b590f353b2fec44943389f5a4520919d2af3cab4fc8413239faba95c",
+          "size": 512
+        }
+      ],
+      "validation": {
+        "raw": {
+          "errors": 0,
+          "warnings": [
+            "VALUE_NOT_IN_LIST",
+            "IMAGE_UNRECOGNIZED_FORMAT"
+          ]
+        },
+        "decoded": {
+          "errors": 0,
+          "warnings": []
+        }
+      },
+      "sha256": "287e5f116075832d19da45c65c7e978ab6f2c05467db76a2e296ed635af66950"
+    }
+  ],
+  "totalBytes": 64072,
+  "textureUsage": [
+    {
+      "name": "alloy",
+      "bytes": 5066,
+      "sha256": "f6e3cf97b590f353b2fec44943389f5a4520919d2af3cab4fc8413239faba95c",
+      "size": 512
+    }
+  ],
+  "layout": {
+    "trap": {
+      "p": [
+        0,
+        0,
+        0
+      ],
+      "rule": "fixed",
+      "parent": null
+    }
+  }
+}

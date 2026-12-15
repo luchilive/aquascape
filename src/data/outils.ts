@@ -16,6 +16,9 @@ export const OUTILS: Outil[] = [
   { id: 'tool_thermometer', fr: 'Thermomètre', sub: 'température de l’eau' },
   { id: 'tool_test_kit', fr: 'Kit de tests', sub: 'pH, nitrites, nitrates…' },
   { id: 'tool_transport_bag', fr: 'Sac de transport', sub: 'poissons à la livraison' },
+  { id: 'snail_trap', fr: 'Piège à escargots', sub: 'entonnoir à appât' },
+  { id: 'breeder_box', fr: 'Pondoir', sub: 'sépare une femelle gravide' },
+  { id: 'quarantine_tank_kit', fr: 'Kit de quarantaine', sub: 'tapis, cache et couvercle' },
 ];
 /** Outil illustrant chaque geste du panneau Entretien. */
-export const OUTIL_GESTE: Record<string, string> = { esi: 'tool_siphon_gravel', egl: 'tool_algae_magnet', ede: 'tool_net_fine', etr: 'tool_scissors_curved', eto: 'tool_bucket', ew: 'tool_hose' };
+export const OUTIL_GESTE: Record<string, string> = { esi: 'tool_siphon_gravel', egl: 'tool_algae_magnet', ede: 'tool_net_fine', etr: 'tool_scissors_curved', eto: 'tool_bucket', ew: 'tool_hose', esn: 'snail_trap' };

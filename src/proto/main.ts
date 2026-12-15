@@ -16,9 +16,9 @@ import { envAt } from '../sim/game';
 import { stepMovement } from '../sim/behave';
 import { waterHeight, derive } from '../sim/tank';
 import { speciesById } from '../data/species';
-import { robeDir } from '../data/robes';
+import { robeDir, robeModel } from '../data/robes';
 import { ventre } from './ventre';
-import { makeMeuble } from './meuble';
+import { makeMeuble, makePiece } from './meuble';
 import { PLANTS } from '../data/materials';
 import { buildWorld } from './world';
 import { buildSubstrate, buildRock, buildWood, buildPlant } from './scape';
@@ -67,8 +67,8 @@ const nGuppy = Math.min(24, Math.max(0, +(qp.get('guppys') ?? 0) || 0)); if (nGu
 for (const part of (qp.get('fish') ?? '').split(',')) { const [sp, n] = part.split(':'); if (sp && +n > 0) buyFish(g, tank, sp, Math.min(200, +n), true); }
 const L = D0.innerL, Dp = D0.innerD, H = D0.innerH; const waterY = waterHeight(tank);
 const world = buildWorld(renderer, L, H, Dp, waterY);
-initGLB(renderer); renderer.localClippingEnabled = true; const meuble = makeMeuble(world.root, world.cab, L, Dp, import.meta.env.BASE_URL || '/'); void meuble.set(S0.meuble);
-for (const id of Object.keys(GLB_FILES)) void loadGLB(id, 0).then(() => { for (const [k, e] of fishMap) if (stadeOf(e.f, glbKey(e.f.sp, e.f.sex)).key === id && !(e.inst as GlbFish).tick) { world.root.remove(e.inst.group); fishMap.delete(k); } });
+initGLB(renderer); renderer.localClippingEnabled = true; const meuble = makeMeuble(world.root, world.cab, L, Dp, import.meta.env.BASE_URL || '/'); void meuble.set(S0.meuble); const piece = makePiece(world.root, { wall: world.wall, desk: world.desk }, L, import.meta.env.BASE_URL || '/', (on) => meuble.suspend(on)); void piece.set(S0.piece);
+for (const id of Object.keys(GLB_FILES)) void loadGLB(id, 0).then(() => { for (const [k, e] of fishMap) if (stadeOf(e.f, adultKey(e.f)).key === id && !(e.inst as GlbFish).tick) { world.root.remove(e.inst.group); fishMap.delete(k); } });
 const scene = world.scene;
 
 // Décor depuis les objets réellement placés dans le bac
@@ -173,14 +173,17 @@ syncCorals(); if (qp.has('coraux')) { const w = window as unknown as { __corals?
 // ── Poissons : un individu simulé = un poisson affiché ──
 const fishMap = new Map<number, { inst: FishInstance; f: Fish; q: THREE.Quaternion; sw: number; stage: string }>();
 /** Souche de couleur à afficher : seulement sur le modèle adulte de base (pas sur les juvéniles ni les larves). */
+/** Modèle adulte du poisson : celui de sa variante de forme (queue de combattant, poisson rouge) s'il en a une, sinon celui de l'espèce. */
+const morphOf = (f: Fish, key: string) => { const r = robeModel(f.sp, f.robe, f.sex); return r && r.key === key ? r.morph : undefined; };
+function adultKey(f: Fish) { return robeModel(f.sp, f.robe, f.sex)?.key ?? glbKey(f.sp, f.sex); }
 const robeOf = (f: Fish, key: string) => key === glbKey(f.sp, f.sex) ? robeDir(f.sp, f.robe, f.sex) : undefined;
 function syncFish() {
   const seen = new Set<number>();
   for (const f of tank.fish) {
     seen.add(f.id); let e = fishMap.get(f.id);
-    const st = stadeOf(f, glbKey(f.sp, f.sex));   // larve → juvénile de famille → adulte (campagne 3) ; le modèle est changé quand le poisson passe un stade
-    if (e && e.stage !== st.key && useGLB) { const ni = makeGLBFish(st.key, (f.id * 0.37) % 1, robeOf(f, st.key)); if (ni) { const q = e.q; world.root.remove(e.inst.group); ni.group.userData.fid = f.id; ni.body.userData.fid = f.id; world.root.add(ni.group); e = { inst: ni, f, q, sw: e.sw, stage: st.key }; fishMap.set(f.id, e); } }
-    if (!e) { const sp = speciesById(f.sp); const sd = (f.id * 0.37) % 1; const glb = useGLB ? makeGLBFish(st.key, sd, robeOf(f, st.key)) : null; const inst: FishInstance = glb ?? makeFish(sp, sd); inst.group.userData.fid = f.id; inst.body.userData.fid = f.id; world.root.add(inst.group); e = { inst, f, q: new THREE.Quaternion(), sw: 0.5, stage: glb ? st.key : glbKey(f.sp, f.sex) }; fishMap.set(f.id, e); }
+    const st = stadeOf(f, adultKey(f));   // larve → juvénile de famille → adulte (campagne 3) ; le modèle est changé quand le poisson passe un stade
+    if (e && e.stage !== st.key && useGLB) { const ni = makeGLBFish(st.key, (f.id * 0.37) % 1, robeOf(f, st.key), morphOf(f, st.key)); if (ni) { const q = e.q; world.root.remove(e.inst.group); ni.group.userData.fid = f.id; ni.body.userData.fid = f.id; world.root.add(ni.group); e = { inst: ni, f, q, sw: e.sw, stage: st.key }; fishMap.set(f.id, e); } }
+    if (!e) { const sp = speciesById(f.sp); const sd = (f.id * 0.37) % 1; const glb = useGLB ? makeGLBFish(st.key, sd, robeOf(f, st.key), morphOf(f, st.key)) : null; const inst: FishInstance = glb ?? makeFish(sp, sd); inst.group.userData.fid = f.id; inst.body.userData.fid = f.id; world.root.add(inst.group); e = { inst, f, q: new THREE.Quaternion(), sw: 0.5, stage: glb ? st.key : adultKey(f) }; fishMap.set(f.id, e); }
     e.f = f;
   }
   for (const [id, e] of fishMap) if (!seen.has(id)) { world.root.remove(e.inst.group); fishMap.delete(id); }
@@ -335,7 +338,7 @@ screens = makeScreens({
   host: document.getElementById('ui') as HTMLElement, state: S0,
   onOpen: () => { dash.toggle(false); panels.closeAll(); },
   modes: MODES.map((m) => ({ id: m.id, label: m.label, sub: m.id === 'fine' ? 'recommandé' : undefined })), profiles: PROFILES.map((q) => ({ id: q.id, label: q.label })),
-  apply: (st) => { if (st.meuble !== meuble.current) void meuble.set(st.meuble); setMode(MODES.findIndex((m) => m.id === st.mode)); if (st.prof !== prof.id) applyProfile(st.prof); setAmb(st.amb); if (!wall) setCam(st.cam as typeof camMode); idleMs = st.idle * 1000; clockAlways = st.clock; showInfo = st.info; applyVis(); persist(); },
+  apply: (st) => { if (st.meuble !== meuble.current) void meuble.set(st.meuble); if (st.piece !== piece.current) void piece.set(st.piece); setMode(MODES.findIndex((m) => m.id === st.mode)); if (st.prof !== prof.id) applyProfile(st.prof); setAmb(st.amb); if (!wall) setCam(st.cam as typeof camMode); idleMs = st.idle * 1000; clockAlways = st.clock; showInfo = st.info; applyVis(); persist(); },
   summary: () => { const alive = tank.fish.filter((f) => f.state !== 'dead').length; const w = tank.water; const bad = w.no2 > 0.3 || w.tan > 0.3 || w.no3 > 80 || w.o2 < 4.5; const warn = w.no2 > 0.05 || w.tan > 0.05 || w.no3 > 40 || w.o2 < 6; return { name: tank.name, fish: alive, state: bad ? 'critique' : warn ? 'à surveiller' : 'bon' }; },
   go: { enter: () => undefined, wall: () => toggleWall(true), shop: () => panels.shop(true) },
   files: saveFiles,
@@ -390,7 +393,7 @@ function lampTint(t: typeof tank): string | null {
 function btnState() { for (const b of bar.querySelectorAll('button')) { const bb = b as HTMLButtonElement; const g2 = bb.dataset.g, id = bb.dataset.id; bb.classList.toggle('on', (g2 === 'mode' && id === MODES[modeIdx].id) || (g2 === 'qual' && id === prof.id) || (g2 === 'fond' && id === fonds.current) || (g2 === 'cam' && id === camMode) || (g2 === 'amb' && ((id === 'clock' && clockDay) || (id === 'auto' && autoDay) || (!autoDay && !clockDay && ((id === 'day' && dayTarget === 1) || (id === 'night' && dayTarget === 0)))))); } }
 function setAmb(id: Settings['amb']) { autoDay = id === 'auto'; clockDay = id === 'clock'; if (id === 'day') dayTarget = 1; if (id === 'night') dayTarget = 0; btnState(); persist(); }
 let idleMs = S0.idle * 1000; let clockAlways = S0.clock; let showInfo = S0.info;
-function persist() { saveSettings({ mode: MODES[modeIdx].id, prof: prof.id, amb: clockDay ? 'clock' : autoDay ? 'auto' : dayTarget > 0.5 ? 'day' : 'night', cam: camMode === 'libre' || wall ? camMode : camMode, idle: idleMs / 1000, clock: clockAlways, info: showInfo, meuble: meuble.current }); }
+function persist() { saveSettings({ mode: MODES[modeIdx].id, prof: prof.id, amb: clockDay ? 'clock' : autoDay ? 'auto' : dayTarget > 0.5 ? 'day' : 'night', cam: camMode === 'libre' || wall ? camMode : camMode, idle: idleMs / 1000, clock: clockAlways, info: showInfo, meuble: meuble.current, piece: piece.current }); }
 function applyVis() { $('info').style.display = showInfo ? '' : 'none'; $('help').style.display = showInfo ? '' : 'none'; $('clock').style.display = wall || clockAlways ? 'block' : 'none'; }
 function toggleFS() { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen?.(); }
 // Fond d'écran : interface cachée, plein écran, caméra ciné, lumière suivant l'heure réelle, horloge discrète.

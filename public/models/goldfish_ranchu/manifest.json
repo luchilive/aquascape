@@ -1,0 +1,217 @@
+{
+  "id": "goldfish_ranchu",
+  "version": 1,
+  "category": "fish",
+  "latin": "Carassius auratus",
+  "base": "poisson_rouge",
+  "units": "cm",
+  "axes": {
+    "up": "+Y",
+    "forward": "+Z"
+  },
+  "origin": "mid-body",
+  "bodyLengthCm": 14,
+  "provenance": {
+    "title": "Category:Ranchū - Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/Category%3ARanch%C5%AB",
+    "author": "non vérifié",
+    "license": "non vérifiée, aucun emprunt de pixels",
+    "source": "tools/models/groupe14/fish.mjs",
+    "design": "Volumes et coloration = paramètres de conception"
+  },
+  "lods": [
+    {
+      "file": "goldfish_ranchu_lod0.glb",
+      "lod": 0,
+      "bytes": 418768,
+      "triangles": 3838,
+      "changedTriangles": 0,
+      "budget": 8000,
+      "bones": 19,
+      "meshes": [
+        "body"
+      ],
+      "materials": 1,
+      "animations": [
+        "dead",
+        "eat",
+        "idle_hover",
+        "sick",
+        "swim_fast",
+        "swim_slow",
+        "turn_left",
+        "turn_right"
+      ],
+      "textures": [
+        {
+          "name": "normal",
+          "sha256": "4d897e8af43a508b9f5a37840569991e28e4e00264a2055cd1beb47c1e1bd494",
+          "size": 1024,
+          "bytes": 5014
+        },
+        {
+          "name": "baseColor",
+          "sha256": "01c3a1116a8a90380beb45ec2babecfe6ad4efecc4eb6f4bd36ce94400186794",
+          "size": 2048,
+          "bytes": 249901
+        },
+        {
+          "name": "ORM",
+          "sha256": "d2d8bea53f8bcffce0386797237f1decf0a910f0d3504cd57e37e66addac898b",
+          "size": 1024,
+          "bytes": 10426
+        }
+      ],
+      "validation": {
+        "raw": {
+          "errors": 0,
+          "warnings": [
+            "VALUE_NOT_IN_LIST",
+            "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
+            "NODE_SKINNED_MESH_NON_ROOT",
+            "IMAGE_UNRECOGNIZED_FORMAT"
+          ]
+        },
+        "decoded": {
+          "errors": 0,
+          "warnings": [
+            "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
+            "NODE_SKINNED_MESH_NON_ROOT"
+          ]
+        }
+      },
+      "sha256": "25ea30f81a8e51f10a67aa50aa45efd1e7e54d2860c89071e6583fdacd8dfaec"
+    },
+    {
+      "file": "goldfish_ranchu_lod1.glb",
+      "lod": 1,
+      "bytes": 359436,
+      "triangles": 1694,
+      "changedTriangles": 0,
+      "budget": 3000,
+      "bones": 19,
+      "meshes": [
+        "body"
+      ],
+      "materials": 1,
+      "animations": [
+        "dead",
+        "eat",
+        "idle_hover",
+        "sick",
+        "swim_fast",
+        "swim_slow",
+        "turn_left",
+        "turn_right"
+      ],
+      "textures": [
+        {
+          "name": "normal",
+          "sha256": "4d897e8af43a508b9f5a37840569991e28e4e00264a2055cd1beb47c1e1bd494",
+          "size": 1024,
+          "bytes": 5014
+        },
+        {
+          "name": "baseColor",
+          "sha256": "01c3a1116a8a90380beb45ec2babecfe6ad4efecc4eb6f4bd36ce94400186794",
+          "size": 2048,
+          "bytes": 249901
+        },
+        {
+          "name": "ORM",
+          "sha256": "d2d8bea53f8bcffce0386797237f1decf0a910f0d3504cd57e37e66addac898b",
+          "size": 1024,
+          "bytes": 10426
+        }
+      ],
+      "validation": {
+        "raw": {
+          "errors": 0,
+          "warnings": [
+            "VALUE_NOT_IN_LIST",
+            "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
+            "NODE_SKINNED_MESH_NON_ROOT",
+            "IMAGE_UNRECOGNIZED_FORMAT"
+          ]
+        },
+        "decoded": {
+          "errors": 0,
+          "warnings": [
+            "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
+            "NODE_SKINNED_MESH_NON_ROOT"
+          ]
+        }
+      },
+      "sha256": "29b529c39f50f99cc55e4b65998d29b6b94f4a71b7643783d3067f2895873ecb"
+    },
+    {
+      "file": "goldfish_ranchu_lod2.glb",
+      "lod": 2,
+      "bytes": 332468,
+      "triangles": 696,
+      "changedTriangles": 0,
+      "budget": 1000,
+      "bones": 19,
+      "meshes": [
+        "body"
+      ],
+      "materials": 1,
+      "animations": [
+        "dead",
+        "eat",
+        "idle_hover",
+        "sick",
+        "swim_fast",
+        "swim_slow",
+        "turn_left",
+        "turn_right"
+      ],
+      "textures": [
+        {
+          "name": "normal",
+          "sha256": "4d897e8af43a508b9f5a37840569991e28e4e00264a2055cd1beb47c1e1bd494",
+          "size": 1024,
+          "bytes": 5014
+        },
+        {
+          "name": "baseColor",
+          "sha256": "01c3a1116a8a90380beb45ec2babecfe6ad4efecc4eb6f4bd36ce94400186794",
+          "size": 2048,
+          "bytes": 249901
+        },
+        {
+          "name": "ORM",
+          "sha256": "d2d8bea53f8bcffce0386797237f1decf0a910f0d3504cd57e37e66addac898b",
+          "size": 1024,
+          "bytes": 10426
+        }
+      ],
+      "validation": {
+        "raw": {
+          "errors": 0,
+          "warnings": [
+            "VALUE_NOT_IN_LIST",
+            "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
+            "NODE_SKINNED_MESH_NON_ROOT",
+            "IMAGE_UNRECOGNIZED_FORMAT"
+          ]
+        },
+        "decoded": {
+          "errors": 0,
+          "warnings": [
+            "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
+            "NODE_SKINNED_MESH_NON_ROOT"
+          ]
+        }
+      },
+      "sha256": "51c68c5db54c6c65f22607f1168f041a61750630b7f2efb15c008d11766c0836"
+    }
+  ],
+  "totalBytes": 1110672,
+  "welfare": "Formes sélectionnées. Mobilité, vue et fragilité à surveiller. Ne pas exagérer les caractères.",
+  "adultLengthCm": 14,
+  "variationMask": {
+    "texture": "ORM",
+    "channel": "alpha"
+  }
+}

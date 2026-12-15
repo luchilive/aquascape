@@ -1,0 +1,381 @@
+{
+  "id": "env_room_fishroom",
+  "latin": null,
+  "version": 1,
+  "category": "room",
+  "units": "cm",
+  "axes": {
+    "up": "+Y",
+    "forward": "+Z"
+  },
+  "origin": "rear left floor",
+  "provenance": {
+    "title": "Setting up a Fishroom",
+    "url": "https://www.selectaquatics.com/article_setting_up_fishroom.pdf#page=2",
+    "author": "non vérifié",
+    "license": "non vérifiée, aucun pixel réutilisé",
+    "source": "tools/models/groupe14",
+    "design": "Dimensions et matières = paramètres de conception"
+  },
+  "lods": [
+    {
+      "file": "env_room_fishroom_lod0.glb",
+      "lod": 0,
+      "bytes": 773372,
+      "triangles": 15736,
+      "budget": 120000,
+      "bones": 0,
+      "materials": 31,
+      "meshes": [
+        "ceiling",
+        "shell",
+        "furniture_18",
+        "furniture_142",
+        "furniture_266"
+      ],
+      "animations": [],
+      "textures": [
+        {
+          "name": "frame",
+          "bytes": 6015,
+          "sha256": "3cf1fc8131eae82abaff2639b4831e3d80cb3ba09870e4896b9f03235af71fcf",
+          "size": 1024
+        },
+        {
+          "name": "plaster",
+          "bytes": 295068,
+          "sha256": "370b82cddbdfe8386723a1c807090fe51b33ba478fa21529acf9a0fa7ace2d1a",
+          "size": 2048
+        },
+        {
+          "name": "paving",
+          "bytes": 97884,
+          "sha256": "3a36f6285d8c5de126049188be028c64a6b94ad6471e590118dabb101fb0703e",
+          "size": 2048
+        },
+        {
+          "name": "inox",
+          "bytes": 14459,
+          "sha256": "c835733409462aaca322619325b0241bd37361fefa2ae65215c002db8591def6",
+          "size": 1024
+        }
+      ],
+      "validation": {
+        "raw": {
+          "errors": 0,
+          "warnings": [
+            "VALUE_NOT_IN_LIST",
+            "VALUE_NOT_IN_LIST",
+            "VALUE_NOT_IN_LIST",
+            "VALUE_NOT_IN_LIST",
+            "IMAGE_UNRECOGNIZED_FORMAT",
+            "IMAGE_UNRECOGNIZED_FORMAT",
+            "IMAGE_UNRECOGNIZED_FORMAT",
+            "IMAGE_UNRECOGNIZED_FORMAT"
+          ]
+        },
+        "decoded": {
+          "errors": 0,
+          "warnings": []
+        }
+      },
+      "sha256": "c7a2c2086e284853c53c5a489fb7126c9eca3d737679f305bc788c5a0b51d892"
+    },
+    {
+      "file": "env_room_fishroom_lod1.glb",
+      "lod": 1,
+      "bytes": 577788,
+      "triangles": 5752,
+      "budget": 60000,
+      "bones": 0,
+      "materials": 31,
+      "meshes": [
+        "ceiling",
+        "shell",
+        "furniture_18",
+        "furniture_142",
+        "furniture_266"
+      ],
+      "animations": [],
+      "textures": [
+        {
+          "name": "frame",
+          "bytes": 6015,
+          "sha256": "3cf1fc8131eae82abaff2639b4831e3d80cb3ba09870e4896b9f03235af71fcf",
+          "size": 1024
+        },
+        {
+          "name": "plaster",
+          "bytes": 295068,
+          "sha256": "370b82cddbdfe8386723a1c807090fe51b33ba478fa21529acf9a0fa7ace2d1a",
+          "size": 2048
+        },
+        {
+          "name": "paving",
+          "bytes": 97884,
+          "sha256": "3a36f6285d8c5de126049188be028c64a6b94ad6471e590118dabb101fb0703e",
+          "size": 2048
+        },
+        {
+          "name": "inox",
+          "bytes": 14459,
+          "sha256": "c835733409462aaca322619325b0241bd37361fefa2ae65215c002db8591def6",
+          "size": 1024
+        }
+      ],
+      "validation": {
+        "raw": {
+          "errors": 0,
+          "warnings": [
+            "VALUE_NOT_IN_LIST",
+            "VALUE_NOT_IN_LIST",
+            "VALUE_NOT_IN_LIST",
+            "VALUE_NOT_IN_LIST",
+            "IMAGE_UNRECOGNIZED_FORMAT",
+            "IMAGE_UNRECOGNIZED_FORMAT",
+            "IMAGE_UNRECOGNIZED_FORMAT",
+            "IMAGE_UNRECOGNIZED_FORMAT"
+          ]
+        },
+        "decoded": {
+          "errors": 0,
+          "warnings": []
+        }
+      },
+      "sha256": "bbe331ca707bb46750101db9ef63eb9b470ab53406cfbc2d201cf5546d20675d"
+    },
+    {
+      "file": "env_room_fishroom_lod2.glb",
+      "lod": 2,
+      "bytes": 546604,
+      "triangles": 4448,
+      "budget": 25000,
+      "bones": 0,
+      "materials": 28,
+      "meshes": [
+        "ceiling",
+        "shell",
+        "furniture_18",
+        "furniture_142",
+        "furniture_266"
+      ],
+      "animations": [],
+      "textures": [
+        {
+          "name": "frame",
+          "bytes": 6015,
+          "sha256": "3cf1fc8131eae82abaff2639b4831e3d80cb3ba09870e4896b9f03235af71fcf",
+          "size": 1024
+        },
+        {
+          "name": "plaster",
+          "bytes": 295068,
+          "sha256": "370b82cddbdfe8386723a1c807090fe51b33ba478fa21529acf9a0fa7ace2d1a",
+          "size": 2048
+        },
+        {
+          "name": "paving",
+          "bytes": 97884,
+          "sha256": "3a36f6285d8c5de126049188be028c64a6b94ad6471e590118dabb101fb0703e",
+          "size": 2048
+        },
+        {
+          "name": "inox",
+          "bytes": 14459,
+          "sha256": "c835733409462aaca322619325b0241bd37361fefa2ae65215c002db8591def6",
+          "size": 1024
+        }
+      ],
+      "validation": {
+        "raw": {
+          "errors": 0,
+          "warnings": [
+            "VALUE_NOT_IN_LIST",
+            "VALUE_NOT_IN_LIST",
+            "VALUE_NOT_IN_LIST",
+            "VALUE_NOT_IN_LIST",
+            "IMAGE_UNRECOGNIZED_FORMAT",
+            "IMAGE_UNRECOGNIZED_FORMAT",
+            "IMAGE_UNRECOGNIZED_FORMAT",
+            "IMAGE_UNRECOGNIZED_FORMAT"
+          ]
+        },
+        "decoded": {
+          "errors": 0,
+          "warnings": []
+        }
+      },
+      "sha256": "9e9dbea194995d0b855cd460cf97cfe775d327e558a1276a2929f38ab362fec3"
+    }
+  ],
+  "totalBytes": 2046415,
+  "textureUsage": [
+    {
+      "name": "frame",
+      "bytes": 6015,
+      "sha256": "3cf1fc8131eae82abaff2639b4831e3d80cb3ba09870e4896b9f03235af71fcf",
+      "size": 1024
+    },
+    {
+      "name": "plaster",
+      "bytes": 295068,
+      "sha256": "370b82cddbdfe8386723a1c807090fe51b33ba478fa21529acf9a0fa7ace2d1a",
+      "size": 2048
+    },
+    {
+      "name": "paving",
+      "bytes": 97884,
+      "sha256": "3a36f6285d8c5de126049188be028c64a6b94ad6471e590118dabb101fb0703e",
+      "size": 2048
+    },
+    {
+      "name": "inox",
+      "bytes": 14459,
+      "sha256": "c835733409462aaca322619325b0241bd37361fefa2ae65215c002db8591def6",
+      "size": 1024
+    }
+  ],
+  "cubemap": [
+    "px.png",
+    "nx.png",
+    "py.png",
+    "ny.png",
+    "pz.png",
+    "nz.png"
+  ],
+  "tankSlots": [
+    [
+      18,
+      86.85,
+      22,
+      100,
+      41,
+      50
+    ],
+    [
+      18,
+      142.85,
+      22,
+      100,
+      41,
+      50
+    ],
+    [
+      142,
+      86.85,
+      22,
+      100,
+      41,
+      50
+    ],
+    [
+      142,
+      142.85,
+      22,
+      100,
+      41,
+      50
+    ],
+    [
+      266,
+      86.85,
+      22,
+      100,
+      41,
+      50
+    ],
+    [
+      266,
+      142.85,
+      22,
+      100,
+      41,
+      50
+    ]
+  ],
+  "layout": {
+    "ceiling": {
+      "p": [
+        0,
+        0,
+        0
+      ],
+      "rule": "fixed",
+      "parent": null
+    },
+    "shell": {
+      "p": [
+        0,
+        0,
+        0
+      ],
+      "rule": "fixed",
+      "parent": null
+    },
+    "furniture_18": {
+      "p": [
+        18,
+        2,
+        20
+      ],
+      "rule": "fixed",
+      "parent": null
+    },
+    "furniture_142": {
+      "p": [
+        142,
+        2,
+        20
+      ],
+      "rule": "fixed",
+      "parent": null
+    },
+    "furniture_266": {
+      "p": [
+        266,
+        2,
+        20
+      ],
+      "rule": "fixed",
+      "parent": null
+    }
+  },
+  "cubeFiles": [
+    {
+      "file": "px.png",
+      "size": 256,
+      "sha256": "64752461c65eea97653fc12460ff87f16802f9715334694245345a7135f92f3d",
+      "bytes": 46072
+    },
+    {
+      "file": "nx.png",
+      "size": 256,
+      "sha256": "e10a7b80087728a60f7537c212002788a0bdd7b31accc04ec6141eb649e2678d",
+      "bytes": 34374
+    },
+    {
+      "file": "py.png",
+      "size": 256,
+      "sha256": "3133efcd42c4a65bfec35e0186cfdcfbf8c45d30fbdf31df74df7fb52eb09c5f",
+      "bytes": 4345
+    },
+    {
+      "file": "ny.png",
+      "size": 256,
+      "sha256": "f97b929cfdd33015e9babcdcfb67604a8c324062895400fe9aefd9b4a865523e",
+      "bytes": 24835
+    },
+    {
+      "file": "pz.png",
+      "size": 256,
+      "sha256": "465cbda6de37dc2e10e999f3749938dfb3f606a833e39790e7e1605de54e05fb",
+      "bytes": 11490
+    },
+    {
+      "file": "nz.png",
+      "size": 256,
+      "sha256": "37c6ef90329101383f71d100aa33be37fcad39f5fd2743d6a9dc21eb67c8bda5",
+      "bytes": 27535
+    }
+  ]
+}

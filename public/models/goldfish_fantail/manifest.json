@@ -1,0 +1,221 @@
+{
+  "id": "goldfish_fantail",
+  "version": 1,
+  "category": "fish",
+  "latin": "Carassius auratus",
+  "base": "poisson_rouge",
+  "units": "cm",
+  "axes": {
+    "up": "+Y",
+    "forward": "+Z"
+  },
+  "origin": "mid-body",
+  "bodyLengthCm": 16,
+  "provenance": {
+    "title": "Microsoft Word - Goldfish Varieties, fantail",
+    "url": "https://www.goldfishpages2.com/index_htm_files/GoldfishVarietiesfantail.pdf#page=2",
+    "author": "non vérifié",
+    "license": "non vérifiée, aucun emprunt de pixels",
+    "source": "tools/models/groupe14/fish.mjs",
+    "design": "Volumes et coloration = paramètres de conception"
+  },
+  "lods": [
+    {
+      "file": "goldfish_fantail_lod0.glb",
+      "lod": 0,
+      "bytes": 408228,
+      "triangles": 3934,
+      "changedTriangles": 0,
+      "budget": 8000,
+      "bones": 19,
+      "meshes": [
+        "body"
+      ],
+      "materials": 1,
+      "animations": [
+        "dead",
+        "eat",
+        "idle_hover",
+        "sick",
+        "swim_fast",
+        "swim_slow",
+        "turn_left",
+        "turn_right"
+      ],
+      "textures": [
+        {
+          "name": "normal",
+          "sha256": "4d897e8af43a508b9f5a37840569991e28e4e00264a2055cd1beb47c1e1bd494",
+          "size": 1024,
+          "bytes": 5014
+        },
+        {
+          "name": "baseColor",
+          "sha256": "83048d6eef2fe234ee91aaa8a2e1c31126f3f0f6b3b00a70c513ca8cc6302978",
+          "size": 2048,
+          "bytes": 223986
+        },
+        {
+          "name": "ORM",
+          "sha256": "d2d8bea53f8bcffce0386797237f1decf0a910f0d3504cd57e37e66addac898b",
+          "size": 1024,
+          "bytes": 10426
+        }
+      ],
+      "validation": {
+        "raw": {
+          "errors": 0,
+          "warnings": [
+            "VALUE_NOT_IN_LIST",
+            "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
+            "NODE_SKINNED_MESH_NON_ROOT",
+            "IMAGE_UNRECOGNIZED_FORMAT"
+          ]
+        },
+        "decoded": {
+          "errors": 0,
+          "warnings": [
+            "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
+            "NODE_SKINNED_MESH_NON_ROOT"
+          ]
+        }
+      },
+      "sha256": "e1354879e4135151f508200b84b7f5d4037f9ffc05ccb895f7e3b48920dc4c52"
+    },
+    {
+      "file": "goldfish_fantail_lod1.glb",
+      "lod": 1,
+      "bytes": 341592,
+      "triangles": 1736,
+      "changedTriangles": 0,
+      "budget": 3000,
+      "bones": 19,
+      "meshes": [
+        "body"
+      ],
+      "materials": 1,
+      "animations": [
+        "dead",
+        "eat",
+        "idle_hover",
+        "sick",
+        "swim_fast",
+        "swim_slow",
+        "turn_left",
+        "turn_right"
+      ],
+      "textures": [
+        {
+          "name": "normal",
+          "sha256": "4d897e8af43a508b9f5a37840569991e28e4e00264a2055cd1beb47c1e1bd494",
+          "size": 1024,
+          "bytes": 5014
+        },
+        {
+          "name": "baseColor",
+          "sha256": "83048d6eef2fe234ee91aaa8a2e1c31126f3f0f6b3b00a70c513ca8cc6302978",
+          "size": 2048,
+          "bytes": 223986
+        },
+        {
+          "name": "ORM",
+          "sha256": "d2d8bea53f8bcffce0386797237f1decf0a910f0d3504cd57e37e66addac898b",
+          "size": 1024,
+          "bytes": 10426
+        }
+      ],
+      "validation": {
+        "raw": {
+          "errors": 0,
+          "warnings": [
+            "VALUE_NOT_IN_LIST",
+            "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
+            "NODE_SKINNED_MESH_NON_ROOT",
+            "IMAGE_UNRECOGNIZED_FORMAT"
+          ]
+        },
+        "decoded": {
+          "errors": 0,
+          "warnings": [
+            "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
+            "NODE_SKINNED_MESH_NON_ROOT"
+          ]
+        }
+      },
+      "sha256": "bbd33270ddbf7fb11e283c6f1f5299f1742e869a2a3335c62f5fe9780c0a0abb"
+    },
+    {
+      "file": "goldfish_fantail_lod2.glb",
+      "lod": 2,
+      "bytes": 310836,
+      "triangles": 712,
+      "changedTriangles": 0,
+      "budget": 1000,
+      "bones": 19,
+      "meshes": [
+        "body"
+      ],
+      "materials": 1,
+      "animations": [
+        "dead",
+        "eat",
+        "idle_hover",
+        "sick",
+        "swim_fast",
+        "swim_slow",
+        "turn_left",
+        "turn_right"
+      ],
+      "textures": [
+        {
+          "name": "normal",
+          "sha256": "4d897e8af43a508b9f5a37840569991e28e4e00264a2055cd1beb47c1e1bd494",
+          "size": 1024,
+          "bytes": 5014
+        },
+        {
+          "name": "baseColor",
+          "sha256": "83048d6eef2fe234ee91aaa8a2e1c31126f3f0f6b3b00a70c513ca8cc6302978",
+          "size": 2048,
+          "bytes": 223986
+        },
+        {
+          "name": "ORM",
+          "sha256": "d2d8bea53f8bcffce0386797237f1decf0a910f0d3504cd57e37e66addac898b",
+          "size": 1024,
+          "bytes": 10426
+        }
+      ],
+      "validation": {
+        "raw": {
+          "errors": 0,
+          "warnings": [
+            "VALUE_NOT_IN_LIST",
+            "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
+            "NODE_SKINNED_MESH_NON_ROOT",
+            "IMAGE_UNRECOGNIZED_FORMAT"
+          ]
+        },
+        "decoded": {
+          "errors": 0,
+          "warnings": [
+            "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
+            "NODE_SKINNED_MESH_NON_ROOT"
+          ]
+        }
+      },
+      "sha256": "43d4606808a2565c3c026edcac3d272bc353f8d5cb29911b4234907b0e59d085"
+    }
+  ],
+  "totalBytes": 1060656,
+  "welfare": "Formes sélectionnées. Mobilité, vue et fragilité à surveiller. Ne pas exagérer les caractères.",
+  "adultLengthCm": 16,
+  "variationMask": {
+    "texture": "ORM",
+    "channel": "alpha"
+  },
+  "morphTargets": [
+    "wen",
+    "eyes_telescope"
+  ]
+}
