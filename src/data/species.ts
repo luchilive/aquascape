@@ -1,4 +1,5 @@
 import type { WaterType } from '../core/types';
+import { SPECIES_E } from './species_e';
 
 export type FoodKind = 'flakes' | 'micro' | 'pellets' | 'frozen' | 'wafer' | 'nori';
 
@@ -73,7 +74,7 @@ export interface SpeciesDef {
 
 const std = (tail: Look['tail']['type'] = 'fork') => ({ type: tail, len: 0.2, span: 0.22 });
 
-export const SPECIES: SpeciesDef[] = [
+const SPECIES_BASE: SpeciesDef[] = [
   // ───────────── EAU DOUCE ─────────────
   {
     id: 'neon', persona: 1, jump: 0.3, fr: 'Néon bleu', latin: 'Paracheirodon innesi', water: 'fresh', family: 'Characidés', origin: 'Haut Amazone (Pérou, Colombie)',
@@ -816,5 +817,7 @@ export const SPECIES: SpeciesDef[] = [
   },
 ];
 
+/** Espèces de base + pack E (Codex, 16 déc. 2026). */
+export const SPECIES: SpeciesDef[] = [...SPECIES_BASE, ...SPECIES_E];
 export const speciesById = (id: string): SpeciesDef => SPECIES.find((s) => s.id === id)!;
 export const adultMass = (s: SpeciesDef) => s.ma * s.adult ** 3;

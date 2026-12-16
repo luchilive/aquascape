@@ -9,6 +9,26 @@ import { robeFile } from '../data/robes';
 
 /** Modèles GLB produits par Codex (1 unité = 1 cm, +Y haut, +Z avant), avec repli procédural tant qu'ils ne sont pas chargés. */
 export const GLB_FILES: Record<string, { adultCm: number; maskColor0?: boolean; file: (lod: number) => string; invert?: boolean; kind?: 'shrimp' | 'snail' | 'hermit' | 'urchin' | 'clam' | 'anemone'; shells?: Record<string, (lod: number) => string> }> = {
+  // Pack E de Codex (16 déc. 2026, artistiquement non validé par Lucas), lot E1 : eau douce. Clé = dossier ; `adultCm` = longueur du corps hors queue du manifeste.
+  'cat_hyphessobrycon_herbertaxelrodi': { adultCm: 3.25, file: (l) => `models/cat_hyphessobrycon_herbertaxelrodi/fish_hyphessobrycon-herbertaxelrodi_lod${l}.glb` },
+  'cat_nannostomus_beckfordi-m': { adultCm: 6.5, file: (l) => `models/cat_nannostomus_beckfordi-m/fish_nannostomus-beckfordi-m_lod${l}.glb` },
+  'cat_nannostomus_beckfordi-f': { adultCm: 6.5, file: (l) => `models/cat_nannostomus_beckfordi-f/fish_nannostomus-beckfordi-f_lod${l}.glb` },
+  'cat_boraras_brigittae': { adultCm: 2, file: (l) => `models/cat_boraras_brigittae/fish_boraras-brigittae_lod${l}.glb` },
+  'cat_celestichthys_margaritatus-m': { adultCm: 2.2, file: (l) => `models/cat_celestichthys_margaritatus-m/fish_danio-margaritatus-m_lod${l}.glb` },
+  'cat_celestichthys_margaritatus-f': { adultCm: 2.2, file: (l) => `models/cat_celestichthys_margaritatus-f/fish_danio-margaritatus-f_lod${l}.glb` },
+  'cat_crossocheilus_oblongus': { adultCm: 16, file: (l) => `models/cat_crossocheilus_oblongus/fish_crossocheilus-oblongus_lod${l}.glb` },
+  'cat_chromobotia_macracanthus': { adultCm: 23.81, file: (l) => `models/cat_chromobotia_macracanthus/fish_chromobotia-macracanthus_lod${l}.glb` },
+  'cat_trichopodus_leerii-m': { adultCm: 9.848, file: (l) => `models/cat_trichopodus_leerii-m/fish_trichopodus-leerii-m_lod${l}.glb` },
+  'cat_trichopodus_leerii-f': { adultCm: 9.848, file: (l) => `models/cat_trichopodus_leerii-f/fish_trichopodus-leerii-f_lod${l}.glb` },
+  'cat_melanotaenia_boesemani-m': { adultCm: 9, file: (l) => `models/cat_melanotaenia_boesemani-m/fish_melanotaenia-boesemani-m_lod${l}.glb` },
+  'cat_melanotaenia_boesemani-f': { adultCm: 7, file: (l) => `models/cat_melanotaenia_boesemani-f/fish_melanotaenia-boesemani-f_lod${l}.glb` },
+  'cat_xenotoca_eiseni-m': { adultCm: 5.06, file: (l) => `models/cat_xenotoca_eiseni-m/fish_xenotoca-eiseni-m_lod${l}.glb` },
+  'cat_xenotoca_eiseni-f': { adultCm: 5.904, file: (l) => `models/cat_xenotoca_eiseni-f/fish_xenotoca-eiseni-f_lod${l}.glb` },
+  'cat_carinotetraodon_travancoricus-m': { adultCm: 2.68, file: (l) => `models/cat_carinotetraodon_travancoricus-m/fish_carinotetraodon-travancoricus-m_lod${l}.glb` },
+  'cat_carinotetraodon_travancoricus-f': { adultCm: 2.68, file: (l) => `models/cat_carinotetraodon_travancoricus-f/fish_carinotetraodon-travancoricus-f_lod${l}.glb` },
+  'cat_heros_severus': { adultCm: 20, file: (l) => `models/cat_heros_severus/fish_heros-severus_lod${l}.glb` },
+  'cat_aulonocara_baenschi-m': { adultCm: 12, file: (l) => `models/cat_aulonocara_baenschi-m/fish_aulonocara-baenschi-m_lod${l}.glb` },
+  'cat_aulonocara_baenschi-f': { adultCm: 9, file: (l) => `models/cat_aulonocara_baenschi-f/fish_aulonocara-baenschi-f_lod${l}.glb` },
   neon: { adultCm: 3.5, file: (l) => `models/neon/fish_paracheirodon-innesi_lod${l}.glb` },
   cardinal: { adultCm: 4.5, file: (l) => `models/cardinal/fish_paracheirodon-axelrodi_lod${l}.glb` },
   rasbora: { adultCm: 4.5, file: (l) => `models/rasbora/fish_trigonostigma-heteromorpha_lod${l}.glb` },

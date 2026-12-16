@@ -13,7 +13,7 @@ const dir = resolve('public/assets/sprites');
 // Les invertébrés (ajoutés après les atlas 2D, suspendus) n'ont pas de sprite : le moteur 2D utilise son repli.
 // Le lot 3 de Codex (13 déc. 2026) est livré en 3D seulement : pas de sprite 2D, le moteur 2D utilise son repli procédural.
 const NO_2D = new Set(['faux_neon', 'tetra_amande', 'nez_rouge', 'danio', 'neon_chinois', 'barbus_tetrazona', 'molly', 'platy', 'xipho', 'betta', 'gourami_miel', ...['cory_paleatus', 'cory_sterbai', 'otocinclus', 'pangio', 'ramirezi', 'apisto', 'pelvicachromis', 'labidochromis', 'multifasciatus', 'poisson_rouge', 'clown_percula', 'kauderni', 'magnifica', 'cinctus', 'blenny_fasciatus', 'mandarin', 'halichoeres', 'centropyge', 'pseudocheilinus']]);
-const SPECIES2D = SPECIES.filter((s) => !s.invert && !NO_2D.has(s.id));
+const SPECIES2D = SPECIES.filter((s) => !s.invert && !NO_2D.has(s.id) && !s.id.startsWith('cat_'));   // pack E (16 déc. 2026) : 3D seulement
 const definitions = { fish: SPECIES2D, props: HARDSCAPE, plants: PLANTS, equipment: EQUIPMENT, 'ui-decor': [] };
 const read = (category: string): AtlasData => JSON.parse(readFileSync(resolve(dir, category + '.json'), 'utf8'));
 const widths: Record<string, number> = { neon:22, cardinal:24, guppy:22, cory:28, rasbora:22, ancistrus:40, angel:48, discus:56, piranha:44, oscar:64, clown:32, chromis:26, gramma:30, pseudo:30, yellowtang:46, bluetang:52 };

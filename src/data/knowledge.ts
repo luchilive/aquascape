@@ -2,6 +2,7 @@
 // Référentiel AquaScape V1, §21 : statuts verified / provisional / unknown, jamais de seuil létal inventé.
 import { SPECIES } from './species';
 import { PLANTS } from './materials';
+import { SPECIES_META_E } from './species_e';
 
 export const KNOWLEDGE_VERSION = 1;
 export type Status = 'verified' | 'provisional' | 'unknown';
@@ -31,7 +32,7 @@ export interface CatalogueEntry {
 const REF = (sec: string, field: string, note?: string): Evidence => ({ source: `Référentiel AquaScape V1 §${sec}`, field, confidence: 'medium', note });
 
 /** Métadonnées des espèces réellement jouables. Aucune n'est « verified » tant qu'une source originale n'a pas été consultée donnée par donnée. */
-export const SPECIES_META: SpeciesMeta[] = [
+const SPECIES_META_BASE: SpeciesMeta[] = [
   { id: 'neon', taxon: 'Paracheirodon innesi', synonyms: [], status: 'provisional', evidence: [REF('11', 'taille et température', 'Le référentiel les dit validés, mais aucune source originale n’a été consultée : à vérifier donnée par donnée (Master Prompt V2 §8.6)')] },
   { id: 'cardinal', taxon: 'Paracheirodon axelrodi', synonyms: [], status: 'provisional', evidence: [REF('11', 'taille et température', 'Le référentiel les dit validés, mais aucune source originale n’a été consultée : à vérifier donnée par donnée (Master Prompt V2 §8.6)')] },
   { id: 'guppy', taxon: 'Poecilia reticulata', synonyms: [], status: 'provisional', evidence: [REF('11', 'plage thermique indicative')] },
@@ -91,6 +92,7 @@ export const SPECIES_META: SpeciesMeta[] = [
   { id: 'gourami_miel', taxon: 'Trichogaster chuna', synonyms: [], status: 'provisional', evidence: [REF('11', 'tailles et températures du catalogue de travail (lot 3 de Codex, 13 déc. 2026)', 'Autres valeurs (pH, dGH, tolérances, comportement, reproduction, prix) : paramètres de conception, aucune source consultée.')] },
   { id: 'barbus_tetrazona', taxon: 'Puntigrus tetrazona', synonyms: [], status: 'provisional', evidence: [REF('11', 'tailles et températures du catalogue de travail (lot 3 de Codex, 13 déc. 2026)', 'Autres valeurs (pH, dGH, tolérances, comportement, reproduction, prix) : paramètres de conception, aucune source consultée.')] },
 ];
+export const SPECIES_META: SpeciesMeta[] = [...SPECIES_META_BASE, ...SPECIES_META_E];
 
 
 // ── Vérification du 9 déc. 2026 : pages Seriously Fish et FishBase réellement ouvertes et lues (confiance « high »).

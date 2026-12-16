@@ -40,3 +40,16 @@ describe('ventre gonflé (pack A1)', () => {
     f.state = 'dead'; expect(ventre(f, t).belly).toBe(0);
   });
 });
+
+describe('pack E (lot E1)', () => {
+  it('chaque espèce a un modèle (par sexe si le manifeste en a deux), une fiche et des plages d’eau', async () => {
+    const { SPECIES_E, SPECIES_META_E } = await import('../data/species_e');
+    for (const s of SPECIES_E) {
+      const keys = [s.id, s.id + '-m', s.id + '-f'].filter((k) => GLB_FILES[k]);
+      expect(keys.length, s.id).toBeGreaterThan(0);
+      for (const k of keys) for (const l of [0, 1, 2]) expect(fs.existsSync('public/' + GLB_FILES[k].file(l)), k + l).toBe(true);
+      expect(SPECIES_META_E.some((m) => m.id === s.id), s.id).toBe(true);
+      expect(s.temp[0] < s.temp[2] && s.ph[0] < s.ph[1], s.id).toBe(true);
+    }
+  });
+});
