@@ -33,6 +33,9 @@ export const ROBES: Record<string, Robe[]> = {
     { id: 'red_melon', fr: 'Red melon', any: 'variant_discus_red_melon' },
     { id: 'blue_diamond', fr: 'Blue diamond', any: 'variant_discus_blue_diamond' },
   ],
+  caridina: [
+    { id: 'crystal_red', fr: 'Crystal Red', any: 'variant_caridina_crystal_red' },
+  ],
   neocaridina: [
     { id: 'yellow', fr: 'Jaune', any: 'variant_neocaridina_yellow' },
     { id: 'orange', fr: 'Orange', any: 'variant_neocaridina_orange' },
