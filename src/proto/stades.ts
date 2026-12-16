@@ -9,7 +9,7 @@ export type FryFamily = 'characin' | 'cyprinid' | 'livebearer' | 'cichlid' | 'ca
 const BY_FAMILY: Record<string, FryFamily> = {
   'Characidés': 'characin', 'Serrasalmidés': 'characin', 'Cyprinidés': 'cyprinid', 'Poeciliidés': 'livebearer', 'Cichlidés': 'cichlid',
   'Callichthyidés': 'catfish', 'Loricariidés': 'catfish', 'Osphronémidés': 'anabantoid', 'Pomacentridés': 'pomacentrid',
-  'Lebiasinidés': 'characin', 'Mélanotaeniidés': 'characin', 'Goodéidés': 'livebearer', 'Cobitidés': 'goby_blenny', 'Gobiidés': 'goby_blenny', 'Gobiidés (Ptereleotridés)': 'goby_blenny', 'Blenniidés': 'goby_blenny', 'Callionymidés': 'goby_blenny',
+  'Lebiasinidés': 'characin', 'Opistognathidés': 'goby_blenny', 'Mélanotaeniidés': 'characin', 'Goodéidés': 'livebearer', 'Cobitidés': 'goby_blenny', 'Gobiidés': 'goby_blenny', 'Gobiidés (Ptereleotridés)': 'goby_blenny', 'Blenniidés': 'goby_blenny', 'Callionymidés': 'goby_blenny',
 };
 export const fryFamily = (sp: string): FryFamily => BY_FAMILY[speciesById(sp).family] ?? 'marine_generic';
 
