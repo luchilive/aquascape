@@ -8,7 +8,7 @@ import type { FishInstance } from './fish3d';
 import { robeFile } from '../data/robes';
 
 /** Modèles GLB produits par Codex (1 unité = 1 cm, +Y haut, +Z avant), avec repli procédural tant qu'ils ne sont pas chargés. */
-export const GLB_FILES: Record<string, { adultCm: number; maskColor0?: boolean; file: (lod: number) => string; invert?: boolean; kind?: 'shrimp' | 'snail' | 'hermit' | 'urchin' | 'clam' | 'anemone'; shells?: Record<string, (lod: number) => string> }> = {
+export const GLB_FILES: Record<string, { adultCm: number; maskColor0?: boolean; file: (lod: number) => string; invert?: boolean; kind?: 'shrimp' | 'snail' | 'hermit' | 'urchin' | 'clam' | 'anemone' | 'crab'; shells?: Record<string, (lod: number) => string> }> = {
   // Pack E de Codex (16 déc. 2026, artistiquement non validé par Lucas), lot E1 : eau douce. Clé = dossier ; `adultCm` = longueur du corps hors queue du manifeste.
   'cat_hyphessobrycon_herbertaxelrodi': { adultCm: 3.25, file: (l) => `models/cat_hyphessobrycon_herbertaxelrodi/fish_hyphessobrycon-herbertaxelrodi_lod${l}.glb` },
   'cat_nannostomus_beckfordi-m': { adultCm: 6.5, file: (l) => `models/cat_nannostomus_beckfordi-m/fish_nannostomus-beckfordi-m_lod${l}.glb` },
@@ -40,6 +40,12 @@ export const GLB_FILES: Record<string, { adultCm: number; maskColor0?: boolean; 
   'cat_opistognathus_aurifrons': { adultCm: 8.434, file: (l) => `models/cat_opistognathus_aurifrons/fish_opistognathus-aurifrons_lod${l}.glb` },
   'cat_zebrasoma_xanthurum': { adultCm: 19.841, file: (l) => `models/cat_zebrasoma_xanthurum/fish_zebrasoma-xanthurum_lod${l}.glb` },
   'cat_hippocampus_erectus': { adultCm: 19, file: (l) => `models/cat_hippocampus_erectus/fish_hippocampus-erectus_lod${l}.glb` },
+  // Pack E, lot E3 : invertébrés (crevettes et escargots : clips existants ; crabe : nouveau type, clips walk/idle/feed/retract/dead).
+  cat_atyopsis_moluccensis: { adultCm: 8, invert: true, file: (l) => `models/cat_atyopsis_moluccensis/invert_cat_atyopsis_moluccensis_lod${l}.glb` },
+  cat_clea_helena: { adultCm: 2, invert: true, kind: 'snail', file: (l) => `models/cat_clea_helena/invert_cat_clea_helena_lod${l}.glb` },
+  cat_lysmata_wurdemanni: { adultCm: 7, invert: true, file: (l) => `models/cat_lysmata_wurdemanni/invert_cat_lysmata_wurdemanni_lod${l}.glb` },
+  cat_mithraculus_sculptus: { adultCm: 4, invert: true, kind: 'crab', file: (l) => `models/cat_mithraculus_sculptus/invert_cat_mithraculus_sculptus_lod${l}.glb` },
+  cat_tylomelania: { adultCm: 6, invert: true, kind: 'snail', file: (l) => `models/cat_tylomelania/invert_cat_tylomelania_lod${l}.glb` },
   neon: { adultCm: 3.5, file: (l) => `models/neon/fish_paracheirodon-innesi_lod${l}.glb` },
   cardinal: { adultCm: 4.5, file: (l) => `models/cardinal/fish_paracheirodon-axelrodi_lod${l}.glb` },
   rasbora: { adultCm: 4.5, file: (l) => `models/rasbora/fish_trigonostigma-heteromorpha_lod${l}.glb` },
@@ -260,11 +266,11 @@ export function makeGLBFish(id: string, seed: number, robe?: string, fixedMorph?
   const morphs: THREE.Mesh[] = []; const mv = { belly: 0, throat: 0 };
   const snail = def.kind === 'snail';
   const hermit = def.kind === 'hermit';
-  const urchin = def.kind === 'urchin', clam = def.kind === 'clam', anemone = def.kind === 'anemone';
+  const urchin = def.kind === 'urchin', clam = def.kind === 'clam', anemone = def.kind === 'anemone', crab = def.kind === 'crab';
   let shellIdx = Math.floor(Math.abs(seed * 7.13) % 2), swapT = 0, swapDone = false, retractT = 0, swapsSeen = -1;
   const debugSwap = typeof location !== 'undefined' && new URLSearchParams(location.search).has('swapdebug'); let nextSwap = debugSwap ? 1 : 1e9;   // ?swapdebug : échange de coquille après ~1 s de simulation, pour le voir en studio (sans moteur)
   const shellNames = Object.keys(def.shells ?? {}); function shellKind() { return shellNames[shellIdx % Math.max(1, shellNames.length)] ?? 'turbinated'; }
-  setLod(0); play(snail ? 'idle_retracted' : hermit || urchin ? 'idle' : clam ? 'idle_open' : anemone ? 'sway' : inv ? 'idle_antennae' : 'swim_slow', (seed * 2) % 2);
+  setLod(0); play(snail ? 'idle_retracted' : hermit || urchin || crab ? 'idle' : clam ? 'idle_open' : anemone ? 'sway' : inv ? 'idle_antennae' : 'swim_slow', (seed * 2) % 2);
   let fleeT = 0, lastState = '';
   const inst: GlbFish = {
     anchor(name, out) { const b = cur.root?.getObjectByName('joint_' + name); if (!b) return null; group.updateWorldMatrix(true, false); return b.getWorldPosition(out); },
@@ -289,6 +295,12 @@ export function makeGLBFish(id: string, seed: number, robe?: string, fixedMorph?
         const bad = o.sick > 0.4 || o.state === 'flee';
         clip = o.state === 'dead' ? 'dead' : urchin ? (o.spd > 0.03 ? 'walk_slow' : 'idle') : clam ? (bad ? 'close' : 'idle_open') : (bad ? 'contracted' : 'sway');
         play(clip); cur.mixer?.update(dt); const gi = 1 - o.sick * 0.35; for (const m of mats) m.color.setScalar(gi); return;
+      }
+      if (crab) {   // crabe : marche, s'immobilise, se recroqueville quand il fuit, broute ; le moteur assure la translation
+        if (o.state === 'flee') retractT = 2; else retractT = Math.max(0, retractT - dt);
+        clip = o.state === 'dead' ? 'dead' : retractT > 0 ? 'retract' : o.state === 'forage' && o.spd < 0.25 ? 'feed' : o.spd > 0.06 ? 'walk' : 'idle';
+        play(clip); const ts = clip === 'walk' ? 0.6 + o.spd * 1.5 : 1; for (const a of cur.actions.values()) a.timeScale = ts;
+        cur.mixer?.update(dt); const gi = 1 - o.sick * 0.35; for (const m of mats) m.color.setScalar(gi); return;
       }
       if (snail) {   // escargot : rampe quand il avance, broute le support, se tient rétracté au repos ; le moteur assure la translation
         clip = o.state === 'dead' ? 'dead' : o.state === 'forage' && o.spd < 0.25 ? 'feed' : o.spd > 0.04 ? 'crawl' : 'idle_retracted';

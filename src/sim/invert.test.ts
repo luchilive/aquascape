@@ -11,8 +11,8 @@ afterEach(() => { Math.random = realRandom; Date.now = realNow; });
 const DAY = 86400;
 
 describe('invertébrés', () => {
-  it('12 invertébrés jouables, aucun ne nage en banc ni n’est prédateur', () => {
-    const inv = SPECIES.filter((s) => s.invert);
+  it('12 invertébrés d’origine jouables, aucun ne nage en banc ni n’est prédateur', () => {
+    const inv = SPECIES.filter((s) => s.invert && !s.id.startsWith('cat_'));
     expect(inv.map((s) => s.id).sort()).toEqual(['alpheus', 'caridina', 'entacmaea', 'lysmata', 'melanoides', 'mespilia', 'nassarius', 'neocaridina', 'neritina', 'paguristes', 'tridacna', 'trochus']);
     for (const s of inv) { expect(s.predator).toBe(false); expect(s.school).toBe(1); }
   });

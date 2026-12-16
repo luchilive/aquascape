@@ -4,7 +4,7 @@
 // afin de contrôler automatiquement ce que Codex livre. Il ne décrit AUCUN comportement biologique : les paramètres
 // scientifiques des coraux (lumière, courant, calcium, etc.) restent à rechercher et à valider.
 
-export type MobileKind = 'shrimp' | 'snail' | 'hermit' | 'urchin' | 'clam' | 'anemone';
+export type MobileKind = 'shrimp' | 'snail' | 'hermit' | 'urchin' | 'clam' | 'anemone' | 'crab';
 export type CoralGroup = 'soft' | 'xenia' | 'zoanthid' | 'euphyllia' | 'goniopora' | 'montipora' | 'acropora' | 'tubastraea';
 
 /** Clips d'animation obligatoires, par type d'invertébré (24 i/s, boucles sauf mention). */
@@ -15,6 +15,7 @@ export const INVERT_CLIPS: Record<MobileKind, readonly string[]> = {
   urchin: ['walk_slow', 'idle', 'dead'],
   clam: ['open', 'close', 'idle_open', 'dead'],
   anemone: ['sway', 'open', 'contracted', 'dead'],
+  crab: ['walk', 'idle', 'feed', 'retract', 'dead'],
 };
 
 /** Paramètres visuels envoyés par le moteur à chaque corail (tous entre 0 et 1). Aucun os : tout passe par shader et morph. */

@@ -268,6 +268,63 @@ export const SPECIES_E: SpeciesDef[] = [
     desc: 'Hippocampe lent à la nage verticale, qui s’accroche par la queue. Le mâle porte les œufs dans une poche ventrale (≈ 20 à 21 jours selon les sources) : cette ponte n’est pas simulée. Hauteur de référence 19 cm, de la couronne à la queue déployée (≈ 13 cm au repos). Il mange surtout des proies congelées, doit être nourri au plus près et supporte mal les poissons rapides.',
     tips: ['Bac calme, sans compagnons rapides ou agressifs.', 'Proies congelées à portée de bouche ; plusieurs repas par jour.', 'Supports de queue (gorgones, plantes artificielles).'],
   },
+  // ───────────── E3 · INVERTÉBRÉS ─────────────
+  {
+    id: 'cat_atyopsis_moluccensis', fr: 'Crevette bambou', latin: 'Atyopsis moluccensis', water: 'fresh', family: 'Atyidés', origin: 'Asie du Sud-Est (Indonésie, Philippines)', invert: true,
+    lvl: 2, price: 9, adult: 8, juv: 2.5, life: 3, growDays: 300, ma: 0.012,
+    temp: [22, 25, 28], ph: [6.5, 7.5], gh: [4, 18], o2min: 4, nh3: 0.02, no2: 0.1, no3: 40,
+    herb: 0.1, eats: ['micro', 'flakes'], mouth: 0, predator: false, zone: [0.5, 0.3], school: 1, aggr: 0, terr: 0,
+    noct: 0.2, speed: 0.4, hide: 0.4, flow: 0.6, suscept: 0, hardy: 0.4, graze: 0.1, minL: 75,
+    repro: { type: 'none', matDays: 400, implemented: false },
+    look: { hgt: 0.2, belly: 0.5, head: 0.7, back: 0.55, tail: { type: 'fan', len: 0.25, span: 0.18 }, cols: { top: '#7a6a50', mid: '#a8967a', low: '#d8cdb0', fin: 'rgba(200,190,160,0.5)', eye: '#101010' } },
+    desc: 'Grande crevette qui filtre le courant avec ses « éventails » pour attraper les particules fines : elle se poste dans le flux, sur une racine ou un galet. Calme, elle se tient mieux en petit groupe et supporte mal les médicaments. Longueur ≈ 8 cm, antennes exclues. Le nom est parfois partagé avec Atyopsis spinipes. Sa reproduction n’est pas simulée.',
+    tips: ['Courant modéré à fort et eau chargée de fines particules.', 'Au moins 3 individus ; bac mûr.', 'Évitez cuivre et médicaments ; les gros poissons la chassent.'],
+  },
+  {
+    id: 'cat_clea_helena', fr: 'Escargot assassin', latin: 'Anentome helena', water: 'fresh', family: 'Nassariidés', origin: 'Asie du Sud-Est (Thaïlande, Indonésie, Malaisie)', invert: true, shelled: true,
+    lvl: 2, price: 5, adult: 2, juv: 0.7, life: 3, growDays: 300, ma: 0.05,
+    temp: [21, 25, 28], ph: [7.0, 8.2], gh: [8, 15], o2min: 3, nh3: 0.04, no2: 0.2, no3: 60,
+    herb: 0, eats: ['frozen', 'pellets', 'wafer'], mouth: 0, predator: false, zone: [0.96, 0.04], school: 1, aggr: 0, terr: 0,
+    noct: 0.4, speed: 0.2, hide: 0.2, flow: 0.1, suscept: 0, hardy: 0.5, graze: 0, minL: 40,
+    repro: { type: 'none', matDays: 365, implemented: false },
+    look: { hgt: 0.6, belly: 0.5, head: 0.2, back: 0.7, flat: true, tail: { type: 'round', len: 0.05, span: 0.1 }, cols: { top: '#b8982a', mid: '#d4b440', low: '#e8d078', fin: 'rgba(190,160,70,0.5)' } },
+    desc: 'Escargot carnivore à la coquille conique rayée de jaune et de brun, qui s’enfouit dans le sable et chasse d’autres escargots. Les sexes sont séparés, sans différence visible. Sa chasse et sa ponte ne sont pas simulées. Le nom de commerce recouvre un complexe d’au moins quatre espèces (étude de 2017). Coquille ≈ 2 cm.',
+    tips: ['Il mange les autres escargots, parfois des crevettes affaiblies.', 'Eau plutôt dure : l’eau acide ronge la coquille.', 'Nourrissez-le de proies congelées si les escargots manquent.'],
+  },
+  {
+    id: 'cat_lysmata_wurdemanni', fr: 'Crevette peppermint', latin: 'Lysmata wurdemanni', water: 'salt', family: 'Lysmatidés', origin: 'Atlantique Ouest (Caraïbes, Floride)', invert: true,
+    lvl: 2, price: 22, adult: 7, juv: 2.5, life: 4, growDays: 270, ma: 0.0085,
+    temp: [22, 25, 27], ph: [8.1, 8.4], sal: [30, 36], o2min: 5, nh3: 0.02, no2: 0.1, no3: 25,
+    herb: 0.1, eats: ['frozen', 'pellets', 'flakes'], mouth: 0, predator: false, zone: [0.9, 0.08], school: 1, aggr: 0.05, terr: 0,
+    noct: 0.5, speed: 0.5, hide: 0.7, flow: 0.2, suscept: 0, hardy: 0.3, graze: 0, minL: 57,
+    repro: { type: 'none', matDays: 400, implemented: false },
+    look: { hgt: 0.2, belly: 0.5, head: 0.7, back: 0.55, tail: { type: 'fan', len: 0.25, span: 0.2 }, cols: { top: '#d9d0c6', mid: '#e8c8c0', low: '#f2e4dc', fin: 'rgba(240,225,215,0.6)', eye: '#101010' },
+      pat: [{ t: 'hstripe', y: 0.0, w: 0.08, c: '#c43a3a', a: 0.05, b: 0.95 }] },
+    desc: 'Crevette transparente rayée de rouge, qui picore les restes et vit mieux en petit groupe. Elle est hermaphrodite : mâle d’abord, puis les deux fonctions, ce que le moteur ne représente pas. La plupart des crevettes vendues sous ce nom seraient d’autres espèces, notamment L. boggessi, seule bonne mangeuse d’aiptasies : l’effet sur les aiptasies n’est pas simulé. Longueur ≈ 7 cm.',
+    tips: ['Acclimatation lente : elle craint les écarts de salinité.', 'Évitez cuivre et médicaments.', 'Ne comptez pas sur elle contre les aiptasies.'],
+  },
+  {
+    id: 'cat_mithraculus_sculptus', fr: 'Crabe émeraude', latin: 'Mithraculus sculptus', water: 'salt', family: 'Mithracidés', origin: 'Caraïbes et Atlantique tropical Ouest', invert: true,
+    lvl: 2, price: 12, adult: 4, juv: 1.5, life: 5, growDays: 270, ma: 0.03,
+    temp: [22, 25, 28], ph: [8.0, 8.4], sal: [30, 36], o2min: 5, nh3: 0.02, no2: 0.1, no3: 25,
+    herb: 0.7, eats: ['nori', 'frozen', 'pellets'], mouth: 0, predator: false, zone: [0.93, 0.07], school: 1, aggr: 0.1, terr: 0,
+    noct: 0.6, speed: 0.5, hide: 0.7, flow: 0.2, suscept: 0, hardy: 0.4, graze: 0.5, minL: 76,
+    repro: { type: 'none', matDays: 400, implemented: false },
+    look: { hgt: 0.5, belly: 0.5, head: 0.5, back: 0.5, flat: true, tail: { type: 'round', len: 0.05, span: 0.1 }, cols: { top: '#2a6a3a', mid: '#3a8a4a', low: '#7ab07a', fin: 'rgba(60,140,80,0.5)' } },
+    desc: 'Petit crabe vert à pinces velues, nocturne, qui broute les algues du bac, bulles d’algues vertes comprises. Mal nourri, il peut s’en prendre aux coraux, aux escargots ou aux petits poissons ; les avis divergent sur sa sécurité dans un récif. Largeur de carapace ≈ 4 cm.',
+    tips: ['Beaucoup de roches pour se cacher.', 'Complétez avec des algues séchées et des proies.', 'Retirez-le s’il s’attaque aux coraux.'],
+  },
+  {
+    id: 'cat_tylomelania', fr: 'Escargot lapin de Sulawesi', latin: 'Tylomelania towutica', water: 'fresh', family: 'Pachychilidés', origin: 'Lac Towuti (Sulawesi, Indonésie)', invert: true, shelled: true,
+    lvl: 2, price: 14, adult: 6, juv: 1.5, life: 5, growDays: 540, ma: 0.04,
+    temp: [25, 27, 30], ph: [7.5, 8.5], gh: [4, 15], o2min: 3.5, nh3: 0.03, no2: 0.15, no3: 40,
+    herb: 0.6, eats: ['wafer', 'nori', 'flakes'], mouth: 0, predator: false, zone: [0.95, 0.05], school: 1, aggr: 0, terr: 0,
+    noct: 0.3, speed: 0.15, hide: 0.1, flow: 0.1, suscept: 0, hardy: 0.4, graze: 0.4, minL: 60,
+    repro: { type: 'livebearer', gestDays: 60, brood: [1, 7], matDays: 365, cooldownDays: 60, fryLen: 0.6, implemented: true },
+    look: { hgt: 0.5, belly: 0.5, head: 0.3, back: 0.6, flat: true, tail: { type: 'round', len: 0.05, span: 0.1 }, cols: { top: '#6a4a2a', mid: '#9a7a4a', low: '#d8c090', fin: 'rgba(160,130,80,0.5)' } },
+    desc: 'Grand escargot à la coquille longue et sombre, lent, qui nettoie le fond et supporte un peu d’alcalinité. Les petits naissent un par un, entièrement formés. Une eau acide ou pauvre en calcium ronge la coquille. Retenu : T. towutica, espèce la mieux décrite du genre ; ses valeurs d’eau viennent de guides sur le genre entier. Coquille ≈ 6 cm.',
+    tips: ['Eau alcaline et calcium disponible : l’eau acide ronge la coquille.', 'Légumes blanchis en complément ; retirez les restes.', 'La population croît lentement : un seul petit par portée.'],
+  },
 ];
 
 const SF = (url: string, field: string, value: string, note?: string): Evidence => ({ source: 'Seriously Fish', url, accessed: '2026-12-16', field, value, confidence: 'medium', note });
@@ -335,4 +392,19 @@ export const SPECIES_META_E: SpeciesMeta[] = [
   { id: 'cat_hippocampus_erectus', taxon: 'Hippocampus erectus', synonyms: [], status: 'provisional', evidence: [
     OTHER('Guide d’aquariophilie (une source seule)', 'https://www.aquaticcommunity.com/Sea-horses/lined.php', 'température, bac', '20–23 °C ; 30 à 50 gal', 'Salinité, pH et gestation en jours non trouvés ; valeurs marines ordinaires en paramètres de conception.'),
     OTHER('Florida Museum, Copeia 2012', 'https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/hippocampus-erectus', 'taille, portée', '19 cm au maximum ; poche du mâle ; 250–650 œufs ; ≈ 20–21 jours', DESIGN)] },
+  { id: 'cat_atyopsis_moluccensis', taxon: 'Atyopsis moluccensis', synonyms: [], status: 'provisional', evidence: [
+    OTHER('Practical Fishkeeping, Shrimp Farm, Fishkeeper et autres guides', 'https://www.practicalfishkeeping.co.uk/features/fans-of-flow-keeping-bamboo-shrimp/', 'température, pH, dureté, bac', '22–28 °C (23–29 selon Practical Fishkeeping) ; pH 6,5–7,5 (jusqu’à 8,0) ; 4–18 dGH ; 14 à 30 gal', 'Atyopsis spinipes est souvent vendue sous le même nom.'),
+    OTHER('Plazi (description), hobbyistes', 'https://publication.plazi.org/GgServer/html/0386A02569595E36A4B4FE59C7A0D05B', 'taille', '8–12 cm (hobby) ; carapace 15–21,6 mm (musée)', DESIGN)] },
+  { id: 'cat_clea_helena', taxon: 'Anentome helena', synonyms: ['Clea helena'], status: 'provisional', evidence: [
+    OTHER('Aquarium Co-Op, Fishkeepingworld, Aquariadise', 'https://www.aquariumcoop.com/blogs/aquarium/assassin-snail', 'température, pH, dureté, ponte', '21–27 °C (jusqu’à 28) ; pH 7,0–8,2 ; 8–15 dGH ; 10–40 œufs, éclosion 3–4 semaines', 'Guides d’aquariophilie, valeurs divergentes ; reproduction non simulée.'),
+    OTHER('PeerJ 2017, SICB 2013', 'https://peerj.com/articles/3638', 'taxonomie, taille', 'complexe d’au moins 4 espèces ; coquille 15–20 mm', DESIGN)] },
+  { id: 'cat_lysmata_wurdemanni', taxon: 'Lysmata wurdemanni', synonyms: [], status: 'provisional', evidence: [
+    OTHER('Bulk Reef Supply, LiveAquaria, Petco', 'https://www.bulkreefsupply.com/content/post/how-to-care-for-peppermint-shrimp', 'température, pH, densité, bac', '22–26 °C (jusqu’à 28) ; pH 8,1–8,4 ; SG 1,023–1,026 ; 10 à 15 gal', 'Fiches de revendeurs ; la plupart des crevettes vendues sous ce nom seraient d’autres espèces (Rhyne & Lin 2006).'),
+    OTHER('Wikipédia', 'https://en.wikipedia.org/wiki/Lysmata_wurdemanni', 'taille, sexe', '≈ 7 cm ; hermaphrodite simultané protandre', DESIGN)] },
+  { id: 'cat_mithraculus_sculptus', taxon: 'Mithraculus sculptus', synonyms: [], status: 'provisional', evidence: [
+    OTHER('TFH, Aquarium Source, Petco', 'https://www.tfhmagazine.com/articles/saltwater/mithraculus-mithrax-sculptus', 'température, pH, densité, bac', '22–28 °C ; pH 8,0–8,4 ; SG 1,020–1,025 ; 10 à 20 gal', 'Fiches de revendeurs ; sécurité en récif : avis divergents.'),
+    OTHER('Wikipédia, WoRMS', 'https://www.marinespecies.org/aphia.php?id=421990&p=taxdetails', 'taille', '≈ 4 cm', DESIGN)] },
+  { id: 'cat_tylomelania', taxon: 'Tylomelania towutica', synonyms: ['Tylomelania towutensis'], status: 'provisional', evidence: [
+    OTHER('Practical Fishkeeping, Gensou, Aquatic Motiv', 'https://www.practicalfishkeeping.co.uk/features/snails-from-sulawesi/', 'température, pH, dureté, portée', '25–30 °C ; pH 7,5–8,5 ; GH 4–15 ; 1 à 7 embryons par portée (Wikipédia)', 'Aucune fiche propre à l’espèce : valeurs du genre. Durée de gestation non trouvée (paramètre de conception).'),
+    OTHER('Wikipédia', 'https://en.wikipedia.org/wiki/Tylomelania_towutica', 'taxon, taille', 'Tylomelania towutica (Kruimel, 1913) ; coquille ≈ 6 cm (hauteur 62 mm pour T. towutensis)', DESIGN)] },
 ];
